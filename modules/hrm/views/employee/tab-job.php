@@ -33,6 +33,7 @@
     <?php if ( current_user_can( 'wphr_manage_jobinfo' ) ) { ?>
         <a href="#" id="wphr-empl-status" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-status" data-title="<?php _e( 'Employment Status', 'wphr' ); ?>"><?php _e( 'Update Status', 'wphr' ); ?></a>
     <?php } ?>
+    <div class="inside">
     <table class="widefat">
         <thead>
             <tr>
@@ -74,7 +75,7 @@
 
         </tbody>
     </table>
-
+    </div>
     <hr />
 
     <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
@@ -83,7 +84,7 @@
         <?php if ( current_user_can( 'wphr_manage_jobinfo' ) ) { ?>
             <a href="#" id="wphr-empl-compensation" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-compensation" data-title="<?php _e( 'Update Compensation', 'wphr' ); ?>"><?php _e( 'Update Compensation', 'wphr' ); ?></a>
         <?php } ?>
-
+<div class="inside">
         <table class="widefat">
             <thead>
                 <tr>
@@ -128,7 +129,7 @@
                 <?php } ?>
             </tbody>
         </table>
-
+</div>
         <hr />
 
     <?php endif; ?>
@@ -137,6 +138,7 @@
     <?php if ( current_user_can( 'wphr_manage_jobinfo' ) ) { ?>
         <a href="#" id="wphr-empl-jobinfo" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-jobinfo" data-title="<?php _e( 'Update Job Information', 'wphr' ); ?>"><?php _e( 'Update Job Information', 'wphr' ); ?></a>
     <?php } ?>
+    <div class="inside">
     <table class="widefat">
         <thead>
             <tr>
@@ -191,5 +193,5 @@
             <?php } ?>
         </tbody>
     </table>
-
+    </div>
 </div>

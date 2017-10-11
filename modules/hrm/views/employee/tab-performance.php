@@ -14,7 +14,7 @@
     ?>
 
 
-
+<div class="inside">
     <table class="widefat">
         <thead>
             <tr>
@@ -74,11 +74,12 @@
             <?php } ?>
         </tbody>
     </table>
-
+</div>
     <h3><?php _e( 'Performance Comments', 'wphr' ); ?></h3>
     <?php if ( current_user_can( 'wphr_create_review' ) ) { ?>
         <a href="#" id="wphr-empl-performance-comments" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-performance-comments" data-title="<?php _e( 'Performance Comments', 'wphr' ); ?>"><span class="dashicons dashicons-plus wphr-performance-dashicon"></span> <?php _e( 'Add Performance Comments', 'wphr' ); ?></a>
     <?php } ?>
+    <div class="inside">
     <table class="widefat">
         <thead>
             <tr>
@@ -126,11 +127,12 @@
             <?php } ?>
         </tbody>
     </table>
-
+    </div>
     <h3><?php _e( 'Performance Goals', 'wphr' ); ?></h3>
     <?php if ( current_user_can( 'wphr_create_review' ) ) { ?>
         <a href="#" id="wphr-empl-performance-goals" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-performance-goals" data-title="<?php _e( 'Performance Goals', 'wphr' ); ?>"><span class="dashicons dashicons-plus wphr-performance-dashicon"></span> <?php _e( 'Add Performance Goals', 'wphr' ); ?></a>
     <?php } ?>
+    <div class="inside">
     <table class="widefat">
         <thead>
             <tr>
@@ -180,5 +182,5 @@
             <?php } ?>
         </tbody>
     </table>
-
+    </div>
 </div>

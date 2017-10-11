@@ -117,10 +117,10 @@
                 <?php _e( 'No work experiences found.', 'wphr' ); ?>
 
             <?php } ?>
+        </div>
             <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
                 <a class="button button-secondary wphr-hide-print" id="wphr-empl-add-exp" href="#" data-data='<?php echo json_encode( [ 'employee_id' => $employee->id ] ); ?>' data-button="<?php esc_attr_e( 'Create Experience', 'wphr' ); ?>"  data-template="wphr-employment-work-experience" data-title="<?php esc_attr_e( 'Work Experience', 'wphr' ); ?>"><?php _e( '+ Add Experience', 'wphr' ); ?></a>
             <?php endif; ?>
-        </div>
     </div><!-- .postbox -->
 
     <div class="postbox leads-actions">
@@ -173,10 +173,10 @@
 
             <?php } ?>
 
+        </div>
             <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
                 <a class="button button-secondary wphr-hide-print" id="wphr-empl-add-education" href="#" data-data='<?php echo json_encode( array( 'employee_id' => $employee->id ) ); ?>'  data-template="wphr-employment-education" data-title="<?php esc_attr_e( 'Education', 'wphr' ); ?>" data-button="<?php esc_attr_e( 'Add Education', 'wphr' ); ?>"><?php _e( '+ Add Education', 'wphr' ); ?></a>
             <?php endif; ?>
-        </div>
     </div><!-- .postbox -->
 
     <div class="postbox leads-actions">
@@ -224,10 +224,10 @@
 
             <?php } ?>
 
+        </div>
             <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
                 <a class="button button-secondary wphr-hide-print" id="wphr-empl-add-dependent" href="#" data-data='<?php echo json_encode( array( 'employee_id' => $employee->id ) ); ?>'  data-template="wphr-employment-dependent" data-title="<?php esc_attr_e( 'Dependent', 'wphr' ); ?>" data-button="<?php esc_attr_e( 'Add Dependent', 'wphr' ); ?>"><?php _e( '+ Add Dependents', 'wphr' ); ?></a>
             <?php endif; ?>
-        </div>
     </div><!-- .postbox -->
 
     <?php if ( $employee->get_status() == 'Terminated' ): ?>

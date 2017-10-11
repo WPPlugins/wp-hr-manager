@@ -6,7 +6,7 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 0.1.2
+ * Version: 0.1.3
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
@@ -56,6 +56,10 @@ function wphr_fs()
             'is_premium'     => false,
             'has_addons'     => true,
             'has_paid_plans' => true,
+            'trial'          => array(
+            'days'               => 14,
+            'is_require_payment' => true,
+        ),
             'menu'           => array(
             'slug'           => 'wphr-settings',
             'override_exact' => true,

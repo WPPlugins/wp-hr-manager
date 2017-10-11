@@ -1757,3 +1757,206 @@
   z-index: 100000;
   /* Above WP toolbar. */
 }
+.postbox.leads-actions > a {
+	padding-left: 20px;
+}
+.wphr-work-experience-wrap, .wphr-work-experience-wrap + div, .wphr-work-experience-wrap + div + div {
+	padding-bottom: 12px;
+}
+/* ================ New Codes 02.10.2017 ==============*/
+@media all and (max-width: 736px) {
+	.wp-hr-frontend h2.nav-tab-wrapper a {
+		margin-left: 0;
+		width: 100%;
+	}
+	.wp-hr-frontend ul.wphr-list.two-col li {
+		width: 100%;
+	}
+	.entry-content {
+		margin-left: 4%;
+		margin-right: 4%;
+	}
+	.wp-hr-frontend .wphr .wphr-single-container .wphr-area-left {
+		min-width: 0;
+	}
+	.inside ul.wphr-list.two-col.separated {
+		margin: 0 0 0 0;
+	}
+	span.value {
+		word-break: break-all;
+	}
+	.inside table, .job-tab-wrap table.widefat {
+		/*font-size: 12px; */
+		width: auto;
+		table-layout: inherit;
+	}
+	.postbox .inside, .performance-tab-wrap {
+		overflow-x: auto;
+	}
+	.inside table th {
+		text-align: center;
+		line-height: normal;
+	}
+	.inside table td {
+		min-width: 115px !important;
+	}
+	.inside table td {
+		text-align: center;
+		line-height: normal;
+	}
+	.wphr-modal.smaller, .wphr-modal {
+		bottom: 0;
+		left: 0;
+		right: 0;
+		top: 0;
+	}
+
+	.content-container.modal-footer {
+		padding: 5px 10px;
+	}
+	form.wphr-modal-form .work-exp-form-wrap, form.wphr-modal-form .work-exp-form-wrap input {
+	/*	font-size: 12px; */
+		line-height: normal;
+	}
+
+	form.wphr-modal-form .work-exp-form-wrap label {
+		line-height: normal !important;
+		vertical-align: middle !important;
+		float: none !important;
+	}
+	.wphr-avatar {
+		display: block;
+		float: none !important;
+		text-align: center;
+		width: 100% !important;
+	}
+
+	.wphr-user-info {
+		display: block !important;
+		float: none !important;
+		width: 100% !important;
+	}
+
+	.wphr-user-info h3 {
+		text-align: center;
+	}
+
+	.wphr-area-right.wphr-hide-print {
+		display: block;
+		width: 100% !important;
+		text-align: center;
+	}
+
+	.wphr-area-right.wphr-hide-print .inside {
+		display: flex;
+		justify-content: space-between;
+	}
+	.wphr-modal-form input {
+	  width: 100% !important;
+	}
+	form.wphr-modal-form footer ul li:nth-child(2) {
+		width: 100%;
+		text-align: center;
+	}
+	.job-tab-wrap input#wphr-hr-employee-status-update {
+		margin-bottom: 10px;
+	}
+
+	.job-tab-wrap form label, .job-tab-wrap form select {
+		margin-top: 10px;
+		margin-bottom: 10px;
+	}
+	.job-tab-wrap table.widefat td, .job-tab-wrap table.widefat th {
+		min-width: 115px;
+		text-align: center;
+	}
+
+	.inside {
+		overflow-x: auto;
+	}
+	.wp-hr-frontend .job-tab-wrap a.action, .wp-hr-frontend .performance-tab-wrap a.action {
+		float: none;
+	}
+	table#wphr-hr-empl-leave-history {
+		margin-top: 10px;
+		width: auto;
+		table-layout: inherit;
+	}
+	.performance-tab-wrap table.widefat th, .performance-tab-wrap table.widefat td {
+		min-width: 115px;
+	}
+
+	.performance-tab-wrap table {
+		width: auto;
+		table-layout: inherit;
+	}
+	.wphr-employee-form ol.form-fields > li > label {
+		width: 50%;
+	}
+
+	.wphr-employee-form ol.form-fields li.name-container > label {
+		width: 100%;
+	}
+
+	.wphr-employee-form ol.form-fields li.name-container ol {
+		width: 100%;
+	}
+
+	.wphr-employee-form ol.form-fields li.name-container > label[for="full-name"] {
+		display: none;
+	}
+
+	.wphr-employee-form ol.fields-inline li, .wphr-employee-form ol.form-fields li.name-container ol li.middle-name {
+		width: 100%;
+	}
+	.wphr-employee-form ol.form-fields li.name-container ol label {
+		color: #1a1a1a;
+	}
+	#wphr-employee-edit ol.fields-inline li {
+		margin-bottom: 12px;
+	}
+	.wphr-employee-form ol.form-fields.two-col li {
+		width: 100%;
+	}
+
+	.wphr-employee-form ol.form-fields.two-col li label {
+		width: 100%;
+	}
+	span.select2.select2-container.select2-container--default {
+		width: 100% !important;
+	}
+
+	.wphr-employee-form ol.form-fields > li select {
+		min-width: 100%;
+	}
+	table.widefat.striped {
+		width: auto;
+		table-layout: inherit;
+	}
+
+	div#employee-attendance-table {
+		overflow-x: auto;
+	}
+	div#att-status-single-emp {
+		width: 100% !important;
+	}
+	table#wphr-hr-empl-leave-history th {
+		min-width: 115px;
+		text-align: center;
+	}
+	div#emp-single-att-stacked-chart {
+		display: none;
+	}
+
+	.att-summary-print {
+		display: none;
+	}
+
+	.att-query-form form select[name="query_time"] {
+		float: left;
+		margin-top: 9px;
+		width: 50%;
+	}
+}
+
+/* ================ End ===============================*/

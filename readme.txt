@@ -38,12 +38,12 @@ This plugin includes -
 Upgrade to Pro for the following additional features:
 * Reports
 * Import / export employee data
-* Force employee to front end profile page on log in (restrict access to WP back end)
+* Option to force employee to front end profile page on log in (restrict access to WP back end)
 
 = WP-HR Manager Extensions =
 We are planning lots of new extensions.  So far you can add:
-* WP-HR Attenance
-* WP-HR Recruitment
+* WP-HR Attendance (monitor check-in / check-out, add shifts)
+* WP-HR Recruitment (create and advertise vacancies on your site and manage recruitment process)
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
 
@@ -51,6 +51,17 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 * [Documentation](https://wphrmanager.com/documentation/)
 * [Project Site](https://wphrmanager.com/)
 * [Extensions](https://wphrmanager.com/extensions/)
+
+= Press Coverage =
+
+"WP-HR Manager is a new approach to HRM software - neither a clunky old desktop application, nor a cloud system with expensive per employee pricing. An exciting new tool for HR managers."
+
+*Becki Clarke, Editor, www.HRreview.co.uk*
+
+"A great tool for organisations of all sizes.  The free version does all the basics things you need - and then you can customize with add-ons to get the exact mix of functionality you want.  This one will just get better and better."
+
+*Bill Banham, Publisher, www.hr-gazette.com*
+
 
 
 == Installation ==
@@ -102,6 +113,13 @@ If you are unable to use any of the methods due to internet connectivity and fil
   No.
 
 == Changelog ==
+
+= v0.1.3 -> 03 October 2017 =
+ * Fixes compatibility issues with mobiles
+
+ * Improves responsive displays on front and back end
+ * Added UK English, Polish and Lithuanian (part) translation files
+
 = v0.1.2 -> 27 September 2017 =
 
  * Updated more code with WordPress slug
@@ -113,3 +131,27 @@ If you are unable to use any of the methods due to internet connectivity and fil
 = v0.1 -> 24 September 2017 =
 
  * Beta Release
+
+
+
+== Upgrade Notice ==
+
+= v0.1.3 -> 10 October 2017 =
+Fixes compatibity issues with mobiles / theme and adds some translation files.
+
+= v0.1.2 -> 27 September 2017 =
+
+Minor fixes to compatibility with extensions
+
+= v0.1.1 -> 24 September 2017 =
+
+Updated Freemius code with WordPress slug
+
+= v0.1 -> 24 September 2017 =
+Initial Release
+
+
+
+
+
+

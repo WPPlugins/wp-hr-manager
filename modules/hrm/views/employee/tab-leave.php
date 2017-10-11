@@ -106,7 +106,7 @@ $requests   = wphr_hr_get_leave_requests( array(
     <?php wp_nonce_field( 'wphr-hr-empl-leave-history' ); ?>
     <?php submit_button( __( 'Filter', 'wphr' ), 'secondary', 'submit', false ); ?>
 </form>
-
+<div class="inside">
 <table class="widefat" id="wphr-hr-empl-leave-history">
     <thead>
         <tr>
@@ -121,3 +121,4 @@ $requests   = wphr_hr_get_leave_requests( array(
         <?php include dirname( __FILE__ ) . '/tab-leave-history.php'; ?>
     </tbody>
 </table>
+</div>
