@@ -48,13 +48,13 @@ class WPHR_Settings_General extends WPHR_Settings_Page
             'desc'    => __( 'Format of date to show accross the system.', 'wphr' ),
             'tooltip' => true,
             'type'    => 'select',
-            'options' => array(
+            'options' => [
             'm-d-Y' => 'mm-dd-yyyy',
             'd-m-Y' => 'dd-mm-yyyy',
             'm/d/Y' => 'mm/dd/yyyy',
             'd/m/Y' => 'dd/mm/yyyy',
             'Y-m-d' => 'yyyy-mm-dd',
-        ),
+        ],
         ),
             array(
             'title'   => __( 'Currency', 'wphr' ),
@@ -68,10 +68,10 @@ class WPHR_Settings_General extends WPHR_Settings_Page
             'title'   => __( 'Enable Debug Mode', 'wphr' ),
             'id'      => 'wphr_debug_mode',
             'type'    => 'select',
-            'options' => array(
+            'options' => [
             1 => __( 'On', 'wphr' ),
             0 => __( 'Off', 'wphr' ),
-        ),
+        ],
             'desc'    => __( 'Switching testing or producting mode', 'wphr' ),
             'tooltip' => true,
             'default' => 0,

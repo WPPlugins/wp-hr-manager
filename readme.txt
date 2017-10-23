@@ -7,10 +7,12 @@ Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
-An open source HR management (HRM) solution for WordPress
+A quick and easy way to manage your HR on WordPress
 
 == Description ==
 
+Now you can easily manage HR records and processes from within your website with our exciting new plugin WP-HR Manager. Create an employee self-service portal, update staff records, track attendance, message team members, approve leave and more.
+ 
 https://youtu.be/vygOR0o6Z-s
 
 This plugin includes -
@@ -114,6 +116,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.4 -> 23 October 2017 =
+ * Fixes missing reports
+
 = v0.1.3 -> 03 October 2017 =
  * Fixes compatibility issues with mobiles
 
@@ -135,6 +140,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.4 -> 23 October 2017 =
+Fixes missing reports
 
 = v0.1.3 -> 10 October 2017 =
 Fixes compatibity issues with mobiles / theme and adds some translation files.
