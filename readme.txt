@@ -11,7 +11,7 @@ A quick and easy way to manage your HR on WordPress
 
 == Description ==
 
-Now you can easily manage HR records and processes from within your website with our exciting new plugin WP-HR Manager. Create an employee self-service portal, update staff records, track attendance, message team members, approve leave and more.
+Now you can easily manage HR records and processes from within your website with our exciting new plugin WP-HR Manager. Create an employee self-service portal, update staff records, track attendance, message team members, approve leave and more.  
  
 https://youtu.be/vygOR0o6Z-s
 
@@ -116,6 +116,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.5 -> 30 October 2017 =
+ * Fixes plugin clash
+
 = v0.1.4 -> 23 October 2017 =
  * Fixes missing reports
 
@@ -140,6 +143,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.5 -> 31 October 2017 =
+Fixes plugin clash
 
 = v0.1.4 -> 23 October 2017 =
 Fixes missing reports

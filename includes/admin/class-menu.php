@@ -71,11 +71,11 @@ class Admin_Menu {
         global $menu;
 
         $menus = get_option( '_wphr_admin_menu', array() );
-
+        
         if ( ! $menus ) {
             return;
         }
-
+        
         foreach ($menus as $item) {
             remove_menu_page( $item );
         }

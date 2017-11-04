@@ -25,7 +25,7 @@ class Admin_Menu
     {
         /** HR Management **/
         add_menu_page(
-            __( 'Human Resource', 'wphr' ),
+            __( 'WPHR Manager', 'wphr' ),
             __( 'WPHR Manager', 'wphr' ),
             'wphr_list_employee',
             'wphr-hr',

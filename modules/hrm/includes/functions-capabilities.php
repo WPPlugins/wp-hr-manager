@@ -48,7 +48,7 @@ function wphr_hr_get_roles() {
             'capabilities' => wphr_hr_get_caps_for_role( wphr_hr_get_employee_role() )
         ]
     ];
-
+ 
     return apply_filters( 'wphr_hr_get_roles', $roles );
 }
 
@@ -218,7 +218,7 @@ function wphr_hr_get_user_role( $user_id = 0 ) {
             array_values( $user->roles ),
             array_keys( wphr_hr_get_roles() )
         );
-
+       
         // If there's a role in the array, use the first one. This isn't very
         // smart, but since roles aren't exactly hierarchical, and HR
         // does not yet have a UI for multiple user roles, it's fine for now.

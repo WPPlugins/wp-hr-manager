@@ -6,7 +6,7 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 0.1.1
+ * Version: 0.1.5
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
@@ -56,6 +56,10 @@ function wphr_fs()
             'is_premium'     => false,
             'has_addons'     => true,
             'has_paid_plans' => true,
+            'trial'          => array(
+            'days'               => 14,
+            'is_require_payment' => true,
+        ),
             'menu'           => array(
             'slug'           => 'wphr-settings',
             'override_exact' => true,
@@ -332,6 +336,44 @@ final class clsWP_HR
     public function wphr_localization_setup()
     {
         load_plugin_textdomain( 'wphr', false, dirname( plugin_basename( __FILE__ ) ) . '/i18n/languages/' );
+        global  $current_user ;
+        $oldCapArray = array(
+            'erp_list_employee',
+            'erp_view_employee',
+            'erp_edit_employee',
+            'erp_view_jobinfo',
+            'erp_leave_create_request',
+            'erp_list_employee',
+            'erp_create_employee',
+            'erp_view_employee',
+            'erp_edit_employee',
+            'erp_delete_employee',
+            'erp_create_review',
+            'erp_delete_review',
+            'erp_manage_review',
+            'erp_manage_announcement',
+            'erp_manage_jobinfo',
+            'erp_view_jobinfo',
+            'erp_manage_department',
+            'erp_manage_designation',
+            'erp_leave_create_request',
+            'erp_leave_manage',
+            'erp_manage_hr_settings'
+        );
+        foreach ( $current_user->allcaps as $key => $cap ) {
+            
+            if ( in_array( $key, $oldCapArray ) ) {
+                $newKey = substr_replace(
+                    $key,
+                    'wphr_',
+                    0,
+                    4
+                );
+                $current_user->allcaps[$newKey] = $current_user->allcaps[$key];
+                unset( $current_user->allcaps[$key] );
+            }
+        
+        }
     }
     
     /**
