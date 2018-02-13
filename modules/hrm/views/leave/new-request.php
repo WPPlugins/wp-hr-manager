@@ -1,3 +1,6 @@
+<?php
+$time_slot = get_office_timing();
+?>
 <div class="wrap wphr wphr-hr-leave-request-new wphr-hr-leave-reqs-wrap">
     <div class="postbox">
         <h3 class="hndle"><?php _e( 'New Leave Request', 'wphr' ); ?></h3>
@@ -54,6 +57,40 @@
                             'custom_attr' => [ 'disabled' => 'disabled' ]
                         ) ); ?>
                     </div>
+                </div>
+
+                <div class="row" style="display: none;">
+                    <?php wphr_html_form_input( array(
+                        'label'    => __( 'Hourly Leave', 'wphr' ),
+                        'name'     => 'hourly_req',
+                        'id'       => 'wphr-hr-leave-houly-req',
+                        'value'    => '',
+                        'type'     => 'checkbox',
+                    ) ); ?>
+                </div>
+                
+                <div class="row" style="display: none;">
+                    <?php wphr_html_form_input( array(
+                        'label'    => __( 'From (Time)', 'wphr' ),
+                        'name'     => 'from_time',
+                        'id'       => 'wphr-hr-leave-req-from-time',
+                        'value'    => '',
+                        'class'    => 'wphr-leave-time-slot',
+                        'type'     => 'select',
+                        'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                    ) ); ?>
+                </div>
+
+                <div class="row" style="display: none;">
+                    <?php wphr_html_form_input( array(
+                        'label'    => __( 'To (Time)', 'wphr' ),
+                        'name'     => 'to_time',
+                        'id'       => 'wphr-hr-leave-req-to-time',
+                        'value'    => '',
+                        'class'    => 'wphr-leave-time-slot',
+                        'type'     => 'select',
+                        'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                    ) ); ?>
                 </div>
 
                 <div class="row wphr-hr-leave-req-show-days show-days"></div>

@@ -10,5 +10,5 @@ use WPHR\HR_MANAGER\Framework\Model;
  */
 class Leave_Holiday extends Model {
     protected $table = 'wphr_hr_holiday';
-    protected $fillable = [ 'title', 'start', 'end', 'description', 'range_status', 'created_at', 'updated_at' ];
+    protected $fillable = [ 'title', 'start', 'end', 'description', 'range_status', 'created_at', 'updated_at', 'location_id' ];
 }

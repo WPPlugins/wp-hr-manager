@@ -282,9 +282,25 @@ class Admin_Menu
      *
      * @return void
      */
+    public function holidayByLocation_page()
+    {
+        include WPHR_HRM_VIEWS . '/leave/holidayByLocation.php';
+    }
+    
+    /**
+     * Render the holiday page ( By Location )
+     *
+     * @return void
+     */
     public function holiday_page()
     {
-        include WPHR_HRM_VIEWS . '/leave/holiday.php';
+        
+        if ( isset( $_GET['subpage'] ) && $_GET['subpage'] == 'location' ) {
+            include WPHR_HRM_VIEWS . '/leave/holidayByLocation.php';
+        } else {
+            include WPHR_HRM_VIEWS . '/leave/holiday.php';
+        }
+    
     }
     
     /**

@@ -2,12 +2,12 @@
 Contributors: wphrmanager, freemius
 Tags: HR, HRM, HRIS, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, Human Resources, Personnel, People Management, WP-HR Manager, WPHR
 Requires at least: 4.4
-Tested up to: 4.8.2
+Tested up to: 4.9.2
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
-A quick and easy way to manage your HR on WordPress
+Easily build an HR and employee self service portal on your website.
 
 == Description ==
 
@@ -41,6 +41,7 @@ Upgrade to Pro for the following additional features:
 * Reports
 * Import / export employee data
 * Option to force employee to front end profile page on log in (restrict access to WP back end)
+* Multiple Holiday Calendars (useful to create holiday sets for different countries)
 
 = WP-HR Manager Extensions =
 We are planning lots of new extensions.  So far you can add:
@@ -76,7 +77,7 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 
 ###Manual Install From WordPress Dashboard
 
-If your server is not connected to the Internet, then you can use this method-
+If your server is not connected to the Internet, then you can use this method:
 
 1. Download the plugin by clicking on the blue 'Download' button above. A ZIP file will be downloaded.
 2. Login to your site’s admin panel and navigate to Plugins -> Add New -> Upload.
@@ -84,7 +85,7 @@ If your server is not connected to the Internet, then you can use this method-
 
 ###Install Using FTP
 
-If you are unable to use any of the methods due to internet connectivity and file permission issues, then you can use this method-
+If you are unable to use any of the methods due to internet connectivity and file permission issues, then you can use this method:
 
 1. Download the plugin by clicking on the blue 'Download' button above. A ZIP file will be downloaded.
 2. Unzip the file.
@@ -115,6 +116,15 @@ If you are unable to use any of the methods due to internet connectivity and fil
   No.
 
 == Changelog ==
+
+= v0.1.7 -> 12 February 2018 =
+ * Feature - Add multiple holiday calendars (eg for different countries) in Pro version
+ * Feature - Add Danish language translation (thanks to Mark M)
+ * Feature - Make leave applications more granular - you can now take less than a whole day
+ * Fix - Updates Freemius SDK to V3 - should fix upgrading errors
+
+= v0.1.6 -> 30 January 2018 =
+ * Quick fix for Library error
 
 = v0.1.5 -> 30 October 2017 =
  * Fixes plugin clash

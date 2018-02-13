@@ -2063,6 +2063,9 @@ function wphr_mail( $to, $subject, $message, $headers = '', $attachments = [], $
 function wphr_email_settings_javascript() {
     wp_enqueue_style( 'wphr-sweetalert' );
     wp_enqueue_script( 'wphr-sweetalert' );
+    wp_enqueue_style( 'wphr-timepicker' );
+    wp_enqueue_script( 'wphr-timepicker' );
+
     ?>
     <script type="text/javascript">
         jQuery( document ).ready( function($) {
@@ -2306,6 +2309,7 @@ function enqueue_fullcalendar_locale() {
     if ( file_exists( WPHR_PATH . "/assets/vendor/fullcalendar/lang/{$script}.js" ) ) {
         wp_enqueue_script( 'wphr-fullcalendar-locale', WPHR_PATH . "/vendor/fullcalendar/lang/{$script}.js", array( 'wphr-fullcalendar' ), null, true );
     }
+
 }
 
 /**
@@ -2486,4 +2490,74 @@ function get_financial_year_from_date( $date ) {
             'start' => $date_year, 'end' => ( $date_year + 1 )
         ];
     }
+}
+/**
+* Get office timing options
+*
+* @since 1.4.0
+* 
+* @return array
+*/
+function get_office_timing(){
+	$time_slot = array();
+	$user = wp_get_current_user();
+	$office_end_time = $office_start_time = 0;
+	 if( in_array( 'employee', (array) $user->roles ) ){
+		$user_id        = get_current_user_id();
+	    $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $user_id )->get()->toArray();
+		if( count( $location_id ) ){
+	    	$location_id = $location_id[0]['location'];
+		}else{
+			$location_id = 0;
+		}
+			$office_timing =  WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('*')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
+			if( is_array( $office_timing ) ){
+				$office_start_time = isset( $office_timing[0]['office_start_time'] ) ? strtotime( $office_timing[0]['office_start_time'] ) : 0;
+				$office_end_time = isset( $office_timing[0]['office_end_time'] ) ? strtotime( $office_timing[0]['office_end_time'] ) : 0;
+			}
+	}
+	
+	$start = '12:00AM';
+	$end = '11:59PM';
+	$interval = '+15 minutes';
+
+	$start_str = strtotime($start);
+	$end_str = strtotime($end);
+	$now_str = $start_str;
+	$time_slot = array();
+	while($now_str <= $end_str){
+		$timevalue = date( 'H:i:s',  $now_str );
+		if( $office_start_time && $office_end_time ){
+			if( $office_start_time <= $now_str && $office_end_time >= $now_str ){
+				$time_slot[ $timevalue ] = date('h:i A', $now_str);	
+			}
+		}else{
+			$time_slot[ $timevalue ] = date('h:i A', $now_str);	
+		}
+	    $now_str = strtotime($interval, $now_str);
+	}
+	
+	return $time_slot;
+}
+
+/**
+* Get emp working hours
+*
+* @since 1.4.0
+* 
+* @param int $employee_id
+*
+* @return int
+*/
+function get_employee_working_hours( $employee_id ){
+	global $wpdb;
+	$query = "SELECT TIMESTAMPDIFF(HOUR, L.office_start_time, L.office_end_time) AS working_hours";
+	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN wp_wphr_hr_employees AS E ON L.id = E.location";
+	$query .= " WHERE E.user_id = %d";
+	$query = "SELECT L.office_working_hours AS working_hours";
+	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN wp_wphr_hr_employees AS E ON L.id = E.location";
+	$query .= " WHERE E.user_id = %d";
+	
+	//return 9;
+	return $wpdb->get_var( $wpdb->prepare( $query, $employee_id ) );
 }

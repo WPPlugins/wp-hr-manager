@@ -1,64 +1,56 @@
 <?php
+
 namespace WPHR\HR_MANAGER\HRM;
 
-use WPHR\HR_MANAGER\Framework\Traits\Hooker;
-
+use  WPHR\HR_MANAGER\Framework\Traits\Hooker ;
 /**
  * The HRM Class
  *
  * This is loaded in `init` action hook
  */
-class Human_Resource {
-
-    use Hooker;
-
-    private $plugin;
-
+class Human_Resource
+{
+    use  Hooker ;
+    private  $plugin ;
     /**
      * Kick-in the class
      *
      * @param \clsWP_HR $plugin
      */
-    public function __construct( \clsWP_HR $plugin ) {
-
+    public function __construct( \clsWP_HR $plugin )
+    {
         // prevent duplicate loading
         if ( did_action( 'wphr_hrm_loaded' ) ) {
             return;
         }
-
         $this->plugin = $plugin;
-
         // Define constants
         $this->hr_define_constants();
-
         // Include required files
         $this->includes_files();
-
         // Initialize the classes
         $this->init_classes();
-
         // Initialize the action hooks
         $this->wphr_init_actions();
-
         // Initialize the filter hooks
         $this->init_filters();
-
         do_action( 'wphr_hrm_loaded' );
     }
-
+    
     /**
      * Define the plugin constants
      *
      * @return void
      */
-    private function hr_define_constants() {
+    private function hr_define_constants()
+    {
         define( 'WPHR_HRM_FILE', __FILE__ );
         define( 'WPHR_HRM_PATH', dirname( __FILE__ ) );
         define( 'WPHR_HRM_VIEWS', dirname( __FILE__ ) . '/views' );
         define( 'WPHR_HRM_JS_TMPL', WPHR_HRM_VIEWS . '/js-templates' );
         define( 'WPHR_HRM_ASSETS', plugins_url( '/assets', __FILE__ ) );
     }
-
+    
     /**
      * Include the required files
      *
@@ -67,7 +59,8 @@ class Human_Resource {
      *
      * @return void
      */
-    private function includes_files() {
+    private function includes_files()
+    {
         require_once WPHR_HRM_PATH . '/includes/functions-url.php';
         require_once WPHR_HRM_PATH . '/includes/functions.php';
         require_once WPHR_HRM_PATH . '/includes/functions-department.php';
@@ -79,38 +72,40 @@ class Human_Resource {
         require_once WPHR_HRM_PATH . '/includes/functions-reporting.php';
         require_once WPHR_HRM_PATH . '/includes/functions-announcement.php';
         require_once WPHR_HRM_PATH . '/includes/actions-filters.php';
-
         // cli command
         if ( defined( 'WP_CLI' ) && WP_CLI ) {
             include WPHR_HRM_PATH . '/includes/cli/commands.php';
         }
     }
-
+    
     /**
      * Initialize WordPress action hooks
      *
      * @return void
      */
-    private function wphr_init_actions() {
+    private function wphr_init_actions()
+    {
         $this->action( 'admin_enqueue_scripts', 'admin_scripts' );
         $this->action( 'admin_footer', 'admin_js_templates' );
     }
-
+    
     /**
      * Initialize WordPress filter hooks
      *
      * @return void
      */
-    private function init_filters() {
+    private function init_filters()
+    {
         add_filter( 'wphr_settings_pages', array( $this, 'add_settings_page' ) );
     }
-
+    
     /**
      * Init classes
      *
      * @return void
      */
-    private function init_classes() {
+    private function init_classes()
+    {
         new Ajax_Handler();
         new Form_Handler();
         new Announcement();
@@ -119,19 +114,18 @@ class Human_Resource {
         new Hr_Log();
         new Emailer();
     }
-
+    
     /**
      * Register HR settings page
      *
      * @param array
      */
-    public function add_settings_page( $settings = [] ) {
-
-        $settings[] = include __DIR__ . '/includes/class-settings.php';
-
+    public function add_settings_page( $settings = array() )
+    {
+        $settings[] = (include __DIR__ . '/includes/class-settings.php');
         return $settings;
     }
-
+    
     /**
      * Load admin scripts and styles
      *
@@ -139,52 +133,66 @@ class Human_Resource {
      *
      * @return void
      */
-    public function admin_scripts( $hook ) {
-        $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wphr' ) ) , 'wphr-manager', $hook );
-        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-
+    public function admin_scripts( $hook )
+    {
+        $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wphr' ) ), 'wphr-manager', $hook );
+        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
         wp_enqueue_media();
         wp_enqueue_script( 'wphr-tiptip' );
-
+        
         if ( 'wphr-manager_page_wphr-hr-employee' == $hook ) {
             wp_enqueue_style( 'wphr-sweetalert' );
             wp_enqueue_script( 'wphr-sweetalert' );
+            wp_enqueue_style( 'wphr-timepicker' );
+            wp_enqueue_script( 'wphr-timepicker' );
         }
-
-        wp_enqueue_script( 'wp-wphr-hr', WPHR_HRM_ASSETS . "/js/hrm$suffix.js", array( 'wphr-script' ), date( 'Ymd' ), true );
-        wp_enqueue_script( 'wp-wphr-hr-leave', WPHR_HRM_ASSETS . "/js/leave$suffix.js", array(
-            'wphr-script',
-            'wp-color-picker'
-        ), date( 'Ymd' ), true );
-
+        
+        wp_enqueue_script(
+            'wp-wphr-hr',
+            WPHR_HRM_ASSETS . "/js/hrm{$suffix}.js",
+            array( 'wphr-script' ),
+            date( 'Ymd' ),
+            true
+        );
+        wp_enqueue_script(
+            'wp-wphr-hr-leave',
+            WPHR_HRM_ASSETS . "/js/leave{$suffix}.js",
+            array( 'wphr-script', 'wp-color-picker' ),
+            date( 'Ymd' ),
+            true
+        );
+        /*wp_enqueue_script( 'wp-wphr-hr-leave', WPHR_HRM_ASSETS . "/js/leave.js", array(
+              'wphr-script',
+              'wp-color-picker'
+          ), date( 'Ymd' ), true );*/
         $localize_script = apply_filters( 'wphr_hr_localize_script', array(
-            'nonce'              => wp_create_nonce( 'wp-wphr-hr-nonce' ),
-            'popup'              => array(
-                'dept_title'         => __( 'New Department', 'wphr' ),
-                'dept_submit'        => __( 'Create Department', 'wphr' ),
-                'location_title'     => __( 'New Location', 'wphr' ),
-                'location_submit'    => __( 'Create Location', 'wphr' ),
-                'dept_update'        => __( 'Update Department', 'wphr' ),
-                'desig_title'        => __( 'New Role', 'wphr' ),
-                'desig_submit'       => __( 'Create Role', 'wphr' ),
-                'desig_update'       => __( 'Update Role', 'wphr' ),
-                'employee_title'     => __( 'New Employee', 'wphr' ),
-                'employee_create'    => __( 'Create Employee', 'wphr' ),
-                'employee_update'    => __( 'Update Employee', 'wphr' ),
-                'employment_status'  => __( 'Employment Status', 'wphr' ),
-                'update_status'      => __( 'Update', 'wphr' ),
-                'policy'             => __( 'Leave Policy', 'wphr' ),
-                'policy_create'      => __( 'Create Policy', 'wphr' ),
-                'holiday'            => __( 'Holiday', 'wphr' ),
-                'holiday_create'     => __( 'Create Holiday', 'wphr' ),
-                'holiday_update'     => __( 'Update Holiday', 'wphr' ),
-                'new_leave_req'      => __( 'Leave Request', 'wphr' ),
-                'take_leave'         => __( 'Send Leave Request', 'wphr' ),
-                'terminate'          => __( 'Terminate', 'wphr' ),
-                'leave_reject'       => __( 'Reject Reason', 'wphr' ),
-                'already_terminate'  => __( 'Sorry, this employee is already terminated', 'wphr' ),
-                'already_active'     => __( 'Sorry, this employee is already active', 'wphr' )
-            ),
+            'nonce'                  => wp_create_nonce( 'wp-wphr-hr-nonce' ),
+            'popup'                  => array(
+            'dept_title'        => __( 'New Department', 'wphr' ),
+            'dept_submit'       => __( 'Create Department', 'wphr' ),
+            'location_title'    => __( 'New Location', 'wphr' ),
+            'location_submit'   => __( 'Create Location', 'wphr' ),
+            'dept_update'       => __( 'Update Department', 'wphr' ),
+            'desig_title'       => __( 'New Role', 'wphr' ),
+            'desig_submit'      => __( 'Create Role', 'wphr' ),
+            'desig_update'      => __( 'Update Role', 'wphr' ),
+            'employee_title'    => __( 'New Employee', 'wphr' ),
+            'employee_create'   => __( 'Create Employee', 'wphr' ),
+            'employee_update'   => __( 'Update Employee', 'wphr' ),
+            'employment_status' => __( 'Employment Status', 'wphr' ),
+            'update_status'     => __( 'Update', 'wphr' ),
+            'policy'            => __( 'Leave Policy', 'wphr' ),
+            'policy_create'     => __( 'Create Policy', 'wphr' ),
+            'holiday'           => __( 'Holiday', 'wphr' ),
+            'holiday_create'    => __( 'Create Holiday', 'wphr' ),
+            'holiday_update'    => __( 'Update Holiday', 'wphr' ),
+            'new_leave_req'     => __( 'Leave Request', 'wphr' ),
+            'take_leave'        => __( 'Send Leave Request', 'wphr' ),
+            'terminate'         => __( 'Terminate', 'wphr' ),
+            'leave_reject'      => __( 'Reject Reason', 'wphr' ),
+            'already_terminate' => __( 'Sorry, this employee is already terminated', 'wphr' ),
+            'already_active'    => __( 'Sorry, this employee is already active', 'wphr' ),
+        ),
             'emp_upload_photo'       => __( 'Upload Employee Photo', 'wphr' ),
             'emp_set_photo'          => __( 'Set Photo', 'wphr' ),
             'confirm'                => __( 'Are you sure?', 'wphr' ),
@@ -199,25 +207,31 @@ class Human_Resource {
             'employee_exit'          => __( 'This employee already exists', 'wphr' ),
             'employee_created'       => __( 'Employee successfully created', 'wphr' ),
             'create_employee_text'   => __( 'Click to create employee', 'wphr' ),
-            'empty_entitlement_text' => sprintf( '<span>%s <a href="%s" title="%s">%s</a></span>', __( 'Please create entitlement first', 'wphr' ), add_query_arg( [ 'page' => 'wphr-leave-assign', 'tab' => 'assignment' ], admin_url( 'admin.php' ) ), __( 'Create Entitlement', 'wphr' ), __( 'Create Entitlement', 'wphr' ) ),
+            'empty_entitlement_text' => sprintf(
+            '<span>%s <a href="%s" title="%s">%s</a></span>',
+            __( 'Please create entitlement first', 'wphr' ),
+            add_query_arg( [
+            'page' => 'wphr-leave-assign',
+            'tab'  => 'assignment',
+        ], admin_url( 'admin.php' ) ),
+            __( 'Create Entitlement', 'wphr' ),
+            __( 'Create Entitlement', 'wphr' )
+        ),
         ) );
-
-        
         // if its an employee page
-         if ( 'wphr-manager_page_wphr-hr-employee' == $hook ) {
+        
+        if ( 'wphr-manager_page_wphr-hr-employee' == $hook ) {
             wp_enqueue_script( 'post' );
-
-            $employee                          = new Employee();
+            $employee = new Employee();
             $localize_script['employee_empty'] = $employee->to_array();
         }
-
+        
         wp_localize_script( 'wp-wphr-hr', 'wpHr', $localize_script );
-
         wp_enqueue_style( 'wp-color-picker' );
         wp_enqueue_style( 'wphr-select2' );
         wp_enqueue_style( 'wphr-tiptip' );
         wp_enqueue_style( 'wphr-style' );
-
+        
         if ( 'wphr-manager_page_wphr-hr-reporting' == $hook ) {
             wp_enqueue_script( 'wphr-flotchart' );
             wp_enqueue_script( 'wphr-flotchart-time' );
@@ -227,35 +241,32 @@ class Human_Resource {
             wp_enqueue_script( 'wphr-flotchart-valuelabel' );
             wp_enqueue_style( 'wphr-flotchart-valuelabel-css' );
         }
+    
     }
-
+    
     /**
      * Print JS templates in footer
      *
      * @return void
      */
-    public function admin_js_templates() {
-        global $current_screen;
-
-        // main HR menu 
-        $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wphr' ) ) , 'wphr-manager', $current_screen->base );
-
-        switch ($hook) {
+    public function admin_js_templates()
+    {
+        global  $current_screen ;
+        // main HR menu
+        $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wphr' ) ), 'wphr-manager', $current_screen->base );
+        switch ( $hook ) {
             case 'toplevel_page_wphr-hr':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req' );
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-days.php', 'wphr-leave-days' );
                 break;
-
             case 'wphr-manager_page_wphr-hr-depts':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-dept.php', 'wphr-new-dept' );
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/row-dept.php', 'wphr-dept-row' );
                 break;
-
             case 'wphr-manager_page_wphr-hr-designation':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-designation.php', 'wphr-new-desig' );
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/row-desig.php', 'wphr-desig-row' );
                 break;
-
             case 'wphr-manager_page_wphr-hr-employee':
             case 'wphr-manager_page_wphr-hr-my-profile':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-employee.php', 'wphr-new-employee' );
@@ -274,28 +285,27 @@ class Human_Resource {
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/employee-terminate.php', 'wphr-employment-terminate' );
                 break;
         }
-
         // leave menu
-        $hook = str_replace( sanitize_title( __( 'WPHR Leave', 'wphr' ) ) , 'wphr-leave', $current_screen->base );
-
-        switch ($hook) {
+        $hook = str_replace( sanitize_title( __( 'WPHR Leave', 'wphr' ) ), 'wphr-leave', $current_screen->base );
+        switch ( $hook ) {
             case 'wphr-leave_page_wphr-leave-policies':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-policy.php', 'wphr-leave-policy' );
                 break;
-
             case 'wphr-leave_page_wphr-holiday-assign':
-                wphr_get_js_template( WPHR_HRM_JS_TMPL . '/holiday.php', 'wphr-hr-holiday-js-tmp' );
+                
+                if ( isset( $_GET['subpage'] ) && $_GET['subpage'] == 'location' ) {
+                } else {
+                    wphr_get_js_template( WPHR_HRM_JS_TMPL . '/holiday.php', 'wphr-hr-holiday-js-tmp' );
+                }
+                
                 break;
-
             case 'toplevel_page_wphr-leave':
                 wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-reject.php', 'wphr-hr-leave-reject-js-tmp' );
                 break;
-
             default:
                 # code...
                 break;
         }
-
     }
-}
 
+}

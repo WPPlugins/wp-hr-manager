@@ -187,11 +187,14 @@ class Company {
             'state'      => '',
             'zip'        => '',
             'country'    => '',
+            'office_start_time'        => '',
+            'office_end_time'    => '',
+            'office_working_hours'    => 9,
         );
         $fields = wp_parse_args( $args, $defaults );
         $location_id = intval( $fields['id'] );
         unset( $fields['id'] );
-
+		//return new \WP_Error( 'no-name',$fields['office_working_hours'] );
         // validation
         if ( empty( $fields['name'] ) ) {
             return new \WP_Error( 'no-name', __( 'No location name provided.', 'wphr' ) );
@@ -203,6 +206,10 @@ class Company {
 
         if ( empty( $fields['country'] ) ) {
             return new \WP_Error( 'no-country', __( 'No country provided.', 'wphr' ) );
+        }
+		
+        if ( $fields['office_end_time'] != '00:00:00' && $fields['office_start_time'] != '00:00:00' &&  strtotime( $fields['office_end_time'] ) <= strtotime( $fields['office_start_time'] ) ) {
+            return new \WP_Error( 'no-timing', __( 'Please check office time.', 'wphr' ) );
         }
 
         $location = new Company_Locations();

@@ -79,6 +79,7 @@
                 ) ); ?>
             </li>
 
+
             <?php do_action( 'wphr-hr-employee-form-basic' ); ?>
         </ol>
     </fieldset>
@@ -120,19 +121,6 @@
 						'type'    => 'text'
 					) ); ?>
 				</li>
-                <li data-selected="{{ data.work.location }}">
-                    <?php wphr_html_form_input( array(
-                        'label'   => __( 'Location', 'wphr' ),
-                        'name'    => 'work[location]',
-                        'value'   => '{{ data.work.location }}',
-                        'custom_attr' => array( 'data-id' => 'wphr-company-new-location' ),
-                        // 'class'   => 'wphr-hrm-select2-add-more wphr-hr-location-drop-down',
-                        'class'   => 'wphr-hrm-select2',
-                        'type'    => 'select',
-                        'options' => wphr_company_get_location_dropdown_raw()
-                    ) ); ?>
-                </li>
-
                 <li data-selected="{{ data.work.reporting_to }}">
                     <?php wphr_html_form_input( array(
                         'label'   => __( 'Reporting To', 'wphr' ),
@@ -222,6 +210,19 @@
                     </li>
 
                 <# } #>
+
+                <li data-selected="{{ data.work.location }}">
+                    <?php wphr_html_form_input( array(
+                        'label'   => __( 'Location', 'wphr' ),
+                        'name'    => 'work[location]',
+                        'value'   => '{{ data.work.location }}',
+                        'custom_attr' => array( 'data-id' => 'wphr-company-new-location' ),
+                        // 'class'   => 'wphr-hrm-select2-add-more wphr-hr-location-drop-down',
+                        'class'   => 'wphr-hrm-select2',
+                        'type'    => 'select',
+                        'options' => wphr_company_get_location_dropdown_raw()
+                    ) ); ?>
+                </li>
 
                 <li>
                     <?php wphr_html_form_input( array(

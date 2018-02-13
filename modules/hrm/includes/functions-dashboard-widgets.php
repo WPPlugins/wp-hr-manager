@@ -182,12 +182,42 @@ function wphr_hr_dashboard_widget_whoisout() {
 function wphr_hr_dashboard_widget_leave_calendar() {
 
     $user_id        = get_current_user_id();
+
     $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
-    $holidays       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::all()->toArray() );
+    
+    $holidays       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , 0 )->get()->toArray() );
+
+    $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $user_id )->get()->toArray();
+    
+	if( count( $location_id ) ){
+    	$location_id = $location_id[0]['location'];
+	}else{
+		$location_id = 0;
+	}
+
+	/*
+    $country_val = WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('country')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
+    if( count( $country_val ) ){
+        $country_val = $country_val[0]['country'];
+    }else{
+    	$country_val = '';
+    }*/
+
+    $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+    
+    $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
+
     $events         = [];
     $holiday_events = [];
     $event_data     = [];
 
+
+    // To Get holidays list By Location as well as global
+    if(!empty($holidays_byLocation))
+    {
+        $holidays = array_merge( $holidays, $holidays_byLocation );
+    }
+    
     foreach ( $leave_requests as $key => $leave_request ) {
         //if status pending
         $policy = wphr_hr_leave_get_policy( $leave_request->policy_id );

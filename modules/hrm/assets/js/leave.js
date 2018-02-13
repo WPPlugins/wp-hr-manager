@@ -4,20 +4,26 @@
 
 ;(function($) {
     'use strict';
-
+    var import_file = '';
     var Leave = {
 
         initialize: function() {
+            
             var self = this;
 
+            //Leave
             $( '.wphr-hr-leave-policy' ).on( 'click', 'a#wphr-leave-policy-new', self, this.policy.create );
             $( '.wphr-hr-leave-policy' ).on( 'click', 'a.link, span.edit a', self, this.policy.edit );
             $( '.wphr-hr-leave-policy' ).on( 'click', 'a.submitdelete', self, this.policy.remove );
             $( 'body' ).on( 'change', '#wphr-hr-leave-req-from-date, #wphr-hr-leave-req-to-date', self, this.leave.requestDates );
+            $( 'body').on( 'change', '#wphr-hr-leave-req-from-time, #wphr-hr-leave-req-to-time', self, this.leave.requestTimes),
+            $( 'body' ).on( 'change', '#from-time', self, this.leave.toTimes ),
             $( 'body' ).on( 'change', '#wphr-hr-leave-req-employee-id', self, this.leave.setPolicy );
             $( 'body' ).on( 'change', '#wphr-hr-leave-req-leave-policy', self, this.leave.setAvailableDays );
             $( '.hrm-dashboard' ).on( 'click', '.wphr-hr-new-leave-request-wrap a#wphr-hr-new-leave-req', this.leave.takeLeave );
             $( '.wphr-employee-single' ).on('submit', 'form#wphr-hr-empl-leave-history', this.leave.showHistory );
+            $( 'body' ).on("click", '#wphr-hr-leave-houly-req', this.leave.show_timeslots);
+            $( 'body' ).on("click", '.hourly_leave_handler', this.leave.show_timeslots2);
             $( '.entitlement-list-table' ).on( 'click', 'a.submitdelete', self, this.entitlement.remove );
 
             //Holiday
@@ -26,11 +32,22 @@
             $( '.wphr-hr-holiday-wrap' ).on( 'click', '.wphr-hr-holiday-delete', self, this.holiday.remove );
             $( 'body' ).on( 'change', '.wphr-hr-holiday-date-range', self, this.holiday.checkRange );
 
+            //Holiday By Location ( By Taslim )
+            $(".wphr-hr-holiday-by-location-wrap").on("click", "a#wphr-hr-new-holiday-by-location", self, this.holiday.createByLocation);
+            $(".wphr-hr-holiday-by-location-wrap").on("click", ".wphr-hr-holiday-by-location-edit", self, this.holiday.editByLocation);
+            $(".wphr-hr-holiday-by-location-wrap").on("click", ".wphr-hr-holiday-by-location-delete", self, this.holiday.remove);
+            $("body").on("change", ".wphr-hr-holiday-by-location-date-range", self, this.holiday.checkRange);
+            
+
             // ICal calendar import
             $( '.wphr-hr-holiday-wrap' ).on( 'click', '#wphr-hr-import-ical', self, this.importICalInit );
             $( '.wphr-hr-holiday-wrap' ).on( 'change', '#wphr-ical-input', self, this.uploadICal );
-
             $( '.wphr-hr-leave-requests' ).on( 'click', '.wphr-hr-leave-reject-btn', self, this.leave.reject );
+
+
+            // ICal calendar import By Location ( By Taslim )
+            $(".wphr-hr-holiday-by-location-wrap").on("click", "#wphr-hr-import-ical-by-location", self, this.importICalInit_byLocation);
+            $("body").on("change", "#wphr-hr-import-by-location", self, this.uploadICal_byLocation), 
 
             this.initDateField();
         },
@@ -115,6 +132,13 @@
                 changeYear: true
             });
 
+            $('.wphr-leave-time-field').timepicker({ 
+                'showDuration': true,
+                'timeFormat': 'g:ia',
+                'minTime': '8:00am',
+                'maxTime': '11:30pm',
+             });
+
             $( ".wphr-leave-date-picker-from" ).datepicker({
                 dateFormat: 'yy-mm-dd',
                 changeYear: true,
@@ -160,6 +184,33 @@
                         Leave.initDateField();
                         Leave.holiday.checkRange();
                         Leave.initToggleCheckbox();
+                    },
+                    onSubmit: function(modal) {
+                        e.data.holiday.submit.call(this, modal);
+                    }
+                }); //popup
+            },
+            createByLocation: function(e) {
+                e.preventDefault();
+
+                $.wphrPopup({
+                    title: 'Holiday By Location',
+                    button: wpHr.popup.holiday_create,
+                    id: "wphr-hr-holiday-createByLocation-popup",
+                    content: wphr.template("wphr-hr-holiday-by-location-js-tmp")({
+                        data: null
+                    }).trim(),
+                    extraClass: "smaller",
+                    onReady: function() {
+                        Leave.initDateField();
+                        Leave.holiday.checkRange();
+                        Leave.initToggleCheckbox();
+                        if($('select#wphr-hr-leave-holiday-by-location-country').length <= 0)
+                        {
+                            alert('No location specified!');
+                            $('.close').trigger('click');
+                            return false;
+                        }
                     },
                     onSubmit: function(modal) {
                         e.data.holiday.submit.call(this, modal);
@@ -214,6 +265,63 @@
                         e.data.holiday.submit.call(this, modal);
                     }
                 }); //popup
+            },
+            editByLocation: function(e) {
+                e.preventDefault();
+                var self = $(this);
+                $.wphrPopup({
+                    title: 'Edit Holiday ( By Location )',
+                    button: 'Update Holiday',
+                    id: "wphr-hr-holiday-by-location-create-popup",
+                    content: wphr.template("wphr-hr-holiday-by-location-js-tmp")({ data: null }).trim(),
+                    extraClass: "smaller",
+                    onReady: function() {
+                        Leave.initDateField();
+                        Leave.holiday.checkRange();
+
+                        if($('select#wphr-hr-leave-holiday-by-location-country').length <= 0)
+                        {
+                            alert('No location specified!');
+                            $('.close').trigger('click');
+                            return false;
+                        }
+                        
+                        var modal = this;
+                        $( 'header', modal).after( $('<div class="loader"></div>').show() );
+
+                        wp.ajax.send("wphr-hr-get-holiday-by-location", {
+                            data: {
+                                id: self.data("id"),
+                                _wpnonce: wpHr.nonce
+                            },
+                            success: function(response) {
+                                $( '.loader', modal).remove();
+                                var holiday = response.holiday;
+                                
+                                $("#wphr-hr-holiday-by-location-title", modal ).val( holiday.title );
+                                $("#wphr-hr-holiday-by-location-start", modal ).val( holiday.start), 
+                                $("#wphr-hr-holiday-by-location-end", modal ).val( holiday.end), 
+                                $("#wphr-hr-holiday-by-location-id", modal ).val( holiday.id), 
+                                $("#wphr-hr-holiday-by-location-description", modal ).val( holiday.description), 
+                                $("#wphr-hr-leave-holiday-by-location-country", modal ).val( holiday.location_id), 
+                                $("#wphr-hr-holiday-by-location-action", modal).val("wphr_hr_holiday_create");
+                                
+                                var date1 = new Date( holiday.start );
+                                var date2 = new Date( holiday.end );
+                                var timeDiff = Math.abs( date2.getTime() - date1.getTime() );
+                                var diffDays = Math.ceil( timeDiff / ( 1000 * 3600 * 24 ) );
+                                
+                                if ( diffDays > 0 ) {
+                                    $( '#wphr-hr-holiday-by-location-range' ).attr( 'checked', 'checked' );
+                                    $( '#wphr-hr-holiday-by-location-range' ).trigger( 'change' );
+                                };
+                            }
+                        })
+                    },
+                    onSubmit: function(modal) {
+                        e.data.holiday.submit.call(this, modal);
+                    }
+                });
             },
 
             /**
@@ -418,6 +526,29 @@
         },
 
         leave: {
+            show_timeslots: function(){
+                if( $(this).is(':checked') ){
+                    $('.wphr-leave-time-slot').parents('div.row').show();
+                    $('.wphr-leave-time-slot').attr('required','required');
+                    $('.show-days').hide();
+                }else{
+                    $('.wphr-leave-time-slot').parents('div.row').hide();
+                    $('.wphr-leave-time-slot').val('');
+                    $('.wphr-leave-time-slot').removeAttr('required');
+                    $('.show-days').show();
+                }
+            },
+            show_timeslots2: function(){
+                if( $(this).is(':checked') ){
+                    //$(this).parents('#wphr-hr-new-leave-req-popup').attr( 'style', 'min-width:780px !important;');
+                    $(this).next('.time-slot').show();
+                    $(this).next('.time-slot').find('select').attr('required','required');
+                }else{
+                    $(this).next('.time-slot').hide();
+                    $(this).next('.time-slot').find('select').val('');
+                    $(this).next('.time-slot').find('select').removeAttr('required');
+                }
+            },
             takeLeave: function(e) {
                 e.preventDefault();
 
@@ -448,13 +579,102 @@
                     }
                 });
             },
+            requestTimes: function() {
+                var fromTime = $("#wphr-hr-leave-req-from-time").val(),
+                    toTime = $("#wphr-hr-leave-req-to-time").val(),
+                    submit = $(this).closest('form').find('input[type=submit]'),
+                    user_id = parseInt( $( '#wphr-hr-leave-req-employee-id').val() ),
+                    type = $('#wphr-hr-leave-req-leave-policy').val();
+                    console.log(fromTime);
 
+                    var firstTime = false,
+                    countHours = 0,
+                    current_value = toTime;
+                    if( !fromTime ){
+                        submit.prop("disabled", 1);
+                        return false;
+                    }   
+                    $("#wphr-hr-leave-req-to-time option").show();  
+                    $("#wphr-hr-leave-req-to-time option").each( function(){
+                        if( !firstTime ){
+                            $( this ).hide();
+                        }
+                        if( $( this ).val() == fromTime ){
+                            firstTime = true;
+                            var newValue = $("#wphr-hr-leave-req-to-time option[value='"+ fromTime +"']").next().attr('value');
+                            $("#wphr-hr-leave-req-to-time").val( newValue );
+                            toTime = newValue;
+                        }
+                        if( firstTime ){
+                            countHours++;
+                        }   
+                    });
+                    if( $("#wphr-hr-leave-req-to-time option[value='"+ current_value +"']").css('display') == 'block' ){
+                        $("#wphr-hr-leave-req-to-time").val( current_value );
+                    }
+                    
+                    //return;   
+                if ( fromTime !== '' && toTime !== '' ) {
+
+                    wp.ajax.send( 'wphr-hr-leave-request-req-time', {
+                        data: {
+                            '_wpnonce': wpHr.nonce,
+                            fromTime : fromTime,
+                            toTime : $("#wphr-hr-leave-req-to-time").val(),
+                            start_date: $("#wphr-hr-leave-req-from-date").val(),
+                            end_date: $("#wphr-hr-leave-req-to-date").val(),
+                            employee_id: user_id,
+                            type : type
+                        },
+                        success: function(resp) {
+                            submit.prop("disabled", !1);
+                        },
+                        error: function(response) {
+                            submit.attr( 'disabled', 'disable' );
+                            if ( typeof response != 'undefined' ) {
+                                alert( response );
+                            }
+                        }
+                    });
+                }
+            },
+            toTimes: function() {
+                
+                var from = $(this),
+                    to = from.next().next(),
+                    fromTime = from.val(),
+                    toTime = to.val();
+
+                    var firstTime = false,
+                    countHours = 0,
+                    current_value = toTime;
+                     
+                    to.find("option").show();
+                    to.find("option").each( function(){
+                        if( !firstTime ){
+                            $( this ).hide();
+                        }
+                        if( $( this ).val() == fromTime ){
+                            firstTime = true;
+                            var newValue = to.find("option[value='"+ fromTime +"']").next().attr('value');
+                            to.val( newValue );
+                            toTime = newValue;
+                        }
+                        if( firstTime ){
+                            countHours++;
+                        }   
+                    });
+                    if( to.find("option[value='"+ current_value +"']").css('display') == 'block' ){
+                        to.val( current_value );
+                    }
+            },
             requestDates: function() {
                 var from = $('#wphr-hr-leave-req-from-date').val(),
                     to = $('#wphr-hr-leave-req-to-date').val(),
                     submit = $(this).closest('form').find('input[type=submit]'),
                     user_id = parseInt( $( '#wphr-hr-leave-req-employee-id').val() ),
                     type = $('#wphr-hr-leave-req-leave-policy').val();
+
 
                 if ( from !== '' && to !== '' ) {
 
@@ -468,8 +688,31 @@
                         },
                         success: function(resp) {
                             var html = wp.template('wphr-leave-days')(resp.print);
-
+                            var time_slots_data = resp.time_slot;
+                            console.log(time_slots_data);
+                            if( from == to && resp.leave_count > 0 ) {
+                                //$('#wphr-hr-leave-houly-req').parents('div.row').show();
+                                //jQuery('.wphr-leave-time-slot').attr('required','required');
+                                //jQuery('.wphr-leave-time-slot').parents('div.row').css('display','block');
+                            }
+                            else {
+                                $('#wphr-hr-leave-houly-req').parents('div.row').hide();
+                                $('#wphr-hr-leave-houly-req').attr('checked', false);
+                                $('.wphr-leave-time-slot').val('');
+                                $('.wphr-leave-time-slot').removeAttr('required');
+                                $('.wphr-leave-time-slot').parents('div.row').hide();
+                                $('.show-days').show();  
+                            }
+                            
                             $('div.wphr-hr-leave-req-show-days').html( html );
+
+                            var timeslots = $('select.time-slot');
+                            timeslots.html('');
+                            timeslots.html("<option value=''>- Select -</option>");
+
+                            $.each( time_slots_data, function(i, time_slots_data){
+                                timeslots.append("<option value='"+time_slots_data.key+"'>"+time_slots_data.value+"</option>");
+                            });
 
                             if ( parseInt( resp.leave_count ) <= 0 ) {
                                 submit.prop('disabled', true);
@@ -493,7 +736,9 @@
                 Leave.leave.resetDateRange();
                 var self = $(this),
                     leaveWrap = $('div.wphr-hr-leave-reqs-wrap'),
-                    leavetypewrap = leaveWrap.find('.wphr-hr-leave-type-wrapper')
+                    leavetypewrap = leaveWrap.find('.wphr-hr-leave-type-wrapper'),
+                    timeslots = leaveWrap.find('.wphr-leave-time-slot');
+
 
                 leavetypewrap.html('');
 
@@ -507,12 +752,20 @@
                         employee_id : self.val()
                     },
                     success: function(resp) {
-                        leavetypewrap.html( resp ).hide().fadeIn();
+                        leavetypewrap.html( resp.data ).hide().fadeIn();
+                        var time_slots = resp.time_slot;
+                        var timeslots_var = '';
+                        timeslots.html('');
+                        
+                        timeslots.append("<option value=''>- Select -</option>");
+                        $.each(time_slots, function(i, time_slots){
+                                timeslots.append("<option value='"+time_slots.key+"'>"+time_slots.value+"</option>");
+                            });
+                        console.log(timeslots);
                         leaveWrap.find( 'input[type="text"], textarea').removeAttr('disabled');
                     },
                     error: function(resp) {
                         leavetypewrap.html( wpHr.empty_entitlement_text ).hide().fadeIn();
-                        // alert( resp );
                     }
                 } );
             },
@@ -625,6 +878,39 @@
                     alert( error );
                 }
             });
+        },
+        importICalInit_byLocation: function( e ) {
+            e.preventDefault(),
+
+            $.wphrPopup({
+                    title:'Import iCal',
+                    button: 'submit',
+                    id: "wphr-hr-holiday-by-location-import-popup",
+                    content: wphr.template("wphr-hr-import-ical-by-location-js-tmp")({
+                        data: null
+                    }).trim(),
+                    extraClass: "smaller",
+                    onSubmit: function(a) {
+                        var country_val = $('#wphr-hr-leave-holiday-by-location-country').val();
+                        var file = $('#wphr-hr-import-by-location').val();
+                        if(country_val == '')
+                        {
+                            alert('Please Select Country to continue import');
+                            return false;
+                        }
+                        else if(file == '')
+                        {   
+                            alert('File not selected');
+                            return false;
+                        }
+                        importIcalByLocation();
+                    }
+                })
+             //a("body #wphr-ical-input").trigger("click")
+        },
+        uploadICal_byLocation: function( event ) {
+            event.preventDefault();
+            import_file = event.target.files[0];
         }
     };
 
@@ -632,4 +918,34 @@
         Leave.initialize();
     });
 
+    function importIcalByLocation(obj){
+            var location_id = $('#wphr-hr-leave-holiday-by-location-country').val();
+            var form = $('.wphr-modal-form'),
+                data = new FormData,
+                d = $('input[name="ics"]').val();
+
+            data.append("ics",import_file);
+            data.append("action", "wphr-hr-import-ical");
+            data.append("_wpnonce", wpHr.nonce);
+            data.append("location_id", location_id);
+
+            wp.ajax.send({
+                data: data,
+                cache: false,
+                processData: false,
+                contentType: false,
+                success: function() {
+                    $(".list-table-wrap").load(window.location.href + " .list-wrap-inner", function() {
+                        Leave.initDateField()
+                    }), form[0].reset()
+
+                    $('.close').click();
+
+                },
+                error: function(error) {
+                    form[0].reset();
+                    alert( error );
+                }
+            })
+    }
 })(jQuery);

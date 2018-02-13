@@ -1,6 +1,8 @@
 <?php
 $employee_types = wphr_hr_get_assign_policy_from_entitlement( get_current_user_id() );
 $types = $employee_types ? $employee_types : [];
+$time_slot = get_office_timing();
+//print_r($time_slot);
 ?>
 <div class="wphr-hr-leave-request-new">
 
@@ -35,6 +37,40 @@ $types = $employee_types ? $employee_types : [];
             'value'    => '',
             'required' => true,
             'class'    => 'wphr-leave-date-field',
+        ) ); ?>
+    </div>
+
+    <div class="row" style="display: none;">
+        <?php wphr_html_form_input( array(
+            'label'    => __( 'Hourly Leave', 'wphr' ),
+            'name'     => 'hourly_req',
+            'id'       => 'wphr-hr-leave-houly-req',
+            'value'    => '',
+            'type'     => 'checkbox',
+        ) ); ?>
+    </div>
+	
+    <div class="row" style="display: none;">
+        <?php wphr_html_form_input( array(
+            'label'    => __( 'From (Time)', 'wphr' ),
+            'name'     => 'from_time',
+            'id'       => 'wphr-hr-leave-req-from-time',
+            'value'    => '',
+            'class'    => 'wphr-leave-time-slot',
+            'type'     => 'select',
+            'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+        ) ); ?>
+    </div>
+
+    <div class="row" style="display: none;">
+        <?php wphr_html_form_input( array(
+            'label'    => __( 'To (Time)', 'wphr' ),
+            'name'     => 'to_time',
+            'id'       => 'wphr-hr-leave-req-to-time',
+            'value'    => '',
+            'class'    => 'wphr-leave-time-slot',
+            'type'     => 'select',
+            'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
         ) ); ?>
     </div>
 

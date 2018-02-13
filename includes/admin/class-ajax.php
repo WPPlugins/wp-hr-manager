@@ -86,6 +86,9 @@ class Ajax {
         $zip           = isset( $_POST['zip'] ) ? sanitize_text_field( $_POST['zip'] )  : '';
         $country       = isset( $_POST['country'] ) ? sanitize_text_field( $_POST['country'] ) : '';
         $location_id   = isset( $_POST['location_id'] ) ? intval( sanitize_text_field($_POST['location_id']) ) : 0;
+        $office_start_time      = isset( $_POST['office_start_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_start_time'] ) ) : '';
+        $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_end_time'] ) ) : '';
+		$office_working_hours = isset( $_POST['office_working_hours'] ) ? $_POST['office_working_hours'] : 9; 
 
         $args = [
             'id'         => $location_id,
@@ -95,7 +98,10 @@ class Ajax {
             'city'       => $city,
             'state'      => $state,
             'zip'        => $zip,
-            'country'    => $country
+            'country'    => $country,
+            'office_start_time'    => $office_start_time,
+            'office_end_time'    => $office_end_time,
+			'office_working_hours' => $office_working_hours
         ];
 
         $company = new Company();

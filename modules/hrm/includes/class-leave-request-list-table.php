@@ -45,9 +45,29 @@ class Leave_Requests_List_Table extends \WP_List_Table {
                 return stripslashes( $item->policy_name );
 
             case 'from_date':
-                return wphr_format_date( $item->start_date );
+				$from_date = wphr_format_date( $item->start_date );
+				$to_date = wphr_format_date( $item->end_date );
+				if( $from_date == $to_date ){
+					$start_time = strtotime( $item->start_date );
+					$end_time = strtotime( $item->end_date );
+					$hours = ( $end_time - $start_time )/3600;
+					if( $hours < 23 ){
+						$from_date = $item->start_date; 
+					}
+				}
+                return $from_date;
             case 'to_date':
-                return wphr_format_date( $item->end_date );
+				$from_date = wphr_format_date( $item->start_date );
+				$to_date = wphr_format_date( $item->end_date );
+				if( $from_date == $to_date ){
+					$start_time = strtotime( $item->start_date );
+					$end_time = strtotime( $item->end_date );
+					$hours = ( $end_time - $start_time )/3600;
+					if( $hours < 23 ){
+						$to_date = $item->end_date; 
+					}
+				}
+                return $to_date;
 
             case 'status':
                 return '<span class="status-' . $item->status . '">' . wphr_hr_leave_request_get_statuses( $item->status ) . '</span>';
@@ -55,17 +75,53 @@ class Leave_Requests_List_Table extends \WP_List_Table {
             case 'available':
                 $balance = wphr_hr_leave_get_balance( $item->user_id );
                 $policy  = wphr_hr_leave_get_policy( $item->policy_id );
-
-                if ( isset( $balance[ $item->policy_id ] ) ) {
+				$days = 0;
+				$hours = 0;
+				$minutes = 0;
+				
+                if ( isset( $balance[ $item->policy_id ] ) && isset($balance[ $item->policy_id ]['entitlement_hours'] )  && isset($balance[ $item->policy_id ]['total_hours'])  && isset($balance[ $item->policy_id ]['working_hours']) ) {
                     $scheduled = $balance[ $item->policy_id ]['scheduled'];
                     $available = $balance[ $item->policy_id ]['entitlement'] - $balance[ $item->policy_id ]['total'];
+					$available_hours = ($balance[ $item->policy_id ]['entitlement_hours'] - $balance[ $item->policy_id ]['total_hours'] ) / $balance[ $item->policy_id ]['working_hours'];
+					if( is_float( $available_hours ) ){
+						list($days, $hours) = explode(".", $available_hours);
+						if( $hours ){
+							$hours = substr( $hours, 0, 1 );
+						}	
+					}
                 } else {
                     $scheduled = 0;
                     $available = 0;
                 }
-
-
-                if ( $available < 0 ) {
+				if( isset( $balance[ $item->policy_id ]['total_minutes'] ) > 0 ){
+					$total_minutes = $balance[ $item->policy_id ]['total_minutes'] / 60; 
+					if( is_float( $total_minutes ) ){
+						list($ehours, $minutes) = explode(".", $total_minutes);
+						$minutes = $total_minutes - ( $ehours * 60 );
+						$hours = $hours - $ehours;
+						if( $minutes ){
+							if( $minutes < 60 && $minutes >= 45 ){
+								$minutes = 45;
+							}else if( $minutes < 45 && $minutes >= 30  ){
+								$minutes = 30;
+							}else{
+								$minutes = 15;
+							}
+							$minutes = 60 - $minutes;	
+						}
+					}
+				}
+                if ( $days > 0 && $hours > 0 && $minutes > 0 ) {
+                    return sprintf( '<span class="green">%d %s, %d %s, %d %s</span>', number_format_i18n( $days ), __( 'days', 'wphr' ), number_format_i18n( $hours ), __( 'hours', 'wphr' ), number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+                }elseif( $days > 0 && $hours > 0 ){
+                	return sprintf( '<span class="green">%d %s, %d %s</span>', number_format_i18n( $days ), __( 'days', 'wphr' ), number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+                }elseif( $hours > 0 && $minutes > 0  ){
+                	return sprintf( '<span class="green">%d %s, %d %s</span>', number_format_i18n( $hours ), __( 'hours', 'wphr' ), number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+                }elseif( $hours > 0  ){
+                	return sprintf( '<span class="green">%d %s</span>', number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+                }elseif( $minutes > 0  ){
+                	return sprintf( '<span class="green">%d %s</span>', number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+                }elseif ( $available < 0 ) {
                     return sprintf( '<span class="red">%d %s</span>', number_format_i18n( $available ), __( 'days', 'wphr' ) );
                 } elseif ( $available > 0 ) {
                     return sprintf( '<span class="green">%d %s</span>', number_format_i18n( $available ), __( 'days', 'wphr' ) );
@@ -74,12 +130,35 @@ class Leave_Requests_List_Table extends \WP_List_Table {
                 } else {
                     return sprintf( '<span class="green">%d %s</span>', number_format_i18n( $policy->value ), __( 'days', 'wphr' ) );
                 }
-
             case 'reason':
                 return stripslashes( $item->reason );
 
             case 'comment' :
                 return stripslashes( $item->comments );
+			case 'days' :
+				$days = $item->days;
+				if( wphr_format_date( $item->start_date ) == wphr_format_date( $item->end_date ) ){
+					$start_time = strtotime( $item->start_date );
+					$end_time = strtotime( $item->end_date );
+					$time_difference = $end_time - $start_time;
+					$hours = date('G', $time_difference );
+					$minutes = date('i', $time_difference );
+					//$hours = ( $end_time - $start_time );
+					$display_time = '';
+					if( $hours < 23 ){
+						if( $hours > 0 ){
+							$display_time .= $hours > 1 ? sprintf( __('%d Hours','hrm'), $hours ) : sprintf( __('%d Hour','hrm'), $hours );
+						}
+						if( $minutes > 0 ){
+							$display_time .= ' '. sprintf( __('%d Minutes','hrm'), $minutes );
+						}
+						$days = $display_time;
+					}else{
+						$days = $days > 1 ? sprintf( __('%d Days','hrm'), $days ) : sprintf( __('%d Day','hrm'), $days );	
+					}
+					return $days;
+				}
+				return $days > 1 ? sprintf( __('%d Days','hrm'), $days ) : sprintf( __('%d Day','hrm'), $days );	;
             default:
                 return isset( $item->$column_name ) ? $item->$column_name : '';
         }

@@ -615,6 +615,21 @@ Company'
 			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `job_title_detail` varchar(255) after `designation`");
 		}
         $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` modify `zip` varchar(255)");
+
+        //Adding another field location for holiday by location
+        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_holiday' AND COLUMN_NAME = 'location_id'");        
+        if(!$res){
+        	$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_holiday` add `location_id` varchar(255) NULL DEFAULT 0");
+		}
+        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_end_time'");        
+        if(!$res){
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_start_time` TIME NULL DEFAULT NULL after `phone`");
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_end_time` TIME NULL DEFAULT NULL after `office_start_time`");
+		}
+        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_working_hours'");        
+        if(!$res){
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_working_hours` int(2) DEFAULT 9 after `office_end_time`");
+		}
     }
 
     /**

@@ -37,6 +37,7 @@ class Form_Handler {
         add_action( 'load-toplevel_page_wphr-leave', array( $this, 'leave_request_bulk_action' ) );
         add_action( "load-{$leave}_page_wphr-leave-assign", array( $this, 'entitlement_bulk_action' ) );
         add_action( "load-{$leave}_page_wphr-holiday-assign", array( $this, 'holiday_action' ) );
+        //add_action( "load-{$leave}_page_wphr-holiday-by-location-assign", array( $this, 'holiday_action' ) );
         add_action( "load-{$leave}_page_wphr-leave-policies", array( $this, 'leave_policies' ) );
     }
 
@@ -69,6 +70,8 @@ class Form_Handler {
      * @return boolean
      */
     public function verify_current_page_screen( $page_id, $bulk_action ) {
+
+
 
         if ( ! isset( $_REQUEST['_wpnonce'] ) || ! isset( $_GET['page'] ) ) {
             return false;
@@ -403,6 +406,8 @@ class Form_Handler {
      * @return void
      */
     public function holiday_action() {
+
+
         // Check nonce validation
         if ( ! $this->verify_current_page_screen( 'wphr-holiday-assign', 'bulk-holiday' ) ) {
             return;
@@ -412,7 +417,7 @@ class Form_Handler {
         if ( ! current_user_can( 'wphr_leave_manage' ) ) {
             wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
         }
-
+       
         $this->remove_holiday( $_GET );
 
         $query_arg = add_query_arg( array( 's' => $_GET['s'], 'from' => $_GET['from'], 'to' => $_GET['to'] ), $_GET['_wp_http_referer'] );
@@ -571,27 +576,154 @@ class Form_Handler {
             wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
         }
 
+        $from_time  = !empty( $_POST['from_time'] ) ? strtotime( $_POST['from_time'] ) : 0;
+        $to_time  = !empty( $_POST['to_time'] ) ? strtotime( $_POST['to_time'] ) : 0;
+
         $employee_id  = isset( $_POST['employee_id'] ) ? intval( $_POST['employee_id'] ) : 0;
         $leave_policy = isset( $_POST['leave_policy'] ) ? intval( $_POST['leave_policy'] ) : 0;
 
         // @todo: date format may need to be changed when partial leave introduced
-        $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' 00:00:00' ) : date_i18n( 'Y-m-d 00:00:00' );
-        $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' 23:59:59' ) : date_i18n( 'Y-m-d 23:59:59' );
+        $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] ) : date_i18n( 'Y-m-d' );
+        $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] ) : date_i18n( 'Y-m-d' );
 
         $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
 
-        $insert = wphr_hr_leave_insert_request( array(
-            'user_id'      => $employee_id,
-            'leave_policy' => $leave_policy,
-            'start_date'   => $start_date,
-            'end_date'     => $end_date,
-            'reason'       => $leave_reason
-        ) );
+        $length_hours = 8;
 
-        if ( ! is_wp_error( $insert ) ) {
-            $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=submitted' );
-        } else {
-            $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=error' );
+        if( $to_time != 0 && $from_time != 0 )
+        {
+            $difference_in_minutes = ( $to_time - $from_time ) / 60;
+            $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+            $start_date = $start_date .' '. date('H:i:s',$from_time);
+            $end_date = $end_date .' '. date('H:i:s',$to_time);
+        }
+        else
+        {
+            $start_date = $start_date .' 00:00:00';
+            $end_date = $end_date .' 23:59:59';
+        }
+
+        if($start_date != $end_date)
+        {
+            $day_wise_from_times = $_POST['day_wise_from_times'];
+            $day_wise_to_times = $_POST['day_wise_to_times'];
+            
+            foreach ($day_wise_from_times as $key => $value) {
+                unset($day_wise_from_times[$key]);
+                $day_wise_from_times[strtotime($key)] = strtotime($value);
+            }
+
+            foreach ($day_wise_to_times as $key => $value) {
+                unset($day_wise_to_times[$key]);
+                $day_wise_to_times[strtotime($key)] = strtotime($value);
+            }
+
+            $startFrom = strtotime($start_date);
+            $endFrom = strtotime($end_date);
+
+            $date_array = array();
+            $count = 0;
+            $loop_count = 1;
+            $inserted = false;
+
+            //to get array of leave dates between selected range
+            for( $i=$startFrom; $i<=$endFrom; $i =strtotime('+1 day' ,$i) )
+            {
+                if(!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times))
+                {
+                    $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
+                    $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
+
+                    $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+
+                    $length_hours = ( $difference_in_minutes / 60 );
+
+                    $date_array[$count]['length_hours'] = $length_hours;
+
+                    $count++;
+                    $loop_count = 1;
+                }
+                else
+                {
+                    if($loop_count == 1) {
+                        
+                        $date_array[$count]['from_time'] = date('Y-m-d',$i) . ' 00:00:00';
+                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
+
+                        $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+                        $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+                        $date_array[$count]['length_hours'] = $length_hours;
+                    }
+                    else {
+                        $count--;
+                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
+                        $date_array[$count]['length_hours'] += 8;   
+                    }
+                    $count++;
+                    $loop_count++;
+                }
+            }
+        }
+        //insert new leaves
+        $request_success = false;
+        $request_count = 0;
+        
+        if( sizeof($date_array) > 1 ) {
+            $inserted = true;
+            foreach ($date_array as $key => $value) 
+            {
+                $request_id[$request_count] = wphr_hr_leave_insert_request( array(
+                    'user_id'      => $employee_id,
+                    'leave_policy' => $leave_policy,
+                    'start_date'   => $value['from_time'],
+                    'end_date'     => $value['to_time'],
+                    'reason'       => $leave_reason,
+                    'length_hours' => (int)$value['length_hours'],
+                    'start_time'   => date('H:i:s',$value['from_time']),
+                    'end_time'     => date('H:i:s',$value['to_time'])
+                ) );
+
+                
+                if ( ! is_wp_error( $request_id[$request_count] ) ) 
+                {
+                    $request_success = true;
+                    // notification email
+                    $emailer = wphr()->emailer->get_email( 'New_Leave_Request' );
+
+                    if ( is_a( $emailer, '\WPHR\HR_MANAGER\Email') ) {
+                        $emailer->trigger( $request_id[$request_count] );
+                    }
+                }
+                $request_count++;
+            }
+
+            if($request_success == true) {
+                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=submitted' );
+            }
+            else {
+                    $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=error' );
+                }
+
+        }
+        else
+        {
+            $insert = wphr_hr_leave_insert_request( array(
+                'user_id'      => $employee_id,
+                'leave_policy' => $leave_policy,
+                'start_date'   => $start_date,
+                'end_date'     => $end_date,
+                'reason'       => $leave_reason,
+                'length_hours' => $length_hours,
+                'start_time'   => date('H:i:s',$from_time),
+                'end_time'     => date('H:i:s',$to_time)
+            ) );
+            
+            if ( ! is_wp_error( $insert ) ) {
+                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=submitted' );
+
+            } else {
+                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=error' );
+            }
         }
 
         wp_redirect( $redirect_to );

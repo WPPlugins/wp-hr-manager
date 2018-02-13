@@ -121,6 +121,30 @@ class Entitlement_List_Table extends \WP_List_Table {
                 return $scheduled ? sprintf( __( '%d days', 'wphr' ), number_format_i18n( $scheduled ) ) : '-';
 
             case 'available':
+				$days = 0;
+				$hours = 0;
+				if ( isset( $balance[ $entitlement->policy_id ] ) ) {
+                	$scheduled = $balance[ $entitlement->policy_id ]['scheduled'];
+					$available = $balance[ $entitlement->policy_id ]['entitlement'] - $balance[ $entitlement->policy_id ]['total'];
+					if( isset( $balance[ $entitlement->policy_id ]['entitlement_hours'] ) && isset( $balance[ $entitlement->policy_id ]['total_hours'] ) && $balance[ $entitlement->policy_id ]['working_hours'] > 0 ){
+						$available_hours = ($balance[ $entitlement->policy_id ]['entitlement_hours'] - $balance[ $entitlement->policy_id ]['total_hours'] ) / $balance[ $entitlement->policy_id ]['working_hours'];
+						if( is_float( $available_hours ) ){
+							list($days, $hours) = explode(".", $available_hours);
+							if( $hours ){
+								$hours = substr( $hours, 0, 1 );
+							}	
+						}
+					}
+				} else {
+                	$scheduled = 0;
+					$available = 0;
+            	}
+				if ( $days > 0 && $hours > 0 ) {
+                	return sprintf( '<span class="green">%d %s, %d %s</span>', number_format_i18n( $days ), __( 'days', 'wphr' ), number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+				}elseif( $hours > 0 ){
+            		return sprintf( '<span class="green">%d %s</span>', number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+            	}
+				
                 if ( $available < 0 ) {
                     return sprintf( '<span class="red">%d %s</span>', number_format_i18n( $available ), __( 'days', 'wphr' ) );
                 } elseif ( $available > 0 ) {

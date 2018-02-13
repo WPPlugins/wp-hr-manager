@@ -1,6 +1,7 @@
 <h3><?php _e( 'Balances', 'wphr' ) ?></h3>
 
 <?php
+global $wpdb;
 $policies         = wphr_hr_leave_get_policies();
 $entitlements     = wphr_hr_leave_get_entitlements( array( 'employee_id' => $employee->id ) );
 $entitlements_pol = wp_list_pluck( $entitlements, 'policy_id' );
@@ -30,12 +31,47 @@ if ( $policies ) {
                 $current   = 0;
                 $scheduled = 0;
                 $available = $policy->value;
-
+				$days = 0;
+				$hours = 0;
+				$minutes = 0;
 
                 if ( array_key_exists( $policy->id, $balance ) ) {
                     $current   = $balance[ $policy->id ]['entitlement'];
                     $scheduled = $balance[ $policy->id ]['scheduled'];
                     $available = $balance[ $policy->id ]['entitlement'] - $balance[ $policy->id ]['total'];
+					if( isset( $balance[ $policy->id ]['entitlement_hours'] ) && isset( $balance[ $policy->id ]['total_hours'] ) && isset( $balance[ $policy->id ]['working_hours'] ) )
+                    {
+					   	$available_hours = ( $balance[ $policy->id ]['entitlement_hours'] - $balance[ $policy->id ]['total_hours'] ) / $balance[ $policy->id ]['working_hours'];
+                    
+    					if( is_float( $available_hours ) ){
+    						list($days, $hours) = explode(".", $available_hours);
+    						if( $hours ){
+    							$hours = substr( $hours, 0, 1 );
+    						}	
+    					}
+                    }
+                    else
+                    {
+                        $hours = 0;
+                    }
+					if( isset( $balance[ $policy->id ]['total_minutes'] ) ){
+						$total_minutes = $balance[ $policy->id ]['total_minutes'] / 60; 
+						if( is_float( $total_minutes ) ){
+							list($ehours, $minutes) = explode(".", $total_minutes);
+							$minutes = $total_minutes - ( $ehours * 60 );
+							$hours = $hours - $ehours;
+							if( $minutes ){
+								if( $minutes < 60 && $minutes >= 45 ){
+									$minutes = 45;
+								}else if( $minutes < 45 && $minutes >= 30  ){
+									$minutes = 30;
+								}else{
+									$minutes = 15;
+								}
+								$minutes = 60 - $minutes;	
+							}
+						}
+					}
                 }
 
                 if ( false !== $key ) {
@@ -49,7 +85,19 @@ if ( $policies ) {
                 <td><?php echo $scheduled ? sprintf( __( '%d days', 'wphr' ), number_format_i18n( $scheduled ) ) : '-'; ?></td>
                 <td>
                     <?php
-                    if ( $available < 0 ) {
+					//echo $balance[ $policy->id ]['total_minutes'];
+					//echo $balance[ $policy->id ]['entitlement_hours'].' - '.$balance[ $policy->id ]['total_hours'] .'/ '. $balance[ $policy->id ]['working_hours'].'<br />';
+	                if ( $days > 0 && $hours > 0 && $minutes > 0 ) {
+	                    printf( '<span class="green">%d %s, %d %s, %d %s</span>', number_format_i18n( $days ), __( 'days', 'wphr' ), number_format_i18n( $hours ), __( 'hours', 'wphr' ), number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+	                }elseif( $days > 0 && $hours > 0 ){
+	                	printf( '<span class="green">%d %s, %d %s</span>', number_format_i18n( $days ), __( 'days', 'wphr' ), number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+	                }elseif( $hours > 0 && $minutes > 0  ){
+	                	printf( '<span class="green">%d %s, %d %s</span>', number_format_i18n( $hours ), __( 'hours', 'wphr' ), number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+	                }elseif( $hours > 0  ){
+	                	printf( '<span class="green">%d %s</span>', number_format_i18n( $hours ), __( 'hours', 'wphr' ) );
+	                }elseif( $minutes > 0  ){
+	                	printf( '<span class="green">%d %s</span>', number_format_i18n( $minutes ), __( 'minutes', 'wphr' ) );
+	                }elseif ( $available < 0 ) {
                         printf( '<span class="red">%d %s</span>', number_format_i18n( $available ), __( 'days', 'wphr' ) );
                     } elseif ( $available > 0 ) {
                         printf( '<span class="green">%d %s</span>', number_format_i18n( $available ), __( 'days', 'wphr' ) );
@@ -86,6 +134,9 @@ $requests   = wphr_hr_get_leave_requests( array(
     'orderby' => 'req.start_date',
     'number'  => -1
 ) );
+
+$working_hours = get_employee_working_hours( $employee->id );
+
 ?>
 
 <form action="#" id="wphr-hr-empl-leave-history">

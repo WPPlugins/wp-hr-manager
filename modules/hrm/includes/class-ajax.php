@@ -82,6 +82,8 @@ class Ajax_Handler {
         $this->action( 'wp_ajax_wphr-hr-leave-policy-create', 'leave_policy_create' );
         $this->action( 'wp_ajax_wphr-hr-leave-policy-delete', 'leave_policy_delete' );
         $this->action( 'wp_ajax_wphr-hr-leave-request-req-date', 'leave_request_dates' );
+        // check valid time range ( By Taslim )
+        $this->action( 'wp_ajax_wphr-hr-leave-request-req-time', 'leave_request_times' );
         $this->action( 'wp_ajax_wphr-hr-leave-employee-assign-policies', 'leave_assign_employee_policy' );
         $this->action( 'wp_ajax_wphr-hr-leave-policies-availablity', 'leave_available_days' );
         $this->action( 'wp_ajax_wphr-hr-leave-req-new', 'leave_request' );
@@ -91,6 +93,9 @@ class Ajax_Handler {
         $this->action( 'wp_ajax_wphr-hr-get-holiday', 'get_holiday' );
         $this->action( 'wp_ajax_wphr-hr-import-ical', 'import_ical' );
 
+        //leave hliday by location ( By Taslim )
+        $this->action( 'wp_ajax_wphr-hr-get-holiday-by-location', 'get_holidayByLocation' );
+            
         //leave entitlement
         $this->action( 'wp_ajax_wphr-hr-leave-entitlement-delete', 'remove_entitlement' );
 
@@ -160,6 +165,37 @@ class Ajax_Handler {
             'number' => -1
         ] );
 
+        // Get holiday by Location
+        if(empty($holiday))
+        {
+            $holiday = wphr_hr_get_holidaysByLocation( [
+            'id'     => absint( $_POST['id'] ),
+            'number' => -1
+            ] );            
+        }
+
+        $holiday          = (array) reset( $holiday );
+        $holiday['end']   = date( 'Y-m-d' , strtotime( $holiday['end'] . '-1day' ) );
+        $holiday['start'] = date( 'Y-m-d' , strtotime( $holiday['start'] ) );
+
+        $this->send_success( array( 'holiday' => $holiday ) );
+    }
+
+    /**
+     * Get Holidays By Location ( By Taslim )
+     *
+     * @since 0.1
+     *
+     * @return json
+     */
+    function get_holidayByLocation() {
+        $this->verify_nonce( 'wp-wphr-hr-nonce' );
+
+        $holiday = wphr_hr_get_holidaysByLocation( [
+            'id'     => absint( $_POST['id'] ),
+            'number' => -1
+        ] );
+
         $holiday          = (array) reset( $holiday );
         $holiday['end']   = date( 'Y-m-d' , strtotime( $holiday['end'] . '-1day' ) );
         $holiday['start'] = date( 'Y-m-d' , strtotime( $holiday['start'] ) );
@@ -177,6 +213,15 @@ class Ajax_Handler {
     function import_ical() {
         $this->verify_nonce( 'wp-wphr-hr-nonce' );
 
+        if( isset($_POST['location_id']) && $_POST['location_id'] != 0  && !empty($_POST['location_id']))
+        {
+            $location_id = $_POST['location_id'];
+        }
+        else
+        {
+            $location_id = 0;
+        }
+        
         if ( empty( $_FILES['ics']['tmp_name'] ) ) {
             $this->send_error( __( 'File upload error!', 'wphr' ) );
         }
@@ -187,7 +232,6 @@ class Ajax_Handler {
          */
         $first_day_of_year = strtotime( date( 'Y-01-01 00:00:00' ) );
         $last_day_of_year = strtotime( date( 'Y-12-31 23:59:59' ) );
-
 
         /*
          * We'll ignore duplicate entries with the same title and
@@ -202,16 +246,19 @@ class Ajax_Handler {
         foreach ($events as $event) {
             $start = strtotime( $event['DTSTART'] );
             $end = strtotime( $event['DTEND'] );
-
+            
             if ( ( $start >= $first_day_of_year ) && ( $end <= $last_day_of_year ) ) {
+                
                 $title = sanitize_text_field( $event['SUMMARY'] );
                 $start = date( 'Y-m-d H:i:s', $start );
                 $end = date( 'Y-m-d H:i:s', $end );
                 $description = ( ! empty( $event['DESCRIPTION'] ) ) ? $event['DESCRIPTION'] : $event['SUMMARY'];
 
+
                 // check for duplicate entries
                 $holiday = $holiday_model->where( 'title', '=', $title )
-                                         ->where( 'start', '=', $start );
+                                         ->where( 'start', '=', $start )
+                                         ->where( 'location_id', '=', $location_id );
 
                 // insert only unique one
                 if ( ! $holiday->count() ) {
@@ -221,9 +268,12 @@ class Ajax_Handler {
                         'start'       => $start,
                         'end'         => $end,
                         'description' => sanitize_text_field( $description ),
+                        'location_id'     => $location_id
                     ) );
                 }
+                
             }
+            else { echo 2; die; }
         }
 
         $this->send_success();
@@ -1423,6 +1473,8 @@ class Ajax_Handler {
      * @return void
      */
     public function holiday_create() {
+
+        
         $this->verify_nonce( 'wphr-leave-holiday' );
 
         if ( ! current_user_can( 'wphr_leave_manage' ) ) {
@@ -1436,7 +1488,9 @@ class Ajax_Handler {
         $end_date     = date( 'Y-m-d H:i:s', strtotime( $end_date . ' +1 day' )  );
         $description  = isset( $_POST['description'] ) ? $_POST['description'] : '';
         $range_status = isset( $_POST['range'] ) ? $_POST['range'] : 'off';
+        $location_id = isset( $_POST['location_id'] ) ? $_POST['location_id'] : 0;
         $error        = true;
+
 
         if ( $range_status == 'off' ) {
             $end_date = date( 'Y-m-d H:i:s', strtotime( $start_date . ' +1 day' )  );
@@ -1446,13 +1500,16 @@ class Ajax_Handler {
             $this->send_error( $error->get_error_message() );
         }
 
-        $holiday_id = wphr_hr_leave_insert_holiday( array(
+        $holiday_data = array(
             'id'          => $holiday_id,
             'title'       => $title,
             'start'       => $start_date,
             'end'         => $end_date,
             'description' => $description,
-        ) );
+            'location_id'     => $location_id,
+        );
+        
+        $holiday_id = wphr_hr_leave_insert_holiday( $holiday_data );
 
         if ( is_wp_error( $holiday_id ) ) {
             $this->send_error( $holiday_id->get_error_message() );
@@ -1505,6 +1562,44 @@ class Ajax_Handler {
            $this->send_error( __( 'Please select an employee', 'wphr' ) );
         }
 
+        $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $id )->get()->toArray();
+        if( count( $location_id ) ){
+            $location_id = $location_id[0]['location'];
+        }else{
+            $location_id = 0;
+        }
+        $office_timing =  \WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('*')->where('id',$location_id)->get()->toArray();
+
+        if( is_array( $office_timing ) ){
+            $office_start_time = isset( $office_timing[0]['office_start_time'] ) ? strtotime( $office_timing[0]['office_start_time'] ) : 0;
+            $office_end_time = isset( $office_timing[0]['office_end_time'] ) ? strtotime( $office_timing[0]['office_end_time'] ) : 0;
+        }
+		
+		$start = '12:00AM';
+		$end = '11:59PM';
+		$interval = '+15 minutes';
+
+		$start_str = strtotime($start);
+		$end_str = strtotime($end);
+		$now_str = $start_str;
+		$time_slot = array();
+		$counter = 1;
+		while($now_str <= $end_str){
+			$timevalue = date( 'H:i:s',  $now_str );
+			if( $office_start_time && $office_end_time ){
+				if( ( $office_start_time <= $now_str && $office_end_time >= $now_str ) || ( $office_start_time == $office_end_time ) ){
+                    $time_slot[$counter]['key'] = $timevalue;
+                    $time_slot[$counter]['value'] = date('h:i A', $now_str);
+                    $counter++;
+				}
+			}else{
+                $time_slot[$counter]['key'] = $timevalue;
+                $time_slot[$counter]['value'] = date('h:i A', $now_str);
+                $counter++;
+			}
+		    $now_str = strtotime($interval, $now_str);
+		}
+
         $policy_id = isset( $_POST['type'] ) && $_POST['type'] ? $_POST['type'] : false;
 
         if ( ! $policy_id ) {
@@ -1517,6 +1612,8 @@ class Ajax_Handler {
         $financial_start_date = date( 'Y-m-d', strtotime( wphr_financial_start_date() ) );
         $financial_end_date   = date( 'Y-m-d', strtotime( wphr_financial_end_date() ) );
 
+        $employee_id = isset( $_POST['employee_id'] ) && $_POST['employee_id'] > 0 ? intval( $_POST['employee_id'] ) : false;
+        
         if ( $start_date >  $end_date ) {
             $this->send_error( __( 'Invalid date range', 'wphr' ) );
         }
@@ -1537,7 +1634,7 @@ class Ajax_Handler {
             $this->send_error( __( 'Sorry! You do not have any leave left under this leave policy', 'wphr' ) );
         }
 
-        $days = wphr_hr_get_work_days_between_dates( $start_date, $end_date );
+        $days = wphr_hr_get_work_days_between_dates( $start_date, $end_date, $employee_id );
 
         if ( is_wp_error( $days ) ) {
             $this->send_error( $days->get_error_message() );
@@ -1552,7 +1649,69 @@ class Ajax_Handler {
         $leave_count = $days['total'];
         $days['total'] = sprintf( '%d %s', $days['total'], _n( 'day', 'days', $days['total'], 'wphr' ) );
 
-        $this->send_success( array( 'print' => $days, 'leave_count' => $leave_count ) );
+        $this->send_success( array( 'print' => $days, 'leave_count' => $leave_count, 'time_slot' => $time_slot ) );
+    }
+
+    /**
+     * Checks valid leave Time range
+     *
+     * success if valid time range 
+     */
+    public function leave_request_times() {
+
+        $this->verify_nonce( 'wp-wphr-hr-nonce' );
+
+        $flag = true;
+        $id = isset( $_POST['employee_id'] ) && $_POST['employee_id'] ? intval( $_POST['employee_id'] ) : false;
+
+        if ( ! $id ) {
+            $flag = false;
+            $this->send_error( __( 'Please select an employee', 'wphr' ) );
+        }
+
+        $policy_id = isset( $_POST['type'] ) && $_POST['type'] ? $_POST['type'] : false;
+
+        if ( ! $policy_id ) {
+            $flag = false;
+            $this->send_error( __( 'Please select a policy', 'wphr' ) );
+        }
+
+        $start_time = isset( $_POST['fromTime'] ) ? strtotime( $_POST['fromTime'] ) : '';
+        $end_time = isset( $_POST['toTime'] ) ? strtotime( $_POST['toTime'] ) : '';
+        $time_diff = ( ( $end_time - $start_time ) / 60 ) / 60 ;
+
+
+        if ( $start_time == $end_time ) {
+            $flag = false;
+            $this->send_error( __( 'Start-time and End-time can not be same', 'wphr' ) );
+        }
+
+        if ( $start_time > $end_time ) {
+            $flag = false;
+            $this->send_error( __( 'Invalid Time range', 'wphr' ) );
+        }
+
+        if ( $time_diff > 8 ) {
+            //$flag = false;
+            //$this->send_error( sprintf( __( 'Leave Duration Should Be maximum 8 Hours', 'wphr' ) ) );
+        }
+
+        $start_date = $_POST['start_date'];
+        $end_date = $_POST['end_date'];
+
+        $start = $start_date . ' ' . date('H:i:s',$start_time);
+        $end = $end_date . ' ' . date('H:i:s',$end_time);
+
+        $leave_record_exist = wphr_hrm_is_leave_recored_exist_between_dateTime( $start, $end, $id );
+
+        if ( $leave_record_exist ) {
+            $this->send_error( __( 'Existing Leave Record found within selected Time range!', 'wphr' ) );
+        }
+
+        if($flag == true)
+        {
+            $this->send_success();
+        }
     }
 
     /**
@@ -1571,6 +1730,44 @@ class Ajax_Handler {
            $this->send_error( __( 'Please select an employee', 'wphr' ) );
         }
 
+        $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $employee_id )->get()->toArray();
+        if( count( $location_id ) ){
+            $location_id = $location_id[0]['location'];
+        }else{
+            $location_id = 0;
+        }
+        $office_timing =  \WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('*')->where('id',$location_id)->get()->toArray();
+
+        if( is_array( $office_timing ) ){
+            $office_start_time = isset( $office_timing[0]['office_start_time'] ) ? strtotime( $office_timing[0]['office_start_time'] ) : 0;
+            $office_end_time = isset( $office_timing[0]['office_end_time'] ) ? strtotime( $office_timing[0]['office_end_time'] ) : 0;
+        }
+
+		$start = '12:00AM';
+		$end = '11:59PM';
+		$interval = '+15 minutes';
+
+		$start_str = strtotime($start);
+		$end_str = strtotime($end);
+		$now_str = $start_str;
+		$time_slot = array();
+		$counter = 1;
+		while($now_str <= $end_str){
+			$timevalue = date( 'H:i:s',  $now_str );
+			if( $office_start_time && $office_end_time ){
+				if( ( $office_start_time <= $now_str && $office_end_time >= $now_str ) || ( $office_end_time == $office_start_time ) ){
+                    $time_slot[$counter]['key'] = $timevalue;
+                    $time_slot[$counter]['value'] = date('h:i A', $now_str);
+                    $counter++;
+				}
+			}else{
+                $time_slot[$counter]['key'] = $timevalue;
+                $time_slot[$counter]['value'] = date('h:i A', $now_str);
+                $counter++;
+			}
+		    $now_str = strtotime($interval, $now_str);
+		}
+		
         $policies = wphr_hr_get_assign_policy_from_entitlement( $employee_id );
 
         if ( $policies ) {
@@ -1586,7 +1783,7 @@ class Ajax_Handler {
             ) );
             $content = ob_get_clean();
 
-            return $this->send_success( $content );
+            return $this->send_success( array( 'data' => $content , 'time_slot' => $time_slot));
         }
 
         return $this->send_error( __( 'Selected user is not entitled to any leave policy. Set leave entitlement to apply for leave', 'wphr' ) );
@@ -1644,6 +1841,7 @@ class Ajax_Handler {
      * @return json
      */
     public function leave_request() {
+
         if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wphr-leave-req-new' ) ) {
             $this->send_error( __( 'Something went wrong!', 'wphr' ) );
         }
@@ -1652,35 +1850,181 @@ class Ajax_Handler {
             $this->send_error( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
         }
 
+        $from_time  = !empty( $_POST['from_time'] ) ? strtotime( $_POST['from_time'] ) : 0;
+        $to_time  = !empty( $_POST['to_time'] ) ? strtotime( $_POST['to_time'] ) : 0;
+
         $employee_id  = isset( $_POST['employee_id'] ) ? intval( $_POST['employee_id'] ) : 0;
         $leave_policy = isset( $_POST['leave_policy'] ) ? intval( $_POST['leave_policy'] ) : 0;
-
         // @todo: date format may need to be changed when partial leave introduced
         $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' 00:00:00' ) : date_i18n( 'Y-m-d 00:00:00' );
         $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' 23:59:59' ) : date_i18n( 'Y-m-d 23:59:59' );
 
-        $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
-
-        $request_id = wphr_hr_leave_insert_request( array(
-            'user_id'      => $employee_id,
-            'leave_policy' => $leave_policy,
-            'start_date'   => $start_date,
-            'end_date'     => $end_date,
-            'reason'       => $leave_reason
-        ) );
-
-        if ( ! is_wp_error( $request_id ) ) {
-
-            // notification email
-            $emailer = wphr()->emailer->get_email( 'New_Leave_Request' );
-
-            if ( is_a( $emailer, '\WPHR\HR_MANAGER\Email') ) {
-                $emailer->trigger( $request_id );
+        if(  $_POST['leave_from'] != $_POST['leave_to'] )
+        {
+            $day_wise_from_times = $_POST['day_wise_from_times'];
+            $day_wise_to_times = $_POST['day_wise_to_times'];
+            
+            foreach ($day_wise_from_times as $key => $value) {
+                unset($day_wise_from_times[$key]);
+                $day_wise_from_times[strtotime($key)] = strtotime($value);
             }
 
-            $this->send_success( __( 'Leave request has been submitted successfully!', 'wphr' ) );
-        } else {
-            $this->send_error( __( 'Something went wrong, please try again.', 'wphr' ) );
+            foreach ($day_wise_to_times as $key => $value) {
+                unset($day_wise_to_times[$key]);
+                $day_wise_to_times[strtotime($key)] = strtotime($value);
+            }
+
+            $startFrom = strtotime($start_date);
+            $endFrom = strtotime($end_date);
+
+            $date_array = array();
+            $count = 0;
+            $loop_count = 1;
+            $inserted = false;
+
+            //to get array of leave dates between selected range
+            for( $i=$startFrom; $i<=$endFrom; $i =strtotime('+1 day' ,$i) )
+            {
+                if(!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times))
+                {
+                    $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
+                    $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
+
+                    $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+
+                    $length_hours = ( $difference_in_minutes / 60 );
+
+                    $date_array[$count]['length_hours'] = $length_hours;
+
+                    $count++;
+                    $loop_count = 1;
+                }
+                else
+                {
+                    if($loop_count == 1) {
+                        
+                        $date_array[$count]['from_time'] = date('Y-m-d',$i) . ' 00:00:00';
+                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
+
+                        $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+                        $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+                        $date_array[$count]['length_hours'] = $length_hours;
+                    }
+                    else {
+                        $count--;
+                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
+                        $date_array[$count]['length_hours'] += 8;   
+                    }
+                    $count++;
+                    $loop_count++;
+                }
+                
+            }
+        }else{
+            $day_wise_from_times = $_POST['day_wise_from_times'];
+            $day_wise_to_times = $_POST['day_wise_to_times'];
+			
+			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
+	            foreach ($day_wise_from_times as $key => $value) {
+	                $from_time = strtotime($value);
+	            }	
+			}
+            
+			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
+	            foreach ($day_wise_to_times as $key => $value) {
+	                $to_time = strtotime($value);
+	            }	
+			}
+            
+        }
+		
+		if( $from_time ){
+			 $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' '.date('H:i:s',$from_time) ) : date_i18n( 'Y-m-d' ).' '.date('H:i:s',$from_time);
+		}
+		if( $to_time ){
+			$end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' '.date('H:i:s',$to_time) ) : date_i18n( 'Y-m-d' ). ' '.date('H:i:s',$to_time);	
+		}
+        $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
+        
+		$is_policy_valid = wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $leave_policy, $employee_id, true );
+
+        if ( ! $is_policy_valid ) {
+            $this->send_error( __( 'Sorry! You do not have any leave left under this leave policy', 'wphr' ) );
+        }
+		
+        if( $to_time != 0 && $from_time != 0 )
+        {
+            $difference_in_minutes = ( $to_time - $from_time ) / 60;
+            $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+        }
+
+        //insert new leaves
+        $request_success = false;
+        $request_count = 0;
+
+        if( sizeof($date_array) > 1 ) {
+            $inserted = true;
+            foreach ($date_array as $key => $value) 
+            {
+                $request_id[$request_count] = wphr_hr_leave_insert_request( array(
+                    'user_id'      => $employee_id,
+                    'leave_policy' => $leave_policy,
+                    'start_date'   => $value['from_time'],
+                    'end_date'     => $value['to_time'],
+                    'reason'       => $leave_reason,
+                    'length_hours' => $value['length_hours'],
+                    'start_time'   => date('H:i:s',$value['from_time']),
+                    'end_time'     => date('H:i:s',$value['to_time'])
+                ) );
+
+                
+                if ( ! is_wp_error( $request_id[$request_count] ) ) 
+                {
+                    $request_success = true;
+                    // notification email
+                    $emailer = wphr()->emailer->get_email( 'New_Leave_Request' );
+
+                    if ( is_a( $emailer, '\WPHR\HR_MANAGER\Email') ) {
+                        $emailer->trigger( $request_id[$request_count] );
+                    }
+                }
+                $request_count++;
+            }
+
+            if($request_success == true) {
+                $this->send_success( __( 'Leave request has been submitted successfully!', 'wphr' ) );
+            }
+            else {
+                    $this->send_error( __( 'Something went wrong, please try again.', 'wphr' ) );
+                }
+
+        }
+        else
+        {
+            $request_id = wphr_hr_leave_insert_request( array(
+                'user_id'      => $employee_id,
+                'leave_policy' => $leave_policy,
+                'start_date'   => $start_date,
+                'end_date'     => $end_date,
+                'reason'       => $leave_reason,
+                'length_hours' => $length_hours,
+                'start_time'   => date('H:i:s',$from_time),
+                'end_time'     => date('H:i:s',$to_time)
+            ) );
+
+            if ( ! is_wp_error( $request_id ) ) {
+
+                // notification email
+                $emailer = wphr()->emailer->get_email( 'New_Leave_Request' );
+
+                if ( is_a( $emailer, '\WPHR\HR_MANAGER\Email') ) {
+                    $emailer->trigger( $request_id );
+                }
+
+                $this->send_success( __( 'Leave request has been submitted successfully!', 'wphr' ) );
+            } else {
+                $this->send_error( __( 'Something went wrong, please try again.', 'wphr' ) );
+            }
         }
     }
 
@@ -1692,6 +2036,7 @@ class Ajax_Handler {
      * @return void
      */
     public function get_employee_leave_history() {
+		global $wpdb;
         $this->verify_nonce( 'wphr-hr-empl-leave-history' );
 
         $year        = isset( $_POST['year'] ) ? intval( $_POST['year'] ) : date( 'Y' );
@@ -1709,8 +2054,10 @@ class Ajax_Handler {
             $args['policy_id'] = $policy;
         }
 
+		$working_hours = get_employee_working_hours( $employee_id );
+		
         $requests = wphr_hr_get_leave_requests( $args );
-
+		
         ob_start();
         include WPHR_HRM_VIEWS . '/employee/tab-leave-history.php';
         $content = ob_get_clean();

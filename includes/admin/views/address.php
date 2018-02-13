@@ -1,3 +1,6 @@
+<?php
+	$time_slot = get_office_timing();
+?>
 <ul class="edit-address">
     <li class="row">
         <?php wphr_html_form_input( array(
@@ -60,7 +63,41 @@
             'value'     => '{{ data.zip }}',
         ) ); ?>
     </li>
+	
+	<li class="row" data-selected="{{ data.office_start_time }}">
+	<?php wphr_html_form_input( array(
+                            'label'    => __( 'Office start time', 'wphr' ),
+                            'name'     => 'office_start_time',
+                            'id'       => 'office_start_time',
+							'class'    => 'wphr-office-timing',
+							'type'     => 'select',
+							'required' => true,
+							'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                        ) ); ?>
+	</li>
+	
+	<li class="row" data-selected="{{ data.office_end_time }}">
+	<?php wphr_html_form_input( array(
+                            'label'    => __( 'Office end time', 'wphr' ),
+                            'name'     => 'office_end_time',
+                            'id'       => 'office_end_time',
+							'class'    => 'wphr-office-timing',
+							'type'     => 'select',
+							'required' => true,
+							'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                        ) ); ?>
+	</li>
 
+    <li class="row">
+        <?php wphr_html_form_input( array(
+            'label'     => __( 'Office working hours', 'wphr' ),
+            'name'      => 'office_working_hours',
+            'type'      => 'text',
+            'value'     => '{{ data.office_working_hours }}',
+            'required' => true
+        ) ); ?>
+    </li>
+						
     <input type="hidden" name="location_id" value="{{ data.id }}">
     <input type="hidden" name="company_id" value="{{ data.company_id }}">
     <input type="hidden" name="action" value="wphr-company-location">

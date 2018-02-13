@@ -89,17 +89,17 @@ function wphr_hr_get_work_days_without_off_day( $start_date, $end_date ) {
  *
  * @return array
  */
-function wphr_hr_get_work_days_between_dates( $start_date, $end_date ) {
+function wphr_hr_get_work_days_between_dates( $start_date, $end_date, $employee_id = 0) {
 
     $between_dates = wphr_extract_dates( $start_date, $end_date );
-
+    
     if ( is_wp_error( $between_dates ) ) {
         return $between_dates;
     }
 
     $dates         = array( 'days' => array(), 'total' => 0 );
     $work_days     = wphr_hr_get_work_days();
-    $holiday_exist = wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date );
+    $holiday_exist = wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date, $employee_id );
 
     foreach ( $between_dates as $date ) {
 

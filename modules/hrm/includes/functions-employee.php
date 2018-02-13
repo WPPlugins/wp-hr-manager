@@ -172,7 +172,8 @@ function wphr_hr_employee_create( $args = array() ) {
         'job_title_detail' => $data['work']['job_title_detail'],
         'hiring_date'   => $hiring_date,
         'date_of_birth' => $data['work']['date_of_birth'],
-        'employee_id'   => $data['personal']['employee_id']
+        'employee_id'   => $data['personal']['employee_id'],
+        'location'      => $data['work']['location']
     );
 
     // employees should not be able to change hiring date, unset when their profile

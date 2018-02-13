@@ -10,7 +10,15 @@
  *
  * @return array
  */
-function wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date ) {
+function wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date, $employee_id = 0) {
+
+    if ( is_admin() ) {
+        $user_id = $employee_id;
+    }
+    else {
+        $user_id = get_current_user_id();
+    }
+
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
     $holiday = $holiday->where( function( $condition ) use( $start_date ) {
@@ -34,7 +42,24 @@ function wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date ) 
         $condition->where( 'end', '<=', $end_date );
     } );
 
-    $results = $holiday->get()->toArray();
+    $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $user_id )->get()->toArray();
+
+    if( count( $location_id ) ){
+        $location_id = $location_id[0]['location'];
+    }else{
+        $location_id = 0;
+    }
+
+    //to get holidays list ( Global + By Location )
+    $result_data = $holiday->get()->where('location_id',0)->toArray();
+    $result_byLocation = $holiday->get()->where('location_id', $location_id)->toArray();
+
+    if($result_byLocation) {
+        $results = array_merge($result_data,$result_byLocation);
+    }
+    else {
+        $results = $result_data;
+    }
 
     $holiday_extrat    = [];
     $given_date_extrat = wphr_extract_dates( $start_date, $end_date );
@@ -111,6 +136,39 @@ function wphr_hrm_is_leave_recored_exist_between_date( $start_date, $end_date, $
     return $extract;
 }
 
+
+/**
+ * Checking is user take 1 day leave within time rang in before
+ *
+ * @since  0.1
+ *
+ * @param  string $start_dateTime
+ * @param  string $end_dateTime
+ * @param  int $user_id
+ *
+ * @return boolean
+ */
+function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end_dateTime, $user_id  ) {
+
+    $start_date = date( 'Y-m-d', strtotime( $start_dateTime ) );
+    $end_date   = date( 'Y-m-d', strtotime( $end_dateTime ) );
+
+    $leave_requests = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
+
+    $leave_requests->where( 'user_id', '=', $user_id );
+
+    $leave_requests = $leave_requests->where( function( $condition ) use( $start_dateTime, $end_dateTime, $user_id ) {
+        $condition->whereIn( 'status', [1, 2] );
+        $condition->where( 'user_id', $user_id );
+        $condition->where( 'start_date', '<=', $start_dateTime );
+        $condition->where( 'end_date', '>=',$end_dateTime );
+    } );
+
+    $results = $leave_requests->get()->toArray();
+
+    return $results;
+
+}
 /**
  * Check leave duration exist or not the plicy days
  *
@@ -123,7 +181,7 @@ function wphr_hrm_is_leave_recored_exist_between_date( $start_date, $end_date, $
  *
  * @return boolean
  */
-function wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $policy_id, $user_id ) {
+function wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $policy_id, $user_id, $check_current_day_request = false ) {
 
     if ( ! $user_id || ! $policy_id ) {
         return true;
@@ -145,13 +203,45 @@ function wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $policy_id, $
         $condition->where( 'policy_id', '=', $policy_id );
         $condition->where( 'status', '!=', 3 );
     } );
-
+	$working_hours = get_employee_working_hours( $user_id );
+	$requested_hours = 0;
+	if( $user_request ){
+		$request_list = $user_request->get()->toArray();
+		if( is_array( $request_list ) && count( $request_list ) ){
+			foreach( $request_list as $request ){
+				$start_time = strtotime( $request['start_date'] );
+				$end_time = strtotime( $request['end_date'] );
+				$hours = ( $end_time - $start_time )/3600;
+				if( $hours < $working_hours ){
+					$requested_hours += $hours; 
+				}else{
+					$requested_hours += ( $request['days'] * $working_hours ); 
+				}
+			}
+		}
+	}
     $user_enti_count = $user_request->sum( 'days' );
+	
     $policy_count    = $policy->where( 'id', '=', $policy_id )->pluck('value');
     $working_day     = wphr_hr_get_work_days_without_off_day( $start_date, $end_date );//wphr_hr_get_work_days_between_dates( $start_date, $end_date );wphr_hr_get_work_days_without_holiday
     $apply_days      = $working_day['total'] + $user_enti_count;
-
-    if ( $apply_days >  $policy_count ) {
+	
+	$apply_hours 	 = $requested_hours + ( $working_day['total'] * $working_hours );
+	$policy_hours	 = $policy_count * $working_hours;
+	
+	if( !$check_current_day_request && $working_day['total'] == 1 && $policy_hours > $requested_hours ){
+		return true;
+	}
+	if( $check_current_day_request ){
+		$start_time = strtotime( $start_date );
+		$end_time = strtotime( $end_date );
+		$hours = ( $end_time - $start_time )/3600;
+		if( $hours < $working_hours ){
+			$apply_hours = $requested_hours + $hours; 
+		}
+	}
+	if( $apply_hours > $policy_hours ){
+    //if ( $apply_days >  $policy_count ) {
         return false;
     }
 
@@ -494,12 +584,15 @@ function wphr_hr_leave_insert_holiday( $args = array() ) {
         'start'       => current_time('mysql'),
         'end'         => '',
         'description' => '',
+        'location_id'     => 0,
     );
 
     $args = wp_parse_args( $args, $defaults );
 
+
     // some validation
     if ( empty( $args['title'] ) ) {
+      
         return new WP_Error( 'no-name', __( 'No title provided.', 'wphr' ) );
     }
 
@@ -621,11 +714,13 @@ function wphr_hr_get_holidays( $args = [] ) {
         'order'   => 'DESC',
     );
 
+
     $args  = wp_parse_args( $args, $defaults );
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
-    $holiday_results = $holiday->select( array( 'id', 'title', 'start', 'end', 'description' ) );
+    $holiday_results =  $holiday->select( array('id','title','start','end','description' ))
+                                ->where( 'location_id', 0);
 
     $holiday_results = wphr_hr_holiday_filter_param( $holiday_results, $args );
 
@@ -641,6 +736,7 @@ function wphr_hr_get_holidays( $args = [] ) {
     if ( false === $holidays ) {
 
         if ( $args['number'] == '-1' ) {
+            
             $holidays = wphr_array_to_object( $holiday_results->get()->toArray() );
         } else {
             $holidays = wphr_array_to_object(
@@ -652,6 +748,66 @@ function wphr_hr_get_holidays( $args = [] ) {
             );
         }
 
+        wp_cache_set( $cache_key, $holidays, 'wphr' );
+    }
+
+    return $holidays;
+}
+
+/**
+ * Fetch all holidays by Location
+ *
+ * @since 0.1
+ *
+ * @param array $args
+ *
+ * @return array
+ */
+function wphr_hr_get_holidaysByLocation( $args = [] ) {
+
+    $defaults = array(
+        'number'  => 20,
+        'offset'  => 0,
+        'orderby' => 'created_at',
+        'order'   => 'DESC',
+        'location_id' => 0,
+    );
+
+
+    $args  = wp_parse_args( $args, $defaults );
+
+    $holidayByLocation = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
+
+    $holiday_results =  $holidayByLocation->select( array('id','title','start','end','description', 'location_id' ));
+
+    $holiday_results = wphr_hr_holiday_filter_param( $holiday_results, $args );
+    
+    //if not search then execute nex code
+    if ( isset( $args['id'] ) && ! empty( $args['id'] ) ) {
+        $id = intval( $args['id'] );
+        $holiday_results = $holiday_results->where('id', '=' , $id );
+    }
+    
+
+    $cache_key = 'wphr-get-holidays-' . md5( serialize( $args ) );
+
+    $holidays = wp_cache_get( $cache_key, 'wphr' );
+
+    if ( false === $holidays ) {
+
+        if ( $args['number'] == '-1' ) {
+
+            $holidays = wphr_array_to_object( $holiday_results->get()->toArray() );
+        } else {
+
+            $holidays = wphr_array_to_object(
+                $holiday_results->skip( $args['offset'] )
+                                ->take( $args['number'] )
+                                ->orderBy( $args['orderby'], $args['order'] )
+                                ->get()
+                                ->toArray()
+            );
+        }
         wp_cache_set( $cache_key, $holidays, 'wphr' );
     }
 
@@ -687,8 +843,17 @@ function wphr_hr_holiday_filter_param( $holiday, $args ) {
 
     $args_s = isset( $args['s'] ) ? $args['s'] : '';
 
+
     if ( $args_s && ! empty( $args['s'] ) ) {
-        $holiday = $holiday->where( 'title', 'LIKE',  "%$args_s%" );
+        if(isset($_GET['subpage']) && !empty($_GET['subpage']))
+        {
+               $args['location_id'] = 0;
+        }
+        //$holiday = $holiday->where( 'title', 'LIKE',  "%$args_s%" );
+        $holiday = $holiday->Where(function ($q) {
+                $q->where('description', 'LIKE', '%'. $_GET['s'] .'%' )
+                    ->orwhere('title', 'LIKE', '%'.$_GET['s'].'%' );
+                });
     }
 
     if ( isset( $args['from'] ) && ! empty( $args['from'] ) ) {
@@ -699,9 +864,16 @@ function wphr_hr_holiday_filter_param( $holiday, $args ) {
         $holiday = $holiday->where( 'end', '<=', $args['to'] );
     }
 
-    if ( isset( $args['s'] ) && ! empty( $args['s'] ) ) {
-        $holiday = $holiday->orWhere( 'description', 'LIKE',  "%$args_s%" );
+    if ( isset( $args['location_id'] ) ) {
+        $holiday = $holiday->where( 'location_id', '!=', 0 );
     }
+    else {
+        $holiday = $holiday->where( 'location_id', 0 );   
+    }
+
+/*if ( isset( $args['s'] ) && ! empty( $args['s'] ) ) {
+        $holiday = $holiday->orWhere( 'description', 'LIKE',  "%$args_s%" );
+    }*/
 
     return $holiday;
 }
@@ -837,12 +1009,37 @@ function wphr_hr_leave_insert_request( $args = array() ) {
         'leave_policy' => 0,
         'start_date'   => current_time('mysql'),
         'end_date'     => current_time('mysql'),
+        'start_time'   => ' 00:00:00',
+        'end_time'     => ' 23:59:5',
         'reason'       => '',
         'status'       => 0
     );
 
     $args = wp_parse_args( $args, $defaults );
-    extract( $args );
+
+    if( empty($user_id) ) { $user_id = $args['user_id']; }
+    
+    if( empty($leave_policy) ) { $leave_policy = $args['leave_policy']; }
+    
+    if( empty($start_date) ) { $start_date = $args['start_date']; }
+    
+    if( empty($end_date) ) { $end_date = $args['end_date']; }
+
+    if( empty($reason) ) { $reason = $args['reason']; }
+    
+    if( empty($start_time) ) {
+        $start_time = $args['start_time'];
+    }
+    else {
+        $start_time = '00:00:00';
+    }
+
+    if( empty($end_time) ) {
+        $end_time = $args['end_time'];
+    }
+    else {
+        $end_time = '00:00:00';
+    }
 
     if ( ! intval( $user_id ) ) {
         return new WP_Error( 'no-employee', __( 'No employee ID provided.', 'wphr' ) );
@@ -852,28 +1049,37 @@ function wphr_hr_leave_insert_request( $args = array() ) {
         return new WP_Error( 'no-policy', __( 'No leave policy provided.', 'wphr' ) );
     }
 
-    $period = wphr_hr_get_work_days_between_dates( $start_date, $end_date );
+    $period = wphr_hr_get_work_days_between_dates( $start_date, $end_date , $user_id );
 
     if ( is_wp_error( $period ) ) {
         return $period;
     }
+    if(isset($args['length_hours']) && !empty($args['length_hours']) && $args['length_hours'] != '')
+    {
+        $length_hours = $args['length_hours'];
+    }
+    else
+    {
+        $length_hours = 8;
+    }
+
 
     // prepare the periods
     $leaves = array();
+    
     if ( $period['days'] ) {
         foreach ($period['days'] as $date) {
-            if ( ! $date['count'] ) {
-                continue;
-            }
 
-            $leaves[] = array(
-                'date'          => $date['date'],
-                'length_hours'  => '08:00:00',
-                'length_days'   => '1.00',
-                'start_time'    => '00:00:00',
-                'end_time'      => '00:00:00',
-                'duration_type' => 1
-            );
+            if ( $date['count'] != 0) { 
+                $leaves[] = array(
+                    'date'          => $date['date'],
+                    'length_hours'  => $length_hours,
+                    'length_days'   => '1.00',
+                    'start_time'    => $start_time,
+                    'end_time'      => $end_time,
+                    'duration_type' => 1
+                );
+            }
         }
     }
 
@@ -885,12 +1091,12 @@ function wphr_hr_leave_insert_request( $args = array() ) {
             'days'       => count( $leaves ),
             'start_date' => $start_date,
             'end_date'   => $end_date,
-            'reason'     => wp_kses_post( $reason ),
+            'reason'     => $reason,
             'status'     => 2, // default is pending
             'created_by' => get_current_user_id(),
             'created_on' => current_time( 'mysql' ),
         ] );
-
+		
         if ( $wpdb->insert( $wpdb->prefix . 'wphr_hr_leave_requests', $request ) ) {
             $request_id = $wpdb->insert_id;
 
@@ -1306,7 +1512,8 @@ function wphr_hr_leave_get_balance( $user_id ) {
     $query .= " where user_id = %d";
 
     $results = $wpdb->get_results( $wpdb->prepare( $query, $user_id ) );
-
+	
+	$working_hours = get_employee_working_hours( $user_id );
     $balance = [];
 
     if ( ! empty( $results ) ) {
@@ -1318,13 +1525,18 @@ function wphr_hr_leave_get_balance( $user_id ) {
                 'total'       => 0,
                 'available'   => $result->days
             );
+			if( $working_hours ){
+				$balance[ $result->policy_id ]['entitlement_hours'] = $result->days * $working_hours;
+				$balance[ $result->policy_id ]['total_hours'] = $result->days * $working_hours;
+				$balance[ $result->policy_id ]['working_hours'] = $working_hours;
+			}
         }
     }
 
     $financial_start_date = wphr_financial_start_date();
     $financial_end_date   = wphr_financial_end_date();
 
-    $query  = "SELECT req.id, req.days, req.policy_id, req.start_date, en.days as entitlement";
+    $query  = "SELECT req.id, req.days, req.policy_id, req.start_date, req.end_date, en.days as entitlement";
     $query .= " FROM {$wpdb->prefix}wphr_hr_leave_requests AS req";
     $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_entitlements as en on (req.user_id = en.user_id and req.policy_id = en.policy_id and en.from_date >= '$financial_start_date' )";
     $query .= " WHERE req.status = 1 and req.user_id = %d AND ( req.start_date >= '$financial_start_date' AND req.end_date <= '$financial_end_date' )";
@@ -1334,7 +1546,6 @@ function wphr_hr_leave_get_balance( $user_id ) {
 
     $temp         = [];
     $current_time = current_time( 'timestamp' );
-
     if ( $results ) {
         // group by policy
         foreach ( $results as $request ) {
@@ -1348,23 +1559,66 @@ function wphr_hr_leave_get_balance( $user_id ) {
                 'scheduled'   => 0,
                 'entitlement' => 0,
                 'total'       => 0,
-                'available'   => 0
+                'available'   => 0,
+                'scheduled_hours'   => 0,
+                'entitlement_hours' => 0,
+                'total_hours'       => 0,
+                'total_minutes'     => 0,
+				'scheduled_minutes' => 0,
+                'available_hours'   => 0
             );
-
             foreach ( $requests as $request ) {
                 $balance[ $policy_id ]['entitlement'] = (int) $request->entitlement;
                 $balance[ $policy_id ]['total']       += $request->days;
+                
+				$balance[ $policy_id ]['entitlement_hours'] = (int) $request->entitlement * $working_hours;
+				
+				$start_time = strtotime( $request->start_date );
+				$end_time = strtotime( $request->end_date );
+				$time_difference = $end_time - $start_time;
+				$hours = date('G', $time_difference );
+				$minutes = date('i', $time_difference );
+				$start_date = date('Y-m-d', $start_time );
+				$end_date = date('Y-m-d', $end_time );
+				$days = date_diff( date_create($start_date), date_create($end_date) );
 
+				$leave_days = $days->format("%a");
+				
+				//$hours = ( $end_time - $start_time )/3600;
+				if( $hours <= $working_hours ){
+					$balance[ $policy_id ]['total_hours']       += $hours; 
+				}else{
+					$balance[ $policy_id ]['total_hours']       += $request->days * $working_hours;	
+				}
+				
+				if( $minutes > 0 ){
+					$balance[ $policy_id ]['total_minutes']       += $minutes; 
+				}
+				
                 if ( $current_time < strtotime( $request->start_date ) ) {
                     $balance[ $policy_id ]['scheduled'] += $request->days;
+					if( $hours <= $working_hours ){
+						$balance[ $policy_id ]['scheduled_hours']       += $hours; 
+					}else{
+						$balance[ $policy_id ]['scheduled_hours']       += $request->days * $working_hours;	
+					}
+					if( $minutes > 0 ){
+						$balance[ $policy_id ]['scheduled_minutes']       += $minutes; 
+					}
                 }
             }
         }
-
         // calculate available
         foreach ( $balance as &$policy ) {
             $available = $policy['entitlement'] - $policy['total'];
+			if( isset( $policy['total_hours'] ) ){
+				$available_hours = $policy['entitlement_hours'] - $policy['total_hours'];
+			}else{
+				$available_hours = $available * $working_hours;
+			}
             $policy['available'] = $available < 0 ? 0 : $available;
+            $policy['available_hours'] = $available_hours < 0 ? 0 : $available_hours;
+			$policy['working_hours'] = $working_hours;
         }
     }
 
