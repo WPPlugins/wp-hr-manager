@@ -583,27 +583,11 @@ class Form_Handler {
         $leave_policy = isset( $_POST['leave_policy'] ) ? intval( $_POST['leave_policy'] ) : 0;
 
         // @todo: date format may need to be changed when partial leave introduced
-        $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] ) : date_i18n( 'Y-m-d' );
-        $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] ) : date_i18n( 'Y-m-d' );
+		$start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' 00:00:00' ) : date_i18n( 'Y-m-d 00:00:00' );
+		        $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' 23:59:59' ) : date_i18n( 'Y-m-d 23:59:59' );
 
-        $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
-
-        $length_hours = 8;
-
-        if( $to_time != 0 && $from_time != 0 )
-        {
-            $difference_in_minutes = ( $to_time - $from_time ) / 60;
-            $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
-            $start_date = $start_date .' '. date('H:i:s',$from_time);
-            $end_date = $end_date .' '. date('H:i:s',$to_time);
-        }
-        else
-        {
-            $start_date = $start_date .' 00:00:00';
-            $end_date = $end_date .' 23:59:59';
-        }
-
-        if($start_date != $end_date)
+		$date_array = array();		
+        if(  $_POST['leave_from'] != $_POST['leave_to'] )
         {
             $day_wise_from_times = $_POST['day_wise_from_times'];
             $day_wise_to_times = $_POST['day_wise_to_times'];
@@ -621,7 +605,6 @@ class Form_Handler {
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
 
-            $date_array = array();
             $count = 0;
             $loop_count = 1;
             $inserted = false;
@@ -663,7 +646,42 @@ class Form_Handler {
                     $loop_count++;
                 }
             }
+        }else{
+			$day_wise_from_times = $_POST['day_wise_from_times'];
+			$day_wise_to_times = $_POST['day_wise_to_times'];
+			
+			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
+				foreach ($day_wise_from_times as $key => $value) {
+					$from_time = strtotime($value);
+				}
+			}
+			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
+				foreach ($day_wise_to_times as $key => $value) {
+					$to_time = strtotime($value);
+				}
+			}
         }
+
+		if( $from_time ){
+			 $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' '.date('H:i:s',$from_time) ) : date_i18n( 'Y-m-d' ).' '.date('H:i:s',$from_time);
+		}
+		if( $to_time ){
+			$end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' '.date('H:i:s',$to_time) ) : date_i18n( 'Y-m-d' ). ' '.date('H:i:s',$to_time);	
+		}
+        $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
+        
+		$is_policy_valid = wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $leave_policy, $employee_id, true );
+
+        if ( ! $is_policy_valid ) {
+            wp_die( __( 'Sorry! You do not have any leave left under this leave policy', 'wphr' ) );
+        }
+		
+        if( $to_time != 0 && $from_time != 0 )
+        {
+            $difference_in_minutes = ( $to_time - $from_time ) / 60;
+            $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+        }
+		
         //insert new leaves
         $request_success = false;
         $request_count = 0;
@@ -678,7 +696,7 @@ class Form_Handler {
                     'start_date'   => $value['from_time'],
                     'end_date'     => $value['to_time'],
                     'reason'       => $leave_reason,
-                    'length_hours' => (int)$value['length_hours'],
+                    'length_hours' => $value['length_hours'],
                     'start_time'   => date('H:i:s',$value['from_time']),
                     'end_time'     => date('H:i:s',$value['to_time'])
                 ) );

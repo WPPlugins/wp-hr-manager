@@ -2281,7 +2281,7 @@ function wphr_import_export_download_sample_action() {
  *
  * @return void
  */
-function enqueue_fullcalendar_locale() {
+function wphr_enqueue_fullcalendar_locale() {
     $locale = get_locale();
     $script = '';
 

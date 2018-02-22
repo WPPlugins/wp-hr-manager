@@ -117,6 +117,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.7.1 -> 22 February 2018 =
+ * Fix - Resolve plugin clash 'cannot redeclare... etc' on installation 
+
 = v0.1.7 -> 12 February 2018 =
  * Feature - Add multiple holiday calendars (eg for different countries) in Pro version
  * Feature - Add Danish language translation (thanks to Mark M)

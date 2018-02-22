@@ -146,7 +146,7 @@ class Admin_Menu
     {
         wp_enqueue_script( 'wphr-momentjs' );
         wp_enqueue_script( 'wphr-fullcalendar' );
-        enqueue_fullcalendar_locale();
+        wphr_enqueue_fullcalendar_locale();
         wp_enqueue_style( 'wphr-fullcalendar' );
     }
     
