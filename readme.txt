@@ -1,17 +1,30 @@
-﻿=== WP-HR Manager ===
+﻿=== WP-HR Manager: The Human Resources Plugin for WordPress ===
+Plugin Name: WP-HR Manager
+Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, freemius
-Tags: HR, HRM, HRIS, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, Human Resources, Personnel, People Management, WP-HR Manager, WPHR
+Tags: HR, HRM, HRIS, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, Human Resources, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
 Requires at least: 4.4
-Tested up to: 4.9.2
+Tested up to: 4.9.5
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
-Easily build an HR and employee self service portal on your website.
+Easily add a powerful HR / human resource management system and employee self service (ESS) portal to your website.
 
 == Description ==
 
-Now you can easily manage HR records and processes from within your website with our exciting new plugin WP-HR Manager. Create an employee self-service portal, update staff records, track attendance, message team members, approve leave and more.  
+Now you can easily manage HR (Human Resource) records and processes from within your website with our exciting new plugin WP-HR Manager. You can quickly install an ESS (employee self-service) portal and HRM system, update staff records, track attendance, message team members, approve leave and more.  
+
+Ideal for small and medium sized businesses (SME) who want to create their own HR information system (HRIS) on WordPress.  
+
+WP-HR Manager enables you to: 
+* Install a powerful HRM system on your website to record and manage employee HR information via any browser 
+* Take advantage of employee self service (ESS) features to reduce admin and improve accuracy (ideal for remote workers)
+* Retain control of your data (and host your site/data in the location of your choice) helping with GDPR compliance
+* Manage as many employees as you wish, with our free HR WordPress plugin: No incremental/per employee charges unlike cloud based HR systems
+* Add features and plugins as you need them (even build your own!) with fully editable open source code
+* Control access to data and capabilities with three inbuilt user levels (Admin, HR Manager and Employee)
+* Keep it focussed - WP-HR Manager only adds HR features, keeping the plugin as lite as possible 
  
 https://youtu.be/vygOR0o6Z-s
 
@@ -20,20 +33,20 @@ This plugin includes -
 = WP-HR Manager Features =
 
 * Company profile
-* Branch listing
-* Employee profile
-* Department listing
-* Roles listing
-* Leave request management
-* Leave policy
-* Enable Employee Self Service (ESS)
-* Front end view for employees 
-* Holiday/leave management
-* Appraisals
+* Branch listing - add local offices, outlets, factories etc.
+* Employee profile - record and manage employee information
+* Department listing - create departments and assign to employees
+* Roles listing - create roles (eg 'Driver' or 'Branch Manager') and assign to employees
+* Leave / holiday management - create and approve holiday, sickness, unpaid and other leave requests
+* Set multiple leave / holiday policies to specify number of day's leave allowed, national (Bank) holiday dates, etc
+* Monitor number of leave days taken and remaining for each employee
+* Enable Employee Self Service (ESS) options so staff and update their own records
+* Front end view for employees (discourages logged in employees from viewing WordPress backend screens)
+* Employee Assessments and Appraisals - track performance and set goals
 * WordPress admin dashboard customizing features
-* Audit log 
+* Audit log - track changes to records
 * 44 currencies supported
-* Announcements feature for specific employees
+* Announcements feature - send to specific employees or all employees 
 * Notification emails with custom templates and shortcode support
 
 = WP-HR Manager Pro Features =
@@ -46,7 +59,9 @@ Upgrade to Pro for the following additional features:
 = WP-HR Manager Extensions =
 We are planning lots of new extensions.  So far you can add:
 * WP-HR Attendance (monitor check-in / check-out, add shifts)
-* WP-HR Recruitment (create and advertise vacancies on your site and manage recruitment process)
+* WP-HR Recruitment (create and advertise job vacancies on your site and manage recruitment process)
+
+> Coming soon!  GDPR Plugin - a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
 
@@ -108,14 +123,27 @@ If you are unable to use any of the methods due to internet connectivity and fil
 9. Create employee announcements.  Distribute to all or selected employees.
 
 == Frequently Asked Questions ==
-= **Q.** Do you have any limits on the number of admins, managers or employees?=
-
+= Do you have any limits on the number of admins, managers or employees?=
   No. 
 
-=**Q.** Does WP-HR Manager support WordPress multisite installation?=
+= Does WP-HR Manager support WordPress multisite installation?=
   No.
 
+= Can Employees Request Leave for Less than a Whole Day?=
+  Yes - Leave can be booked in 15 minute increments
+
+= Can I Have This or That Feature?=
+  Yes - we love to receive ideas and suggestions [here](http://www.wphrmanager.com/feature-request/) and can also undertake bespoke projects [here](http://www.wphrmanager.com/services/)
+
+= How does x work? Where is the documentation?=
+  Comprehensive documentation can be found [here](https://wphrmanager.com/documentation/)
+
+
 == Changelog ==
+
+= v0.1.7.2 -> 12 April 2018 =
+ * Fix - Incorrect Text Domain
+ * Update - Freemius SDK
 
 = v0.1.7.1 -> 22 February 2018 =
  * Fix - Resolve plugin clash 'cannot redeclare... etc' on installation 
@@ -156,6 +184,18 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.7.2 -> 12 April 2018 =
+Fixes incorrect Text Domain and updates Freemius SDK
+
+= v0.1.7.1 -> 22 February 2018 =
+Fixes plugin clash
+
+= v0.1.7 -> 12 February 2018 =
+Enhancements to leave management, licencing SDK and languages
+
+= v0.1.6 -> 30 January 2018 =
+Fixes Library Error
 
 = v0.1.5 -> 31 October 2017 =
 Fixes plugin clash
