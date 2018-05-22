@@ -2,10 +2,10 @@
 Plugin Name: WP-HR Manager
 Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, freemius
-Tags: HR, HRM, HRIS, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, Human Resources, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
+Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
 Requires at least: 4.4
-Tested up to: 4.9.5
-Stable tag: trunk
+Tested up to: 4.9.6
+Stable tag: 0.1.7.4
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -13,11 +13,11 @@ Easily add a powerful HR / human resource management system and employee self se
 
 == Description ==
 
-Now you can easily manage HR (Human Resource) records and processes from within your website with our exciting new plugin WP-HR Manager. You can quickly install an ESS (employee self-service) portal and HRM system, update staff records, track attendance, message team members, approve leave and more.  
+Now you can easily manage HR (Human Resource) records and processes from within your website with our exciting new plugin WP-HR Manager. You can quickly install an ESS (employee self-service) portal and HRM system, update staff records, track attendance and absence, message team members, approve leave and more.  
 
 Ideal for small and medium sized businesses (SME) who want to create their own HR information system (HRIS) on WordPress.  
 
-WP-HR Manager enables you to: 
+= WP-HR Manager enables you to: = 
 * Install a powerful HRM system on your website to record and manage employee HR information via any browser 
 * Take advantage of employee self service (ESS) features to reduce admin and improve accuracy (ideal for remote workers)
 * Retain control of your data (and host your site/data in the location of your choice) helping with GDPR compliance
@@ -31,7 +31,6 @@ https://youtu.be/vygOR0o6Z-s
 This plugin includes -
 
 = WP-HR Manager Features =
-
 * Company profile
 * Branch listing - add local offices, outlets, factories etc.
 * Employee profile - record and manage employee information
@@ -49,19 +48,17 @@ This plugin includes -
 * Announcements feature - send to specific employees or all employees 
 * Notification emails with custom templates and shortcode support
 
-= WP-HR Manager Pro Features =
-Upgrade to Pro for the following additional features:
+= Upgrade to WP-HR Manager Pro for additional features =
 * Reports
 * Import / export employee data
 * Option to force employee to front end profile page on log in (restrict access to WP back end)
 * Multiple Holiday Calendars (useful to create holiday sets for different countries)
 
 = WP-HR Manager Extensions =
-We are planning lots of new extensions.  So far you can add:
 * WP-HR Attendance (monitor check-in / check-out, add shifts)
 * WP-HR Recruitment (create and advertise job vacancies on your site and manage recruitment process)
-
-> Coming soon!  GDPR Plugin - a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.
+* WP-HR GDPR Pro (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
+* More planned - watch this space!
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
 
@@ -69,6 +66,10 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 * [Documentation](https://wphrmanager.com/documentation/)
 * [Project Site](https://wphrmanager.com/)
 * [Extensions](https://wphrmanager.com/extensions/)
+
+= Translations =
+If you would like to help with translating this plugin, please go [here](https://translate.wordpress.org/projects/wp-plugins/wp-hr-manager/) 
+
 
 = Press Coverage =
 
@@ -141,6 +142,12 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.7.4 -> 22 May 2018 =
+ * Fix - Issue with leave available displaying incorrectly
+
+= v0.1.7.3 -> 14 April 2018 =
+ * Fix - Replace files dropped in previous upload
+
 = v0.1.7.2 -> 12 April 2018 =
  * Fix - Incorrect Text Domain
  * Update - Freemius SDK
@@ -184,6 +191,12 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.7.4 -> 22 May 2018 =
+Fixes issue with leave available displaying incorrectly
+
+= v0.1.7.3 -> 14 April 2018 =
+Replace files dropped in previous upload causing error message
 
 = v0.1.7.2 -> 12 April 2018 =
 Fixes incorrect Text Domain and updates Freemius SDK

@@ -15,7 +15,7 @@
 	 *
 	 * @var string
 	 */
-	$this_sdk_version = '2.0.1';
+	$this_sdk_version = '1.2.4';
 
 	#region SDK Selection Logic --------------------------------------------------------------------
 

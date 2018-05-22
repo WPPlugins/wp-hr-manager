@@ -10,66 +10,64 @@
  *
  * @return array
  */
-function wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date, $employee_id = 0) {
+function wphr_hr_leave_get_holiday_between_date_range($start_date, $end_date, $employee_id = 0) {
 
-    if ( is_admin() ) {
+    if (is_admin()) {
         $user_id = $employee_id;
-    }
-    else {
+    } else {
         $user_id = get_current_user_id();
     }
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
-    $holiday = $holiday->where( function( $condition ) use( $start_date ) {
-        $condition->where( 'start', '<=', $start_date );
-        $condition->where( 'end', '>=', $start_date );
-    } );
+    $holiday = $holiday->where(function( $condition ) use( $start_date ) {
+        $condition->where('start', '<=', $start_date);
+        $condition->where('end', '>=', $start_date);
+    });
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $end_date ) {
-        $condition->where( 'start', '<=', $end_date );
-        $condition->where( 'end', '>=', $end_date );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $end_date ) {
+        $condition->where('start', '<=', $end_date);
+        $condition->where('end', '>=', $end_date);
+    });
 
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $start_date, $end_date ) {
-        $condition->where( 'start', '>=', $start_date );
-        $condition->where( 'start', '<=', $end_date );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $start_date, $end_date ) {
+        $condition->where('start', '>=', $start_date);
+        $condition->where('start', '<=', $end_date);
+    });
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $start_date, $end_date ) {
-        $condition->where( 'end', '>=', $start_date );
-        $condition->where( 'end', '<=', $end_date );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $start_date, $end_date ) {
+        $condition->where('end', '>=', $start_date);
+        $condition->where('end', '<=', $end_date);
+    });
 
-    $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $user_id )->get()->toArray();
+    $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where('user_id', $user_id)->get()->toArray();
 
-    if( count( $location_id ) ){
+    if (count($location_id)) {
         $location_id = $location_id[0]['location'];
-    }else{
+    } else {
         $location_id = 0;
     }
 
     //to get holidays list ( Global + By Location )
-    $result_data = $holiday->get()->where('location_id',0)->toArray();
+    $result_data = $holiday->get()->where('location_id', 0)->toArray();
     $result_byLocation = $holiday->get()->where('location_id', $location_id)->toArray();
 
-    if($result_byLocation) {
-        $results = array_merge($result_data,$result_byLocation);
-    }
-    else {
+    if ($result_byLocation) {
+        $results = array_merge($result_data, $result_byLocation);
+    } else {
         $results = $result_data;
     }
 
-    $holiday_extrat    = [];
-    $given_date_extrat = wphr_extract_dates( $start_date, $end_date );
+    $holiday_extrat = [];
+    $given_date_extrat = wphr_extract_dates($start_date, $end_date);
 
-    foreach ( $results as $result ) {
-        $date_extrat    = wphr_extract_dates( $result['start'], $result['end'] );
-        $holiday_extrat = array_merge( $holiday_extrat, $date_extrat );
+    foreach ($results as $result) {
+        $date_extrat = wphr_extract_dates($result['start'], $result['end']);
+        $holiday_extrat = array_merge($holiday_extrat, $date_extrat);
     }
 
-    $extract = array_intersect( $given_date_extrat, $holiday_extrat );
+    $extract = array_intersect($given_date_extrat, $holiday_extrat);
     return $extract;
 }
 
@@ -84,58 +82,57 @@ function wphr_hr_leave_get_holiday_between_date_range( $start_date, $end_date, $
  *
  * @return boolean
  */
-function wphr_hrm_is_leave_recored_exist_between_date( $start_date, $end_date, $user_id  ) {
+function wphr_hrm_is_leave_recored_exist_between_date($start_date, $end_date, $user_id) {
 
-    $start_date = date( 'Y-m-d', strtotime( $start_date ) );
-    $end_date   = date( 'Y-m-d', strtotime( $end_date ) );
+    $start_date = date('Y-m-d', strtotime($start_date));
+    $end_date = date('Y-m-d', strtotime($end_date));
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
 
-    $holiday->where( 'user_id', '=', $user_id );
+    $holiday->where('user_id', '=', $user_id);
 
-    $holiday = $holiday->where( function( $condition ) use( $start_date, $user_id ) {
-        $condition->where( 'start_date', '<=', $start_date );
-        $condition->where( 'end_date', '>=', $start_date );
-        $condition->whereIn( 'status', [1, 2] );
-        $condition->where( 'user_id', '=', $user_id );
-    } );
+    $holiday = $holiday->where(function( $condition ) use( $start_date, $user_id ) {
+        $condition->where('start_date', '<=', $start_date);
+        $condition->where('end_date', '>=', $start_date);
+        $condition->whereIn('status', [1, 2]);
+        $condition->where('user_id', '=', $user_id);
+    });
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $end_date, $user_id ) {
-        $condition->where( 'start_date', '<=', $end_date );
-        $condition->where( 'end_date', '>=', $end_date );
-        $condition->whereIn( 'status', [1, 2] );
-        $condition->where( 'user_id', '=', $user_id );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $end_date, $user_id ) {
+        $condition->where('start_date', '<=', $end_date);
+        $condition->where('end_date', '>=', $end_date);
+        $condition->whereIn('status', [1, 2]);
+        $condition->where('user_id', '=', $user_id);
+    });
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $start_date, $end_date, $user_id ) {
-        $condition->where( 'start_date', '>=', $start_date );
-        $condition->where( 'start_date', '<=', $end_date );
-        $condition->whereIn( 'status', [1, 2] );
-        $condition->where( 'user_id', '=', $user_id );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $start_date, $end_date, $user_id ) {
+        $condition->where('start_date', '>=', $start_date);
+        $condition->where('start_date', '<=', $end_date);
+        $condition->whereIn('status', [1, 2]);
+        $condition->where('user_id', '=', $user_id);
+    });
 
-    $holiday = $holiday->orWhere( function( $condition ) use( $start_date, $end_date, $user_id ) {
-        $condition->where( 'end_date', '>=', $start_date );
-        $condition->where( 'end_date', '<=', $end_date );
-        $condition->whereIn( 'status', [1, 2] );
-        $condition->where( 'user_id', '=', $user_id );
-    } );
+    $holiday = $holiday->orWhere(function( $condition ) use( $start_date, $end_date, $user_id ) {
+        $condition->where('end_date', '>=', $start_date);
+        $condition->where('end_date', '<=', $end_date);
+        $condition->whereIn('status', [1, 2]);
+        $condition->where('user_id', '=', $user_id);
+    });
 
     $results = $holiday->get()->toArray();
 
-    $holiday_extrat    = [];
-    $given_date_extrat = wphr_extract_dates( $start_date, $end_date );
+    $holiday_extrat = [];
+    $given_date_extrat = wphr_extract_dates($start_date, $end_date);
 
-    foreach ( $results as $result ) {
-        $date_extrat    = wphr_extract_dates( $result['start_date'], $result['end_date'] );
-        $holiday_extrat = array_merge( $holiday_extrat, $date_extrat );
+    foreach ($results as $result) {
+        $date_extrat = wphr_extract_dates($result['start_date'], $result['end_date']);
+        $holiday_extrat = array_merge($holiday_extrat, $date_extrat);
     }
 
-    $extract = array_intersect( $given_date_extrat, $holiday_extrat );
+    $extract = array_intersect($given_date_extrat, $holiday_extrat);
 
     return $extract;
 }
-
 
 /**
  * Checking is user take 1 day leave within time rang in before
@@ -148,27 +145,27 @@ function wphr_hrm_is_leave_recored_exist_between_date( $start_date, $end_date, $
  *
  * @return boolean
  */
-function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end_dateTime, $user_id  ) {
+function wphr_hrm_is_leave_recored_exist_between_dateTime($start_dateTime, $end_dateTime, $user_id) {
 
-    $start_date = date( 'Y-m-d', strtotime( $start_dateTime ) );
-    $end_date   = date( 'Y-m-d', strtotime( $end_dateTime ) );
+    $start_date = date('Y-m-d', strtotime($start_dateTime));
+    $end_date = date('Y-m-d', strtotime($end_dateTime));
 
     $leave_requests = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
 
-    $leave_requests->where( 'user_id', '=', $user_id );
+    $leave_requests->where('user_id', '=', $user_id);
 
-    $leave_requests = $leave_requests->where( function( $condition ) use( $start_dateTime, $end_dateTime, $user_id ) {
-        $condition->whereIn( 'status', [1, 2] );
-        $condition->where( 'user_id', $user_id );
-        $condition->where( 'start_date', '<=', $start_dateTime );
-        $condition->where( 'end_date', '>=',$end_dateTime );
-    } );
+    $leave_requests = $leave_requests->where(function( $condition ) use( $start_dateTime, $end_dateTime, $user_id ) {
+        $condition->whereIn('status', [1, 2]);
+        $condition->where('user_id', $user_id);
+        $condition->where('start_date', '<=', $start_dateTime);
+        $condition->where('end_date', '>=', $end_dateTime);
+    });
 
     $results = $leave_requests->get()->toArray();
 
     return $results;
-
 }
+
 /**
  * Check leave duration exist or not the plicy days
  *
@@ -181,67 +178,66 @@ function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end
  *
  * @return boolean
  */
-function wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $policy_id, $user_id, $check_current_day_request = false ) {
+function wphr_hrm_is_valid_leave_duration($start_date, $end_date, $policy_id, $user_id, $check_current_day_request = false) {
 
-    if ( ! $user_id || ! $policy_id ) {
+    if (!$user_id || !$policy_id) {
         return true;
     }
 
-    $financial_start_date = date( 'Y-m-d', strtotime( wphr_financial_start_date() ) );
-    $financial_end_date   = date( 'Y-m-d', strtotime( wphr_financial_end_date() ) );
+    $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
+    $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
 
     $user_request = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
-    $policy       = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
+    $policy = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
 
-    $user_request = $user_request->where( function( $condition ) use( $financial_start_date, $financial_end_date, $user_id, $policy_id ) {
+    $user_request = $user_request->where(function( $condition ) use( $financial_start_date, $financial_end_date, $user_id, $policy_id ) {
         //$start_date = date( 'Y-m-d', strtotime( $start_date ) );
-       // $end_date   = date( 'Y-m-d', strtotime( $end_date ) );
+        // $end_date   = date( 'Y-m-d', strtotime( $end_date ) );
 
-        $condition->where( 'start_date', '>=', $financial_start_date );
-        $condition->where( 'end_date', '<=', $financial_end_date );
-        $condition->where( 'user_id', '=', $user_id );
-        $condition->where( 'policy_id', '=', $policy_id );
-        $condition->where( 'status', '!=', 3 );
-    } );
-	$working_hours = get_employee_working_hours( $user_id );
-	$requested_hours = 0;
-	if( $user_request ){
-		$request_list = $user_request->get()->toArray();
-		if( is_array( $request_list ) && count( $request_list ) ){
-			foreach( $request_list as $request ){
-				$start_time = strtotime( $request['start_date'] );
-				$end_time = strtotime( $request['end_date'] );
-				$hours = ( $end_time - $start_time )/3600;
-				if( $hours < $working_hours ){
-					$requested_hours += $hours; 
-				}else{
-					$requested_hours += ( $request['days'] * $working_hours ); 
-				}
-			}
-		}
-	}
-    $user_enti_count = $user_request->sum( 'days' );
-	
-    $policy_count    = $policy->where( 'id', '=', $policy_id )->pluck('value');
-    $working_day     = wphr_hr_get_work_days_without_off_day( $start_date, $end_date );//wphr_hr_get_work_days_between_dates( $start_date, $end_date );wphr_hr_get_work_days_without_holiday
-    $apply_days      = $working_day['total'] + $user_enti_count;
-	
-	$apply_hours 	 = $requested_hours + ( $working_day['total'] * $working_hours );
-	$policy_hours	 = $policy_count * $working_hours;
-	
-	if( !$check_current_day_request && $working_day['total'] == 1 && $policy_hours > $requested_hours ){
-		return true;
-	}
-	if( $check_current_day_request ){
-		$start_time = strtotime( $start_date );
-		$end_time = strtotime( $end_date );
-		$hours = ( $end_time - $start_time )/3600;
-		if( $hours < $working_hours ){
-			$apply_hours = $requested_hours + $hours; 
-		}
-	}
-	if( $apply_hours > $policy_hours ){
-    //if ( $apply_days >  $policy_count ) {
+        $condition->where('start_date', '>=', $financial_start_date);
+        $condition->where('end_date', '<=', $financial_end_date);
+        $condition->where('user_id', '=', $user_id);
+        $condition->where('policy_id', '=', $policy_id);
+        $condition->where('status', '!=', 3);
+    });
+    $working_hours = get_employee_working_hours($user_id);
+    $requested_hours = 0;
+    if ($user_request) {
+        $request_list = $user_request->get()->toArray();
+        if (is_array($request_list) && count($request_list)) {
+            foreach ($request_list as $request) {
+                $start_time = strtotime($request['start_date']);
+                $end_time = strtotime($request['end_date']);
+                $hours = ( $end_time - $start_time ) / 3600;
+                if ($hours < $working_hours) {
+                    $requested_hours += $hours;
+                } else {
+                    $requested_hours += ( $request['days'] * $working_hours );
+                }
+            }
+        }
+    }
+    $user_enti_count = $user_request->sum('days');
+
+    $policy_count = $policy->where('id', '=', $policy_id)->pluck('value');
+    $working_day = wphr_hr_get_work_days_without_off_day($start_date, $end_date); //wphr_hr_get_work_days_between_dates( $start_date, $end_date );wphr_hr_get_work_days_without_holiday
+    $apply_days = $working_day['total'] + $user_enti_count;
+
+    $apply_hours = $requested_hours + ( $working_day['total'] * $working_hours );
+    $policy_hours = $policy_count * $working_hours;
+    if (!$check_current_day_request && $working_day['total'] == 1 && $policy_hours > $requested_hours) {
+        return true;
+    }
+    if ($check_current_day_request) {
+        $start_time = strtotime($start_date);
+        $end_time = strtotime($end_date);
+        $hours = ( $end_time - $start_time ) / 3600;
+        if ($hours < $working_hours) {
+            $apply_hours = $requested_hours + $hours;
+        }
+    }
+    if ($apply_hours > $policy_hours) {
+        //if ( $apply_days >  $policy_count ) {
         return false;
     }
 
@@ -258,18 +254,18 @@ function wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $policy_id, $
  *
  * @return boolean
  */
-function wphr_hrm_is_valid_leave_date_range_within_financial_date_range( $start_date, $end_date ) {
+function wphr_hrm_is_valid_leave_date_range_within_financial_date_range($start_date, $end_date) {
 
-    $financial_start_date = date( 'Y-m-d', strtotime( wphr_financial_start_date() ) );
-    $financial_end_date   = date( 'Y-m-d', strtotime( wphr_financial_end_date() ) );
-    $apply_start_date     = date( 'Y-m-d', strtotime( $start_date ) );
-    $apply_end_date       = date( 'Y-m-d', strtotime( $end_date ) );
+    $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
+    $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
+    $apply_start_date = date('Y-m-d', strtotime($start_date));
+    $apply_end_date = date('Y-m-d', strtotime($end_date));
 
-    if ( $financial_start_date > $apply_start_date ||  $apply_start_date > $financial_end_date ) {
+    if ($financial_start_date > $apply_start_date || $apply_start_date > $financial_end_date) {
         return false;
     }
 
-    if ( $financial_start_date > $apply_end_date ||  $apply_end_date > $financial_end_date ) {
+    if ($financial_start_date > $apply_end_date || $apply_end_date > $financial_end_date) {
         return false;
     }
 
@@ -285,48 +281,47 @@ function wphr_hrm_is_valid_leave_date_range_within_financial_date_range( $start_
  *
  * @return int $policy_id
  */
-function wphr_hr_leave_insert_policy( $args = array() ) {
+function wphr_hr_leave_insert_policy($args = array()) {
     $defaults = array(
-        'id'         => null,
-        'name'       => '',
-        'value'      => 0,
-        'color'      => '',
-        'description'    => '',
+        'id' => null,
+        'name' => '',
+        'value' => 0,
+        'color' => '',
+        'description' => '',
     );
 
-    $args = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
     // some validation
-    if ( empty( $args['name'] ) ) {
-        return new WP_Error( 'no-name', __( 'No name provided.', 'wphr' ) );
+    if (empty($args['name'])) {
+        return new WP_Error('no-name', __('No name provided.', 'wphr'));
     }
 
-    if ( ! intval( $args['value'] ) ) {
-        return new WP_Error( 'no-value', __( 'No duration provided.', 'wphr' ) );
+    if (!intval($args['value'])) {
+        return new WP_Error('no-value', __('No duration provided.', 'wphr'));
     }
 
-    $args['name'] = sanitize_text_field( $args['name'] );
+    $args['name'] = sanitize_text_field($args['name']);
 
     $policy_id = (int) $args['id'];
-    unset( $args['id'] );
+    unset($args['id']);
 
     $leave_policies = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
 
-    if ( ! $policy_id ) {
+    if (!$policy_id) {
         // insert a new
-        $leave_policy = $leave_policies->create( $args );
+        $leave_policy = $leave_policies->create($args);
 
-        if ( ! empty( $leave_policy ) ) {
-            do_action( 'wphr_hr_leave_policy_new', $leave_policy, $args );
+        if (!empty($leave_policy)) {
+            do_action('wphr_hr_leave_policy_new', $leave_policy, $args);
 
             return $leave_policy;
         }
-
     } else {
-        do_action( 'wphr_hr_leave_before_policy_updated', $policy_id, $args );
+        do_action('wphr_hr_leave_before_policy_updated', $policy_id, $args);
 
-        if ( $leave_policies->find( $policy_id )->update( $args ) ) {
-            do_action( 'wphr_hr_leave_after_policy_updated', $policy_id, $args );
+        if ($leave_policies->find($policy_id)->update($args)) {
+            do_action('wphr_hr_leave_after_policy_updated', $policy_id, $args);
 
             return $policy_id;
         }
@@ -345,12 +340,12 @@ function wphr_hr_leave_insert_policy( $args = array() ) {
  *
  * @return void
  */
-function wphr_hr_apply_policy_existing_employee( $policy, $args ) {
-    if ( ! wphr_validate_boolean ( $args['instant_apply'] ) ) {
+function wphr_hr_apply_policy_existing_employee($policy, $args) {
+    if (!wphr_validate_boolean($args['instant_apply'])) {
         return;
     }
 
-    wphr_hr_apply_policy_to_employee( $policy );
+    wphr_hr_apply_policy_to_employee($policy);
 }
 
 /**
@@ -363,61 +358,61 @@ function wphr_hr_apply_policy_existing_employee( $policy, $args ) {
  *
  * @return void
  */
-function wphr_hr_apply_policy_to_employee( $policy, $employee_ids = [] ) {
-    if ( is_int( $policy ) ) {
-        $policy = $policy = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find( $policy );
+function wphr_hr_apply_policy_to_employee($policy, $employee_ids = []) {
+    if (is_int($policy)) {
+        $policy = $policy = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find($policy);
     }
 
     $db = \WPHR\ORM\Eloquent\Facades\DB::instance();
     $prefix = $db->db->prefix;
 
-    $employees = $db->table( 'wphr_hr_employees as employee' )
-               ->select( 'employee.user_id' )
-               ->leftJoin( "{$prefix}usermeta as gender", function ( $join ) {
-                    $join->on( 'employee.user_id', '=', 'gender.user_id' )->where( 'gender.meta_key', '=', 'gender' );
-               } )
-               ->leftJoin( "{$prefix}usermeta as marital_status", function ( $join ) {
-                    $join->on( 'employee.user_id', '=', 'marital_status.user_id' )->where( 'marital_status.meta_key', '=', 'marital_status' );
-               } )
-               ->where( 'status', '=', 'active' );
+    $employees = $db->table('wphr_hr_employees as employee')
+            ->select('employee.user_id')
+            ->leftJoin("{$prefix}usermeta as gender", function ( $join ) {
+                $join->on('employee.user_id', '=', 'gender.user_id')->where('gender.meta_key', '=', 'gender');
+            })
+            ->leftJoin("{$prefix}usermeta as marital_status", function ( $join ) {
+                $join->on('employee.user_id', '=', 'marital_status.user_id')->where('marital_status.meta_key', '=', 'marital_status');
+            })
+            ->where('status', '=', 'active');
 
-    if ( ! empty( $employee_ids ) && is_array( $employee_ids ) ) {
-        $employees->whereIn( 'employee.user_id', $employee_ids );
+    if (!empty($employee_ids) && is_array($employee_ids)) {
+        $employees->whereIn('employee.user_id', $employee_ids);
     }
 
-    if ( $policy->department > 0 ) {
-        $employees->where( 'department', $policy->department );
+    if ($policy->department > 0) {
+        $employees->where('department', $policy->department);
     }
 
-    if ( $policy->designation > 0 ) {
-        $employees->where( 'designation', $policy->designation );
+    if ($policy->designation > 0) {
+        $employees->where('designation', $policy->designation);
     }
 
-    if ( $policy->location > 0 ) {
-        $employees->where( 'location', $policy->location );
+    if ($policy->location > 0) {
+        $employees->where('location', $policy->location);
     }
 
-    if ( $policy->gender != -1 ) {
-        $employees->where( 'gender.meta_value', $policy->gender );
+    if ($policy->gender != -1) {
+        $employees->where('gender.meta_value', $policy->gender);
     }
 
-    if ( $policy->marital != -1 ) {
-        $employees->where( 'marital_status.meta_value', $policy->marital );
+    if ($policy->marital != -1) {
+        $employees->where('marital_status.meta_value', $policy->marital);
     }
 
-    if ( $policy->activate == 2 && ! empty( $policy->execute_day ) ) {
-        $current_date = date( 'Y-m-d', current_time( 'timestamp' ) );
+    if ($policy->activate == 2 && !empty($policy->execute_day)) {
+        $current_date = date('Y-m-d', current_time('timestamp'));
 
         $employees->where(
-            $db->raw( "DATEDIFF( '$current_date', `employee`.`hiring_date` )" ), '>=', $policy->execute_day
+                $db->raw("DATEDIFF( '$current_date', `employee`.`hiring_date` )"), '>=', $policy->execute_day
         );
     }
 
     $employees = $employees->get();
 
-    if ( ! empty( $employees ) ) {
-        foreach ( $employees as $employee ) {
-            wphr_hr_apply_leave_policy( $employee->user_id, $policy );
+    if (!empty($employees)) {
+        foreach ($employees as $employee) {
+            wphr_hr_apply_leave_policy($employee->user_id, $policy);
         }
     }
 }
@@ -434,37 +429,37 @@ function wphr_hr_apply_policy_to_employee( $policy, $employee_ids = [] ) {
  *
  * @return void
  */
-function wphr_hr_apply_leave_policy( $user_id, $policy ) {
+function wphr_hr_apply_leave_policy($user_id, $policy) {
     $financial_year = wphr_get_financial_year_dates();
 
-    $from_date = ! empty( $policy->effective_date ) ? $policy->effective_date : $financial_year['start'];
-    $from_date_timestamp = strtotime( $from_date );
-    $financial_year_start_timestamp = strtotime( $financial_year['start'] );
+    $from_date = !empty($policy->effective_date) ? $policy->effective_date : $financial_year['start'];
+    $from_date_timestamp = strtotime($from_date);
+    $financial_year_start_timestamp = strtotime($financial_year['start']);
 
-    if ( $from_date_timestamp < $financial_year_start_timestamp ) {
-        $from_date = date( 'Y-m-d 00:00:00', $financial_year_start_timestamp );
+    if ($from_date_timestamp < $financial_year_start_timestamp) {
+        $from_date = date('Y-m-d 00:00:00', $financial_year_start_timestamp);
     } else {
-        $from_date = date( 'Y-m-d 00:00:00', $from_date_timestamp );
+        $from_date = date('Y-m-d 00:00:00', $from_date_timestamp);
     }
 
-    $to_date   = $financial_year['end'];
-    $financial_year_end_timestamp = strtotime( $financial_year['end'] );
+    $to_date = $financial_year['end'];
+    $financial_year_end_timestamp = strtotime($financial_year['end']);
 
-    if ( $from_date_timestamp > $financial_year_end_timestamp ) {
+    if ($from_date_timestamp > $financial_year_end_timestamp) {
         $financial_year_end_timestamp += YEAR_IN_SECONDS;
-        $to_date = date( 'Y-m-d 23:59:59', $financial_year_end_timestamp );
+        $to_date = date('Y-m-d 23:59:59', $financial_year_end_timestamp);
     }
 
     $policy = [
-        'user_id'    => $user_id,
-        'policy_id'  => $policy->id,
-        'days'       => $policy->value,
-        'from_date'  => $from_date,
-        'to_date'    => $to_date,
-        'comments'   => $policy->description
+        'user_id' => $user_id,
+        'policy_id' => $policy->id,
+        'days' => $policy->value,
+        'from_date' => $from_date,
+        'to_date' => $to_date,
+        'comments' => $policy->description
     ];
 
-    wphr_hr_leave_insert_entitlement( $policy );
+    wphr_hr_leave_insert_entitlement($policy);
 }
 
 /**
@@ -477,60 +472,60 @@ function wphr_hr_apply_leave_policy( $user_id, $policy ) {
  *
  * @return int|object New entitlement id or WP_Error object
  */
-function wphr_hr_leave_insert_entitlement( $args = [] ) {
+function wphr_hr_leave_insert_entitlement($args = []) {
     global $wpdb;
 
     $financial_year = wphr_get_financial_year_dates();
 
     $defaults = array(
-        'id'         => null,
-        'user_id'    => 0,
-        'policy_id'  => 0,
-        'days'       => 0,
-        'from_date'  => $financial_year['start'],
-        'to_date'    => $financial_year['end'],
-        'comments'   => '',
-        'status'     => 1,
+        'id' => null,
+        'user_id' => 0,
+        'policy_id' => 0,
+        'days' => 0,
+        'from_date' => $financial_year['start'],
+        'to_date' => $financial_year['end'],
+        'comments' => '',
+        'status' => 1,
         'created_by' => get_current_user_id(),
-        'created_on' => current_time( 'mysql' )
+        'created_on' => current_time('mysql')
     );
 
-    $fields = wp_parse_args( $args, $defaults );
+    $fields = wp_parse_args($args, $defaults);
 
-    if ( ! intval( $fields['user_id'] ) ) {
-        return new WP_Error( 'no-user', __( 'No employee provided.', 'wphr' ) );
+    if (!intval($fields['user_id'])) {
+        return new WP_Error('no-user', __('No employee provided.', 'wphr'));
     }
 
-    if ( ! intval( $fields['policy_id'] ) ) {
-        return new WP_Error( 'no-policy', __( 'No policy provided.', 'wphr' ) );
+    if (!intval($fields['policy_id'])) {
+        return new WP_Error('no-policy', __('No policy provided.', 'wphr'));
     }
 
-    if ( empty( $fields['from_date'] ) || empty( $fields['to_date'] ) ) {
-        return new WP_Error( 'no-date', __( 'No date provided.', 'wphr' ) );
+    if (empty($fields['from_date']) || empty($fields['to_date'])) {
+        return new WP_Error('no-date', __('No date provided.', 'wphr'));
     }
 
     $entitlement = new \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement();
-    $user_id     = intval( $fields['user_id'] );
-    $policy_id   = intval( $fields['policy_id'] );
+    $user_id = intval($fields['user_id']);
+    $policy_id = intval($fields['policy_id']);
 
-    $entitlement = $entitlement->where( function( $condition ) use( $user_id, $policy_id, $fields ) {
+    $entitlement = $entitlement->where(function( $condition ) use( $user_id, $policy_id, $fields ) {
         $financial_start_date = $fields['from_date'] ? $fields['from_date'] : $financial_year['start'];
-        $financial_end_date   = $fields['to_date'] ? $fields['to_date'] :  $financial_year['end'];
-        $condition->where( 'from_date', '>=', $financial_start_date );
-        $condition->where( 'to_date', '<=', $financial_end_date );
-        $condition->where( 'user_id', '=', $user_id );
-        $condition->where( 'policy_id', '=', $policy_id );
-    } );
+        $financial_end_date = $fields['to_date'] ? $fields['to_date'] : $financial_year['end'];
+        $condition->where('from_date', '>=', $financial_start_date);
+        $condition->where('to_date', '<=', $financial_end_date);
+        $condition->where('user_id', '=', $user_id);
+        $condition->where('policy_id', '=', $policy_id);
+    });
 
     $existing_entitlement = $entitlement->get();
 
-    if ( $existing_entitlement->count() ) {
+    if ($existing_entitlement->count()) {
         return $existing_entitlement->first()->id;
     }
 
-    $wpdb->insert( $wpdb->prefix . 'wphr_hr_leave_entitlements', $fields );
+    $wpdb->insert($wpdb->prefix . 'wphr_hr_leave_entitlements', $fields);
 
-    do_action( 'wphr_hr_leave_insert_new_entitlement', $wpdb->insert_id, $fields );
+    do_action('wphr_hr_leave_insert_new_entitlement', $wpdb->insert_id, $fields);
 
     return $wpdb->insert_id;
 }
@@ -544,12 +539,12 @@ function wphr_hr_leave_insert_entitlement( $args = [] ) {
  *
  * @return void
  */
-function wphr_hr_apply_policy_on_new_employee( $user_id ) {
-    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::where( 'activate', 1 )->get();
+function wphr_hr_apply_policy_on_new_employee($user_id) {
+    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::where('activate', 1)->get();
 
-    $policies->each( function ( $policy ) use ( $user_id ) {
-        wphr_hr_apply_policy_to_employee( $policy, [ $user_id ] );
-    } );
+    $policies->each(function ( $policy ) use ( $user_id ) {
+        wphr_hr_apply_policy_to_employee($policy, [$user_id]);
+    });
 }
 
 /**
@@ -560,11 +555,11 @@ function wphr_hr_apply_policy_on_new_employee( $user_id ) {
  * @return void
  */
 function wphr_hr_apply_scheduled_policies() {
-    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::where( 'activate', 2 )->get();
+    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::where('activate', 2)->get();
 
-    $policies->each( function ( $policy ) {
-        wphr_hr_apply_policy_to_employee( $policy );
-    } );
+    $policies->each(function ( $policy ) {
+        wphr_hr_apply_policy_to_employee($policy);
+    });
 }
 
 /**
@@ -576,55 +571,54 @@ function wphr_hr_apply_scheduled_policies() {
  *
  * @return integer [$holiday_id]
  */
-function wphr_hr_leave_insert_holiday( $args = array() ) {
+function wphr_hr_leave_insert_holiday($args = array()) {
 
     $defaults = array(
-        'id'          => null,
-        'title'       => '',
-        'start'       => current_time('mysql'),
-        'end'         => '',
+        'id' => null,
+        'title' => '',
+        'start' => current_time('mysql'),
+        'end' => '',
         'description' => '',
-        'location_id'     => 0,
+        'location_id' => 0,
     );
 
-    $args = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
 
     // some validation
-    if ( empty( $args['title'] ) ) {
-      
-        return new WP_Error( 'no-name', __( 'No title provided.', 'wphr' ) );
+    if (empty($args['title'])) {
+
+        return new WP_Error('no-name', __('No title provided.', 'wphr'));
     }
 
-    if ( empty( $args['start'] ) ) {
-        return new WP_Error( 'no-value', __( 'No start date provided.', 'wphr' ) );
+    if (empty($args['start'])) {
+        return new WP_Error('no-value', __('No start date provided.', 'wphr'));
     }
 
-    if ( empty( $args['end'] ) ) {
-        return new WP_Error( 'no-value', __( 'No end date provided.', 'wphr' ) );
+    if (empty($args['end'])) {
+        return new WP_Error('no-value', __('No end date provided.', 'wphr'));
     }
 
-    $args['title'] = sanitize_text_field( $args['title'] );
+    $args['title'] = sanitize_text_field($args['title']);
 
     $holiday_id = (int) $args['id'];
-    unset( $args['id'] );
+    unset($args['id']);
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
-    if ( ! $holiday_id ) {
+    if (!$holiday_id) {
         // insert a new
-        $leave_policy = $holiday->create( $args );
+        $leave_policy = $holiday->create($args);
 
-        if ( $leave_policy ) {
-            do_action( 'wphr_hr_new_holiday', $leave_policy->insert_id, $args );
+        if ($leave_policy) {
+            do_action('wphr_hr_new_holiday', $leave_policy->insert_id, $args);
             return $leave_policy->id;
         }
-
     } else {
-        do_action( 'wphr_hr_before_update_holiday', $holiday_id, $args );
+        do_action('wphr_hr_before_update_holiday', $holiday_id, $args);
 
-        if ( $holiday->find( $holiday_id )->update( $args ) ) {
-            do_action( 'wphr_hr_after_update_holiday', $holiday_id, $args );
+        if ($holiday->find($holiday_id)->update($args)) {
+            do_action('wphr_hr_after_update_holiday', $holiday_id, $args);
             return $holiday_id;
         }
     }
@@ -639,33 +633,33 @@ function wphr_hr_leave_insert_holiday( $args = array() ) {
  *
  * @return array
  */
-function wphr_hr_leave_get_policies( $args = array() ) {
+function wphr_hr_leave_get_policies($args = array()) {
 
     $defaults = array(
-        'number'     => 20,
-        'offset'     => 0,
-        'orderby'    => 'name',
-        'order'      => 'ASC',
+        'number' => 20,
+        'offset' => 0,
+        'orderby' => 'name',
+        'order' => 'ASC',
     );
 
-    $args = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
 
     $cache_key = 'wphr-leave-pol';
-    $policies = wp_cache_get( $cache_key, 'wphr' );
+    $policies = wp_cache_get($cache_key, 'wphr');
 
-    if ( false === $policies ) {
+    if (false === $policies) {
 
         $policies = wphr_array_to_object(
-            \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select( array( 'id', 'name', 'value', 'color', 'department', 'designation', 'gender', 'marital', 'activate', 'execute_day', 'effective_date', 'location', 'description' ) )
-            ->skip( $args['offset'] )
-            ->take( $args['number'] )
-            ->orderBy( $args['orderby'], $args['order'] )
-            ->get()
-            ->toArray()
+                \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select(array('id', 'name', 'value', 'color', 'department', 'designation', 'gender', 'marital', 'activate', 'execute_day', 'effective_date', 'location', 'description'))
+                        ->skip($args['offset'])
+                        ->take($args['number'])
+                        ->orderBy($args['orderby'], $args['order'])
+                        ->get()
+                        ->toArray()
         );
 
-        wp_cache_set( $cache_key, $policies, 'wphr' );
+        wp_cache_set($cache_key, $policies, 'wphr');
     }
 
     return $policies;
@@ -681,8 +675,8 @@ function wphr_hr_leave_get_policies( $args = array() ) {
  *
  * @return \stdClass
  */
-function wphr_hr_leave_get_policy( $policy_id ) {
-    return \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find( $policy_id );
+function wphr_hr_leave_get_policy($policy_id) {
+    return \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find($policy_id);
 }
 
 /**
@@ -705,50 +699,50 @@ function wphr_hr_count_leave_policies() {
  *
  * @return array
  */
-function wphr_hr_get_holidays( $args = [] ) {
+function wphr_hr_get_holidays($args = []) {
 
     $defaults = array(
-        'number'  => 20,
-        'offset'  => 0,
+        'number' => 20,
+        'offset' => 0,
         'orderby' => 'created_at',
-        'order'   => 'DESC',
+        'order' => 'DESC',
     );
 
 
-    $args  = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
-    $holiday_results =  $holiday->select( array('id','title','start','end','description' ))
-                                ->where( 'location_id', 0);
+    $holiday_results = $holiday->select(array('id', 'title', 'start', 'end', 'description'))
+            ->where('location_id', 0);
 
-    $holiday_results = wphr_hr_holiday_filter_param( $holiday_results, $args );
+    $holiday_results = wphr_hr_holiday_filter_param($holiday_results, $args);
 
     //if not search then execute nex code
-    if ( isset( $args['id'] ) && ! empty( $args['id'] ) ) {
-        $id = intval( $args['id'] );
-        $holiday_results = $holiday_results->where( 'id', '=',  "$id" );
+    if (isset($args['id']) && !empty($args['id'])) {
+        $id = intval($args['id']);
+        $holiday_results = $holiday_results->where('id', '=', "$id");
     }
 
-    $cache_key = 'wphr-get-holidays-' . md5( serialize( $args ) );
-    $holidays = wp_cache_get( $cache_key, 'wphr' );
+    $cache_key = 'wphr-get-holidays-' . md5(serialize($args));
+    $holidays = wp_cache_get($cache_key, 'wphr');
 
-    if ( false === $holidays ) {
+    if (false === $holidays) {
 
-        if ( $args['number'] == '-1' ) {
-            
-            $holidays = wphr_array_to_object( $holiday_results->get()->toArray() );
+        if ($args['number'] == '-1') {
+
+            $holidays = wphr_array_to_object($holiday_results->get()->toArray());
         } else {
             $holidays = wphr_array_to_object(
-                $holiday_results->skip( $args['offset'] )
-                                ->take( $args['number'] )
-                                ->orderBy( $args['orderby'], $args['order'] )
-                                ->get()
-                                ->toArray()
+                    $holiday_results->skip($args['offset'])
+                            ->take($args['number'])
+                            ->orderBy($args['orderby'], $args['order'])
+                            ->get()
+                            ->toArray()
             );
         }
 
-        wp_cache_set( $cache_key, $holidays, 'wphr' );
+        wp_cache_set($cache_key, $holidays, 'wphr');
     }
 
     return $holidays;
@@ -763,52 +757,52 @@ function wphr_hr_get_holidays( $args = [] ) {
  *
  * @return array
  */
-function wphr_hr_get_holidaysByLocation( $args = [] ) {
+function wphr_hr_get_holidaysByLocation($args = []) {
 
     $defaults = array(
-        'number'  => 20,
-        'offset'  => 0,
+        'number' => 20,
+        'offset' => 0,
         'orderby' => 'created_at',
-        'order'   => 'DESC',
+        'order' => 'DESC',
         'location_id' => 0,
     );
 
 
-    $args  = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
     $holidayByLocation = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
 
-    $holiday_results =  $holidayByLocation->select( array('id','title','start','end','description', 'location_id' ));
+    $holiday_results = $holidayByLocation->select(array('id', 'title', 'start', 'end', 'description', 'location_id'));
 
-    $holiday_results = wphr_hr_holiday_filter_param( $holiday_results, $args );
-    
+    $holiday_results = wphr_hr_holiday_filter_param($holiday_results, $args);
+
     //if not search then execute nex code
-    if ( isset( $args['id'] ) && ! empty( $args['id'] ) ) {
-        $id = intval( $args['id'] );
-        $holiday_results = $holiday_results->where('id', '=' , $id );
+    if (isset($args['id']) && !empty($args['id'])) {
+        $id = intval($args['id']);
+        $holiday_results = $holiday_results->where('id', '=', $id);
     }
-    
 
-    $cache_key = 'wphr-get-holidays-' . md5( serialize( $args ) );
 
-    $holidays = wp_cache_get( $cache_key, 'wphr' );
+    $cache_key = 'wphr-get-holidays-' . md5(serialize($args));
 
-    if ( false === $holidays ) {
+    $holidays = wp_cache_get($cache_key, 'wphr');
 
-        if ( $args['number'] == '-1' ) {
+    if (false === $holidays) {
 
-            $holidays = wphr_array_to_object( $holiday_results->get()->toArray() );
+        if ($args['number'] == '-1') {
+
+            $holidays = wphr_array_to_object($holiday_results->get()->toArray());
         } else {
 
             $holidays = wphr_array_to_object(
-                $holiday_results->skip( $args['offset'] )
-                                ->take( $args['number'] )
-                                ->orderBy( $args['orderby'], $args['order'] )
-                                ->get()
-                                ->toArray()
+                    $holiday_results->skip($args['offset'])
+                            ->take($args['number'])
+                            ->orderBy($args['orderby'], $args['order'])
+                            ->get()
+                            ->toArray()
             );
         }
-        wp_cache_set( $cache_key, $holidays, 'wphr' );
+        wp_cache_set($cache_key, $holidays, 'wphr');
     }
 
     return $holidays;
@@ -821,10 +815,10 @@ function wphr_hr_get_holidaysByLocation( $args = [] ) {
  *
  * @return \stdClass
  */
-function wphr_hr_count_holidays( $args ) {
+function wphr_hr_count_holidays($args) {
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday();
-    $holiday = wphr_hr_holiday_filter_param( $holiday, $args );
+    $holiday = wphr_hr_holiday_filter_param($holiday, $args);
 
     return $holiday->count();
 }
@@ -839,41 +833,39 @@ function wphr_hr_count_holidays( $args ) {
  *
  * @return object
  */
-function wphr_hr_holiday_filter_param( $holiday, $args ) {
+function wphr_hr_holiday_filter_param($holiday, $args) {
 
-    $args_s = isset( $args['s'] ) ? $args['s'] : '';
+    $args_s = isset($args['s']) ? $args['s'] : '';
 
 
-    if ( $args_s && ! empty( $args['s'] ) ) {
-        if(isset($_GET['subpage']) && !empty($_GET['subpage']))
-        {
-               $args['location_id'] = 0;
+    if ($args_s && !empty($args['s'])) {
+        if (isset($_GET['subpage']) && !empty($_GET['subpage'])) {
+            $args['location_id'] = 0;
         }
         //$holiday = $holiday->where( 'title', 'LIKE',  "%$args_s%" );
         $holiday = $holiday->Where(function ($q) {
-                $q->where('description', 'LIKE', '%'. $_GET['s'] .'%' )
-                    ->orwhere('title', 'LIKE', '%'.$_GET['s'].'%' );
-                });
+            $q->where('description', 'LIKE', '%' . $_GET['s'] . '%')
+                    ->orwhere('title', 'LIKE', '%' . $_GET['s'] . '%');
+        });
     }
 
-    if ( isset( $args['from'] ) && ! empty( $args['from'] ) ) {
-        $holiday = $holiday->where( 'start', '>=', $args['from'] );
+    if (isset($args['from']) && !empty($args['from'])) {
+        $holiday = $holiday->where('start', '>=', $args['from']);
     }
 
-    if ( isset( $args['to'] ) && ! empty( $args['to'] ) ) {
-        $holiday = $holiday->where( 'end', '<=', $args['to'] );
+    if (isset($args['to']) && !empty($args['to'])) {
+        $holiday = $holiday->where('end', '<=', $args['to']);
     }
 
-    if ( isset( $args['location_id'] ) ) {
-        $holiday = $holiday->where( 'location_id', '!=', 0 );
-    }
-    else {
-        $holiday = $holiday->where( 'location_id', 0 );   
+    if (isset($args['location_id'])) {
+        $holiday = $holiday->where('location_id', '!=', 0);
+    } else {
+        $holiday = $holiday->where('location_id', 0);
     }
 
-/*if ( isset( $args['s'] ) && ! empty( $args['s'] ) ) {
-        $holiday = $holiday->orWhere( 'description', 'LIKE',  "%$args_s%" );
-    }*/
+    /* if ( isset( $args['s'] ) && ! empty( $args['s'] ) ) {
+      $holiday = $holiday->orWhere( 'description', 'LIKE',  "%$args_s%" );
+      } */
 
     return $holiday;
 }
@@ -885,20 +877,19 @@ function wphr_hr_holiday_filter_param( $holiday, $args ) {
  *
  * @return \stdClass
  */
-function wphr_hr_delete_holidays( $holidays_id ) {
+function wphr_hr_delete_holidays($holidays_id) {
 
-    if ( is_array( $holidays_id ) ) {
+    if (is_array($holidays_id)) {
 
-        foreach ( $holidays_id as $key => $holiday_id ) {
-            do_action( 'wphr_hr_leave_holiday_delete', $holiday_id );
+        foreach ($holidays_id as $key => $holiday_id) {
+            do_action('wphr_hr_leave_holiday_delete', $holiday_id);
         }
 
-        \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::destroy( $holidays_id );
-
+        \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::destroy($holidays_id);
     } else {
-        do_action( 'wphr_hr_leave_holiday_delete', $holidays_id );
+        do_action('wphr_hr_leave_holiday_delete', $holidays_id);
 
-        return \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::find( $holidays_id )->delete();
+        return \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::find($holidays_id)->delete();
     }
 }
 
@@ -914,7 +905,7 @@ function wphr_hr_leave_get_policies_dropdown_raw() {
     $dropdown = array();
 
     foreach ($policies as $policy) {
-        $dropdown[ $policy->id ] = stripslashes( $policy->name );
+        $dropdown[$policy->id] = stripslashes($policy->name);
     }
 
     return $dropdown;
@@ -929,26 +920,24 @@ function wphr_hr_leave_get_policies_dropdown_raw() {
  *
  * @return void
  */
-function wphr_hr_leave_policy_delete( $policy_ids ) {
-    if ( ! is_array( $policy_ids ) ) {
-        $policy_ids = [ $policy_ids ];
+function wphr_hr_leave_policy_delete($policy_ids) {
+    if (!is_array($policy_ids)) {
+        $policy_ids = [$policy_ids];
     }
 
-    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find( $policy_ids );
+    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::find($policy_ids);
 
-    $policies->each( function ( $policy ) {
+    $policies->each(function ( $policy ) {
         $has_request = $policy->leave_requests()->count();
 
-        if ( ! $has_request ) {
+        if (!$has_request) {
             $policy->entitlements()->delete();
             $policy->delete();
 
-            do_action( 'wphr_hr_leave_policy_delete', $policy );
+            do_action('wphr_hr_leave_policy_delete', $policy);
         }
-    } );
+    });
 }
-
-
 
 /**
  * Get assign policies according to employee entitlement
@@ -959,32 +948,32 @@ function wphr_hr_leave_policy_delete( $policy_ids ) {
  *
  * @return boolean|array
  */
-function wphr_hr_get_assign_policy_from_entitlement( $employee_id ) {
+function wphr_hr_get_assign_policy_from_entitlement($employee_id) {
 
     global $wpdb;
 
-    $data      = [];
-    $dropdown  = [];
-    $policy    = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
-    $en        = new \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement();
+    $data = [];
+    $dropdown = [];
+    $policy = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
+    $en = new \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement();
     $policy_tb = $wpdb->prefix . 'wphr_hr_leave_policies';
-    $en_tb     = $wpdb->prefix . 'wphr_hr_leave_entitlements';
+    $en_tb = $wpdb->prefix . 'wphr_hr_leave_entitlements';
 
     $financial_start_date = wphr_financial_start_date();
-    $financial_end_date   = wphr_financial_end_date();
+    $financial_end_date = wphr_financial_end_date();
 
-    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select( $policy_tb .'.name', $policy_tb.'.id' )
-           ->leftjoin( $en_tb, $en_tb.'.policy_id', '=', $policy_tb.'.id' )
-           ->where( $en_tb.'.user_id', $employee_id )
-           ->where( 'from_date', '>=', $financial_start_date )
-           ->where( 'to_date', '<=', $financial_end_date )
-           ->distinct()
-           ->get()
-           ->toArray();
+    $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select($policy_tb . '.name', $policy_tb . '.id')
+            ->leftjoin($en_tb, $en_tb . '.policy_id', '=', $policy_tb . '.id')
+            ->where($en_tb . '.user_id', $employee_id)
+            ->where('from_date', '>=', $financial_start_date)
+            ->where('to_date', '<=', $financial_end_date)
+            ->distinct()
+            ->get()
+            ->toArray();
 
-    if ( !empty( $policies ) ) {
-        foreach ( $policies as $policy ) {
-            $dropdown[ $policy['id'] ] = stripslashes( $policy['name'] );
+    if (!empty($policies)) {
+        foreach ($policies as $policy) {
+            $dropdown[$policy['id']] = stripslashes($policy['name']);
         }
         return $dropdown;
     }
@@ -1001,112 +990,117 @@ function wphr_hr_get_assign_policy_from_entitlement( $employee_id ) {
  *
  * @return integet request_id
  */
-function wphr_hr_leave_insert_request( $args = array() ) {
+function wphr_hr_leave_insert_request($args = array()) {
     global $wpdb;
 
     $defaults = array(
-        'user_id'      => 0,
+        'user_id' => 0,
         'leave_policy' => 0,
-        'start_date'   => current_time('mysql'),
-        'end_date'     => current_time('mysql'),
-        'start_time'   => ' 00:00:00',
-        'end_time'     => ' 23:59:5',
-        'reason'       => '',
-        'status'       => 0
+        'start_date' => current_time('mysql'),
+        'end_date' => current_time('mysql'),
+        'start_time' => ' 00:00:00',
+        'end_time' => ' 23:59:5',
+        'reason' => '',
+        'status' => 0
     );
 
-    $args = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
-    if( empty($user_id) ) { $user_id = $args['user_id']; }
-    
-    if( empty($leave_policy) ) { $leave_policy = $args['leave_policy']; }
-    
-    if( empty($start_date) ) { $start_date = $args['start_date']; }
-    
-    if( empty($end_date) ) { $end_date = $args['end_date']; }
-
-    if( empty($reason) ) { $reason = $args['reason']; }
-    
-    if( empty($start_time) ) {
-        $start_time = $args['start_time'];
+    if (empty($user_id)) {
+        $user_id = $args['user_id'];
     }
-    else {
+
+    if (empty($leave_policy)) {
+        $leave_policy = $args['leave_policy'];
+    }
+
+    if (empty($start_date)) {
+        $start_date = $args['start_date'];
+    }
+
+    if (empty($end_date)) {
+        $end_date = $args['end_date'];
+    }
+
+    if (empty($reason)) {
+        $reason = $args['reason'];
+    }
+
+    if (empty($start_time)) {
+        $start_time = $args['start_time'];
+    } else {
         $start_time = '00:00:00';
     }
 
-    if( empty($end_time) ) {
+    if (empty($end_time)) {
         $end_time = $args['end_time'];
-    }
-    else {
+    } else {
         $end_time = '00:00:00';
     }
 
-    if ( ! intval( $user_id ) ) {
-        return new WP_Error( 'no-employee', __( 'No employee ID provided.', 'wphr' ) );
+    if (!intval($user_id)) {
+        return new WP_Error('no-employee', __('No employee ID provided.', 'wphr'));
     }
 
-    if ( ! intval( $leave_policy ) ) {
-        return new WP_Error( 'no-policy', __( 'No leave policy provided.', 'wphr' ) );
+    if (!intval($leave_policy)) {
+        return new WP_Error('no-policy', __('No leave policy provided.', 'wphr'));
     }
 
-    $period = wphr_hr_get_work_days_between_dates( $start_date, $end_date , $user_id );
+    $period = wphr_hr_get_work_days_between_dates($start_date, $end_date, $user_id);
 
-    if ( is_wp_error( $period ) ) {
+    if (is_wp_error($period)) {
         return $period;
     }
-    if(isset($args['length_hours']) && !empty($args['length_hours']) && $args['length_hours'] != '')
-    {
+    if (isset($args['length_hours']) && !empty($args['length_hours']) && $args['length_hours'] != '') {
         $length_hours = $args['length_hours'];
-    }
-    else
-    {
+    } else {
         $length_hours = 8;
     }
 
 
     // prepare the periods
     $leaves = array();
-    
-    if ( $period['days'] ) {
+
+    if ($period['days']) {
         foreach ($period['days'] as $date) {
 
-            if ( $date['count'] != 0) { 
+            if ($date['count'] != 0) {
                 $leaves[] = array(
-                    'date'          => $date['date'],
-                    'length_hours'  => $length_hours,
-                    'length_days'   => '1.00',
-                    'start_time'    => $start_time,
-                    'end_time'      => $end_time,
+                    'date' => $date['date'],
+                    'length_hours' => $length_hours,
+                    'length_days' => '1.00',
+                    'start_time' => $start_time,
+                    'end_time' => $end_time,
                     'duration_type' => 1
                 );
             }
         }
     }
 
-    if ( $leaves ) {
+    if ($leaves) {
 
-        $request = apply_filters( 'wphr_hr_leave_new_args', [
-            'user_id'    => $user_id,
-            'policy_id'  => $leave_policy,
-            'days'       => count( $leaves ),
+        $request = apply_filters('wphr_hr_leave_new_args', [
+            'user_id' => $user_id,
+            'policy_id' => $leave_policy,
+            'days' => count($leaves),
             'start_date' => $start_date,
-            'end_date'   => $end_date,
-            'reason'     => $reason,
-            'status'     => 2, // default is pending
+            'end_date' => $end_date,
+            'reason' => $reason,
+            'status' => 2, // default is pending
             'created_by' => get_current_user_id(),
-            'created_on' => current_time( 'mysql' ),
-        ] );
-		
-        if ( $wpdb->insert( $wpdb->prefix . 'wphr_hr_leave_requests', $request ) ) {
+            'created_on' => current_time('mysql'),
+        ]);
+
+        if ($wpdb->insert($wpdb->prefix . 'wphr_hr_leave_requests', $request)) {
             $request_id = $wpdb->insert_id;
 
-            foreach ( $leaves as $leave ) {
+            foreach ($leaves as $leave) {
                 $leave['request_id'] = $request_id;
 
-                $wpdb->insert( $wpdb->prefix . 'wphr_hr_leaves', $leave );
+                $wpdb->insert($wpdb->prefix . 'wphr_hr_leaves', $leave);
             }
 
-            do_action( 'wphr_hr_leave_new', $request_id, $request, $leaves );
+            do_action('wphr_hr_leave_new', $request_id, $request, $leaves);
 
             return $request_id;
         }
@@ -1122,7 +1116,7 @@ function wphr_hr_leave_insert_request( $args = array() ) {
  *
  * @return object
  */
-function wphr_hr_get_leave_request( $request_id ) {
+function wphr_hr_get_leave_request($request_id) {
     global $wpdb;
 
     $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date
@@ -1131,7 +1125,7 @@ function wphr_hr_get_leave_request( $request_id ) {
         LEFT JOIN $wpdb->users AS u ON req.user_id = u.ID
         WHERE req.id = %d";
 
-    $row = $wpdb->get_row( $wpdb->prepare( $sql, $request_id ) );
+    $row = $wpdb->get_row($wpdb->prepare($sql, $request_id));
 
     return $row;
 }
@@ -1145,70 +1139,70 @@ function wphr_hr_get_leave_request( $request_id ) {
  *
  * @return array
  */
-function wphr_hr_get_leave_requests( $args = array() ) {
+function wphr_hr_get_leave_requests($args = array()) {
     global $wpdb;
 
     $defaults = array(
-        'user_id'   => 0,
+        'user_id' => 0,
         'policy_id' => 0,
-        'status'    => 1,
-        'year'      => date( 'Y' ),
-        'number'    => 20,
-        'offset'    => 0,
-        'orderby'   => 'created_on',
-        'order'     => 'DESC',
+        'status' => 1,
+        'year' => date('Y'),
+        'number' => 20,
+        'offset' => 0,
+        'orderby' => 'created_on',
+        'order' => 'DESC',
     );
 
-    $args  = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
     $where = '';
 
-    if ( 'all' != $args['status'] && $args['status'] != '' ) {
+    if ('all' != $args['status'] && $args['status'] != '') {
 
-        if ( empty( $where ) ) {
+        if (empty($where)) {
             $where .= " WHERE";
         } else {
             $where .= " AND";
         }
 
-        if ( is_array( $args['status'] ) ) {
-            $where .= " `status` IN(" . implode( ",", array_map( 'intval', $args['status'] ) ) . ") ";
+        if (is_array($args['status'])) {
+            $where .= " `status` IN(" . implode(",", array_map('intval', $args['status'])) . ") ";
         } else {
-            $where .= " `status` = " . intval( $args['status'] ) . " ";
+            $where .= " `status` = " . intval($args['status']) . " ";
         }
     }
 
-    if ( $args['user_id'] != '0' ) {
+    if ($args['user_id'] != '0') {
 
-        if ( empty( $where ) ) {
-            $where .= " WHERE req.user_id = " . intval( $args['user_id'] );
+        if (empty($where)) {
+            $where .= " WHERE req.user_id = " . intval($args['user_id']);
         } else {
-            $where .= " AND req.user_id = " . intval( $args['user_id'] );
+            $where .= " AND req.user_id = " . intval($args['user_id']);
         }
     }
 
-    if ( $args['policy_id'] ) {
+    if ($args['policy_id']) {
 
-        if ( empty( $where ) ) {
-            $where .= " WHERE req.policy_id = " . intval( $args['policy_id'] );
+        if (empty($where)) {
+            $where .= " WHERE req.policy_id = " . intval($args['policy_id']);
         } else {
-            $where .= " AND req.policy_id = " . intval( $args['policy_id'] );
+            $where .= " AND req.policy_id = " . intval($args['policy_id']);
         }
     }
 
-    if ( ! empty( $args['year'] ) ) {
+    if (!empty($args['year'])) {
         $from_date = $args['year'] . '-01-01';
-        $to_date   = $args['year'] . '-12-31';
+        $to_date = $args['year'] . '-12-31';
 
-        if ( empty( $where ) ) {
+        if (empty($where)) {
             $where .= " WHERE req.start_date >= date('$from_date') AND req.start_date <= date('$to_date')";
         } else {
             $where .= " AND req.start_date >= date('$from_date') AND req.start_date <= date('$to_date')";
         }
     }
 
-    $cache_key = 'wphr_hr_leave_requests_' . md5( serialize( $args ) );
-    $requests  = wp_cache_get( $cache_key, 'wphr' );
-    $limit     = $args['number'] == '-1' ? '' : 'LIMIT %d, %d';
+    $cache_key = 'wphr_hr_leave_requests_' . md5(serialize($args));
+    $requests = wp_cache_get($cache_key, 'wphr');
+    $limit = $args['number'] == '-1' ? '' : 'LIMIT %d, %d';
 
     $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date
         FROM {$wpdb->prefix}wphr_hr_leave_requests AS req
@@ -1218,13 +1212,13 @@ function wphr_hr_get_leave_requests( $args = array() ) {
         ORDER BY {$args['orderby']} {$args['order']}
         $limit";
 
-    if ( $requests === false ) {
-        if ( $args['number'] == '-1' ) {
-            $requests = $wpdb->get_results( $sql );
+    if ($requests === false) {
+        if ($args['number'] == '-1') {
+            $requests = $wpdb->get_results($sql);
         } else {
-            $requests = $wpdb->get_results( $wpdb->prepare( $sql, absint( $args['offset'] ), absint( $args['number'] ) ) );
+            $requests = $wpdb->get_results($wpdb->prepare($sql, absint($args['offset']), absint($args['number'])));
         }
-        wp_cache_set( $cache_key, $requests, 'wphr', HOUR_IN_SECONDS );
+        wp_cache_set($cache_key, $requests, 'wphr', HOUR_IN_SECONDS);
     }
 
     return $requests;
@@ -1241,25 +1235,25 @@ function wphr_hr_leave_get_requests_count() {
     global $wpdb;
 
     $statuses = wphr_hr_leave_request_get_statuses();
-    $counts   = array();
+    $counts = array();
 
     foreach ($statuses as $status => $label) {
-        $counts[ $status ] = array( 'count' => 0, 'label' => $label );
+        $counts[$status] = array('count' => 0, 'label' => $label);
     }
 
     $cache_key = 'wphr-hr-leave-request-counts';
-    $results = wp_cache_get( $cache_key, 'wphr' );
+    $results = wp_cache_get($cache_key, 'wphr');
 
-    if ( false === $results ) {
-        $sql     = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 GROUP BY status;";
-        $results = $wpdb->get_results( $sql );
+    if (false === $results) {
+        $sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 GROUP BY status;";
+        $results = $wpdb->get_results($sql);
 
-        wp_cache_set( $cache_key, $results, 'wphr' );
+        wp_cache_set($cache_key, $results, 'wphr');
     }
 
     foreach ($results as $row) {
-        if ( array_key_exists( $row->status, $counts ) ) {
-            $counts[ $row->status ]['count'] = (int) $row->num;
+        if (array_key_exists($row->status, $counts)) {
+            $counts[$row->status]['count'] = (int) $row->num;
         }
 
         $counts['all']['count'] += (int) $row->num;
@@ -1284,40 +1278,39 @@ function wphr_hr_leave_get_requests_count() {
  *
  * @return object Eloquent Leave_request model
  */
-function wphr_hr_leave_request_update_status( $request_id, $status ) {
-    $request = \WPHR\HR_MANAGER\HRM\Models\Leave_request::find( $request_id );
+function wphr_hr_leave_request_update_status($request_id, $status) {
+    $request = \WPHR\HR_MANAGER\HRM\Models\Leave_request::find($request_id);
 
-    if ( empty( $request ) ) {
-        return new WP_Error( 'no-request-found', __( 'Invalid leave request', 'wphr' ) );
+    if (empty($request)) {
+        return new WP_Error('no-request-found', __('Invalid leave request', 'wphr'));
     }
 
-    $status = absint( $status );
+    $status = absint($status);
 
     $request->status = $status;
     $request->updated_by = get_current_user_id();
     $request->save();
 
     // notification email
-    if ( 1 === $status ) {
+    if (1 === $status) {
 
-        $approved_email = wphr()->emailer->get_email( 'Approved_Leave_Request' );
+        $approved_email = wphr()->emailer->get_email('Approved_Leave_Request');
 
-        if ( is_a( $approved_email, '\WPHR\HR_MANAGER\Email') ) {
-            $approved_email->trigger( $request_id );
+        if (is_a($approved_email, '\WPHR\HR_MANAGER\Email')) {
+            $approved_email->trigger($request_id);
         }
+    } else if (3 === $status) {
 
-    } else if ( 3 === $status ) {
+        $rejected_email = wphr()->emailer->get_email('Rejected_Leave_Request');
 
-        $rejected_email = wphr()->emailer->get_email( 'Rejected_Leave_Request' );
-
-        if ( is_a( $rejected_email, '\WPHR\HR_MANAGER\Email') ) {
-            $rejected_email->trigger( $request_id );
+        if (is_a($rejected_email, '\WPHR\HR_MANAGER\Email')) {
+            $rejected_email->trigger($request_id);
         }
     }
 
     $status = ( $status == 1 ) ? 'approved' : 'pending';
 
-    do_action( "wphr_hr_leave_request_{$status}", $request_id, $request );
+    do_action("wphr_hr_leave_request_{$status}", $request_id, $request);
 
     return $request;
 }
@@ -1331,16 +1324,16 @@ function wphr_hr_leave_request_update_status( $request_id, $status ) {
  *
  * @return array|string
  */
-function wphr_hr_leave_request_get_statuses( $status = false ) {
+function wphr_hr_leave_request_get_statuses($status = false) {
     $statuses = array(
-        'all' => __( 'All', 'wphr' ),
-        '1'   => __( 'Approved', 'wphr' ),
-        '2'   => __( 'Pending', 'wphr' ),
-        '3'   => __( 'Rejected', 'wphr' )
+        'all' => __('All', 'wphr'),
+        '1' => __('Approved', 'wphr'),
+        '2' => __('Pending', 'wphr'),
+        '3' => __('Rejected', 'wphr')
     );
 
-    if ( false !== $status && array_key_exists( $status, $statuses ) ) {
-        return $statuses[ $status ];
+    if (false !== $status && array_key_exists($status, $statuses)) {
+        return $statuses[$status];
     }
 
     return $statuses;
@@ -1360,15 +1353,15 @@ function wphr_hr_leave_request_get_statuses( $status = false ) {
  *
  * @return bool
  */
-function wphr_hr_leave_has_employee_entitlement( $employee_id, $policy_id, $year ) {
+function wphr_hr_leave_has_employee_entitlement($employee_id, $policy_id, $year) {
     global $wpdb;
 
     $from_date = $year . '-01-01';
-    $to_date   = $year . '-12-31';
+    $to_date = $year . '-12-31';
 
     $query = "SELECT id FROM {$wpdb->prefix}wphr_hr_leave_entitlements
         WHERE user_id = %d AND policy_id = %d AND from_date = %s AND to_date = %s";
-    $result = $wpdb->get_var( $wpdb->prepare( $query, $employee_id, $policy_id, $from_date, $to_date ) );
+    $result = $wpdb->get_var($wpdb->prepare($query, $employee_id, $policy_id, $from_date, $to_date));
 
     return $result;
 }
@@ -1383,49 +1376,49 @@ function wphr_hr_leave_has_employee_entitlement( $employee_id, $policy_id, $year
  *
  * @return array
  */
-function wphr_hr_leave_get_entitlements( $args = array() ) {
+function wphr_hr_leave_get_entitlements($args = array()) {
     global $wpdb;
 
     $financial_year_dates = wphr_get_financial_year_dates();
 
     $defaults = array(
         'employee_id' => 0,
-        'policy_id'   => 0,
-        'from_date'   => $financial_year_dates['start'],
-        'to_date'     => $financial_year_dates['end'],
-        'number'      => 20,
-        'offset'      => 0,
-        'orderby'     => 'en.user_id, en.created_on',
-        'order'       => 'DESC',
-        'debug'       => false
+        'policy_id' => 0,
+        'from_date' => $financial_year_dates['start'],
+        'to_date' => $financial_year_dates['end'],
+        'number' => 20,
+        'offset' => 0,
+        'orderby' => 'en.user_id, en.created_on',
+        'order' => 'DESC',
+        'debug' => false
     );
 
-    $args  = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
     $where = 'WHERE 1 = 1';
 
     /**
      * @deprecated 1.2.0 Use $args['from_date'] and $args['to_date'] instead
      */
-    if ( ! empty( $args['year'] ) ) {
-        $from_date = date( $args['year'].'-m-d H:i:s',  strtotime( $financial_year_dates['start'] ) );
-        $to_date   = date( $args['year'].'-m-d H:i:s',  strtotime( $financial_year_dates['end'] ) );
+    if (!empty($args['year'])) {
+        $from_date = date($args['year'] . '-m-d H:i:s', strtotime($financial_year_dates['start']));
+        $to_date = date($args['year'] . '-m-d H:i:s', strtotime($financial_year_dates['end']));
         $where .= " AND en.from_date >= date('$from_date') AND en.to_date <= date('$to_date')";
     }
 
-    if ( ! empty( $args['from_date'] ) ) {
+    if (!empty($args['from_date'])) {
         $where .= ' AND en.from_date >= "' . $args['from_date'] . '"';
     }
 
-    if ( ! empty( $args['to_date'] ) ) {
+    if (!empty($args['to_date'])) {
         $where .= ' AND en.to_date <= "' . $args['to_date'] . '"';
     }
 
-    if ( $args['employee_id'] ) {
-        $where .= " AND en.user_id = " . intval( $args['employee_id'] );
+    if ($args['employee_id']) {
+        $where .= " AND en.user_id = " . intval($args['employee_id']);
     }
 
-    if ( $args['policy_id'] ) {
-        $where .= " AND en.policy_id = " . intval( $args['policy_id'] );
+    if ($args['policy_id']) {
+        $where .= " AND en.policy_id = " . intval($args['policy_id']);
     }
 
     $query = "SELECT en.*, u.display_name as employee_name, pol.name as policy_name
@@ -1436,8 +1429,8 @@ function wphr_hr_leave_get_entitlements( $args = array() ) {
         ORDER BY {$args['orderby']} {$args['order']}
         LIMIT %d,%d;";
 
-    $sql     = $wpdb->prepare( $query, absint( $args['offset'] ), absint( $args['number'] ) );
-    $results = $wpdb->get_results( $sql );
+    $sql = $wpdb->prepare($query, absint($args['offset']), absint($args['number']));
+    $results = $wpdb->get_results($sql);
 
     return $results;
 }
@@ -1451,19 +1444,19 @@ function wphr_hr_leave_get_entitlements( $args = array() ) {
  *
  * @return integer
  */
-function wphr_hr_leave_count_entitlements( $args = array() ) {
+function wphr_hr_leave_count_entitlements($args = array()) {
     $financial_year_dates = wphr_get_financial_year_dates();
 
     $defaults = [
         'from_date' => $financial_year_dates['start'],
-        'to_date'   => $financial_year_dates['end']
+        'to_date' => $financial_year_dates['end']
     ];
 
-    $args  = wp_parse_args( $args, $defaults );
+    $args = wp_parse_args($args, $defaults);
 
-    return \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::where('from_date', '>=', $args['from_date'] )
-            ->where( 'to_date', '<=', $args['to_date'] )
-            ->count();
+    return \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::where('from_date', '>=', $args['from_date'])
+                    ->where('to_date', '<=', $args['to_date'])
+                    ->count();
 }
 
 /**
@@ -1477,20 +1470,78 @@ function wphr_hr_leave_count_entitlements( $args = array() ) {
  *
  * @return void
  */
-function wphr_hr_delete_entitlement( $id, $user_id, $policy_id ) {
-    $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )
-                ->where( 'policy_id', '=', $policy_id )->get()->toArray();
-    $leave_recored = wp_list_pluck( $leave_recored, 'status' );
+function wphr_hr_delete_entitlement($id, $user_id, $policy_id) {
+    $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where('user_id', '=', $user_id)
+                    ->where('policy_id', '=', $policy_id)->get()->toArray();
+    $leave_recored = wp_list_pluck($leave_recored, 'status');
 
-    if ( in_array( '1', $leave_recored ) ) {
+    if (in_array('1', $leave_recored)) {
         return;
     }
 
-    if ( \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::find( $id )->delete() ) {
-        return \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )
-                ->where( 'policy_id', '=', $policy_id )
-                ->delete();
+    if (\WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::find($id)->delete()) {
+        return \WPHR\HR_MANAGER\HRM\Models\Leave_request::where('user_id', '=', $user_id)
+                        ->where('policy_id', '=', $policy_id)
+                        ->delete();
     }
+}
+
+/**
+ * wphr get leave balance details like days, hours and minutes
+ *
+ *
+ * @param integer $total_minutes
+ * @param integer $$working_hours
+ *
+ * @return array of days, hours, minutes and generated string 
+ */
+function wphr_get_balance_details_from_minutes($total_minutes, $working_hours) {
+
+    $data = array();
+    $data['balance_string'] = '-';
+    $available = $total_minutes / ( $working_hours * 60 );
+
+    if (is_float($available)) {
+        $available = explode('.', $available);
+        $days = $data['days'] = $available = $available[0];
+    } else {
+        $days = $data['days'] = $available;
+    }
+    $remaining_minutes = $available * ($working_hours * 60);
+
+    $minutes_after_days = $total_minutes - $remaining_minutes;
+    $available_hours = ( $minutes_after_days ) / 60;
+
+    if (is_float($available_hours)) {
+        $available_hours = explode('.', $available_hours);
+        $hours = $data['hours'] = $available_hours = $available_hours[0];
+    } else {
+        $hours = $data['hours'] = $available_hours;
+    }
+
+    $remaining_minutes = $available_hours * 60;
+    $remaining_minutes = $minutes_after_days - $remaining_minutes;
+    $minutes = $data['minutes'] = $remaining_minutes < 0 ? 0 : $remaining_minutes;
+
+    if ($days > 0 && $hours > 0 && $minutes > 0) {
+        $data['balance_string'] = number_format_i18n($days) . ' days, ' . number_format_i18n($hours) . ' hours, ' . number_format_i18n($minutes) . ' minutes';
+    } elseif ($days > 0 && $hours > 0) {
+        $data['balance_string'] = number_format_i18n($days) . ' days, ' . number_format_i18n($hours) . ' hours';
+    } elseif ($hours > 0 && $minutes > 0) {
+        $data['balance_string'] = number_format_i18n($hours) . ' hours, ' . number_format_i18n($minutes) . ' minutes';
+    } elseif ($hours > 0) {
+        $data['balance_string'] = number_format_i18n($hours) . ' hours';
+    } elseif ($minutes > 0) {
+        $data['balance_string'] = number_format_i18n($minutes) . ' minutes';
+    } elseif ($available < 0) {
+        $data['balance_string'] = number_format_i18n($available) . ' days';
+    } else if ($available === 0) {
+        $data['balance_string'] = ' 0 days';
+    } else {
+        $data['balance_string'] = '-';
+    }
+
+    return $data;
 }
 
 /**
@@ -1504,124 +1555,123 @@ function wphr_hr_delete_entitlement( $id, $user_id, $policy_id ) {
  *
  * @return float|boolean
  */
-function wphr_hr_leave_get_balance( $user_id ) {
+function wphr_hr_leave_get_balance($user_id) {
     global $wpdb;
 
-    $query  = "select policy_id, days";
+    $query = "select policy_id, days";
     $query .= " from {$wpdb->prefix}wphr_hr_leave_entitlements";
     $query .= " where user_id = %d";
 
-    $results = $wpdb->get_results( $wpdb->prepare( $query, $user_id ) );
-	
-	$working_hours = get_employee_working_hours( $user_id );
+    $results = $wpdb->get_results($wpdb->prepare($query, $user_id));
+
+    $working_hours = get_employee_working_hours($user_id);
     $balance = [];
 
-    if ( ! empty( $results ) ) {
-        foreach ( $results as $result ) {
-            $balance[ $result->policy_id ] = array(
-                'policy_id'   => $result->policy_id,
-                'scheduled'   => 0,
+    if (!empty($results)) {
+        foreach ($results as $result) {
+            $balance[$result->policy_id] = array(
+                'policy_id' => $result->policy_id,
+                'scheduled' => 0,
                 'entitlement' => $result->days,
-                'total'       => 0,
-                'available'   => $result->days
+                'total' => 0,
+                'available' => $result->days
             );
-			if( $working_hours ){
-				$balance[ $result->policy_id ]['entitlement_hours'] = $result->days * $working_hours;
-				$balance[ $result->policy_id ]['total_hours'] = $result->days * $working_hours;
-				$balance[ $result->policy_id ]['working_hours'] = $working_hours;
-			}
+            if ($working_hours) {
+                $balance[$result->policy_id]['entitlement_hours'] = $result->days * $working_hours;
+                $balance[$result->policy_id]['total_hours'] = $result->days * $working_hours;
+                $balance[$result->policy_id]['working_hours'] = $working_hours;
+            }
         }
     }
 
     $financial_start_date = wphr_financial_start_date();
-    $financial_end_date   = wphr_financial_end_date();
+    $financial_end_date = wphr_financial_end_date();
 
-    $query  = "SELECT req.id, req.days, req.policy_id, req.start_date, req.end_date, en.days as entitlement";
+    $query = "SELECT req.id, req.days, req.policy_id, req.start_date, req.end_date, en.days as entitlement";
     $query .= " FROM {$wpdb->prefix}wphr_hr_leave_requests AS req";
     $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_entitlements as en on (req.user_id = en.user_id and req.policy_id = en.policy_id and en.from_date >= '$financial_start_date' )";
     $query .= " WHERE req.status = 1 and req.user_id = %d AND ( req.start_date >= '$financial_start_date' AND req.end_date <= '$financial_end_date' )";
 
-    $sql     = $wpdb->prepare( $query, $user_id );
-    $results = $wpdb->get_results( $sql );
-
-    $temp         = [];
-    $current_time = current_time( 'timestamp' );
-    if ( $results ) {
+    $sql = $wpdb->prepare($query, $user_id);
+    $results = $wpdb->get_results($sql);
+    $temp = [];
+    $current_time = current_time('timestamp');
+    if ($results) {
         // group by policy
-        foreach ( $results as $request ) {
-            $temp[ $request->policy_id ][] = $request;
+        foreach ($results as $request) {
+            $temp[$request->policy_id][$request->id] = $request;
         }
-
         // calculate each policy
-        foreach ( $temp as $policy_id => $requests ) {
-            $balance[ $policy_id ] = array(
-                'policy_id'   => $policy_id,
-                'scheduled'   => 0,
+        foreach ($temp as $policy_id => $requests) {
+            $balance[$policy_id] = array(
+                'policy_id' => $policy_id,
+                'scheduled' => 0,
                 'entitlement' => 0,
-                'total'       => 0,
-                'available'   => 0,
-                'scheduled_hours'   => 0,
+                'total' => 0,
+                'available' => 0,
+                'scheduled_hours' => 0,
                 'entitlement_hours' => 0,
-                'total_hours'       => 0,
-                'total_minutes'     => 0,
-				'scheduled_minutes' => 0,
-                'available_hours'   => 0
+                'total_hours' => 0,
+                'total_minutes' => 0,
+                'total_approved_minutes' => 0,
+                'scheduled_minutes' => 0,
+                'available_hours' => 0
             );
-            foreach ( $requests as $request ) {
-                $balance[ $policy_id ]['entitlement'] = (int) $request->entitlement;
-                $balance[ $policy_id ]['total']       += $request->days;
-                
-				$balance[ $policy_id ]['entitlement_hours'] = (int) $request->entitlement * $working_hours;
-				
-				$start_time = strtotime( $request->start_date );
-				$end_time = strtotime( $request->end_date );
-				$time_difference = $end_time - $start_time;
-				$hours = date('G', $time_difference );
-				$minutes = date('i', $time_difference );
-				$start_date = date('Y-m-d', $start_time );
-				$end_date = date('Y-m-d', $end_time );
-				$days = date_diff( date_create($start_date), date_create($end_date) );
+            foreach ($requests as $request) {
+                $balance[$policy_id]['entitlement'] = (int) $request->entitlement;
+                $balance[$policy_id]['total_minutes'] = $balance[$policy_id]['entitlement'] * $working_hours * 60;
+                $balance[$policy_id]['total'] += $request->days;
 
-				$leave_days = $days->format("%a");
-				
-				//$hours = ( $end_time - $start_time )/3600;
-				if( $hours <= $working_hours ){
-					$balance[ $policy_id ]['total_hours']       += $hours; 
-				}else{
-					$balance[ $policy_id ]['total_hours']       += $request->days * $working_hours;	
-				}
-				
-				if( $minutes > 0 ){
-					$balance[ $policy_id ]['total_minutes']       += $minutes; 
-				}
-				
-                if ( $current_time < strtotime( $request->start_date ) ) {
-                    $balance[ $policy_id ]['scheduled'] += $request->days;
-					if( $hours <= $working_hours ){
-						$balance[ $policy_id ]['scheduled_hours']       += $hours; 
-					}else{
-						$balance[ $policy_id ]['scheduled_hours']       += $request->days * $working_hours;	
-					}
-					if( $minutes > 0 ){
-						$balance[ $policy_id ]['scheduled_minutes']       += $minutes; 
-					}
+                $balance[$policy_id]['entitlement_hours'] = (int) $request->entitlement * $working_hours;
+
+                $start_time = strtotime($request->start_date);
+                $end_time = strtotime($request->end_date);
+                $time_difference = $end_time - $start_time;
+                $hours = date('G', $time_difference);
+                $minutes = date('i', $time_difference);
+                $start_date = date('Y-m-d', $start_time);
+                $end_date = date('Y-m-d', $end_time);
+                $days = date_diff(date_create($start_date), date_create($end_date));
+
+                $leave_days = $days->format("%a");
+
+                //$hours = ( $end_time - $start_time )/3600;
+                if ($hours <= $working_hours) {
+                    $balance[$policy_id]['total_hours'] += $hours;
+                    $balance[$policy_id]['total_approved_minutes'] += $hours * 60;
+                    $balance[$policy_id]['total_approved_minutes'] += $minutes;
+                } else {
+                    $balance[$policy_id]['total_hours'] += $request->days * $working_hours;
+                    $balance[$policy_id]['total_approved_minutes'] += $request->days * 60 * $working_hours;
+                }
+
+                if ($current_time < strtotime($request->start_date)) {
+                    $balance[$policy_id]['scheduled'] += $request->days;
+                    if ($hours <= $working_hours) {
+                        $balance[$policy_id]['scheduled_hours'] += $hours;
+                    } else {
+                        $balance[$policy_id]['scheduled_hours'] += $request->days * $working_hours;
+                    }
+                    if ($minutes > 0) {
+                        $balance[$policy_id]['scheduled_minutes'] += $minutes;
+                    }
                 }
             }
         }
         // calculate available
-        foreach ( $balance as &$policy ) {
+        foreach ($balance as &$policy) {
             $available = $policy['entitlement'] - $policy['total'];
-			if( isset( $policy['total_hours'] ) ){
-				$available_hours = $policy['entitlement_hours'] - $policy['total_hours'];
-			}else{
-				$available_hours = $available * $working_hours;
-			}
+
+            if (isset($policy['total_hours'])) {
+                $available_hours = $policy['entitlement_hours'] - $policy['total_hours'];
+            } else {
+                $available_hours = $available * $working_hours;
+            }
             $policy['available'] = $available < 0 ? 0 : $available;
             $policy['available_hours'] = $available_hours < 0 ? 0 : $available_hours;
-			$policy['working_hours'] = $working_hours;
+            $policy['working_hours'] = $working_hours;
         }
     }
-
     return $balance;
 }
 
@@ -1639,15 +1689,15 @@ function wphr_hr_get_current_month_leave_list() {
     $db = new \WPHR\ORM\Eloquent\Database();
     $prefix = $db->db->prefix;
 
-    return $db->table( 'wphr_hr_leave_requests as req' )
-              ->select( 'req.user_id', 'req.start_date', 'req.end_date' )
-              ->leftJoin( "{$prefix}wphr_hr_employees as em", 'req.user_id', '=', 'em.user_id' )
-              ->where( 'em.status', '!=', 'terminated' )
-              ->where( 'req.start_date', '>=', current_time( 'mysql' ) )
-              ->where( 'req.start_date', '<=', date( 'Y-m-d 23:59:59', strtotime( 'last day of this month' ) ) )
-              ->where( 'req.status', 1 )
-              ->orderBy( 'req.start_date', 'asc' )
-              ->get();
+    return $db->table('wphr_hr_leave_requests as req')
+                    ->select('req.user_id', 'req.start_date', 'req.end_date')
+                    ->leftJoin("{$prefix}wphr_hr_employees as em", 'req.user_id', '=', 'em.user_id')
+                    ->where('em.status', '!=', 'terminated')
+                    ->where('req.start_date', '>=', current_time('mysql'))
+                    ->where('req.start_date', '<=', date('Y-m-d 23:59:59', strtotime('last day of this month')))
+                    ->where('req.status', 1)
+                    ->orderBy('req.start_date', 'asc')
+                    ->get();
 }
 
 /**
@@ -1663,17 +1713,16 @@ function wphr_hr_get_next_month_leave_list() {
     $db = new \WPHR\ORM\Eloquent\Database();
     $prefix = $db->db->prefix;
 
-    return $db->table( 'wphr_hr_leave_requests as req' )
-              ->select( 'req.user_id', 'req.start_date', 'req.end_date' )
-              ->leftJoin( "{$prefix}wphr_hr_employees as em", 'req.user_id', '=', 'em.user_id' )
-              ->where( 'em.status', '!=', 'terminated' )
-              ->where( 'req.start_date', '>=', date( 'Y-m-d 00:00:00', strtotime( 'first day of next month' ) ) )
-              ->where( 'req.start_date', '<=', date( 'Y-m-d 23:59:59', strtotime( 'last day of next month' ) ) )
-              ->where( 'req.status', 1 )
-              ->orderBy( 'req.start_date', 'asc' )
-              ->get();
+    return $db->table('wphr_hr_leave_requests as req')
+                    ->select('req.user_id', 'req.start_date', 'req.end_date')
+                    ->leftJoin("{$prefix}wphr_hr_employees as em", 'req.user_id', '=', 'em.user_id')
+                    ->where('em.status', '!=', 'terminated')
+                    ->where('req.start_date', '>=', date('Y-m-d 00:00:00', strtotime('first day of next month')))
+                    ->where('req.start_date', '<=', date('Y-m-d 23:59:59', strtotime('last day of next month')))
+                    ->where('req.status', 1)
+                    ->orderBy('req.start_date', 'asc')
+                    ->get();
 }
-
 
 /**
  * Leave period dropdown at entitlement create time
@@ -1684,12 +1733,12 @@ function wphr_hr_get_next_month_leave_list() {
  */
 function wphr_hr_leave_period() {
 
-    $next_sart_date = date( 'Y-m-01 H:i:s', strtotime( '+1 year', strtotime( wphr_financial_start_date() ) ) );
-    $next_end_date  = date( 'Y-m-t H:i:s', strtotime( '+1 year', strtotime( wphr_financial_end_date() ) ) );
+    $next_sart_date = date('Y-m-01 H:i:s', strtotime('+1 year', strtotime(wphr_financial_start_date())));
+    $next_end_date = date('Y-m-t H:i:s', strtotime('+1 year', strtotime(wphr_financial_end_date())));
 
     $date = [
-        wphr_financial_start_date() => wphr_format_date( wphr_financial_start_date() ) . ' - ' . wphr_format_date( wphr_financial_end_date() ),
-        $next_sart_date            => wphr_format_date( $next_sart_date ) . ' - ' . wphr_format_date( $next_end_date )
+        wphr_financial_start_date() => wphr_format_date(wphr_financial_start_date()) . ' - ' . wphr_format_date(wphr_financial_end_date()),
+        $next_sart_date => wphr_format_date($next_sart_date) . ' - ' . wphr_format_date($next_end_date)
     ];
 
     return $date;
@@ -1705,32 +1754,32 @@ function wphr_hr_leave_period() {
 function wphr_hr_apply_entitlement_yearly() {
 
     $financial_start_date = wphr_financial_start_date();
-    $financial_end_date   = wphr_financial_end_date();
+    $financial_end_date = wphr_financial_end_date();
 
-    $before_financial_start_date = date( 'Y-m-01 H:i:s', strtotime( '-1 year', strtotime( $financial_start_date ) ) );
-    $before_financial_end_date   = date( 'Y-m-t H:i:s', strtotime( '+11 month', strtotime( $before_financial_start_date ) ) );
+    $before_financial_start_date = date('Y-m-01 H:i:s', strtotime('-1 year', strtotime($financial_start_date)));
+    $before_financial_end_date = date('Y-m-t H:i:s', strtotime('+11 month', strtotime($before_financial_start_date)));
 
     $entitlement = new \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement();
 
-    $entitlement = $entitlement->where( function( $condition ) use( $before_financial_start_date, $before_financial_end_date ) {
-        $condition->where( 'from_date', '>=', $before_financial_start_date );
-        $condition->where( 'to_date', '<=', $before_financial_end_date );
+    $entitlement = $entitlement->where(function( $condition ) use( $before_financial_start_date, $before_financial_end_date ) {
+        $condition->where('from_date', '>=', $before_financial_start_date);
+        $condition->where('to_date', '<=', $before_financial_end_date);
     });
 
     $entitlements = $entitlement->get()->toArray();
 
-    foreach ( $entitlements as $key => $entitlement ) {
+    foreach ($entitlements as $key => $entitlement) {
 
         $policy = array(
-            'user_id'    => $entitlement['user_id'],
-            'policy_id'  => $entitlement['policy_id'],
-            'days'       => $entitlement['days'],
-            'from_date'  => wphr_financial_start_date(),
-            'to_date'    => wphr_financial_end_date(),
-            'comments'   => $entitlement['comments']
+            'user_id' => $entitlement['user_id'],
+            'policy_id' => $entitlement['policy_id'],
+            'days' => $entitlement['days'],
+            'from_date' => wphr_financial_start_date(),
+            'to_date' => wphr_financial_end_date(),
+            'comments' => $entitlement['comments']
         );
 
-        wphr_hr_leave_insert_entitlement( $policy );
+        wphr_hr_leave_insert_entitlement($policy);
     }
 }
 
@@ -1745,78 +1794,76 @@ function wphr_hr_apply_entitlement_yearly() {
  *
  * @return array
  */
-function wphr_hr_get_calendar_leave_events( $get = false, $user_id = false, $approved_only = false ) {
+function wphr_hr_get_calendar_leave_events($get = false, $user_id = false, $approved_only = false) {
 
     global $wpdb;
 
-    $employee_tb   = $wpdb->prefix . 'wphr_hr_employees';
-    $users_tb      = $wpdb->users;
-    $request_tb    = $wpdb->prefix . 'wphr_hr_leave_requests';
-    $policy_tb     = $wpdb->prefix . 'wphr_hr_leave_policies';
+    $employee_tb = $wpdb->prefix . 'wphr_hr_employees';
+    $users_tb = $wpdb->users;
+    $request_tb = $wpdb->prefix . 'wphr_hr_leave_requests';
+    $policy_tb = $wpdb->prefix . 'wphr_hr_leave_policies';
 
-    $employee      = new \WPHR\HR_MANAGER\HRM\Models\Employee();
+    $employee = new \WPHR\HR_MANAGER\HRM\Models\Employee();
     $leave_request = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
 
-    $department    = isset( $get['department'] ) && ! empty( $get['department'] ) && $get['department'] != '-1' ? intval( $get['department'] ) : false;
-    $designation   = isset( $get['designation'] ) && ! empty( $get['designation'] ) && $get['designation'] != '-1' ? intval( $get['designation'] ) : false;
+    $department = isset($get['department']) && !empty($get['department']) && $get['department'] != '-1' ? intval($get['department']) : false;
+    $designation = isset($get['designation']) && !empty($get['designation']) && $get['designation'] != '-1' ? intval($get['designation']) : false;
 
-    $leave_request = $leave_request->where( $request_tb . '.status', '!=', 3 );
+    $leave_request = $leave_request->where($request_tb . '.status', '!=', 3);
 
-    if ( ! $get ) {
-        $request = $leave_request->leftJoin( $users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID' )
-                ->leftJoin( $policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id' )
-                ->select( $users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color' );
+    if (!$get) {
+        $request = $leave_request->leftJoin($users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID')
+                ->leftJoin($policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id')
+                ->select($users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color');
 
-        if ( $user_id ) {
-            $request = $request->where( $request_tb . '.user_id', $user_id );
+        if ($user_id) {
+            $request = $request->where($request_tb . '.user_id', $user_id);
         }
 
-        if ( $approved_only ) {
-            $request = $request->where( $request_tb . '.status', 1 );
+        if ($approved_only) {
+            $request = $request->where($request_tb . '.status', 1);
         }
 
-        return  wphr_array_to_object( $request->get()->toArray() );
+        return wphr_array_to_object($request->get()->toArray());
     }
 
-    if ( $department && $designation ) {
-        $leave_requests = $leave_request->leftJoin( $employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id' )
-            ->leftJoin( $users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID' )
-            ->leftJoin( $policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id' )
-            ->select( $users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color' )
-            ->where( $employee_tb . '.designation', '=', $designation )
-            ->where( $employee_tb . '.department', '=', $department );
+    if ($department && $designation) {
+        $leave_requests = $leave_request->leftJoin($employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id')
+                ->leftJoin($users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID')
+                ->leftJoin($policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id')
+                ->select($users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color')
+                ->where($employee_tb . '.designation', '=', $designation)
+                ->where($employee_tb . '.department', '=', $department);
 
-        if ( $approved_only ) {
-            $leave_requests = $leave_requests->where( $request_tb . '.status', 1 );
+        if ($approved_only) {
+            $leave_requests = $leave_requests->where($request_tb . '.status', 1);
         }
 
-        $leave_requests = wphr_array_to_object( $leave_requests->get()->toArray() );
+        $leave_requests = wphr_array_to_object($leave_requests->get()->toArray());
+    } else if ($designation) {
+        $leave_requests = $leave_request->leftJoin($employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id')
+                ->leftJoin($users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID')
+                ->leftJoin($policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id')
+                ->select($users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color')
+                ->where($employee_tb . '.designation', '=', $designation);
 
-    } else if ( $designation ) {
-        $leave_requests = $leave_request->leftJoin( $employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id' )
-            ->leftJoin( $users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID' )
-            ->leftJoin( $policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id' )
-            ->select( $users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color' )
-            ->where( $employee_tb . '.designation', '=', $designation );
-
-        if ( $approved_only ) {
-            $leave_requests = $leave_requests->where( $request_tb . '.status', 1 );
+        if ($approved_only) {
+            $leave_requests = $leave_requests->where($request_tb . '.status', 1);
         }
 
-        $leave_requests = wphr_array_to_object( $leave_requests->get()->toArray() );
+        $leave_requests = wphr_array_to_object($leave_requests->get()->toArray());
+    } else if ($department) {
+        $leave_requests = $leave_request->leftJoin($employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id')
+                ->leftJoin($users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID')
+                ->leftJoin($policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id')
+                ->select($users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color')
+                ->where($employee_tb . '.department', '=', $department);
 
-    } else if ( $department ) {
-        $leave_requests = $leave_request->leftJoin( $employee_tb, $request_tb . '.user_id', '=', $employee_tb . '.user_id' )
-            ->leftJoin( $users_tb, $request_tb . '.user_id', '=', $users_tb . '.ID' )
-            ->leftJoin( $policy_tb, $request_tb . '.policy_id', '=', $policy_tb . '.id' )
-            ->select( $users_tb . '.display_name', $request_tb . '.*', $policy_tb . '.color' )
-            ->where( $employee_tb . '.department', '=', $department );
-
-        if ( $approved_only ) {
-            $leave_requests = $leave_requests->where( $request_tb . '.status', 1 );
+        if ($approved_only) {
+            $leave_requests = $leave_requests->where($request_tb . '.status', 1);
         }
 
-        $leave_requests = wphr_array_to_object( $leave_requests->get()->toArray() );
+        $leave_requests = wphr_array_to_object($leave_requests->get()->toArray());
     }
 
     return $leave_requests;
@@ -1833,34 +1880,31 @@ function get_entitlement_financial_years() {
     $db = \WPHR\ORM\Eloquent\Facades\DB::instance();
     $prefix = $db->db->prefix;
 
-    $min_max_dates = $db->table( 'wphr_hr_leave_entitlements' )
-                        ->select( $db->raw( 'min( `from_date` ) as min' ), $db->raw( 'max( `to_date` ) max' ) )
-                        ->first();
+    $min_max_dates = $db->table('wphr_hr_leave_entitlements')
+            ->select($db->raw('min( `from_date` ) as min'), $db->raw('max( `to_date` ) max'))
+            ->first();
 
-    $start_year = $end_year = current_time( 'Y' );
+    $start_year = $end_year = current_time('Y');
 
-    if ( ! empty( $min_max_dates->min ) ) {
-        $min_date_fy_year = get_financial_year_from_date( $min_max_dates->min );
+    if (!empty($min_max_dates->min)) {
+        $min_date_fy_year = get_financial_year_from_date($min_max_dates->min);
 
         $start_year = $min_date_fy_year['start'];
-        $end_year = date( 'Y', strtotime( $min_max_dates->max ) );
-
+        $end_year = date('Y', strtotime($min_max_dates->max));
     } else {
         return [];
     }
 
-    $start_month = wphr_get_option( 'gen_financial_month', 'wphr_settings_general', 1 );
+    $start_month = wphr_get_option('gen_financial_month', 'wphr_settings_general', 1);
 
     $years = [];
 
-    for ( $i = $start_year; $i <= $end_year; $i++ ) {
-        if ( 1 === absint( $start_month ) ) {
+    for ($i = $start_year; $i <= $end_year; $i++) {
+        if (1 === absint($start_month)) {
             $years[] = $i;
-
-        } else if ( ! ( ( $i + 1 ) > $end_year ) ) {
-            $years[] = $i . '-' . ($i+1);
-
-        } else if ( $start_year === $end_year ) {
+        } else if (!( ( $i + 1 ) > $end_year )) {
+            $years[] = $i . '-' . ($i + 1);
+        } else if ($start_year === $end_year) {
             $years[] = ($i - 1) . '-' . $i;
         }
     }
