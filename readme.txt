@@ -5,7 +5,7 @@ Contributors: wphrmanager, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
 Requires at least: 4.4
 Tested up to: 4.9.6
-Stable tag: 0.1.7.4
+Stable tag: 0.1.7.5
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -55,9 +55,9 @@ This plugin includes -
 * Multiple Holiday Calendars (useful to create holiday sets for different countries)
 
 = WP-HR Manager Extensions =
-* WP-HR Attendance (monitor check-in / check-out, add shifts)
-* WP-HR Recruitment (create and advertise job vacancies on your site and manage recruitment process)
-* WP-HR GDPR Pro (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
+* __WP-HR Attendance__ (monitor check-in / check-out, add shifts)
+* __WP-HR Recruitment__ (create and advertise job vacancies on your site and manage recruitment process)
+* __WP-HR GDPR Pro__ (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
 * More planned - watch this space!
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
@@ -142,6 +142,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.7.5 -> 23 May 2018 =
+ * Fix - Incorrect SDK added to last update
+ * Feature - Additional translations included
+
 = v0.1.7.4 -> 22 May 2018 =
  * Fix - Issue with leave available displaying incorrectly
 
@@ -191,6 +195,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.7.5 -> 23 May 2018 =
+Fix - Incorrect SDK added to last update
+Feature - Additional translations included 
 
 = v0.1.7.4 -> 22 May 2018 =
 Fixes issue with leave available displaying incorrectly
