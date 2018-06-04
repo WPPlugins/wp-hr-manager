@@ -20,7 +20,7 @@
             $( 'body' ).on( 'change', '#from-time', self, this.leave.toTimes ),
             $( 'body' ).on( 'change', '#wphr-hr-leave-req-employee-id', self, this.leave.setPolicy );
             $( 'body' ).on( 'change', '#wphr-hr-leave-req-leave-policy', self, this.leave.setAvailableDays );
-            $( '.hrm-dashboard' ).on( 'click', '.wphr-hr-new-leave-request-wrap a#wphr-hr-new-leave-req', this.leave.takeLeave );
+            $( '.hrm-dashboard, .leads-actions' ).on( 'click', '.wphr-hr-new-leave-request-wrap a#wphr-hr-new-leave-req', this.leave.takeLeave );
             $( '.wphr-employee-single' ).on('submit', 'form#wphr-hr-empl-leave-history', this.leave.showHistory );
             $( 'body' ).on("click", '#wphr-hr-leave-houly-req', this.leave.show_timeslots);
             $( 'body' ).on("click", '.hourly_leave_handler', this.leave.show_timeslots2);

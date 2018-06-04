@@ -172,9 +172,9 @@ class Entitlement_List_Table extends \WP_List_Table {
             'leave_policy' => __( 'Leave Policy', 'wphr' ),
             'valid_from'   => __( 'Valid From', 'wphr' ),
             'valid_to'     => __( 'Valid To', 'wphr' ),
-            'days'         => __( 'Days', 'wphr' ),
+            'days'         => __( 'Leave Entitlement', 'wphr' ),
             'scheduled'    => __( 'Scheduled', 'wphr' ),
-            'available'    => __( 'available', 'wphr' )
+            'available'    => __( 'Available', 'wphr' )
         );
 
         return apply_filters( 'wphr_hr_entitlement_table_cols', $columns );

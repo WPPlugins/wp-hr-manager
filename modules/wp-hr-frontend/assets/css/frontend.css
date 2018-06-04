@@ -401,6 +401,9 @@
 .wp-hr-frontend .wphr .wphr-hr-new-leave-request-wrap {
   margin: 20px 0px;
 }
+.wp-hr-frontend .wphr .leads-actions .wphr-hr-new-leave-request-wrap {
+    display: inline-block;
+}
 .wp-hr-frontend ul.wphr-list {
   width: 100%;
 }

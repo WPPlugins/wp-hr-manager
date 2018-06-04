@@ -8,6 +8,8 @@ switch ($action) {
         if ( ! $employee->id ) {
             wp_die( __( 'Employee not found!', 'wp-hr-frontend' ) );
         }
+		wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req' );
+		wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-days.php', 'wphr-leave-days' );
 
         $template = WPHR_HRM_VIEWS . '/employee/single.php';
         break;

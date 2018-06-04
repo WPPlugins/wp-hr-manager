@@ -177,7 +177,7 @@ class Leave_Requests_List_Table
             'from_date' => __('From Date', 'wphr'),
             'to_date' => __('To Date', 'wphr'),
             'days' => __('Days', 'wphr'),
-            'available' => __('Available', 'wphr'),
+            'available' => __('Leave Entitlement', 'wphr'),
             'status' => __('Status', 'wphr'),
             'reason' => __('Leave Reason', 'wphr'),
         );

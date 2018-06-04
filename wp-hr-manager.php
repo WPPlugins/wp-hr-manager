@@ -6,7 +6,7 @@
 * Plugin URI: http://www.wphrmanager.com
 * Author: Black and White Digital Ltd
 * Author URI: http://www.wphrmanager.com
-* Version: 0.1.7.5
+* Version: 0.1.8
 * License: GPL2
 * Text Domain: wp-hr-manager
 * Forked from a plugin by weDevs

@@ -67,6 +67,11 @@
                         <div class="postbox leads-actions">
                             <h3 class="hndle"><span><?php _e( 'Actions', 'wphr' ); ?></span></h3>
                             <div class="inside">
+							    <?php if ( absint( $employee->id ) === get_current_user_id() && wphr_hr_get_assign_policy_from_entitlement( $employee->id ) ): ?>
+							        <div class="wphr-hr-new-leave-request-wrap">
+							            <a href="#" class="button button-primary" id="wphr-hr-new-leave-req"><?php _e( 'Take a Leave', 'wphr' ); ?></a>
+							        </div>
+							    <?php endif; ?>
                                 <?php
                                 if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) {
                                     ?>

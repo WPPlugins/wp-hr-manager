@@ -80,8 +80,7 @@ class Leave_Policies_List_Table extends WP_List_Table {
         $columns = array(
             'cb'             => '<input type="checkbox" />',
             'name'           => __( 'Policy Name', 'wphr' ),
-            'leave_day'      => __( 'Leave Days', 'wphr' ),
-            'leave_day'      => __( 'Leave Days', 'wphr' ),
+            'leave_day'      => __( 'Leave Entitlement', 'wphr' ),
             'calendar_color' => __( 'Calendar Color', 'wphr' )
         );
 
