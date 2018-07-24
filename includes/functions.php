@@ -2555,7 +2555,7 @@ function get_employee_working_hours( $employee_id ){
 	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN wp_wphr_hr_employees AS E ON L.id = E.location";
 	$query .= " WHERE E.user_id = %d";
 	$query = "SELECT L.office_working_hours AS working_hours";
-	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN wp_wphr_hr_employees AS E ON L.id = E.location";
+	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN {$wpdb->prefix}wphr_hr_employees AS E ON L.id = E.location";
 	$query .= " WHERE E.user_id = %d";
 	
 	//return 9;

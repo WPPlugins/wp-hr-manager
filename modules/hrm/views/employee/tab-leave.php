@@ -35,7 +35,8 @@ if ($policies) {
                 $days = 0;
                 $hours = 0;
                 $minutes = 0;
-
+				$scheduled_days = $scheduled_hours = $scheduled_minutes = 0;
+				$available_balance_string = $scheduled_balance_string = '-';	
                 if (array_key_exists($policy->id, $balance)) {
                     $current = $balance[$policy->id]['entitlement'];
                     $scheduled = $balance[$policy->id]['scheduled'];

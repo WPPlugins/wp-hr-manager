@@ -5,7 +5,7 @@ Contributors: wphrmanager, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
 Requires at least: 4.4
 Tested up to: 4.9.6
-Stable tag: 0.1.8
+Stable tag: 0.1.8.1
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -67,12 +67,20 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 * [Project Site](https://wphrmanager.com/)
 * [Extensions](https://wphrmanager.com/extensions/)
 
-= Translations =
+= Translations (full or partial) =
+* Bulgarian / Български
+* Chinese (China) / 简体中文
+* Danish / Dansk
+* Dutch / Nederlands
+* German / Deutsch
+* Japanese / 日本語 
+* Norwegian (Bokmål) / Norsk bokmål
+* Polish / Polski
+* Persian (Iranian)
+* Spanish (Spain) / Español
+* Swedish / Svenska
+
 If you would like to help with translating this plugin, please go [here](https://translate.wordpress.org/projects/wp-plugins/wp-hr-manager/) 
-
-Full or partial translations available in: Spanish, German, Polish, Persian, Swedish, Danish.
-
-
 
 = Press Coverage =
 
@@ -145,6 +153,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v0.1.8.1 -> 24 July 2018 =
+ * Fix - Leave totals not displaying correctly
+
 = v0.1.8 -> 4 June 2018 =
  * Tweak - Improved labelling of leave management fields
  * Feature - Add option to book leave from front end view
@@ -202,6 +213,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v0.1.8.1 -> 24 July 2018 =
+Fix - Leave total not displaying correctly
 
 = v0.1.8 -> 4 June 2018 =
 Tweak - Improved labelling of leave management fields

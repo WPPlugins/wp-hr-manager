@@ -84,8 +84,8 @@ function wphr_hr_leave_get_holiday_between_date_range($start_date, $end_date, $e
  */
 function wphr_hrm_is_leave_recored_exist_between_date($start_date, $end_date, $user_id) {
 
-    $start_date = date('Y-m-d', strtotime($start_date));
-    $end_date = date('Y-m-d', strtotime($end_date));
+    $start_date = date('Y-m-d 00:00:00', strtotime($start_date));
+    $end_date = date('Y-m-d 23:59:59', strtotime($end_date));
 
     $holiday = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
 
@@ -1431,8 +1431,7 @@ function wphr_hr_leave_get_entitlements($args = array()) {
 
     $sql = $wpdb->prepare($query, absint($args['offset']), absint($args['number']));
     $results = $wpdb->get_results($sql);
-
-    return $results;
+	return $results;
 }
 
 /**
@@ -1522,26 +1521,26 @@ function wphr_get_balance_details_from_minutes($total_minutes, $working_hours) {
     $remaining_minutes = $available_hours * 60;
     $remaining_minutes = $minutes_after_days - $remaining_minutes;
     $minutes = $data['minutes'] = $remaining_minutes < 0 ? 0 : $remaining_minutes;
-
-    if ($days > 0 && $hours > 0 && $minutes > 0) {
-        $data['balance_string'] = number_format_i18n($days) . ' days, ' . number_format_i18n($hours) . ' hours, ' . number_format_i18n($minutes) . ' minutes';
-    } elseif ($days > 0 && $hours > 0) {
-        $data['balance_string'] = number_format_i18n($days) . ' days, ' . number_format_i18n($hours) . ' hours';
-    } elseif ($hours > 0 && $minutes > 0) {
-        $data['balance_string'] = number_format_i18n($hours) . ' hours, ' . number_format_i18n($minutes) . ' minutes';
-    } elseif ($hours > 0) {
-        $data['balance_string'] = number_format_i18n($hours) . ' hours';
-    } elseif ($minutes > 0) {
-        $data['balance_string'] = number_format_i18n($minutes) . ' minutes';
-    } elseif ($available < 0) {
-        $data['balance_string'] = number_format_i18n($available) . ' days';
-    } else if ($available === 0) {
-        $data['balance_string'] = ' 0 days';
-    } else {
-        $data['balance_string'] = '-';
-    }
-
-    return $data;
+	$seperator = $balance_string = '';
+	if( $days > 0 ){
+		$balance_string .= sprintf( '%s days', number_format_i18n($days) );	
+		$seperator = ', ';
+	}
+	if( $hours > 0 ){
+		$balance_string .= $seperator.sprintf( '%s hours', number_format_i18n($hours) );	
+		$seperator = ', ';
+	}
+	if( $minutes > 0 ){
+		$balance_string .= $seperator.sprintf( '%s minutes', number_format_i18n($minutes) );	
+		$seperator = ', ';
+	}
+	if( !$balance_string && $available < 0 ){
+		$balance_string .= sprintf( '%s days', 0 );	
+	}
+	if( $balance_string ){
+		$data['balance_string'] = $balance_string;
+	}
+	return $data;
 }
 
 /**
@@ -1558,12 +1557,20 @@ function wphr_get_balance_details_from_minutes($total_minutes, $working_hours) {
 function wphr_hr_leave_get_balance($user_id) {
     global $wpdb;
 
-    $query = "select policy_id, days";
-    $query .= " from {$wpdb->prefix}wphr_hr_leave_entitlements";
-    $query .= " where user_id = %d";
-
+	$financial_year_dates = wphr_get_financial_year_dates();
+    $from_date = date('Y-m-d H:i:s', strtotime($financial_year_dates['start']));
+    $to_date = date('Y-m-d H:i:s', strtotime($financial_year_dates['end']));
+	
+    $query = "select en.policy_id, en.days";
+    $query .= " from {$wpdb->prefix}wphr_hr_leave_entitlements AS en";
+	$query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id";
+    $query .= " LEFT JOIN {$wpdb->users} AS u ON en.user_id = u.ID";
+    $query .= " where en.user_id = %d";
+    $query .= " AND en.from_date >= '$from_date' AND en.to_date <= '$to_date'";
+	$query .= " GROUP BY en.policy_id ORDER BY en.id DESC";
+    
+	
     $results = $wpdb->get_results($wpdb->prepare($query, $user_id));
-
     $working_hours = get_employee_working_hours($user_id);
     $balance = [];
 
@@ -1658,19 +1665,33 @@ function wphr_hr_leave_get_balance($user_id) {
                 }
             }
         }
-        // calculate available
-        foreach ($balance as &$policy) {
-            $available = $policy['entitlement'] - $policy['total'];
+    }
+    // calculate available
+    foreach ($balance as &$policy) {
+        $available = $policy['entitlement'] - $policy['total'];
 
-            if (isset($policy['total_hours'])) {
-                $available_hours = $policy['entitlement_hours'] - $policy['total_hours'];
-            } else {
-                $available_hours = $available * $working_hours;
-            }
-            $policy['available'] = $available < 0 ? 0 : $available;
-            $policy['available_hours'] = $available_hours < 0 ? 0 : $available_hours;
-            $policy['working_hours'] = $working_hours;
+        if (isset($policy['total_hours'])) {
+            $available_hours = $policy['entitlement_hours'] - $policy['total_hours'];
+        } else {
+            $available_hours = $available * $working_hours;
         }
+        $policy['available'] = $available < 0 ? 0 : $available;
+        $policy['available_hours'] = $available_hours < 0 ? 0 : $available_hours;
+        $policy['working_hours'] = $working_hours;
+		if( !isset( $policy['scheduled_hours'] ) ){
+			$policy['scheduled_hours'] = 0;
+		}
+		if( !isset( $policy['total_minutes'] ) ){
+			$policy['total_minutes'] = $policy['entitlement'] * $policy['working_hours'] * 60;
+			$policy['available_hours'] = $policy['entitlement'] * $policy['working_hours'];
+		}
+		if( !isset( $policy['total_approved_minutes'] ) ){
+			$policy['total_approved_minutes'] = 0;
+		}
+		if( !isset( $policy['scheduled_minutes'] ) ){
+			$policy['scheduled_minutes'] = 0;
+		}
+		
     }
     return $balance;
 }
