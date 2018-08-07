@@ -50,7 +50,7 @@ function wphr_hr_leave_get_holiday_between_date_range($start_date, $end_date, $e
     }
 
     //to get holidays list ( Global + By Location )
-    $result_data = $holiday->get()->where('location_id', 0)->toArray();
+    $result_data = $holiday->get()->where('location_id', '0')->toArray();
     $result_byLocation = $holiday->get()->where('location_id', $location_id)->toArray();
 
     if ($result_byLocation) {

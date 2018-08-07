@@ -225,6 +225,8 @@ class Admin_Menu
         if ( file_exists( $template ) ) {
             $is_my_profile_page = true;
             include $template;
+            wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req' );
+            wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-days.php', 'wphr-leave-days' );
         }
     
     }
