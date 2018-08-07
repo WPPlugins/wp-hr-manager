@@ -359,7 +359,7 @@
 		#----------------------------------------------------------------------------------
 
 		/**
-		 * Check if the user is on the free plan of the product.
+		 * Check if plugin using the free plan.
 		 *
 		 * @since 1.0.4
 		 *

@@ -551,7 +551,7 @@
             return (
                 is_object( $result ) &&
                 isset( $result->error ) &&
-                isset( $result->error->message )
+                isset( $result->message )
             );
         }
 

@@ -128,7 +128,7 @@ class Entitlement_List_Table extends \WP_List_Table {
 					$available = $balance[ $entitlement->policy_id ]['entitlement'] - $balance[ $entitlement->policy_id ]['total'];
 					if( isset( $balance[ $entitlement->policy_id ]['entitlement_hours'] ) && isset( $balance[ $entitlement->policy_id ]['total_hours'] ) && $balance[ $entitlement->policy_id ]['working_hours'] > 0 ){
 						$available_hours = ($balance[ $entitlement->policy_id ]['entitlement_hours'] - $balance[ $entitlement->policy_id ]['total_hours'] ) / $balance[ $entitlement->policy_id ]['working_hours'];
-						if( is_float( $available_hours ) && $available_hours ){
+						if( is_float( $available_hours ) ){
 							list($days, $hours) = explode(".", $available_hours);
 							if( $hours ){
 								$hours = substr( $hours, 0, 1 );
