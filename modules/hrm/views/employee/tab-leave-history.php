@@ -33,7 +33,8 @@ if ( $requests ) {
 						}
 						$days = $display_time;
 					}else{
-						$days = $days > 1 ? sprintf( __('%d Days','hrm'), $days ) : sprintf( __('%d Day','hrm'), $days );	
+						$leave_days++;
+						$days = $leave_days > 1 ? sprintf( __('%s Days','hrm'), $leave_days ) : sprintf( __('%d Day','hrm'), $leave_days );	
 					}
 					echo $days;
 				}else{

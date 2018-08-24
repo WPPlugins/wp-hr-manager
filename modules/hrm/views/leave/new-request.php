@@ -1,5 +1,13 @@
 <?php
 $time_slot = get_office_timing();
+$employee_details = wp_get_current_user();
+$limited_users = array();
+if( $employee_details->ID ){
+	$employee_id = $employee_details->ID;
+	if( !in_array( wphr_hr_get_manager_role(), $employee_details->roles ) && in_array( wphr_hr_get_employee_role(), $employee_details->roles ) ){
+		$limited_users = get_users_under_line_manager($employee_id);
+	}
+}
 ?>
 <div class="wrap wphr wphr-hr-leave-request-new wphr-hr-leave-reqs-wrap">
     <div class="postbox">
@@ -26,7 +34,7 @@ $time_slot = get_office_timing();
                             'value'    => '',
                             'required' => true,
                             'type'     => 'select',
-                            'options'  => wphr_hr_get_employees_dropdown_raw()
+                            'options'  => wphr_hr_get_employees_dropdown_raw(null, $limited_users)
                         ) ); ?>
                     </div>
                 <?php } ?>

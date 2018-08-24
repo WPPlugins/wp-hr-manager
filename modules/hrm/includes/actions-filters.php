@@ -16,5 +16,6 @@ add_action( 'wphr_hr_schedule_announcement_email', 'wphr_hr_send_announcement_em
 
 // Filters *****************************************************************/
 add_filter( 'wphr_map_meta_caps', 'wphr_hr_map_meta_caps', 10, 4 );
+add_filter( 'user_has_cap', 'wphr_user_get_caps_for_role', 10, 4 );
 add_filter( 'editable_roles', 'wphr_hr_filter_editable_roles' );
 add_filter( 'woocommerce_prevent_admin_access', 'wphr_hr_wc_prevent_admin_access' );

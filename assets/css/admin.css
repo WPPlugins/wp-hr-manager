@@ -1723,6 +1723,7 @@ span.red {
 span.green {
   color: green;
 }
+.wphr-hr-employees table.wp-list-table .column-line_manager img,
 .wphr-hr-employees table.wp-list-table .column-name img {
   float: left;
   margin-right: 10px;
@@ -1874,6 +1875,27 @@ span.green {
 }
 .wphr-employee-form ol.form-fields li.name-container ol li.middle-name input {
   width: 98%;
+}
+.reporting-to-container ol.fields-inline li {
+    width: 33%;
+	float:left;
+	line-height:25px;
+}
+.reporting-to-container span.checkbox {
+    float: left;
+    margin-right: 5px;
+    margin-top: 2px;
+}
+.reporting-to-container ol.fields-inline {
+    width: 85%;
+    float: left;
+}
+.reporting-to-container .required{
+	display:none;
+}
+.reporting-to-container > label {
+    float: left;
+    width: 15%;
 }
 .wphr-employee-form fieldset {
   margin-bottom: 20px;
@@ -3152,6 +3174,9 @@ form.wphr-form .wphr-form-field > label {
   color: #23282d;
   font-size: 14px;
 }
+form.wphr-form.permission-form .wphr-form-field > label {
+    min-width: 200px;
+}
 form.wphr-form .wphr-form-field .description {
   margin-left: 5px;
 }
@@ -3526,6 +3551,12 @@ trix-editor ul {
     border-top: 1px solid #333;
     border-left: 1px solid #333;
     border-right: 1px solid #333;
+}
+.wphr-hr-managers-wrap th#no {
+    width: 30px;
+}
+.wphr-hr-managers-wrap th#received_mail, .wphr-hr-managers-wrap th#manage_leave {
+    width: 100px;
 }
 /*****/
 /**

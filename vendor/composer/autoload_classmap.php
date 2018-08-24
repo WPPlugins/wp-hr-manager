@@ -389,6 +389,8 @@ return array(
     'WPHR\\HR_MANAGER\\HRM\\Emails\\Rejected_Leave_Request' => $baseDir . '/modules/hrm/includes/emails/class-email-rejected-leave-request.php',
     'WPHR\\HR_MANAGER\\HRM\\Employee' => $baseDir . '/modules/hrm/includes/class-employee.php',
     'WPHR\\HR_MANAGER\\HRM\\Employee_List_Table' => $baseDir . '/modules/hrm/includes/class-employee-list-table.php',
+    'WPHR\\HR_MANAGER\\HRM\\HR_Manager_List_Table' => $baseDir . '/modules/hrm/includes/class-hr-managers-list-table.php',	
+    'WPHR\\HR_MANAGER\\HRM\\Line_Manager_List_Table' => $baseDir . '/modules/hrm/includes/class-line-managers-list-table.php',	
     'WPHR\\HR_MANAGER\\HRM\\Entitlement_List_Table' => $baseDir . '/modules/hrm/includes/class-entitlements-list-table.php',
     'WPHR\\HR_MANAGER\\HRM\\Form_Handler' => $baseDir . '/modules/hrm/includes/class-form-handler.php',
     'WPHR\\HR_MANAGER\\HRM\\Hr_Log' => $baseDir . '/modules/hrm/includes/class-hr-log.php',

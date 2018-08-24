@@ -173,7 +173,10 @@ function wphr_hr_employee_create( $args = array() ) {
         'hiring_date'   => $hiring_date,
         'date_of_birth' => $data['work']['date_of_birth'],
         'employee_id'   => $data['personal']['employee_id'],
-        'location'      => $data['work']['location']
+        'location'      => $data['work']['location'],
+		'reporting_to'	=> $data['work']['reporting_to'],
+		'manage_leave_by_reporter' => $data['work']['manage_leave_by_reporter'],
+		'send_mail_to_reporter' => $data['work']['send_mail_to_reporter'],
     );
 
     // employees should not be able to change hiring date, unset when their profile
@@ -249,6 +252,10 @@ function wphr_hr_get_employees( $args = array() ) {
 
     if ( isset( $args['type'] ) && $args['type'] != '-1' ) {
         $employees = $employees->where( 'type', $args['type'] );
+    }
+	
+    if ( isset( $args['reporting_to'] ) ){
+        $employees = $employees->where( 'reporting_to', '>', 0 );
     }
 
     if ( isset( $args['status'] ) && ! empty( $args['status'] ) ) {
@@ -542,7 +549,7 @@ function wphr_hr_get_next_seven_days_birthday() {
  *
  * @return array  the key-value paired employees
  */
-function wphr_hr_get_employees_dropdown_raw( $exclude = null ) {
+function wphr_hr_get_employees_dropdown_raw( $exclude = null, $include = array() ) {
     $employees = wphr_hr_get_employees( [ 'number' => -1 , 'no_object' => true ] );
     $dropdown  = array( 0 => __( '- Select Employee -', 'wphr' ) );
 
@@ -551,8 +558,13 @@ function wphr_hr_get_employees_dropdown_raw( $exclude = null ) {
             if ( $exclude && $employee->user_id == $exclude ) {
                 continue;
             }
-
-            $dropdown[$employee->user_id] = $employee->display_name;
+			if( is_array( $include ) && count( $include ) ){
+				if( in_array( $employee->user_id, $include ) ){
+					$dropdown[$employee->user_id] = $employee->display_name;	
+				}	
+			}else{
+				$dropdown[$employee->user_id] = $employee->display_name;	
+			}
         }
     }
 
@@ -1014,3 +1026,71 @@ function wphr_hr_employee_single_tab_permission( $employee ) {
     include WPHR_HRM_VIEWS . '/employee/tab-permission.php';
 }
 
+/**
+ * restrict and extend user capabities
+ *
+ * @return array
+ */
+function wphr_user_get_caps_for_role( $caps = array(), $cap = '', $args = array(), $obj ){
+	$employee_details = wp_get_current_user();
+	if( $employee_details->ID ){
+		$employee_id = $employee_details->ID;
+		if( in_array( wphr_hr_get_manager_role(), $employee_details->roles ) ){
+			$is_manage_leave_of_employees = get_user_meta( $employee_id, 'manage_leave_of_employees', true );
+			$is_receive_mail_for_leaves = get_user_meta( $employee_id, 'receive_mail_for_leaves', true );
+			if( $is_manage_leave_of_employees != '' && $is_manage_leave_of_employees == 0 ){
+				unset( $caps['wphr_leave_create_request'] );
+				unset( $caps['wphr_leave_manage'] );
+			}
+			if( $is_receive_mail_for_leaves != '' && $is_receive_mail_for_leaves == 0 ){
+				unset( $caps['wphr_leave_mails'] );
+			}
+			if( $is_manage_leave_of_employees == 1 ){
+				$caps['wphr_leave_create_request'] = true;
+				$caps['wphr_leave_manage'] = true;
+			}
+			if( $is_receive_mail_for_leaves == 1 ){
+				$caps['wphr_leave_mails'] = true;
+			}
+		}elseif( in_array( wphr_hr_get_employee_role(), $employee_details->roles ) ){
+			if( get_users_under_line_manager( $employee_id, true ) ){
+				$caps['wphr_leave_manage'] = true;
+			}
+		}
+	}
+	return $caps;
+}
+
+
+/**
+ * check line manager has leave managment tab
+ *
+ * @since 0.1.8
+ *
+ * @param $user_id int loggin use id
+ * @return boolean
+ */
+function get_users_under_line_manager( $user_id = 0, $count = false ){
+	if( $user_id ){
+		$user_id = get_current_user_id();
+	}
+    $employees = \WPHR\HR_MANAGER\HRM\Models\Employee::select( 'user_id' );
+    $employees = $employees->where( 'reporting_to', $user_id );
+    $employees = $employees->where( 'manage_leave_by_reporter', 'on' );	
+	if( $count ){
+		return $employees->count();
+	}
+
+    $results = $employees
+                ->get()
+                ->toArray();
+
+    $results = wphr_array_to_object( $results );
+	$users = array();
+    if ( $results ) {
+        foreach ($results as $key => $row) {
+			$users[] = $row->user_id;
+        }
+    }
+	return $users;
+}

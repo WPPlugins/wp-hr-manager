@@ -1712,6 +1712,37 @@
 .wphr-employee-form ol.form-fields li.name-container ol li.middle-name input {
   width: 98%;
 }
+
+.reporting-to-container ol.fields-inline li {
+    width: 33%;
+    float:left;
+    line-height:25px;
+}
+.reporting-to-container ol.fields-inline {
+    width: 85%;
+    float: left;
+}
+.reporting-to-container .required{
+	display:none;
+}
+.reporting-to-container > label {
+    float: left;
+    width: 15%;
+}
+
+.reporting-to-container ol.fields-inline li {
+    width: 30%;
+	float:left;
+	line-height:25px;
+}
+.reporting-to-container span.checkbox {
+    float: left;
+    margin-right: 15px;
+    margin-top: 2px;
+}
+.reporting-to-container ol.fields-inline li:nth-child(2) {
+    width: 40%;
+}
 .wphr-employee-form fieldset {
   margin-bottom: 20px;
   padding-top: 15px;

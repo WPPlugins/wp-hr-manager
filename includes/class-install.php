@@ -111,8 +111,11 @@ CEO, Company Name
 
 {login_info}'
         ];
-
-        update_option( 'wphr_email_settings_employee-welcome', $welcome );
+		$is_exist = true;
+		$is_exist = get_option( 'wphr_email_settings_employee-welcome', false );
+		if( !$is_exist ){
+			update_option( 'wphr_email_settings_employee-welcome', $welcome );
+		}
 
         //New Leave Request
         $new_leave_request = [
@@ -133,8 +136,9 @@ Please approve/reject this leave application by going following:
 
 Thanks.'
         ];
-
-        update_option( 'wphr_email_settings_new-leave-request', $new_leave_request );
+		if( !$is_exist ){
+			update_option( 'wphr_email_settings_new-leave-request', $new_leave_request );
+		}
 
         //Approved Leave Request
         $approved_request = [
@@ -148,8 +152,9 @@ Regards
 Manager Name
 Company'
         ];
-
-        update_option( 'wphr_email_settings_approved-leave-request', $approved_request );
+		if( !$is_exist ){
+			update_option( 'wphr_email_settings_approved-leave-request', $approved_request );
+		}
 
         //Rejected Leave Request
         $reject_request = [
@@ -165,8 +170,9 @@ Regards
 Manager Name
 Company'
         ];
-
-        update_option( 'wphr_email_settings_rejected-leave-request', $reject_request );
+		if( !$is_exist ){
+			update_option( 'wphr_email_settings_rejected-leave-request', $reject_request );
+		}
 
         // New Task Assigned
         $new_task_assigned = [
@@ -181,8 +187,9 @@ Regards
 Manager Name
 Company'
         ];
-
-        update_option( 'wphr_email_settings_new-task-assigned', $new_task_assigned );
+		if( !$is_exist ){
+			update_option( 'wphr_email_settings_new-task-assigned', $new_task_assigned );
+		}
     }
 
     /**
@@ -630,6 +637,16 @@ Company'
         if(!$res){
 			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_working_hours` int(2) DEFAULT 9 after `office_end_time`");
 		}
+        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'send_mail_to_reporter'");        
+        if(!$res){
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `send_mail_to_reporter` varchar(2) after `reporting_to`");
+		}
+        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'manage_leave_by_reporter'");        
+        if(!$res){
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `manage_leave_by_reporter` varchar(2) after `send_mail_to_reporter`");
+	
+			$wpdb->query("UPDATE `{$wpdb->prefix}wphr_hr_employees` SET `send_mail_to_reporter` = 'on', `manage_leave_by_reporter` = 'on' WHERE `reporting_to` > 0");
+		}
     }
 
     /**
@@ -781,6 +798,28 @@ Company'
 
             update_option( 'wphr_settings_wphr-crm_subscription', $settings );
         }
+		/**
+		* 
+		* Add default data to HR manager
+		*/
+
+        $args = array(
+			'role' => wphr_hr_get_manager_role()
+        );
+
+		$users = new \WP_User_Query( $args );
+		$user_list = $users->get_results();
+		if( $user_list ){
+			foreach( $user_list as $user ){
+				$employee_id = $user->ID;
+				if( get_user_meta( $employee_id, 'manage_leave_of_employees', true ) == '' ){
+					update_user_meta( $employee_id, 'manage_leave_of_employees', 1 );	
+				}
+				if( get_user_meta( $employee_id, 'receive_mail_for_leaves', true ) == '' ){
+					update_user_meta( $employee_id, 'receive_mail_for_leaves', 1 );	
+				}
+			}
+		}
     }
 
     /**

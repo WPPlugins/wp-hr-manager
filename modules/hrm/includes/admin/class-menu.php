@@ -24,6 +24,7 @@ class Admin_Menu
     public function admin_menu()
     {
         /** HR Management **/
+        $calendar = false;
         add_menu_page(
             __( 'WPHR Manager', 'wphr' ),
             __( 'WPHR Manager', 'wphr' ),
@@ -49,6 +50,26 @@ class Admin_Menu
             'wphr-hr-employee',
             array( $this, 'employee_page' )
         );
+        
+        if ( current_user_can( 'wphr_manage_hr_settings' ) ) {
+            add_submenu_page(
+                'wphr-hr',
+                __( 'HR Managers', 'wphr' ),
+                __( 'HR Managers', 'wphr' ),
+                'wphr_list_employee',
+                'wphr-hr-managers',
+                array( $this, 'hr_managers_list' )
+            );
+            add_submenu_page(
+                'wphr-hr',
+                __( 'Line Managers', 'wphr' ),
+                __( 'Line Managers', 'wphr' ),
+                'wphr_list_employee',
+                'wphr-line-managers',
+                array( $this, 'line_managers_list' )
+            );
+        }
+        
         if ( current_user_can( 'employee' ) ) {
             add_submenu_page(
                 'wphr-hr',
@@ -83,58 +104,68 @@ class Admin_Menu
             'edit.php?post_type=wphr_hr_announcement'
         );
         /** Leave Management **/
-        add_menu_page(
-            __( 'Leave Management', 'wphr' ),
-            __( 'WPHR Leave', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-leave',
-            array( $this, 'empty_page' ),
-            'dashicons-hr-leave-icon',
-            71
-        );
-        $leave_request = add_submenu_page(
-            'wphr-leave',
-            __( 'Requests', 'wphr' ),
-            __( 'Requests', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-leave',
-            array( $this, 'leave_requests' )
-        );
-        add_submenu_page(
-            'wphr-leave',
-            __( 'Leave Entitlements', 'wphr' ),
-            __( 'Leave Entitlements', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-leave-assign',
-            array( $this, 'leave_entitilements' )
-        );
-        add_submenu_page(
-            'wphr-leave',
-            __( 'Holidays', 'wphr' ),
-            __( 'Holidays', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-holiday-assign',
-            array( $this, 'holiday_page' )
-        );
-        add_submenu_page(
-            'wphr-leave',
-            __( 'Policies', 'wphr' ),
-            __( 'Policies', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-leave-policies',
-            array( $this, 'leave_policy_page' )
-        );
-        $calendar = add_submenu_page(
-            'wphr-leave',
-            __( 'Calendar', 'wphr' ),
-            __( 'Calendar', 'wphr' ),
-            'wphr_leave_manage',
-            'wphr-leave-calendar',
-            array( $this, 'leave_calendar_page' )
-        );
+        
+        if ( current_user_can( 'wphr_leave_manage' ) ) {
+            add_menu_page(
+                __( 'Leave Management', 'wphr' ),
+                __( 'WPHR Leave', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-leave',
+                array( $this, 'empty_page' ),
+                'dashicons-hr-leave-icon',
+                71
+            );
+            $leave_request = add_submenu_page(
+                'wphr-leave',
+                __( 'Requests', 'wphr' ),
+                __( 'Requests', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-leave',
+                array( $this, 'leave_requests' )
+            );
+        }
+        
+        
+        if ( current_user_can( 'wphr_manage_hr_settings' ) ) {
+            add_submenu_page(
+                'wphr-leave',
+                __( 'Leave Entitlements', 'wphr' ),
+                __( 'Leave Entitlements', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-leave-assign',
+                array( $this, 'leave_entitilements' )
+            );
+            add_submenu_page(
+                'wphr-leave',
+                __( 'Holidays', 'wphr' ),
+                __( 'Holidays', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-holiday-assign',
+                array( $this, 'holiday_page' )
+            );
+            add_submenu_page(
+                'wphr-leave',
+                __( 'Policies', 'wphr' ),
+                __( 'Policies', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-leave-policies',
+                array( $this, 'leave_policy_page' )
+            );
+            $calendar = add_submenu_page(
+                'wphr-leave',
+                __( 'Calendar', 'wphr' ),
+                __( 'Calendar', 'wphr' ),
+                'wphr_leave_manage',
+                'wphr-leave-calendar',
+                array( $this, 'leave_calendar_page' )
+            );
+        }
+        
         // add_submenu_page( 'wphr-leave', __( 'Leave Calendar', 'wphr' ), __( 'Leave Calendar', 'wphr' ), 'manage_options', 'wphr-leave-calendar', array( $this, 'empty_page' ) );
         add_action( 'admin_print_styles-' . $overview, array( $this, 'hr_calendar_script' ) );
-        add_action( 'admin_print_styles-' . $calendar, array( $this, 'hr_calendar_script' ) );
+        if ( $calendar ) {
+            add_action( 'admin_print_styles-' . $calendar, array( $this, 'hr_calendar_script' ) );
+        }
     }
     
     /**
@@ -158,6 +189,36 @@ class Admin_Menu
     public function dashboard_page()
     {
         include WPHR_HRM_VIEWS . '/dashboard.php';
+    }
+    
+    /**
+     * Handles HR members page
+     *
+     * @since 0.1.8
+     *
+     * @return void
+     */
+    public function hr_managers_list()
+    {
+        $template = WPHR_HRM_VIEWS . '/hr_managers.php';
+        if ( file_exists( $template ) ) {
+            include $template;
+        }
+    }
+    
+    /**
+     * Handles Line members page
+     *
+     * @since 0.1.8
+     *
+     * @return void
+     */
+    public function line_managers_list()
+    {
+        $template = WPHR_HRM_VIEWS . '/line_managers.php';
+        if ( file_exists( $template ) ) {
+            include $template;
+        }
     }
     
     /**
@@ -225,6 +286,8 @@ class Admin_Menu
         if ( file_exists( $template ) ) {
             $is_my_profile_page = true;
             include $template;
+            wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req' );
+            wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-days.php', 'wphr-leave-days' );
         }
     
     }

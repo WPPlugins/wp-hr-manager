@@ -87,9 +87,17 @@ class New_Leave_Request extends Email {
         }
 
         foreach ( $managers as $hr ) {
-            $recipients[] = $hr->user_email;
+			$is_receive_mail_for_leaves = get_user_meta( $hr->ID, 'receive_mail_for_leaves', true );
+			if( $is_receive_mail_for_leaves == '' || $is_receive_mail_for_leaves == 1  ){
+				$recipients[] = $hr->user_email;	
+			}
         }
-
+		// Check line manager is exist or not
+		$employee = new \WPHR\HR_MANAGER\HRM\Employee( intval($request->user_id) );
+		if( $employee->send_mail_to_reporter && $employee->reporting_to ){
+			$line_manager = get_user_by( 'id', $employee->reporting_to );	
+			$recipients[] = $line_manager->user_email;
+		}
         $recipients = apply_filters( 'wphr_new_leave_request_notification_recipients', $recipients, $request );
 
         return $this->send( $recipients, $subject, $content, $headers, $attachments );

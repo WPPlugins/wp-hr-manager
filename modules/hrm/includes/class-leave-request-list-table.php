@@ -80,6 +80,7 @@ class Leave_Requests_List_Table
                 $days = 0;
                 $hours = 0;
                 $minutes = 0;
+				$available = false;
                 if (isset($balance[$item->policy_id]) && isset($balance[$item->policy_id]['entitlement_hours']) && isset($balance[$item->policy_id]['total_minutes']) && isset($balance[$item->policy_id]['working_hours'])) {
                     $total_minutes = $balance[$item->policy_id]['total_minutes'];
                     $total_approved_minutes = $balance[$item->policy_id]['total_approved_minutes'];
@@ -304,8 +305,16 @@ class Leave_Requests_List_Table
             'orderby' => isset($_GET['orderby']) ? $_GET['orderby'] : 'created_on',
             'order' => isset($_GET['order']) ? $_GET['order'] : 'DESC',
         );
+		
+		$employee_details = wp_get_current_user();
+		$employee_id = $employee_details->ID;
+		if( !in_array( wphr_hr_get_manager_role(), $employee_details->roles ) && in_array( wphr_hr_get_employee_role(), $employee_details->roles ) ){
+			if( get_users_under_line_manager( $employee_id, true ) ){
+				$args['user_id_in'] = get_users_under_line_manager( $employee_id );
+			}
+		}
 
-        $this->counts = wphr_hr_leave_get_requests_count();
+        $this->counts = wphr_hr_leave_get_requests_count( $args );
         $this->items = wphr_hr_get_leave_requests($args);
 
         $this->set_pagination_args(array(

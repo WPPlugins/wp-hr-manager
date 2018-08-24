@@ -97,8 +97,15 @@ function wphr_hr_get_caps_for_role( $role = '' ) {
                 // leave and holidays
                 'wphr_leave_create_request' => true,
                 'wphr_leave_manage'         => true,
+				'wphr_leave_mails'         	=> true,
+				
+                'wphr_manage_hr_settings'   => true,
 
-                'wphr_manage_hr_settings'   => true
+                // document
+                'wphr_create_document'      => true,
+                'wphr_edit_document'        => true,
+                'wphr_view_document'        => true,
+                'wphr_delete_document'      => true
             ];
             break;
 
@@ -112,6 +119,11 @@ function wphr_hr_get_caps_for_role( $role = '' ) {
                 'wphr_edit_employee'        => true,
                 'wphr_view_jobinfo'         => true,
                 'wphr_leave_create_request' => true,
+                // document
+                'wphr_create_document'      => true,
+                'wphr_edit_document'        => true,
+                'wphr_view_document'        => true,
+                'wphr_delete_document'      => true
             ];
 
             break;
@@ -136,6 +148,7 @@ function wphr_hr_map_meta_caps( $caps = array(), $cap = '', $user_id = 0, $args 
 
         case 'wphr_view_employee':
         case 'wphr_edit_employee':
+        case 'wphr_edit_document':
             $employee_id = isset( $args[0] ) ? $args[0] : false;
 
             if ( $user_id == $employee_id ) {
@@ -177,23 +190,23 @@ function wphr_hr_map_meta_caps( $caps = array(), $cap = '', $user_id = 0, $args 
  */
 function wphr_hr_filter_editable_roles( $all_roles = [] ) {
     $roles = wphr_hr_get_roles();
+	if( is_array( $roles ) ){
+		foreach ($roles as $hr_role_key => $hr_role) {
 
-    foreach ($roles as $hr_role_key => $hr_role) {
+			if ( isset( $hr_role['public'] ) && $hr_role['public'] === false ) {
 
-        if ( isset( $hr_role['public'] ) && $hr_role['public'] === false ) {
+				// Loop through WordPress roles
+				foreach ( array_keys( $all_roles ) as $wp_role ) {
 
-            // Loop through WordPress roles
-            foreach ( array_keys( $all_roles ) as $wp_role ) {
+					// If keys match, unset
+					if ( $wp_role === $hr_role_key ) {
+						unset( $all_roles[$wp_role] );
+					}
+				}
+			}
 
-                // If keys match, unset
-                if ( $wp_role === $hr_role_key ) {
-                    unset( $all_roles[$wp_role] );
-                }
-            }
-        }
-
+		}
     }
-
     return $all_roles;
 }
 

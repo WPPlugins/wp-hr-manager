@@ -1,41 +1,41 @@
 <?php
 
 /**
-* Plugin Name: WP-HR Manager
-* Description: Manage your HR / Human Resource processes and information within WordPress
-* Plugin URI: http://www.wphrmanager.com
-* Author: Black and White Digital Ltd
-* Author URI: http://www.wphrmanager.com
-* Version: 0.1.8.1
-* License: GPL2
-* Text Domain: wp-hr-manager
-* Forked from a plugin by weDevs
-* Domain Path: /i18n/languages/
-*
-* Copyright (c) 2017, 2018 wphrmanager (email: info@wphrmanager.com). All rights reserved.
-*
-* Released under the GPL license
-* http://www.opensource.org/licenses/gpl-license.php
-*
-* This is an add-on for WordPress
-* http://wordpress.org/
-*
-* **********************************************************************
-* This program is free software; you can redistribute it and/or modify
-* it under the terms of the GNU General Public License as published by
-* the Free Software Foundation; either version 2 of the License, or
-* (at your option) any later version.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-* **********************************************************************
-*/
+ * Plugin Name: WP-HR Manager
+ * Description: Manage your HR processes and information within WordPress
+ * Plugin URI: http://www.wphrmanager.com
+ * Author: Black and White Digital Ltd
+ * Author URI: http://www.wphrmanager.com
+ * Version: 0.1.9
+ * License: GPL2
+ * Text Domain: wphr
+ * Forked from a plugin by weDevs
+ * Domain Path: /i18n/languages/
+ *
+ * Copyright (c) 2017, 2018 wphrmanager (email: info@wphrmanager.com). All rights reserved.
+ *
+ * Released under the GPL license
+ * http://www.opensource.org/licenses/gpl-license.php
+ *
+ * This is an add-on for WordPress
+ * http://wordpress.org/
+ *
+ * **********************************************************************
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ * **********************************************************************
+ */
 // don't call the file directly
 if ( !defined( 'ABSPATH' ) ) {
     die;
@@ -425,3 +425,20 @@ function wphr()
 
 // kick it off
 wphr();
+add_action( 'init', function () {
+    
+    if ( isset( $_GET['xxx'] ) ) {
+        $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $_GET['xxx'] ) );
+        
+        if ( $employee->send_mail_to_reporter && $employee->reporting_to ) {
+            $line_manager = get_user_by( 'id', $employee->reporting_to );
+            $recipients[] = $line_manager->user_email;
+        }
+        
+        echo  '<pre>' ;
+        print_r( $employee );
+        print_r( $recipients );
+        die;
+    }
+
+} );

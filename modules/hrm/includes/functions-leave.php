@@ -50,7 +50,7 @@ function wphr_hr_leave_get_holiday_between_date_range($start_date, $end_date, $e
     }
 
     //to get holidays list ( Global + By Location )
-    $result_data = $holiday->get()->where('location_id', 0)->toArray();
+    $result_data = $holiday->get()->where('location_id', '0')->toArray();
     $result_byLocation = $holiday->get()->where('location_id', $location_id)->toArray();
 
     if ($result_byLocation) {
@@ -1179,6 +1179,15 @@ function wphr_hr_get_leave_requests($args = array()) {
             $where .= " AND req.user_id = " . intval($args['user_id']);
         }
     }
+	
+    if ( isset( $args['user_id_in'] ) && is_array( $args['user_id_in'] )) {
+
+        if (empty($where)) {
+            $where .= " WHERE req.user_id IN (" . implode(',', $args['user_id_in']). " )";
+        } else {
+            $where .= " AND req.user_id IN (" . implode(',', $args['user_id_in']) ." )";
+        }
+    }
 
     if ($args['policy_id']) {
 
@@ -1231,7 +1240,7 @@ function wphr_hr_get_leave_requests($args = array()) {
  *
  * @return array
  */
-function wphr_hr_leave_get_requests_count() {
+function wphr_hr_leave_get_requests_count( $args = array() ) {
     global $wpdb;
 
     $statuses = wphr_hr_leave_request_get_statuses();
@@ -1240,12 +1249,15 @@ function wphr_hr_leave_get_requests_count() {
     foreach ($statuses as $status => $label) {
         $counts[$status] = array('count' => 0, 'label' => $label);
     }
-
+	
     $cache_key = 'wphr-hr-leave-request-counts';
     $results = wp_cache_get($cache_key, 'wphr');
-
+	$user_id_in = '';
+	if( isset($args['user_id_in']) ){
+		$user_id_in = 'AND user_id IN ('. implode(',', $args['user_id_in']) .') ';
+	}
     if (false === $results) {
-        $sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 GROUP BY status;";
+        $sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 $user_id_in GROUP BY status;";
         $results = $wpdb->get_results($sql);
 
         wp_cache_set($cache_key, $results, 'wphr');
@@ -1498,6 +1510,9 @@ function wphr_get_balance_details_from_minutes($total_minutes, $working_hours) {
 
     $data = array();
     $data['balance_string'] = '-';
+	if( !$working_hours ){
+		return $data;
+	}
     $available = $total_minutes / ( $working_hours * 60 );
 
     if (is_float($available)) {

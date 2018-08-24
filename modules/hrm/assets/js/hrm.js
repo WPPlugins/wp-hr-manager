@@ -70,7 +70,10 @@
             $( '.wphr-hr-employees' ).on( 'submit', '.note-tab-wrap form', this.employee.addNote );
             $( '.wphr-hr-employees' ).on( 'click', '.note-tab-wrap input#wphr-load-notes', this.employee.loadNotes );
             $( '.wphr-hr-employees' ).on( 'click', '.note-tab-wrap a.delete_note', this.employee.deleteNote );
-
+			
+			// Permission
+			$('.wphr-hr-employees').on( 'click', '#enable_manager', this.employee.extendUserCapabities );
+			
             // photos
             $( 'body' ).on( 'click', 'a#wphr-set-emp-photo', this.employee.setPhoto );
             $( 'body' ).on( 'click', 'a.wphr-remove-photo', this.employee.removePhoto );
@@ -78,7 +81,7 @@
             // Trigger
             $('body').on( 'wphr-hr-after-new-dept', this.department.afterNew );
             $('body').on( 'wphr-hr-after-new-desig', this.designation.afterNew );
-
+			
             this.initTipTip();
         },
 
@@ -558,7 +561,16 @@
         },
 
         employee: {
-
+			
+           /**
+            * Extend the user capabities
+            *
+            * @return {void}
+            */
+			extendUserCapabities: function(){
+				$('.manager_services').toggleClass('hide');
+			},
+			
             /**
              * Reload the department area
              *

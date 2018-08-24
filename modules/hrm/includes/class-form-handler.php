@@ -575,7 +575,7 @@ class Form_Handler {
         if ( ! current_user_can( 'wphr_leave_create_request' ) ) {
             wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
         }
-
+		$length_hours = 8;
         $from_time  = !empty( $_POST['from_time'] ) ? strtotime( $_POST['from_time'] ) : 0;
         $to_time  = !empty( $_POST['to_time'] ) ? strtotime( $_POST['to_time'] ) : 0;
 
@@ -875,6 +875,8 @@ class Form_Handler {
 
         $employee_id    = isset( $_POST['employee_id'] ) ? absint( $_POST['employee_id'] ) : 0;
         $enable_manager = isset( $_POST['enable_manager'] ) ? filter_var( $_POST['enable_manager'], FILTER_VALIDATE_BOOLEAN ) : false;
+		$receive_mail_for_leaves = isset( $_POST['receive_mail_for_leaves'] ) ? filter_var( $_POST['receive_mail_for_leaves'], FILTER_VALIDATE_BOOLEAN ) : 0;
+		$manage_leave_of_employees = isset( $_POST['manage_leave_of_employees'] ) ? filter_var( $_POST['manage_leave_of_employees'], FILTER_VALIDATE_BOOLEAN ) : 0;
         $enable_profile_redirect = isset( $_POST['enable_profile_redirect'] ) ? filter_var( $_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN ) : 0;
 		
 		update_user_meta($employee_id,'enable_profile_redirect',$enable_profile_redirect);
@@ -889,7 +891,11 @@ class Form_Handler {
 
             $user->remove_role( $hr_manager_role );
         }
-
+		if( $enable_manager ){
+			update_user_meta( $employee_id, 'receive_mail_for_leaves', $receive_mail_for_leaves );
+			update_user_meta( $employee_id, 'manage_leave_of_employees', $manage_leave_of_employees );
+		}
+		
         do_action( 'wphr_hr_after_employee_permission_set', $_POST, $user );
     }
 

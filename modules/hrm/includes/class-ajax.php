@@ -1854,7 +1854,9 @@ class Ajax_Handler {
         if (!current_user_can('wphr_leave_create_request')) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
+		$date_array = array();
         $working_hours = get_employee_working_hours($_POST['employee_id']);
+		$length_hours = $working_hours;
         $from_time = !empty($_POST['from_time']) ? strtotime($_POST['from_time']) : 0;
         $to_time = !empty($_POST['to_time']) ? strtotime($_POST['to_time']) : 0;
 
@@ -1881,7 +1883,6 @@ class Ajax_Handler {
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
 
-            $date_array = array();
             $count = 0;
             $loop_count = 1;
             $inserted = false;

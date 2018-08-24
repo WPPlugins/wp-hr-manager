@@ -21,11 +21,90 @@ class Form_Handler {
         $this->action( 'admin_init', 'save_settings' );
         $this->action( 'admin_init', 'tools_general' );
         $this->action( 'admin_init', 'tools_test_mail' );
+        $this->action( 'admin_init', 'update_hr_managers' );
+        $this->action( 'admin_init', 'update_line_managers' );
 
         $wphr_settings = sanitize_title( __( 'wphr Settings', 'wphr' ) );
         add_action( "load-{$wphr_settings}_page_wphr-audit-log", array( $this, 'audit_log_bulk_action' ) );
     }
 
+	/**
+	* Extend HR managers capabities
+	*
+	* @since 0.1.8
+	*
+	* @return void
+	*/
+	public function update_hr_managers(){
+        if ( ! isset( $_POST['wphr_manager_update'] ) ) {
+            return;
+        }
+
+        if ( ! wp_verify_nonce( $_POST['wphr_hr_manager'], 'wphr_nonce' ) ) {
+            return;
+        }
+		
+		if( is_array( $_POST['users'] ) ){
+			foreach( $_POST['users'] as $user ){
+				if( isset( $_POST['receive_mail_for_leaves'][ $user ] ) ){
+					update_user_meta( $user, 'receive_mail_for_leaves', 1 );
+				}else{
+					update_user_meta( $user, 'receive_mail_for_leaves', 0 );	
+				}
+
+				if( isset( $_POST['manage_leave_of_employees'][ $user ] ) ){
+					update_user_meta( $user, 'manage_leave_of_employees', 1 );
+				}else{
+					update_user_meta( $user, 'manage_leave_of_employees', 0 );	
+				}
+			}
+		}
+		$url = add_query_arg( 'status', 'success', $_POST['_wp_http_referer'] );
+        wp_redirect( $url );
+        exit();
+	}
+
+
+	/**
+	* Extend HR managers capabities
+	*
+	* @since 0.1.8
+	*
+	* @return void
+	*/
+	public function update_line_managers(){
+        if ( ! isset( $_POST['wphr_line_manager_update'] ) ) {
+            return;
+        }
+
+        if ( ! wp_verify_nonce( $_POST['wphr_line_manager'], 'wphr_nonce' ) ) {
+            return;
+        }
+		global $wpdb;
+		if( is_array( $_POST['users'] ) ){
+			foreach( $_POST['users'] as $user_id ){
+				$manage_leave_of_employees = $receive_mail_for_leaves = null;
+				if( isset( $_POST['receive_mail_for_leaves'][ $user_id ] ) ){
+					$receive_mail_for_leaves = 'on';
+				}
+				if( isset( $_POST['manage_leave_of_employees'][ $user_id ] ) ){
+					$manage_leave_of_employees = 'on';
+				}
+			    $employee_table_data = array(
+					'manage_leave_by_reporter' => $manage_leave_of_employees,
+					'send_mail_to_reporter' => $receive_mail_for_leaves,
+			    );
+  
+			    $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $user_id ) );
+		
+			}
+		}
+	    
+		$url = add_query_arg( 'status', 'success', $_POST['_wp_http_referer'] );
+        wp_redirect( $url );
+        exit();
+	}
+	
     /**
      * Save all settings
      *

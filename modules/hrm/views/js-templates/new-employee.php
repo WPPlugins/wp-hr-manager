@@ -121,17 +121,6 @@
 						'type'    => 'text'
 					) ); ?>
 				</li>
-                <li data-selected="{{ data.work.reporting_to }}">
-                    <?php wphr_html_form_input( array(
-                        'label'   => __( 'Reporting To', 'wphr' ),
-                        'name'    => 'work[reporting_to]',
-                        'value'   => '{{ data.work.reporting_to }}',
-                        'class'   => 'wphr-hrm-select2',
-                        'type'    => 'select',
-                        'id'      => 'work_reporting_to',
-                        'options' => wphr_hr_get_employees_dropdown_raw()
-                    ) ); ?>
-                </li>
 
                 <li data-selected="{{ data.work.type }}">
                     <?php
@@ -235,6 +224,41 @@
                 <?php do_action( 'wphr-hr-employee-form-work' ); ?>
 
             </ol>
+			<ol class="form-fields">
+	            <li class="full-width reporting-to-container clearfix">
+	                <?php wphr_html_form_label( __( 'Reporting To', 'wphr' ), 'reporting-to', true ); ?>
+
+	                <ol class="fields-inline">
+		                <li data-selected="{{ data.work.reporting_to }}">
+		                    <?php wphr_html_form_input( array(
+		                        'label'   => '',
+		                        'name'    => 'work[reporting_to]',
+		                        'value'   => '{{ data.work.reporting_to }}',
+		                        'class'   => 'wphr-hrm-select2',
+		                        'type'    => 'select',
+		                        'id'      => 'work_reporting_to',
+		                        'options' => wphr_hr_get_employees_dropdown_raw()
+		                    ) ); ?>
+		                </li>
+	                    <li data-selected="{{ data.work.send_mail_to_reporter }}">
+	                        <?php wphr_html_form_input( array(
+	                            'label'       => __( 'Receive E-mail Notification', 'wphr' ),
+	                            'name'        => 'work[send_mail_to_reporter]',
+	                            'id'          => 'send_mail_to_reporter',
+		                        'type'    	  => 'checkbox',
+	                        ) ); ?>
+	                    </li>
+	                    <li data-selected="{{ data.work.manage_leave_by_reporter }}">
+	                        <?php wphr_html_form_input( array(
+	                            'label'       => __( 'Manage Leave', 'wphr' ),
+	                            'name'        => 'work[manage_leave_by_reporter]',
+	                            'id'          => 'manage_leave_by_reporter',
+		                        'type'    	  => 'checkbox',
+	                        ) ); ?>
+	                    </li>
+	                </ol>
+	            </li>
+			</ol>
         </fieldset>
     <?php endif; ?>
     <fieldset>

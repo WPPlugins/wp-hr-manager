@@ -4,8 +4,8 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
 Requires at least: 4.4
-Tested up to: 4.9.6
-Stable tag: 0.1.8.1
+Tested up to: 4.9.8
+Stable tag: 0.1.9
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -13,7 +13,7 @@ Easily add a powerful HR / human resource management system and employee self se
 
 == Description ==
 
-Now you can easily manage HR (Human Resource) records and processes from within your website with our exciting new plugin WP-HR Manager. You can quickly install an ESS (employee self-service) portal and HRM system, update staff records, track attendance and absence, message team members, approve leave and more.  
+Now you can easily manage HR (Human Resource) records and processes from within your website with our highly rated plugin, WP-HR Manager. You can quickly install an ESS (employee self-service) portal and HRM system, update staff records, track attendance and absence, message team members, approve leave and more.  
 
 Ideal for small and medium sized businesses (SME) who want to create their own HR information system (HRIS) on WordPress.  
 
@@ -53,11 +53,15 @@ This plugin includes -
 * Import / export employee data
 * Option to force employee to front end profile page on log in (restrict access to WP back end)
 * Multiple Holiday Calendars (useful to create holiday sets for different countries)
+* Allow / Restrich leave notifications and approvals from HR Managers and Line Managers
 
 = WP-HR Manager Extensions =
 * __WP-HR Attendance__ (monitor check-in / check-out, add shifts)
 * __WP-HR Recruitment__ (create and advertise job vacancies on your site and manage recruitment process)
 * __WP-HR GDPR Pro__ (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
+* __WP-HR SMS Messages__(Send SMS messages to employees)
+* __WP-HR Documents__ (Upload documents to a company library or to employee profiles)
+* __WP-HR Add Fields__(Add extra fields to collect and display information in the employee profile)
 * More planned - watch this space!
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
@@ -65,7 +69,7 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 = Links =
 * [Documentation](https://wphrmanager.com/documentation/)
 * [Project Site](https://wphrmanager.com/)
-* [Extensions](https://wphrmanager.com/extensions/)
+* [Extensions](http://www.wphrmanager.com/shop/)
 
 = Translations (full or partial) =
 * Bulgarian / Български
@@ -153,7 +157,26 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
-= v0.1.8.1 -> 24 July 2018 =
+= v0.1.9 -> 24 August 2018 =
+ * Feature - Allow / restrict Leave requests and approvals from HR and Line Managers
+ * Fix - Email templates losing customizations following updates 
+ * Tweak - Enable integration with Documents addon (amended functions-capabilities.php)
+
+= v0.1.8.4 -> 7 August 2018 =
+ * Second attemmpt
+
+= v0.1.8.3 -> 7 August 2018 =
+ * Fix - missing files
+
+= v0.1.8.2 -> 3 August 2018 =
+ * Fix - Leave button in employee profile not working
+ * Fix - Available Leave showing as a hyphen
+ * Fix - Common holidays not taken into account on leave requests
+ * Tweak - Added Pagination on Holiday page
+ * Updated - Freemius SDK 
+
+
+= v0.1.8.1 -> 19 July 2018 =
  * Fix - Leave totals not displaying correctly
 
 = v0.1.8 -> 4 June 2018 =
@@ -214,7 +237,27 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Upgrade Notice ==
 
-= v0.1.8.1 -> 24 July 2018 =
+
+= v0.1.9 -> 24 August 2018 =
+Feature - Allow / restrict Leave requests and approvals from HR and Line Managers
+Fix - Email templates losing customizations following updates 
+Tweak - Enable integration with Documents addon (amended functions-capabilities.php)
+
+= v0.1.8.4 -> 07 August 2018 =
+Second fix attempt
+
+= v0.1.8.3 -> 07 August 2018 =
+Fixed missing files
+
+= v0.1.8.2 -> 03 August 2018 =
+Fixed Leave button in employee profile not working
+Fixed Available Leave showing as a hyphen
+Fixed Common holidays not taken into account on leave requests
+Tweak - Added Pagination on Holiday page
+Updated Freemius SDK 
+
+
+= v0.1.8.1 -> 19 July 2018 =
 Fix - Leave total not displaying correctly
 
 = v0.1.8 -> 4 June 2018 =
