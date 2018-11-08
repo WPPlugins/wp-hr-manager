@@ -217,7 +217,7 @@ class Company {
         if ( ! $location_id ) {
             $new_location = $location->create( $fields );
 
-            do_action( 'wphr_company_location_new', $location->id, $fields );
+            do_action( 'wphr_company_location_new', $new_location->id, $fields );
 
             return $new_location->id;
 

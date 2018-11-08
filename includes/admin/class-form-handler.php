@@ -194,7 +194,7 @@ class Form_Handler {
             exit;
         }
 
-        $args = [
+        $args = apply_filters('wphr_company_details',[
             'logo'    => isset( $posted['company_logo_id'] ) ? absint( $posted['company_logo_id'] ) : 0,
             'name'    => $posted['name'],
             'address' => [
@@ -209,11 +209,11 @@ class Form_Handler {
             'fax'       => $posted['fax'],
             'mobile'    => $posted['mobile'],
             'website'   => $posted['website'],
-        ];
+			] );
 
         $company = new Company();
         $company->update( $args );
-
+		do_action( 'save_company_details', $args );
         $redirect_to = admin_url( 'admin.php?page=wphr-company&action=edit&msg=updated' );
         wp_redirect( $redirect_to );
         exit;

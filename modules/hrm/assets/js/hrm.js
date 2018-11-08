@@ -29,6 +29,7 @@
             $( '.wphr-hr-designation' ).on( 'click', 'span.edit a', this.designation.edit );
 
             // employee
+            $( '.wphr-hr-employees' ).on( 'click', 'a.ressend_welcome_email', this.employee.ressend_welcome_email );
             $( '.wphr-hr-employees' ).on( 'click', 'a#wphr-employee-new', this.employee.create );
             $( '.wphr-hr-employees' ).on( 'click', 'span.edit a', this.employee.edit );
             $( '.wphr-hr-employees' ).on( 'click', 'a.submitdelete', this.employee.remove );
@@ -1427,8 +1428,34 @@
                 } else {
                     form.submit();
                 }
-            }
+            },
 
+			ressend_welcome_email: function(e) {
+				e.preventDefault();
+				var data = {
+					user_id: $(this).data('user_id'),
+					_wpnonce: $('#_wpnonce').val(), 	
+				};
+				if (typeof $(this).attr('disabled') !== typeof undefined && $(this).attr('disabled') !== false) {
+					return false;
+				}
+				$(this).parent('.resend_email').find('span.spinner').addClass('active');
+				$(this).attr('disabled', 'disabled');
+				var success_text = $(this).data('success');
+				var currentObj = $(this);
+                wp.ajax.send( 'wphr-hr-employee-resend-email', {
+                    data: data,
+                    success: function(response) {
+						$('.wphr-hr-employees table.wp-list-table .resend_email span.spinner').removeClass('active');
+						
+						if( response == 1 ){
+							$(currentObj).html(success_text);
+						}else{
+							$(currentObj).removeAttr('disabled');
+						}
+                    },
+                });
+			}
         }
     };
 

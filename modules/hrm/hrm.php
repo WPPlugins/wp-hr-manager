@@ -147,18 +147,20 @@ class Human_Resource
             wp_enqueue_script( 'wphr-timepicker' );
         }
         
+        $version = filemtime( WPHR_HRM_PATH . "/assets/js/hrm{$suffix}.js" );
         wp_enqueue_script(
             'wp-wphr-hr',
             WPHR_HRM_ASSETS . "/js/hrm{$suffix}.js",
             array( 'wphr-script' ),
-            date( 'Ymd' ),
+            $version,
             true
         );
+        $version = filemtime( WPHR_HRM_PATH . "/assets/js/leave{$suffix}.js" );
         wp_enqueue_script(
             'wp-wphr-hr-leave',
             WPHR_HRM_ASSETS . "/js/leave{$suffix}.js",
             array( 'wphr-script', 'wp-color-picker' ),
-            date( 'Ymd' ),
+            $version,
             true
         );
         /*wp_enqueue_script( 'wp-wphr-hr-leave', WPHR_HRM_ASSETS . "/js/leave.js", array(

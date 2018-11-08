@@ -153,6 +153,7 @@
                                 </td>
                             </tr>
                         </table>
+						<?php do_action('wphr_company_fields'); ?>
                     </div><!-- .inside -->
                 </div><!-- .postbox -->
             </div><!-- .wphr-area-left -->

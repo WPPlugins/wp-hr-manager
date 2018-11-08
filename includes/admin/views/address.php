@@ -1,5 +1,6 @@
 <?php
 	$time_slot = get_office_timing();
+	$timezone  = get_office_timezone();
 ?>
 <ul class="edit-address">
     <li class="row">
@@ -63,6 +64,17 @@
             'value'     => '{{ data.zip }}',
         ) ); ?>
     </li>
+
+    <li class="row" data-selected="{{ data.office_timezone }}">
+        <?php wphr_html_form_input( array(
+            'label'     => __( 'TImezone', 'wphr' ),
+            'name'      => 'office_timezone',
+            'id'	    => 'office_timezone',
+			'required'  => true,
+            'type'      => 'select',
+            'options'   => $timezone
+        ) ); ?>
+    </li>
 	
 	<li class="row" data-selected="{{ data.office_start_time }}">
 	<?php wphr_html_form_input( array(
@@ -97,7 +109,7 @@
             'required' => true
         ) ); ?>
     </li>
-						
+	<?php do_action('location_address_fields'); ?>					
     <input type="hidden" name="location_id" value="{{ data.id }}">
     <input type="hidden" name="company_id" value="{{ data.company_id }}">
     <input type="hidden" name="action" value="wphr-company-location">

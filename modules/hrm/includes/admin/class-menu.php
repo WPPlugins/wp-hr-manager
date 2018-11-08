@@ -50,26 +50,6 @@ class Admin_Menu
             'wphr-hr-employee',
             array( $this, 'employee_page' )
         );
-        
-        if ( current_user_can( 'wphr_manage_hr_settings' ) ) {
-            add_submenu_page(
-                'wphr-hr',
-                __( 'HR Managers', 'wphr' ),
-                __( 'HR Managers', 'wphr' ),
-                'wphr_list_employee',
-                'wphr-hr-managers',
-                array( $this, 'hr_managers_list' )
-            );
-            add_submenu_page(
-                'wphr-hr',
-                __( 'Line Managers', 'wphr' ),
-                __( 'Line Managers', 'wphr' ),
-                'wphr_list_employee',
-                'wphr-line-managers',
-                array( $this, 'line_managers_list' )
-            );
-        }
-        
         if ( current_user_can( 'employee' ) ) {
             add_submenu_page(
                 'wphr-hr',

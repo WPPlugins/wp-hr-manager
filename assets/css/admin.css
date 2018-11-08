@@ -1738,6 +1738,19 @@ span.green {
 .wphr-hr-employees table.wp-list-table .column-comments {
   width: 25%;
 }
+.wphr-hr-employees table.wp-list-table th#resend_email {
+    width: 80px;
+}
+.wphr-hr-employees table.wp-list-table .resend_email span.spinner {
+    position: absolute;
+    left: -25px;
+}
+.wphr-hr-employees table.wp-list-table .resend_email span.spinner.active {
+    visibility: visible;
+}
+.wphr-hr-employees table.wp-list-table td.resend_email {
+    position: relative;
+}
 .hrm-dashboard .badge-container {
   margin-bottom: 40px;
 }

@@ -2561,3 +2561,29 @@ function get_employee_working_hours( $employee_id ){
 	//return 9;
 	return $wpdb->get_var( $wpdb->prepare( $query, $employee_id ) );
 }
+
+/**
+* Get office timing options
+*
+* @since 1.12
+* 
+* @return array
+*/
+function get_office_timezone(){
+	$structure = array();
+	$offset_range = array (-12, -11.5, -11, -10.5, -10, -9.5, -9, -8.5, -8, -7.5, -7, -6.5, -6, -5.5, -5, -4.5, -4, -3.5, -3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 5.75, 6, 6.5, 7, 7.5, 8, 8.5, 8.75, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.75, 13, 13.75, 14);
+    foreach ( $offset_range as $offset ) {
+		$offset_value = $offset;
+        if ( 0 <= $offset )
+            $offset_name = '+' . $offset;
+        else
+            $offset_name = (string) $offset;
+
+        
+        $offset_name = str_replace(array('.25','.5','.75'), array(':15',':30',':45'), $offset_name);
+        $offset_name = 'UTC' . $offset_name;
+        $structure[ esc_attr( $offset_value ) ] = esc_html( $offset_name );
+
+    }
+    return $structure;
+}

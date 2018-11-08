@@ -6,7 +6,7 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 0.1.9
+ * Version: 1.0
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
@@ -425,20 +425,3 @@ function wphr()
 
 // kick it off
 wphr();
-add_action( 'init', function () {
-    
-    if ( isset( $_GET['xxx'] ) ) {
-        $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $_GET['xxx'] ) );
-        
-        if ( $employee->send_mail_to_reporter && $employee->reporting_to ) {
-            $line_manager = get_user_by( 'id', $employee->reporting_to );
-            $recipients[] = $line_manager->user_email;
-        }
-        
-        echo  '<pre>' ;
-        print_r( $employee );
-        print_r( $recipients );
-        die;
-    }
-
-} );

@@ -26,7 +26,9 @@ class Announcement {
         $this->assign_type = array(
             ''                  => __( '-- Select --', 'wphr' ),
             'all_employee'      => __( 'All Employees', 'wphr' ),
-            'selected_employee' => __( 'Selected Employee', 'wphr' )
+            'selected_employee' => __( 'Selected Employee', 'wphr' ),
+            'by_department'     => __( 'By Department', 'wphr' ),
+            'by_designation'     => __( 'By Designation', 'wphr' )
         );
 
         $this->action( 'init', 'post_types' ) ;
@@ -168,7 +170,7 @@ class Announcement {
     }
 
     /**
-     * Initialize metabox for wphr HR announcement post type
+     * Initialize metabox for ERP HR announcement post type
      *
      * @since 0.1
      *
@@ -188,11 +190,18 @@ class Announcement {
     function meta_boxes_cb( $post_id ) {
         global $post;
 
-        $employees = wphr_hr_get_employees( [ 'number' => -1, 'no_object' => true ] );
+        $employees    = wphr_hr_get_employees( [ 'number' => -1, 'no_object' => true ] );
+        $departments  = wphr_hr_get_departments( [ 'number' => -1, 'no_object' => true ] );
+        $designations = wphr_hr_get_designations( [ 'number' => -1, 'no_object' => true ] );
 
-        $announcement_type     = get_post_meta( $post->ID, '_announcement_type', true );
-        $announcement_users    = get_post_meta( $post->ID, '_announcement_selected_user', true );
-        $announcement_employee = ( $announcement_users ) ? $announcement_users : array();
+        $announcement_type        = get_post_meta( $post->ID, '_announcement_type', true );
+        $announcement_users       = get_post_meta( $post->ID, '_announcement_selected_user', true );
+        $announce_departments     = get_post_meta( $post->ID, '_announcement_department', true );
+        $announce_designations    = get_post_meta( $post->ID, '_announcement_designation', true );
+
+        $announcement_employee    = ( $announcement_users )    ? $announcement_users    : array();
+        $announcement_department  = ( $announce_departments )  ? $announce_departments  : array();
+        $announcement_designation = ( $announce_designations ) ? $announce_designations : array();
 
         ?>
             <table class="form-table wphr-hr-announcement-meta-wrap-table">
@@ -211,14 +220,44 @@ class Announcement {
                     <th><?php _e( 'Select Employees', 'wphr' ); ?></th>
                     <td>
                         <select name="hr_announcement_assign_employee[]" data-placeholder= '<?php echo __( 'Select Employees...', 'wphr' ); ?>' id="hr_announcement_assign_employee" class="wphr-select2" multiple="multiple">
-                            <option></option>
                             <?php
                             foreach ( $employees as $user ) {
                                 if ( $user->user_id == get_current_user_id() ) {
                                     continue;
                                 }
+
                                 ?>
                                     <option <?php echo in_array( $user->user_id, $announcement_employee ) ? 'selected="selected"' : ''; ?> value='<?php echo $user->user_id  ?>'><?php echo $user->display_name; ?></option>
+                                <?php
+                            }
+                            ?>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr class="by_department_field">
+                    <th><?php _e( 'Select Departments', 'wphr' ); ?></th>
+                    <td>
+                        <select name="hr_announcement_assign_department[]" data-placeholder= '<?php echo __( 'Select Departments...', 'wphr' ); ?>' id="hr_announcement_assign_department" class="wphr-select2" multiple="multiple">
+                            <?php
+                            foreach ( $departments as $department ) {
+                                ?>
+                                <option <?php echo in_array( $department->id, $announcement_department ) ? 'selected="selected"' : ''; ?> value='<?php echo $department->id; ?>'><?php echo $department->title; ?></option>
+                                <?php
+                            }
+                            ?>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr class="by_designation_field">
+                    <th><?php _e( 'Select Designations', 'wphr' ); ?></th>
+                    <td>
+                        <select name="hr_announcement_assign_designation[]" data-placeholder= '<?php echo __( 'Select Designations...', 'wphr' ); ?>' id="hr_announcement_assign_designation" class="wphr-select2" multiple="multiple">
+                            <?php
+                            foreach ( $designations as $designation ) {
+                                ?>
+                                <option <?php echo in_array( $designation->id, $announcement_designation ) ? 'selected="selected"' : ''; ?> value='<?php echo $designation->id; ?>'><?php echo $designation->title; ?></option>
                                 <?php
                             }
                             ?>
@@ -232,29 +271,74 @@ class Announcement {
             <?php wp_nonce_field( 'hr_announcement_meta_action', 'hr_announcement_meta_action_nonce' ); ?>
 
             <script>
-                (function($){
-                    $(document).ready( function() {
+                (function( $ ){
+                    $( document ).ready( function() {
+
+                        // Remove selected value other than the currently active one.
+                        switch ( $('select#hr_announcement_assign_type').val() ) {
+                            case 'selected_employee':
+                                $( 'tr.by_department_field select' ).val(null).trigger('change');
+                                $( 'tr.by_designation_field  select' ).val(null).trigger('change');
+                                break;
+
+                            case 'by_department':
+                                $( 'tr.selected_employee_field  select' ).val(null).trigger('change');
+                                $( 'tr.by_designation_field  select' ).val(null).trigger('change');
+                                break;
+
+                            case 'by_designation':
+                                $( 'tr.selected_employee_field  select' ).val(null).trigger('change');
+                                $( 'tr.by_department_field  select' ).val(null).trigger('change');
+                        }
 
                         $('table.wphr-hr-announcement-meta-wrap-table').on( 'change', 'select#hr_announcement_assign_type', function() {
-                            var self = $(this);
+                            var self = $( this );
 
-                            if ( self.val() == 'selected_employee' ) {
-                                $( 'tr.selected_employee_field' ).show();
-                            } else {
-                                $( 'tr.selected_employee_field' ).hide();
+                            switch ( self.val() ) {
+                                case 'all_employee':
+                                    $( 'tr.selected_employee_field' ).hide();
+                                    $( 'tr.by_department_field' ).hide();
+                                    $( 'tr.by_designation_field' ).hide();
+                                    break;
+
+                                case 'selected_employee':
+                                    $( 'tr.by_department_field' ).hide();
+                                    $( 'tr.by_designation_field' ).hide();
+                                    $( 'tr.selected_employee_field' ).show();
+                                    break;
+
+                                case 'by_department':
+                                    $( 'tr.selected_employee_field' ).hide();
+                                    $( 'tr.by_department_field' ).show();
+                                    $( 'tr.by_designation_field' ).hide();
+                                    break;
+
+                                case 'by_designation':
+                                    $( 'tr.selected_employee_field' ).hide();
+                                    $( 'tr.by_department_field' ).hide();
+                                    $( 'tr.by_designation_field' ).show();
                             }
                         });
 
-                        $('select#hr_announcement_assign_type').trigger('change')
+                        $( 'select#hr_announcement_assign_type' ).trigger( 'change' )
                     });
-                })(jQuery);
+                })( jQuery );
             </script>
             <style>
-                #hr_announcement_assign_employee {
+                #hr_announcement_assign_employee,
+                #hr_announcement_assign_department,
+                #hr_announcement_assign_designation {
                     width: 315px;
                 }
-                tr.selected_employee_field{
+
+                tr.selected_employee_field,
+                tr.by_department_field,
+                tr.by_designation_field {
                     display: none;
+                }
+
+                .wphr-hr-announcement-meta-wrap-table .select2-search__field {
+                    width: 100% !important;
                 }
             </style>
         <?php
@@ -341,12 +425,23 @@ class Announcement {
             return $post_id;
         }
 
-        $type      = ( isset( $_POST['hr_announcement_assign_type'] ) ) ? $_POST['hr_announcement_assign_type']: '';
-        $employees = ( isset( $_POST['hr_announcement_assign_employee'] ) ) ? $_POST['hr_announcement_assign_employee']: array();
+        $type         = ( isset( $_POST['hr_announcement_assign_type'] ) ) ? $_POST['hr_announcement_assign_type']: '';
+        $employees    = ( isset( $_POST['hr_announcement_assign_employee'] ) ) ? $_POST['hr_announcement_assign_employee']: array();
+        $departments  = ( isset( $_POST['hr_announcement_assign_department'] ) ) ? $_POST['hr_announcement_assign_department']: array();
+        $designations = ( isset( $_POST['hr_announcement_assign_designation'] ) ) ? $_POST['hr_announcement_assign_designation']: array();
 
-        // Assign / Send announcements to the employee(s)
-        wphr_hr_assign_announcements_to_employees( $post_id, $type, $employees );
+        if ( $type == 'by_department' ) {
+            $selected = $departments;
+        } elseif ( $type == 'by_designation' ) {
+            $selected = $designations;
+        } else {
+            $selected = $employees;
+        }
 
-        do_action( 'hr_annoucement_save', $post_id );
+		// Assign / Send announcements to the selected group
+        wphr_hr_assign_announcements_to_employees( $post_id, $type, $selected );
+
+        do_action( 'hr_annoucement_save', $post_id, $selected );
     }
+
 }

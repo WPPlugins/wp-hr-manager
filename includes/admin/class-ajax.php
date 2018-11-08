@@ -89,7 +89,7 @@ class Ajax {
         $office_start_time      = isset( $_POST['office_start_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_start_time'] ) ) : '';
         $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_end_time'] ) ) : '';
 		$office_working_hours = isset( $_POST['office_working_hours'] ) ? $_POST['office_working_hours'] : 9; 
-
+		$office_timezone	  = isset( $_POST['office_timezone'] ) ? sanitize_text_field( $_POST['office_timezone'] ) : '';	
         $args = [
             'id'         => $location_id,
             'name'       => $location_name,
@@ -101,7 +101,8 @@ class Ajax {
             'country'    => $country,
             'office_start_time'    => $office_start_time,
             'office_end_time'    => $office_end_time,
-			'office_working_hours' => $office_working_hours
+			'office_working_hours' => $office_working_hours,
+			'office_timezone'	=>	$office_timezone
         ];
 
         $company = new Company();

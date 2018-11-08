@@ -102,6 +102,8 @@ class Employee_List_Table extends \WP_List_Table {
             case 'status':
                 return wphr_hr_get_employee_statuses_icons( $employee->status );
 
+			case 'resend_email':
+				return sprintf( '<span class="spinner"></span><a class="button ressend_welcome_email" data-user_id="%d" href="#" data-success="%s">%s</a>', $employee->ID, __('Send', 'wphr') , __('Resend', 'wphr') );
             default:
                 return isset( $employee->$column_name ) ? $employee->$column_name : '';
         }
@@ -149,7 +151,9 @@ class Employee_List_Table extends \WP_List_Table {
             'date_of_hire' => __( 'Joined', 'wphr' ),
             'status'       => __( 'Status', 'wphr' ),
         );
-
+		if ( current_user_can( wphr_hr_get_manager_role() ) ) {
+			$columns['resend_email'] = __( 'Resend Welcome Email', 'wphr' );
+		}
         return apply_filters( 'wphr_hr_employee_table_cols', $columns );
     }
 

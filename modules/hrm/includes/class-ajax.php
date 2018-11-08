@@ -41,6 +41,7 @@ class Ajax_Handler {
 
         // Employee
         $this->action('wp_ajax_wphr-hr-employee-new', 'employee_create');
+        $this->action('wp_ajax_wphr-hr-employee-resend-email', 'employee_resend_email');
         $this->action('wp_ajax_wphr-hr-emp-get', 'employee_get');
         $this->action('wp_ajax_wphr-hr-emp-delete', 'employee_remove');
         $this->action('wp_ajax_wphr-hr-emp-restore', 'employee_restore');
@@ -2055,5 +2056,24 @@ class Ajax_Handler {
 
         $this->send_success($content);
     }
+	
+	/**
+	* Resend welcome email
+	*
+	* @since 0.1.11
+	*
+	* @return void 
+	*/
+	public function employee_resend_email(){
+		global $wpdb;
+		$this->verify_nonce('bulk-employees');	
+        $emailer = wphr()->emailer->get_email('New_Employee_Welcome');
+        $send_login = false;
+		$employee_id = (int) $_POST['user_id'];
+        if (is_a($emailer, '\WPHR\HR_MANAGER\Email')) {
+            $emailer->trigger($employee_id, $send_login);
+			$this->send_success( 1 );
+        }
+	}
 
 }

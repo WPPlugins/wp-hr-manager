@@ -492,7 +492,7 @@ window.wphr = window.wphr || {};
                 extraClass: 'medium',
                 onReady: function() {
                     $( '.select2' ).select2();
-
+					var selected = '';
                     $( 'li[data-selected]', this ).each(function() {
                         var self = $(this),
                             selected = self.data('selected');

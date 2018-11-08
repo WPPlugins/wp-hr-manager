@@ -1,11 +1,11 @@
 ﻿=== WP-HR Manager: The Human Resources Plugin for WordPress ===
 Plugin Name: WP-HR Manager
 Plugin URI: http://www.wphrmanager.com/
-Contributors: wphrmanager, freemius
-Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, GDPR
+Contributors: wphrmanager, blackandwhitedigital, freemius
+Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
 Tested up to: 4.9.8
-Stable tag: 0.1.9
+Stable tag: 1.0
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -25,7 +25,13 @@ Ideal for small and medium sized businesses (SME) who want to create their own H
 * Add features and plugins as you need them (even build your own!) with fully editable open source code
 * Control access to data and capabilities with three inbuilt user levels (Admin, HR Manager and Employee)
 * Keep it focussed - WP-HR Manager only adds HR features, keeping the plugin as lite as possible 
- 
+
+**********************************************
+= New - WP-HR Mobile Check In Add On =
+We now offer a mobile app to enable employees to check in/out (clock in/out) with mobile phones.
+Requires Pro version and WP-HR Attendance upgrade within WP-HR Manager (Settings) or
+[Find out more](http://www.wphrmanager.com/product/wp-hr-check-in-out/) 
+********************************************** 
 https://youtu.be/vygOR0o6Z-s
 
 This plugin includes -
@@ -57,6 +63,7 @@ This plugin includes -
 
 = WP-HR Manager Extensions =
 * __WP-HR Attendance__ (monitor check-in / check-out, add shifts)
+* __WP-HR Mobile Check In__ (NEW! enable employees to check-in / check-out on their mobile phones)
 * __WP-HR Recruitment__ (create and advertise job vacancies on your site and manage recruitment process)
 * __WP-HR GDPR Pro__ (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
 * __WP-HR SMS Messages__(Send SMS messages to employees)
@@ -88,11 +95,11 @@ If you would like to help with translating this plugin, please go [here](https:/
 
 = Press Coverage =
 
-"WP-HR Manager is a new approach to HRM software - neither a clunky old desktop application, nor a cloud system with expensive per employee pricing. An exciting new tool for HR managers."
+	"WP-HR Manager is a new approach to HRM software - neither a clunky old desktop application, nor a cloud system with expensive per employee pricing. An exciting new tool for HR managers."
 
 *Becki Clarke, Editor, www.HRreview.co.uk*
 
-"A great tool for organisations of all sizes.  The free version does all the basics things you need - and then you can customize with add-ons to get the exact mix of functionality you want.  This one will just get better and better."
+	"A great tool for organisations of all sizes.  The free version does all the basics things you need - and then you can customize with add-ons to get the exact mix of functionality you want.  This one will just get better and better." 
 
 *Bill Banham, Publisher, www.hr-gazette.com*
 
@@ -156,6 +163,11 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
+
+= v1.0 -> 08 November 2018 =
+ * Tweak - Enable WP-HR Mobile Check In to work with WP-HR Manager Pro
+ * Tweak - Enable WP-HR SMS WP-HR Manager 
+ * Update - Freemius SDK updated to Version 2.1.3  
 
 = v0.1.9 -> 24 August 2018 =
  * Feature - Allow / restrict Leave requests and approvals from HR and Line Managers
@@ -238,6 +250,11 @@ If you are unable to use any of the methods due to internet connectivity and fil
 == Upgrade Notice ==
 
 
+= v1.0 -> 08 November 2018 =
+Tweak - Enable WP-HR Mobile Check In to work with WP-HR Manager Pro
+Tweak - Enable WP-HR SMS WP-HR Manager 
+Update - Freemius SDK updated to Version 2.1.3  
+
 = v0.1.9 -> 24 August 2018 =
 Feature - Allow / restrict Leave requests and approvals from HR and Line Managers
 Fix - Email templates losing customizations following updates 
@@ -305,9 +322,3 @@ Updated Freemius code with WordPress slug
 
 = v0.1 -> 24 September 2017 =
 Initial Release
-
-
-
-
-
-
