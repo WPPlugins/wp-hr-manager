@@ -102,7 +102,7 @@
                 'name'     => 'effective_date',
                 'value'    => '{{ data.effective_date }}',
                 'class'    => 'wphr-leave-date-field',
-                'help'    => __( 'The date when the policy will be applicable from', 'wphr' )
+                'help'    => __( 'If this policy is for a future leave period, you may still want to set this date from now, so you can add leave requests to the policy immediately.  If you set a future date, you won’t be able to add requests until that time.', 'wphr' )
             ) ); ?>
         </div>
     <# } else { #>
@@ -115,7 +115,7 @@
                 'name'     => 'effective_date',
                 'value'    => date( 'Y-m-d', strtotime( $financial_year_dates['start'] ) ),
                 'class'    => 'wphr-leave-date-field',
-                'help'    => __( 'The date when the policy will be applicable from', 'wphr' )
+                'help'    => __( 'If this policy is for a future leave period, you may still want to set this date from now, so you can add leave requests to the policy immediately.  If you set a future date, you won’t be able to add requests until that time.', 'wphr' )
             ) ); ?>
         </div>
     <# } #>

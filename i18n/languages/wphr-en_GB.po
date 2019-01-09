@@ -2,14 +2,17 @@
 # This file is distributed under the same license as the Plugins - WP-HR Manager: The Human Resources Plugin for WordPress - Development (trunk) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2018-05-13 11:44:05+0000\n"
+"PO-Revision-Date: 2019-01-07 20:34+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: GlotPress/2.4.0-alpha\n"
+"X-Generator: Poedit 2.2\n"
 "Language: en_GB\n"
 "Project-Id-Version: Plugins - WP-HR Manager: The Human Resources Plugin for WordPress - Development (trunk)\n"
+"POT-Creation-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
 
 #: modules/hrm/includes/class-entitlements-list-table.php:175
 #: modules/hrm/includes/class-leave-request-list-table.php:180
@@ -50,9 +53,7 @@ msgstr "Select Location"
 msgid "Black and White Digital Ltd"
 msgstr "Black and White Digital Ltd"
 
-#. #-#-#-#-#  wp-hr-manager-code.pot (WP-HR Manager 0.1.8)  #-#-#-#-#
 #. Plugin URI of the plugin/theme
-#. #-#-#-#-#  wp-hr-manager-code.pot (WP-HR Manager 0.1.8)  #-#-#-#-#
 #. Author URI of the plugin/theme
 msgid "http://www.wphrmanager.com"
 msgstr "http://www.wphrmanager.com"
@@ -1432,7 +1433,7 @@ msgstr "No department name provided."
 #: modules/hrm/includes/functions-dashboard-widgets.php:273
 #: modules/hrm/views/employee/single.php:72
 msgid "Take a Leave"
-msgstr "Take a Leave"
+msgstr "Apply for Leave"
 
 #: modules/hrm/includes/functions-dashboard-widgets.php:227
 #: modules/hrm/includes/functions-leave.php:1331
@@ -3922,7 +3923,7 @@ msgstr[1] "Deactivated modules %s"
 #: includes/cli/commands.php:44
 msgid "Aactivated module %s"
 msgid_plural "Activated modules %s"
-msgstr[0] "Aactivated module %s"
+msgstr[0] "Activated module %s"
 msgstr[1] "Activated modules %s"
 
 #: includes/class-updates.php:109

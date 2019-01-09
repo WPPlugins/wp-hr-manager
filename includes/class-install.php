@@ -127,7 +127,7 @@ A new leave request has been received from {employee_url}.
 
 <strong>Leave type:</strong> {leave_type}
 <strong>Date:</strong> {date_from} to {date_to}
-<strong>Days:</strong> {no_days}
+<strong>Duration:</strong> {no_days}
 <strong>Reason:</strong> {reason}
 
 Please approve/reject this leave application by going following:
@@ -146,7 +146,7 @@ Thanks.'
             'heading' => 'Leave Request Approved',
             'body'    => 'Hello {employee_name},
 
-Your <strong>{leave_type}</strong> type leave request for <strong>{no_days} days</strong> from {date_from} to {date_to} has been approved.
+Your <strong>{leave_type}</strong> type leave request for <strong>{no_days}</strong> from {date_from} to {date_to} has been approved.
 
 Regards
 Manager Name
@@ -162,7 +162,7 @@ Company'
             'heading' => 'Leave Request Rejected',
             'body'    => 'Hello {employee_name},
 
-Your <strong>{leave_type}</strong> type leave request for <strong>{no_days} days</strong> from {date_from} to {date_to} has been rejected.
+Your <strong>{leave_type}</strong> type leave request for <strong>{no_days}</strong> from {date_from} to {date_to} has been rejected.
 
 The reason of rejection is: {reject_reason}
 

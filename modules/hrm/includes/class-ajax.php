@@ -1602,7 +1602,8 @@ class Ajax_Handler {
 
         $start_date = isset($_POST['from']) ? sanitize_text_field($_POST['from']) : date_i18n('Y-m-d');
         $end_date = isset($_POST['to']) ? sanitize_text_field($_POST['to']) : date_i18n('Y-m-d');
-        $valid_date_range = wphr_hrm_is_valid_leave_date_range_within_financial_date_range($start_date, $end_date);
+        $valid_date_range = true;
+        //$valid_date_range = wphr_hrm_is_valid_leave_date_range_within_financial_date_range($start_date, $end_date);
         $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
         $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
 
@@ -1622,7 +1623,23 @@ class Ajax_Handler {
             $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
         }
 
-        $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $policy_id, $id);
+        if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
+            $new_end_date = $financial_end_date;
+            $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+            }
+        } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
+            $new_start_date = $financial_start_date;
+            $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+            }
+        } else {
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $policy_id, $id);
+        }
 
         if (!$is_policy_valid) {
             $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
@@ -1637,7 +1654,7 @@ class Ajax_Handler {
         // just a bit more readable date format
         foreach ($days['days'] as &$date) {
 
-            $date['date'] = wphr_format_date($date['date'], 'D, M d');
+            $date['date'] = wphr_format_date($date['date'], 'D, M d, Y');
         }
 
         $leave_count = $days['total'];
@@ -1855,9 +1872,9 @@ class Ajax_Handler {
         if (!current_user_can('wphr_leave_create_request')) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
-		$date_array = array();
+        $date_array = array();
         $working_hours = get_employee_working_hours($_POST['employee_id']);
-		$length_hours = $working_hours;
+        $length_hours = $working_hours;
         $from_time = !empty($_POST['from_time']) ? strtotime($_POST['from_time']) : 0;
         $to_time = !empty($_POST['to_time']) ? strtotime($_POST['to_time']) : 0;
 
@@ -1867,6 +1884,7 @@ class Ajax_Handler {
         $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
         $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
+        $date_array = array();
         if ($_POST['leave_from'] != $_POST['leave_to']) {
             $day_wise_from_times = $_POST['day_wise_from_times'];
             $day_wise_to_times = $_POST['day_wise_to_times'];
@@ -1883,41 +1901,69 @@ class Ajax_Handler {
 
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
+            $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
+            $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
 
             $count = 0;
             $loop_count = 1;
             $inserted = false;
-
+            $request_days_list[] = array($startFrom, $endFrom);
+            if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
+                $new_end_date = $financial_end_date;
+                $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 Day"));
+                
+                $request_days_list = array(
+                    array($startFrom, strtotime($new_end_date)),
+                    array(strtotime($new_start_date), $endFrom),
+                );
+            } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
+                
+                $new_start_date = $financial_start_date;
+                $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
+                
+                $request_days_list = array(
+                    array($startFrom, strtotime($new_end_date)),
+                    array(strtotime($new_start_date), $endFrom),
+                );
+            }
             //to get array of leave dates between selected range
-            for ($i = $startFrom; $i <= $endFrom; $i = strtotime('+1 day', $i)) {
-                if (!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times)) {
-                    $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
-                    $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
-
-                    $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
-
-                    $length_hours = ( $difference_in_minutes / 60 );
-
-                    $date_array[$count]['length_hours'] = $length_hours;
-
+            foreach ($request_days_list as $key => $_dates) {
+                $startFrom = $_dates[0];
+                $endFrom = $_dates[1];
+                if ($key) {
                     $count++;
                     $loop_count = 1;
-                } else {
-                    if ($loop_count == 1) {
-
-                        $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' 00:00:00';
-                        $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
+                }
+                for ($i = $startFrom; $i <= $endFrom; $i = strtotime('+1 day', $i)) {
+                    if (!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times)) {
+                        $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
+                        $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
 
                         $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
-                        $length_hours = ( $difference_in_minutes / 60 ) > $working_hours ? $working_hours : ( $difference_in_minutes / 60 );
+
+                        $length_hours = ( $difference_in_minutes / 60 );
+
                         $date_array[$count]['length_hours'] = $length_hours;
+
+                        $count++;
+                        $loop_count = 1;
                     } else {
-                        $count--;
-                        $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
-                        $date_array[$count]['length_hours'] += $working_hours;
+                        if ($loop_count == 1) {
+
+                            $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' 00:00:00';
+                            $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
+
+                            $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+                            $length_hours = ( $difference_in_minutes / 60 ) > $working_hours ? $working_hours : ( $difference_in_minutes / 60 );
+                            $date_array[$count]['length_hours'] = $length_hours;
+                        } else {
+                            $count--;
+                            $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
+                            $date_array[$count]['length_hours'] += $working_hours;
+                        }
+                        $count++;
+                        $loop_count++;
                     }
-                    $count++;
-                    $loop_count++;
                 }
             }
         } else {
@@ -1945,7 +1991,25 @@ class Ajax_Handler {
         }
         $leave_reason = isset($_POST['leave_reason']) ? strip_tags($_POST['leave_reason']) : '';
 
-        $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
+        if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
+            $new_end_date = $financial_end_date;
+            $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true);
+
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
+            }
+        } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
+            $new_start_date = $financial_start_date;
+            $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+            }
+        } else {
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
+        }
+
 
         if (!$is_policy_valid) {
             $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
@@ -1975,7 +2039,7 @@ class Ajax_Handler {
                 ));
 
 
-                if (!is_wp_error($request_id[$request_count])) {
+                if (!is_wp_error($request_id[$request_count]) && $request_id[$request_count] != false) {
                     $request_success = true;
                     // notification email
                     $emailer = wphr()->emailer->get_email('New_Leave_Request');
@@ -1990,7 +2054,11 @@ class Ajax_Handler {
             if ($request_success == true) {
                 $this->send_success(__('Leave request has been submitted successfully!', 'wphr'));
             } else {
-                $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                if ($request_id[$request_count] == false) {
+                    $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
+                } else {
+                    $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                }
             }
         } else {
             $request_id = wphr_hr_leave_insert_request(array(
@@ -2004,7 +2072,7 @@ class Ajax_Handler {
                 'end_time' => date('H:i:s', $to_time)
             ));
 
-            if (!is_wp_error($request_id)) {
+            if (!is_wp_error($request_id) && $request_id != false) {
 
                 // notification email
                 $emailer = wphr()->emailer->get_email('New_Leave_Request');
@@ -2015,7 +2083,11 @@ class Ajax_Handler {
 
                 $this->send_success(__('Leave request has been submitted successfully!', 'wphr'));
             } else {
-                $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                if ($request_id == false) {
+                    $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
+                } else {
+                    $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                }
             }
         }
     }
@@ -2056,24 +2128,24 @@ class Ajax_Handler {
 
         $this->send_success($content);
     }
-	
-	/**
-	* Resend welcome email
-	*
-	* @since 0.1.11
-	*
-	* @return void 
-	*/
-	public function employee_resend_email(){
-		global $wpdb;
-		$this->verify_nonce('bulk-employees');	
+
+    /**
+     * Resend welcome email
+     *
+     * @since 0.1.11
+     *
+     * @return void 
+     */
+    public function employee_resend_email() {
+        global $wpdb;
+        $this->verify_nonce('bulk-employees');
         $emailer = wphr()->emailer->get_email('New_Employee_Welcome');
-        $send_login = false;
-		$employee_id = (int) $_POST['user_id'];
+        $send_login = true;
+        $employee_id = (int) $_POST['user_id'];
         if (is_a($emailer, '\WPHR\HR_MANAGER\Email')) {
             $emailer->trigger($employee_id, $send_login);
-			$this->send_success( 1 );
+            $this->send_success(1);
         }
-	}
+    }
 
 }

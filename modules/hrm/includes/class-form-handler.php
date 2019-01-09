@@ -17,28 +17,28 @@ class Form_Handler {
      * Hook 'em all
      */
     public function __construct() {
-        add_action( 'wphr_action_hr-leave-assign-policy', array( $this, 'leave_entitlement' ) );
-        add_action( 'wphr_action_hr-leave-req-new', array( $this, 'leave_request' ) );
+        add_action('wphr_action_hr-leave-assign-policy', array($this, 'leave_entitlement'));
+        add_action('wphr_action_hr-leave-req-new', array($this, 'leave_request'));
 
         // permission
-        add_action( 'wphr_action_wphr-hr-employee-permission', array( $this, 'employee_permission' ) );
+        add_action('wphr_action_wphr-hr-employee-permission', array($this, 'employee_permission'));
 
-        add_action( 'admin_init', array( $this, 'leave_request_status_change' ) );
-        add_action( 'admin_init', array( $this, 'handle_employee_status_update' ) );
-        add_action( 'admin_init', array( $this, 'handle_leave_calendar_filter' ) );
+        add_action('admin_init', array($this, 'leave_request_status_change'));
+        add_action('admin_init', array($this, 'handle_employee_status_update'));
+        add_action('admin_init', array($this, 'handle_leave_calendar_filter'));
 
-        $hr_management = sanitize_title( __( 'WPHR Manager', 'wphr' ) );
-        add_action( "load-{$hr_management}_page_wphr-hr-employee", array( $this, 'employee_bulk_action' ) );
-        add_action( "load-{$hr_management}_page_wphr-hr-designation", array( $this, 'designation_bulk_action' ) );
-        add_action( "load-{$hr_management}_page_wphr-hr-depts", array( $this, 'department_bulk_action' ) );
-        add_action( "load-{$hr_management}_page_wphr-hr-reporting", array( $this, 'reporting_headcount_bulk_action' ) );
+        $hr_management = sanitize_title(__('WPHR Manager', 'wphr'));
+        add_action("load-{$hr_management}_page_wphr-hr-employee", array($this, 'employee_bulk_action'));
+        add_action("load-{$hr_management}_page_wphr-hr-designation", array($this, 'designation_bulk_action'));
+        add_action("load-{$hr_management}_page_wphr-hr-depts", array($this, 'department_bulk_action'));
+        add_action("load-{$hr_management}_page_wphr-hr-reporting", array($this, 'reporting_headcount_bulk_action'));
 
-        $leave = sanitize_title( __( 'WPHR Leave', 'wphr' ) );
-        add_action( 'load-toplevel_page_wphr-leave', array( $this, 'leave_request_bulk_action' ) );
-        add_action( "load-{$leave}_page_wphr-leave-assign", array( $this, 'entitlement_bulk_action' ) );
-        add_action( "load-{$leave}_page_wphr-holiday-assign", array( $this, 'holiday_action' ) );
+        $leave = sanitize_title(__('WPHR Leave', 'wphr'));
+        add_action('load-toplevel_page_wphr-leave', array($this, 'leave_request_bulk_action'));
+        add_action("load-{$leave}_page_wphr-leave-assign", array($this, 'entitlement_bulk_action'));
+        add_action("load-{$leave}_page_wphr-holiday-assign", array($this, 'holiday_action'));
         //add_action( "load-{$leave}_page_wphr-holiday-by-location-assign", array( $this, 'holiday_action' ) );
-        add_action( "load-{$leave}_page_wphr-leave-policies", array( $this, 'leave_policies' ) );
+        add_action("load-{$leave}_page_wphr-leave-policies", array($this, 'leave_policies'));
     }
 
     /**
@@ -49,13 +49,13 @@ class Form_Handler {
      * @return void
      */
     public function handle_leave_calendar_filter() {
-        if ( ! isset( $_POST['wphr_leave_calendar_filter'] ) ) {
+        if (!isset($_POST['wphr_leave_calendar_filter'])) {
             return;
         }
-        $designation = isset( $_POST['designation'] ) ? $_POST['designation'] : '';
-        $department  = isset( $_POST['department'] ) ? $_POST['department'] : '';
+        $designation = isset($_POST['designation']) ? $_POST['designation'] : '';
+        $department = isset($_POST['department']) ? $_POST['department'] : '';
         $url = admin_url("admin.php?page=wphr-leave-calendar&designation=$designation&department=$department");
-        wp_redirect( $url );
+        wp_redirect($url);
         exit();
     }
 
@@ -69,19 +69,19 @@ class Form_Handler {
      *
      * @return boolean
      */
-    public function verify_current_page_screen( $page_id, $bulk_action ) {
+    public function verify_current_page_screen($page_id, $bulk_action) {
 
 
 
-        if ( ! isset( $_REQUEST['_wpnonce'] ) || ! isset( $_GET['page'] ) ) {
+        if (!isset($_REQUEST['_wpnonce']) || !isset($_GET['page'])) {
             return false;
         }
 
-        if ( $_GET['page'] != $page_id ) {
+        if ($_GET['page'] != $page_id) {
             return false;
         }
 
-        if ( ! wp_verify_nonce( $_REQUEST['_wpnonce'], $bulk_action ) ) {
+        if (!wp_verify_nonce($_REQUEST['_wpnonce'], $bulk_action)) {
             return false;
         }
 
@@ -97,19 +97,19 @@ class Form_Handler {
      */
     public function leave_policies() {
         // Check nonce validaion
-        if ( ! $this->verify_current_page_screen( 'wphr-leave-policies', 'bulk-leave_policies' ) ) {
+        if (!$this->verify_current_page_screen('wphr-leave-policies', 'bulk-leave_policies')) {
             return;
         }
 
         // Check permission
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        if ( isset( $_POST['action'] ) && $_POST['action'] == 'trash' ) {
+        if (isset($_POST['action']) && $_POST['action'] == 'trash') {
 
-            if ( isset( $_POST['policy_id'] ) ) {
-                wphr_hr_leave_policy_delete( $_POST['policy_id'] );
+            if (isset($_POST['policy_id'])) {
+                wphr_hr_leave_policy_delete($_POST['policy_id']);
             }
         }
 
@@ -124,37 +124,36 @@ class Form_Handler {
      * @return void
      */
     public function entitlement_bulk_action() {
-        if ( ! $this->verify_current_page_screen( 'wphr-leave-assign', 'bulk-entitlements' ) ) {
+        if (!$this->verify_current_page_screen('wphr-leave-assign', 'bulk-entitlements')) {
             return;
         }
 
         // Check permission
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Entitlement_List_Table();
         $action = $employee_table->current_action();
 
-        if ( $action ) {
-            $redirect = remove_query_arg( array('_wp_http_referer', '_wpnonce', 'filter_entitlement' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
+        if ($action) {
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce', 'filter_entitlement'), wp_unslash($_SERVER['REQUEST_URI']));
 
-            if ( $action == 'filter_entitlement' ) {
-                wp_redirect( $redirect );
+            if ($action == 'filter_entitlement') {
+                wp_redirect($redirect);
                 exit();
             }
 
-            if ( $action == 'entitlement_delete' ) {
-                if ( isset( $_GET['entitlement_id'] ) && !empty( $_GET['entitlement_id'] ) ) {
-                    foreach ( $_GET['entitlement_id'] as $key => $ent_id ) {
-                        $entitlement_data = \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::select( 'user_id','policy_id' )->find( $ent_id )->toArray();
-                        wphr_hr_delete_entitlement( $ent_id, $entitlement_data['user_id'], $entitlement_data['policy_id'] );
+            if ($action == 'entitlement_delete') {
+                if (isset($_GET['entitlement_id']) && !empty($_GET['entitlement_id'])) {
+                    foreach ($_GET['entitlement_id'] as $key => $ent_id) {
+                        $entitlement_data = \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::select('user_id', 'policy_id')->find($ent_id)->toArray();
+                        wphr_hr_delete_entitlement($ent_id, $entitlement_data['user_id'], $entitlement_data['policy_id']);
                     }
                 }
 
-                wp_redirect( $redirect );
+                wp_redirect($redirect);
                 exit();
-
             }
         }
     }
@@ -168,81 +167,110 @@ class Form_Handler {
      */
     public function leave_request_bulk_action() {
         // Check nonce validaion
-        if ( ! $this->verify_current_page_screen( 'wphr-leave', 'bulk-leaves' ) ) {
+        if (!$this->verify_current_page_screen('wphr-leave', 'bulk-leaves')) {
             return;
         }
 
         // Check permission
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
         $leave_request_table = new \WPHR\HR_MANAGER\HRM\Leave_Requests_List_Table();
-        $action              = $leave_request_table->current_action();
+        $action = $leave_request_table->current_action();
 
-        if ( $action ) {
+        if ($action) {
 
-            $redirect = remove_query_arg( array( '_wp_http_referer', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce'), wp_unslash($_SERVER['REQUEST_URI']));
 
-            switch ( $action ) {
+            switch ($action) {
 
                 case 'delete' :
 
-                    if ( isset( $_GET['request_id'] ) && !empty( $_GET['request_id'] ) ) {
-                        foreach ( $_GET['request_id'] as $key => $request_id ) {
-                            \WPHR\HR_MANAGER\HRM\Models\Leave_request::find( $request_id )->delete();
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+                            \WPHR\HR_MANAGER\HRM\Models\Leave_request::find($request_id)->delete();
                         }
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'approved' :
-                    if ( isset( $_GET['request_id'] ) && !empty( $_GET['request_id'] ) ) {
-                        foreach ( $_GET['request_id'] as $key => $request_id ) {
-                            wphr_hr_leave_request_update_status( $request_id, 1 );
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+                            wphr_hr_leave_request_update_status($request_id, 1);
 
-                            $approved_email = wphr()->emailer->get_email( 'Approved_Leave_Request' );
+                            $approved_email = wphr()->emailer->get_email('Approved_Leave_Request');
 
-                            if ( is_a( $approved_email, '\WPHR\HR_MANAGER\Email') ) {
-                                $approved_email->trigger( $request_id );
+                            if (is_a($approved_email, '\WPHR\HR_MANAGER\Email')) {
+                                $approved_email->trigger($request_id);
                             }
-
                         }
                     }
-
-                    wp_redirect( $redirect );
+                    
+                    wp_redirect($redirect);
                     exit();
 
                 case 'reject' :
-                    if ( isset( $_GET['request_id'] ) && !empty( $_GET['request_id'] ) ) {
-                        foreach ( $_GET['request_id'] as $key => $request_id ) {
-                            wphr_hr_leave_request_update_status( $request_id, 3 );
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+                            wphr_hr_leave_request_update_status($request_id, 3);
 
-                            $rejected_email = wphr()->emailer->get_email( 'Rejected_Leave_Request' );
+                            $rejected_email = wphr()->emailer->get_email('Rejected_Leave_Request');
 
-                            if ( is_a( $rejected_email, '\WPHR\HR_MANAGER\Email') ) {
-                                $rejected_email->trigger( $request_id );
+                            if (is_a($rejected_email, '\WPHR\HR_MANAGER\Email')) {
+                                $rejected_email->trigger($request_id);
                             }
                         }
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'pending':
-                    if ( isset( $_GET['request_id'] ) && !empty( $_GET['request_id'] ) ) {
-                        foreach ( $_GET['request_id'] as $key => $request_id ) {
-                            wphr_hr_leave_request_update_status( $request_id, 2 );
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+                            wphr_hr_leave_request_update_status($request_id, 2);
                         }
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
+                case 'archive':
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+
+                            wphr_hr_archive_unarchive_approved_leaves($request_id);
+                        }
+                    }
+                    
+                    wp_redirect($redirect.'&status=1');
+                    exit();
+
+                case 'unarchive':
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+
+                            wphr_hr_archive_unarchive_approved_leaves($request_id, 0);
+                        }
+                    }
+                    
+                    wp_redirect($redirect.'&status=4');
+                    exit();
+
+                case 'Delete':
+                    if (isset($_GET['request_id']) && !empty($_GET['request_id'])) {
+                        foreach ($_GET['request_id'] as $key => $request_id) {
+                            wphr_hr_leave_request_update_status($request_id, 5);
+                        }
+                    }
+
+                    wp_redirect($redirect);
+                    exit();
             }
         }
-
     }
 
     /**
@@ -254,56 +282,56 @@ class Form_Handler {
      */
     public function employee_bulk_action() {
         // Nonce validation
-        if ( ! $this->verify_current_page_screen( 'wphr-hr-employee', 'bulk-employees' ) ) {
+        if (!$this->verify_current_page_screen('wphr-hr-employee', 'bulk-employees')) {
             return;
         }
 
         // Check permission if not hr manager then go out from here
-        if ( ! current_user_can( wphr_hr_get_manager_role() ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can(wphr_hr_get_manager_role())) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Employee_List_Table();
         $action = $employee_table->current_action();
 
-        if ( $action ) {
+        if ($action) {
 
-            $redirect = remove_query_arg( array( '_wp_http_referer', '_wpnonce', 'filter_employee' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce', 'filter_employee'), wp_unslash($_SERVER['REQUEST_URI']));
 
-            switch ( $action ) {
+            switch ($action) {
 
                 case 'delete' :
 
-                    if ( isset( $_GET['employee_id'] ) && !empty( $_GET['employee_id'] ) ) {
-                        wphr_employee_delete( $_GET['employee_id'], false );
+                    if (isset($_GET['employee_id']) && !empty($_GET['employee_id'])) {
+                        wphr_employee_delete($_GET['employee_id'], false);
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'permanent_delete' :
-                    if ( isset( $_GET['employee_id'] ) && !empty( $_GET['employee_id'] ) ) {
-                        wphr_employee_delete( $_GET['employee_id'], true );
+                    if (isset($_GET['employee_id']) && !empty($_GET['employee_id'])) {
+                        wphr_employee_delete($_GET['employee_id'], true);
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'restore' :
-                    if ( isset( $_GET['employee_id'] ) && !empty( $_GET['employee_id'] ) ) {
-                        wphr_employee_restore( $_GET['employee_id'] );
+                    if (isset($_GET['employee_id']) && !empty($_GET['employee_id'])) {
+                        wphr_employee_restore($_GET['employee_id']);
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'filter_employee':
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
 
                 case 'employee_search':
-                    $redirect = remove_query_arg( array( 'employee_search' ), $redirect );
-                    wp_redirect( $redirect );
+                    $redirect = remove_query_arg(array('employee_search'), $redirect);
+                    wp_redirect($redirect);
                     exit();
             }
         }
@@ -317,35 +345,35 @@ class Form_Handler {
      * @return void [redirection]
      */
     public function designation_bulk_action() {
-        if ( ! $this->verify_current_page_screen( 'wphr-hr-designation', 'bulk-designations' ) ) {
+        if (!$this->verify_current_page_screen('wphr-hr-designation', 'bulk-designations')) {
             return;
         }
 
         // Check permission if not hr manager then go out from here
-        if ( ! current_user_can( wphr_hr_get_manager_role() ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can(wphr_hr_get_manager_role())) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Designation_List_Table();
         $action = $employee_table->current_action();
 
-        if ( $action ) {
+        if ($action) {
 
-            $redirect = remove_query_arg( array('_wp_http_referer', '_wpnonce', 'action', 'action2' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce', 'action', 'action2'), wp_unslash($_SERVER['REQUEST_URI']));
 
-            switch ( $action ) {
+            switch ($action) {
 
                 case 'designation_delete' :
 
-                    if ( isset( $_GET['desig'] ) && !empty( $_GET['desig'] ) ) {
-                        $not_deleted_item = wphr_hr_delete_designation( $_GET['desig'] );
+                    if (isset($_GET['desig']) && !empty($_GET['desig'])) {
+                        $not_deleted_item = wphr_hr_delete_designation($_GET['desig']);
                     }
 
-                    if ( ! empty ( $not_deleted_item ) ) {
-                        $redirect = add_query_arg( array( 'desig_delete' => implode( ',', $not_deleted_item ) ), $redirect );
+                    if (!empty($not_deleted_item)) {
+                        $redirect = add_query_arg(array('desig_delete' => implode(',', $not_deleted_item)), $redirect);
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
             }
         }
@@ -360,39 +388,39 @@ class Form_Handler {
      */
     public function department_bulk_action() {
         // Check nonce validation
-        if ( ! $this->verify_current_page_screen( 'wphr-hr-depts', 'bulk-departments' ) ) {
+        if (!$this->verify_current_page_screen('wphr-hr-depts', 'bulk-departments')) {
             return;
         }
 
         // Check permission if not hr manager then go out from here
-        if ( ! current_user_can( wphr_hr_get_manager_role() ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can(wphr_hr_get_manager_role())) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Department_List_Table();
-        $action         = $employee_table->current_action();
+        $action = $employee_table->current_action();
 
-        if ( $action ) {
+        if ($action) {
 
-            $redirect = remove_query_arg( array( '_wp_http_referer', '_wpnonce', 'action', 'action2' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
-            $resp     = [];
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce', 'action', 'action2'), wp_unslash($_SERVER['REQUEST_URI']));
+            $resp = [];
 
-            switch ( $action ) {
+            switch ($action) {
 
                 case 'delete_department' :
 
-                    if ( isset( $_GET['department_id'] ) && $_GET['department_id'] ) {
-                        foreach ( $_GET['department_id'] as $key => $dept_id ) {
-                            $resp[] = wphr_hr_delete_department( $dept_id );
+                    if (isset($_GET['department_id']) && $_GET['department_id']) {
+                        foreach ($_GET['department_id'] as $key => $dept_id) {
+                            $resp[] = wphr_hr_delete_department($dept_id);
                         }
                     }
 
-                    if ( in_array ( false, $resp ) ) {
-                        $redirect = add_query_arg( array( 'department_delete' => 'item_deleted' ), $redirect );
+                    if (in_array(false, $resp)) {
+                        $redirect = add_query_arg(array('department_delete' => 'item_deleted'), $redirect);
                     }
 
-                    wp_redirect( $redirect );
+                    wp_redirect($redirect);
                     exit();
             }
         }
@@ -409,19 +437,19 @@ class Form_Handler {
 
 
         // Check nonce validation
-        if ( ! $this->verify_current_page_screen( 'wphr-holiday-assign', 'bulk-holiday' ) ) {
+        if (!$this->verify_current_page_screen('wphr-holiday-assign', 'bulk-holiday')) {
             return;
         }
 
         // Check permission
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
-       
-        $this->remove_holiday( $_GET );
 
-        $query_arg = add_query_arg( array( 's' => $_GET['s'], 'from' => $_GET['from'], 'to' => $_GET['to'] ), $_GET['_wp_http_referer'] );
-        wp_redirect( $query_arg );
+        $this->remove_holiday($_GET);
+
+        $query_arg = add_query_arg(array('s' => $_GET['s'], 'from' => $_GET['from'], 'to' => $_GET['to']), $_GET['_wp_http_referer']);
+        wp_redirect($query_arg);
         exit();
     }
 
@@ -434,23 +462,23 @@ class Form_Handler {
      *
      * @return boolean
      */
-    public function remove_holiday( $get ) {
+    public function remove_holiday($get) {
 
         // Check permission
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        if ( isset( $get['action'] ) && $get['action'] == 'trash' ) {
-            if ( isset( $get['holiday_id'] ) ) {
-                wphr_hr_delete_holidays( $get['holiday_id'] );
+        if (isset($get['action']) && $get['action'] == 'trash') {
+            if (isset($get['holiday_id'])) {
+                wphr_hr_delete_holidays($get['holiday_id']);
                 return true;
             }
         }
 
-        if ( isset( $get['action2'] ) && $get['action2'] == 'trash' ) {
-            if ( isset( $get['holiday_id'] ) ) {
-                wphr_hr_delete_holidays( $get['holiday_id'] );
+        if (isset($get['action2']) && $get['action2'] == 'trash') {
+            if (isset($get['holiday_id'])) {
+                wphr_hr_delete_holidays($get['holiday_id']);
                 return true;
             }
         }
@@ -467,94 +495,94 @@ class Form_Handler {
      */
     public function leave_entitlement() {
 
-        if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wphr-hr-leave-assign' ) ) {
-            die( __( 'Something went wrong!', 'wphr' ) );
+        if (!wp_verify_nonce($_POST['_wpnonce'], 'wphr-hr-leave-assign')) {
+            die(__('Something went wrong!', 'wphr'));
         }
 
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $affected        = 0;
-        $errors          = array();
-        $employees       = array();
-        $cur_year        = (int) date( 'Y' );
-        $page_url        = admin_url( 'admin.php?page=wphr-leave-assign&tab=assignment' );
+        $affected = 0;
+        $errors = array();
+        $employees = array();
+        $cur_year = (int) date('Y');
+        $page_url = admin_url('admin.php?page=wphr-leave-assign&tab=assignment');
 
-        $is_single       = ! isset( $_POST['assignment_to'] );
-        $leave_policy    = isset( $_POST['leave_policy'] ) ? intval( $_POST['leave_policy'] ) : '-1';
-        $leave_period    = isset( $_POST['leave_period'] ) ? $_POST['leave_period'] : '-1';
-        $single_employee = isset( $_POST['single_employee'] ) ? intval( $_POST['single_employee'] ) : '-1';
-        $location        = isset( $_POST['location'] ) ? intval( $_POST['location'] ) : '-1';
-        $department      = isset( $_POST['department'] ) ? intval( $_POST['department'] ) : '-1';
-        $comment         = isset( $_POST['comment'] ) ? wp_kses_post( $_POST['comment'] ) : '-1';
+        $is_single = !isset($_POST['assignment_to']);
+        $leave_policy = isset($_POST['leave_policy']) ? intval($_POST['leave_policy']) : '-1';
+        $leave_period = isset($_POST['leave_period']) ? $_POST['leave_period'] : '-1';
+        $single_employee = isset($_POST['single_employee']) ? intval($_POST['single_employee']) : '-1';
+        $location = isset($_POST['location']) ? intval($_POST['location']) : '-1';
+        $department = isset($_POST['department']) ? intval($_POST['department']) : '-1';
+        $comment = isset($_POST['comment']) ? wp_kses_post($_POST['comment']) : '-1';
 
-        if ( ! $leave_policy ) {
+        if (!$leave_policy) {
             $errors[] = 'invalid-policy';
         }
 
-        if ( ! in_array( $leave_period, array( $cur_year - 1, $cur_year, $cur_year + 1 ) ) ) {
+        if (!in_array($leave_period, array($cur_year - 1, $cur_year, $cur_year + 1))) {
             $errors[] = 'invalid-period';
         }
 
-        if ( $is_single && ! $single_employee ) {
+        if ($is_single && !$single_employee) {
             $errors[] = 'invalid-employee';
         }
 
         // bail out if error found
-        if ( $errors ) {
-            $first_error = reset( $errors );
-            $redirect_to = add_query_arg( array( 'error' => $first_error ), $page_url );
-            wp_safe_redirect( $redirect_to );
+        if ($errors) {
+            $first_error = reset($errors);
+            $redirect_to = add_query_arg(array('error' => $first_error), $page_url);
+            wp_safe_redirect($redirect_to);
             exit;
         }
 
         // fetch employees if not single
-        if ( ! $is_single ) {
+        if (!$is_single) {
 
-            $employees = wphr_hr_get_employees( array(
-                'location'   => $location,
+            $employees = wphr_hr_get_employees(array(
+                'location' => $location,
                 'department' => $department
-            ) );
+            ));
         } else {
 
-            $user              = get_user_by( 'id', $single_employee );
-            $emp               = new \stdClass();
-            $emp->id      = $user->ID;
+            $user = get_user_by('id', $single_employee);
+            $emp = new \stdClass();
+            $emp->id = $user->ID;
             $emp->display_name = $user->display_name;
 
             $employees[] = $emp;
         }
 
-        if ( $employees ) {
+        if ($employees) {
             $from_date = $leave_period;
-            $to_date   = date( 'Y-m-t H:i:s', strtotime( '+11 month', strtotime( $leave_period ) ) );
-            $policy    = wphr_hr_leave_get_policy( $leave_policy );
+            $to_date = date('Y-m-t H:i:s', strtotime('+11 month', strtotime($leave_period)));
+            $policy = wphr_hr_leave_get_policy($leave_policy);
 
-            if ( ! $policy ) {
+            if (!$policy) {
                 return;
             }
 
             foreach ($employees as $employee) {
                 $data = array(
-                    'user_id'   => $employee->id,
+                    'user_id' => $employee->id,
                     'policy_id' => $leave_policy,
-                    'days'      => $policy->value,
+                    'days' => $policy->value,
                     'from_date' => $from_date,
-                    'to_date'   => $to_date,
-                    'comments'  => $comment,
-                    'status'    => 1
+                    'to_date' => $to_date,
+                    'comments' => $comment,
+                    'status' => 1
                 );
 
-                $inserted = wphr_hr_leave_insert_entitlement( $data );
+                $inserted = wphr_hr_leave_insert_entitlement($data);
 
-                if ( ! is_wp_error( $inserted ) ) {
+                if (!is_wp_error($inserted)) {
                     $affected += 1;
                 }
             }
 
-            $redirect_to = add_query_arg( array( 'affected' => $affected ), $page_url );
-            wp_safe_redirect( $redirect_to );
+            $redirect_to = add_query_arg(array('affected' => $affected), $page_url);
+            wp_safe_redirect($redirect_to);
             exit;
         }
     }
@@ -568,30 +596,29 @@ class Form_Handler {
      */
     public function leave_request() {
 
-        if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wphr-leave-req-new' ) ) {
-            die( __( 'Something went wrong!', 'wphr' ) );
+        if (!wp_verify_nonce($_POST['_wpnonce'], 'wphr-leave-req-new')) {
+            die(__('Something went wrong!', 'wphr'));
         }
 
-        if ( ! current_user_can( 'wphr_leave_create_request' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_create_request')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
-		$length_hours = 8;
-        $from_time  = !empty( $_POST['from_time'] ) ? strtotime( $_POST['from_time'] ) : 0;
-        $to_time  = !empty( $_POST['to_time'] ) ? strtotime( $_POST['to_time'] ) : 0;
+        $length_hours = 8;
+        $from_time = !empty($_POST['from_time']) ? strtotime($_POST['from_time']) : 0;
+        $to_time = !empty($_POST['to_time']) ? strtotime($_POST['to_time']) : 0;
 
-        $employee_id  = isset( $_POST['employee_id'] ) ? intval( $_POST['employee_id'] ) : 0;
-        $leave_policy = isset( $_POST['leave_policy'] ) ? intval( $_POST['leave_policy'] ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval($_POST['employee_id']) : 0;
+        $leave_policy = isset($_POST['leave_policy']) ? intval($_POST['leave_policy']) : 0;
 
         // @todo: date format may need to be changed when partial leave introduced
-		$start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' 00:00:00' ) : date_i18n( 'Y-m-d 00:00:00' );
-		        $end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' 23:59:59' ) : date_i18n( 'Y-m-d 23:59:59' );
+        $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
+        $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
-		$date_array = array();		
-        if(  $_POST['leave_from'] != $_POST['leave_to'] )
-        {
+        $date_array = array();
+        if ($_POST['leave_from'] != $_POST['leave_to']) {
             $day_wise_from_times = $_POST['day_wise_from_times'];
             $day_wise_to_times = $_POST['day_wise_to_times'];
-            
+
             foreach ($day_wise_from_times as $key => $value) {
                 unset($day_wise_from_times[$key]);
                 $day_wise_from_times[strtotime($key)] = strtotime($value);
@@ -604,147 +631,182 @@ class Form_Handler {
 
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
+            $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
+            $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
 
             $count = 0;
             $loop_count = 1;
             $inserted = false;
-
+            $request_days_list[] = array($startFrom, $endFrom);
+            if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
+                $new_end_date = $financial_end_date;
+                $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 Day"));
+                $request_days_list = array(
+                    array($startFrom, strtotime($new_end_date)),
+                    array(strtotime($new_start_date), $endFrom),
+                );
+            }
+            elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
+                
+                $new_start_date = $financial_start_date;
+                $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
+                
+                $request_days_list = array(
+                    array($startFrom, strtotime($new_end_date)),
+                    array(strtotime($new_start_date), $endFrom),
+                );
+            }
+            
             //to get array of leave dates between selected range
-            for( $i=$startFrom; $i<=$endFrom; $i =strtotime('+1 day' ,$i) )
-            {
-                if(!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times))
-                {
-                    $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
-                    $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
-
-                    $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
-
-                    $length_hours = ( $difference_in_minutes / 60 );
-
-                    $date_array[$count]['length_hours'] = $length_hours;
-
+            foreach ($request_days_list as $key => $_dates) {
+                $startFrom = $_dates[0];
+                $endFrom = $_dates[1];
+                if ($key) {
                     $count++;
                     $loop_count = 1;
                 }
-                else
-                {
-                    if($loop_count == 1) {
-                        
-                        $date_array[$count]['from_time'] = date('Y-m-d',$i) . ' 00:00:00';
-                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
+                for ($i = $startFrom; $i <= $endFrom; $i = strtotime('+1 day', $i)) {
+                    if (!empty($day_wise_from_times[$i]) && !empty($day_wise_to_times)) {
+                        $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_from_times[$i]);
+                        $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' ' . date('H:i:s', $day_wise_to_times[$i]);
 
                         $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
-                        $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+
+                        $length_hours = ( $difference_in_minutes / 60 );
+
                         $date_array[$count]['length_hours'] = $length_hours;
+
+                        $count++;
+                        $loop_count = 1;
+                    } else {
+                        if ($loop_count == 1) {
+
+                            $date_array[$count]['from_time'] = date('Y-m-d', $i) . ' 00:00:00';
+                            $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
+
+                            $difference_in_minutes = ( strtotime($date_array[$count]['to_time']) - strtotime($date_array[$count]['from_time']) ) / 60;
+                            $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
+                            $date_array[$count]['length_hours'] = $length_hours;
+                        } else {
+                            $count--;
+                            $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
+                            $date_array[$count]['length_hours'] += 8;
+                        }
+                        $count++;
+                        $loop_count++;
                     }
-                    else {
-                        $count--;
-                        $date_array[$count]['to_time'] = date('Y-m-d',$i) . ' 23:59:59';
-                        $date_array[$count]['length_hours'] += 8;   
-                    }
-                    $count++;
-                    $loop_count++;
                 }
             }
-        }else{
-			$day_wise_from_times = $_POST['day_wise_from_times'];
-			$day_wise_to_times = $_POST['day_wise_to_times'];
-			
-			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
-				foreach ($day_wise_from_times as $key => $value) {
-					$from_time = strtotime($value);
-				}
-			}
-			if( is_array( $day_wise_from_times ) && count( $day_wise_from_times ) ){
-				foreach ($day_wise_to_times as $key => $value) {
-					$to_time = strtotime($value);
-				}
-			}
+        } else {
+            $day_wise_from_times = $_POST['day_wise_from_times'];
+            $day_wise_to_times = $_POST['day_wise_to_times'];
+
+            if (is_array($day_wise_from_times) && count($day_wise_from_times)) {
+                foreach ($day_wise_from_times as $key => $value) {
+                    $from_time = strtotime($value);
+                }
+            }
+            if (is_array($day_wise_from_times) && count($day_wise_from_times)) {
+                foreach ($day_wise_to_times as $key => $value) {
+                    $to_time = strtotime($value);
+                }
+            }
+        }
+        if ($from_time) {
+            $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' ' . date('H:i:s', $from_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $from_time);
+        }
+        if ($to_time) {
+            $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' ' . date('H:i:s', $to_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $to_time);
+        }
+        $leave_reason = isset($_POST['leave_reason']) ? strip_tags($_POST['leave_reason']) : '';
+
+        if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
+            $new_end_date = $financial_end_date;
+            $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true);
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
+            }
+        } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
+            $new_start_date = $financial_start_date;
+            $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
+            if ($is_policy_valid) {
+                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+            }
+        } else {
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
         }
 
-		if( $from_time ){
-			 $start_date   = isset( $_POST['leave_from'] ) ? sanitize_text_field( $_POST['leave_from'] . ' '.date('H:i:s',$from_time) ) : date_i18n( 'Y-m-d' ).' '.date('H:i:s',$from_time);
-		}
-		if( $to_time ){
-			$end_date     = isset( $_POST['leave_to'] ) ? sanitize_text_field( $_POST['leave_to'] . ' '.date('H:i:s',$to_time) ) : date_i18n( 'Y-m-d' ). ' '.date('H:i:s',$to_time);	
-		}
-        $leave_reason = isset( $_POST['leave_reason'] ) ? strip_tags( $_POST['leave_reason'] ) : '';
-        
-		$is_policy_valid = wphr_hrm_is_valid_leave_duration( $start_date, $end_date, $leave_policy, $employee_id, true );
-
-        if ( ! $is_policy_valid ) {
-            wp_die( __( 'Sorry! You do not have any leave left under this leave policy', 'wphr' ) );
+        if (!$is_policy_valid) {
+            wp_die(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
         }
-		
-        if( $to_time != 0 && $from_time != 0 )
-        {
+
+        if ($to_time != 0 && $from_time != 0) {
             $difference_in_minutes = ( $to_time - $from_time ) / 60;
             $length_hours = ( $difference_in_minutes / 60 ) > 8 ? 8 : ( $difference_in_minutes / 60 );
         }
-		
+
         //insert new leaves
         $request_success = false;
         $request_count = 0;
-        
-        if( sizeof($date_array) > 1 ) {
-            $inserted = true;
-            foreach ($date_array as $key => $value) 
-            {
-                $request_id[$request_count] = wphr_hr_leave_insert_request( array(
-                    'user_id'      => $employee_id,
-                    'leave_policy' => $leave_policy,
-                    'start_date'   => $value['from_time'],
-                    'end_date'     => $value['to_time'],
-                    'reason'       => $leave_reason,
-                    'length_hours' => $value['length_hours'],
-                    'start_time'   => date('H:i:s',$value['from_time']),
-                    'end_time'     => date('H:i:s',$value['to_time'])
-                ) );
 
-                
-                if ( ! is_wp_error( $request_id[$request_count] ) ) 
-                {
+        if (sizeof($date_array) > 1) {
+            $inserted = true;
+            foreach ($date_array as $key => $value) {
+                $request_id[$request_count] = wphr_hr_leave_insert_request(array(
+                    'user_id' => $employee_id,
+                    'leave_policy' => $leave_policy,
+                    'start_date' => $value['from_time'],
+                    'end_date' => $value['to_time'],
+                    'reason' => $leave_reason,
+                    'length_hours' => $value['length_hours'],
+                    'start_time' => date('H:i:s', $value['from_time']),
+                    'end_time' => date('H:i:s', $value['to_time'])
+                ));
+
+
+                if (!is_wp_error($request_id[$request_count]) && $request_id[$request_count] != FALSE) {
                     $request_success = true;
                     // notification email
-                    $emailer = wphr()->emailer->get_email( 'New_Leave_Request' );
+                    $emailer = wphr()->emailer->get_email('New_Leave_Request');
 
-                    if ( is_a( $emailer, '\WPHR\HR_MANAGER\Email') ) {
-                        $emailer->trigger( $request_id[$request_count] );
+                    if (is_a($emailer, '\WPHR\HR_MANAGER\Email')) {
+                        $emailer->trigger($request_id[$request_count]);
                     }
                 }
                 $request_count++;
             }
 
-            if($request_success == true) {
-                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=submitted' );
-            }
-            else {
-                    $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=error' );
-                }
-
-        }
-        else
-        {
-            $insert = wphr_hr_leave_insert_request( array(
-                'user_id'      => $employee_id,
-                'leave_policy' => $leave_policy,
-                'start_date'   => $start_date,
-                'end_date'     => $end_date,
-                'reason'       => $leave_reason,
-                'length_hours' => $length_hours,
-                'start_time'   => date('H:i:s',$from_time),
-                'end_time'     => date('H:i:s',$to_time)
-            ) );
-            
-            if ( ! is_wp_error( $insert ) ) {
-                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=submitted' );
-
+            if ($request_success == true) {
+                $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=submitted');
             } else {
-                $redirect_to = admin_url( 'admin.php?page=wphr-leave&view=new&msg=error' );
+                $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=error');
+            }
+        } else {
+            $insert = wphr_hr_leave_insert_request(array(
+                'user_id' => $employee_id,
+                'leave_policy' => $leave_policy,
+                'start_date' => $start_date,
+                'end_date' => $end_date,
+                'reason' => $leave_reason,
+                'length_hours' => $length_hours,
+                'start_time' => date('H:i:s', $from_time),
+                'end_time' => date('H:i:s', $to_time)
+            ));
+
+            if (!is_wp_error($insert) && $insert != false) {
+                $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=submitted');
+            } else {
+                if ($insert == false) {
+                    $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=leave_exist');
+                } else {
+                    $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=error');
+                }
             }
         }
 
-        wp_redirect( $redirect_to );
+        wp_redirect($redirect_to);
         exit;
     }
 
@@ -758,42 +820,45 @@ class Form_Handler {
     public function leave_request_status_change() {
 
         // If not leave bulk action then go out from here
-        if ( ! isset( $_GET['leave_action'] ) ) {
+        if (!isset($_GET['leave_action'])) {
             return;
         }
 
         // Verify the nonce validation
-        if ( ! wp_verify_nonce( $_GET['_wpnonce'], 'wphr-hr-leave-req-nonce' ) ) {
+        if (!wp_verify_nonce($_GET['_wpnonce'], 'wphr-hr-leave-req-nonce')) {
             return;
         }
 
         // Check permission if not have then bell out :)
-        if ( ! current_user_can( 'wphr_leave_manage' ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can('wphr_leave_manage')) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $action  = $_GET['leave_action'];
+        $action = $_GET['leave_action'];
         $stauses = array(
             'delete',
             'reject',
             'approve',
-            'pending'
+            'pending',
+            'archive',
+            'unarchive',
         );
 
-        if ( ! in_array( $action, $stauses ) ) {
+        if (!in_array($action, $stauses)) {
             return;
         }
 
-        if ( empty( $_GET['id'] ) ) {
+        if (empty($_GET['id'])) {
             return;
         }
 
-        $request_id = absint( $_GET['id'] );
-        $status     = null;
-
-        switch ( $action ) {
+        $request_id = absint($_GET['id']);
+        $status = null;
+        $is_archive = 0;
+        
+        switch ($action) {
             case 'delete':
-                \WPHR\HR_MANAGER\HRM\Models\Leave_request::find( $_GET['id'] )->delete();
+                \WPHR\HR_MANAGER\HRM\Models\Leave_request::find($_GET['id'])->delete();
                 break;
 
             case 'reject':
@@ -807,17 +872,27 @@ class Form_Handler {
             case 'pending':
                 $status = 2;
                 break;
+
+            case 'archive':
+                $status = $_GET['alllist'] ? 'all' : 1;
+                wphr_hr_archive_unarchive_approved_leaves($request_id);
+                break;
+
+            case 'unarchive':
+                $status = $_GET['alllist'] ? 'all' : 4;
+                wphr_hr_archive_unarchive_approved_leaves($request_id, 0);
+                break;
         }
 
-        if ( null !== $status ) {
-            wphr_hr_leave_request_update_status( $request_id, $status );
+        if (null !== $status && $status != 4 && $status != 'all') {
+            wphr_hr_leave_request_update_status($request_id, $status);
         }
 
         // redirect the user back
-        $redirect_to = remove_query_arg( array('status'), admin_url( 'admin.php?page=wphr-leave' ) );
-        $redirect_to = add_query_arg( array( 'status' => $status ), $redirect_to );
+        $redirect_to = remove_query_arg(array('status'), admin_url('admin.php?page=wphr-leave'));
+        $redirect_to = add_query_arg(array('status' => $status), $redirect_to);
 
-        wp_redirect( $redirect_to );
+        wp_redirect($redirect_to);
         exit;
     }
 
@@ -830,27 +905,27 @@ class Form_Handler {
      */
     public function handle_employee_status_update() {
         // If not submit this form then return
-        if ( ! isset( $_POST['employee_status'] ) ) {
+        if (!isset($_POST['employee_status'])) {
             return;
         }
 
         // Nonce validaion
-        if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wp-wphr-hr-employee-update-nonce' ) ) {
+        if (!wp_verify_nonce($_POST['_wpnonce'], 'wp-wphr-hr-employee-update-nonce')) {
             return;
         }
 
         // Check permission
-        if ( ! current_user_can( wphr_hr_get_manager_role() ) ) {
-            wp_die( __( 'You do not have sufficient permissions to do this action', 'wphr' ) );
+        if (!current_user_can(wphr_hr_get_manager_role())) {
+            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        if ( $_POST['employee_status'] == 'terminated' ) {
-            \WPHR\HR_MANAGER\HRM\Models\Employee::where( 'user_id', '=', $_POST['user_id'] )->update( [ 'status' => $_POST['employee_status'], 'termination_date' => current_time( 'mysql' ) ] );
+        if ($_POST['employee_status'] == 'terminated') {
+            \WPHR\HR_MANAGER\HRM\Models\Employee::where('user_id', '=', $_POST['user_id'])->update(['status' => $_POST['employee_status'], 'termination_date' => current_time('mysql')]);
         } else {
-            \WPHR\HR_MANAGER\HRM\Models\Employee::where( 'user_id', '=', $_POST['user_id'] )->update( ['status' => $_POST['employee_status'],  'termination_date' => '' ] );
+            \WPHR\HR_MANAGER\HRM\Models\Employee::where('user_id', '=', $_POST['user_id'])->update(['status' => $_POST['employee_status'], 'termination_date' => '']);
         }
 
-        wp_redirect( $_POST['_wp_http_referer'] );
+        wp_redirect($_POST['_wp_http_referer']);
         exit();
     }
 
@@ -863,40 +938,39 @@ class Form_Handler {
      */
     public function employee_permission() {
 
-        if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wp-wphr-hr-employee-permission-nonce' ) ) {
+        if (!wp_verify_nonce($_POST['_wpnonce'], 'wp-wphr-hr-employee-permission-nonce')) {
             return;
         }
 
         $hr_manager_role = wphr_hr_get_manager_role();
 
-        if ( ! current_user_can( $hr_manager_role ) ) {
-            wp_die( __( 'Permission Denied!', 'wphr' ) );
+        if (!current_user_can($hr_manager_role)) {
+            wp_die(__('Permission Denied!', 'wphr'));
         }
 
-        $employee_id    = isset( $_POST['employee_id'] ) ? absint( $_POST['employee_id'] ) : 0;
-        $enable_manager = isset( $_POST['enable_manager'] ) ? filter_var( $_POST['enable_manager'], FILTER_VALIDATE_BOOLEAN ) : false;
-		$receive_mail_for_leaves = isset( $_POST['receive_mail_for_leaves'] ) ? filter_var( $_POST['receive_mail_for_leaves'], FILTER_VALIDATE_BOOLEAN ) : 0;
-		$manage_leave_of_employees = isset( $_POST['manage_leave_of_employees'] ) ? filter_var( $_POST['manage_leave_of_employees'], FILTER_VALIDATE_BOOLEAN ) : 0;
-        $enable_profile_redirect = isset( $_POST['enable_profile_redirect'] ) ? filter_var( $_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN ) : 0;
-		
-		update_user_meta($employee_id,'enable_profile_redirect',$enable_profile_redirect);
-		
-        $user = get_user_by( 'id', $employee_id );
+        $employee_id = isset($_POST['employee_id']) ? absint($_POST['employee_id']) : 0;
+        $enable_manager = isset($_POST['enable_manager']) ? filter_var($_POST['enable_manager'], FILTER_VALIDATE_BOOLEAN) : false;
+        $receive_mail_for_leaves = isset($_POST['receive_mail_for_leaves']) ? filter_var($_POST['receive_mail_for_leaves'], FILTER_VALIDATE_BOOLEAN) : 0;
+        $manage_leave_of_employees = isset($_POST['manage_leave_of_employees']) ? filter_var($_POST['manage_leave_of_employees'], FILTER_VALIDATE_BOOLEAN) : 0;
+        $enable_profile_redirect = isset($_POST['enable_profile_redirect']) ? filter_var($_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN) : 0;
 
-        if ( $enable_manager && ! user_can( $user, $hr_manager_role ) ) {
+        update_user_meta($employee_id, 'enable_profile_redirect', $enable_profile_redirect);
 
-            $user->add_role( $hr_manager_role );
+        $user = get_user_by('id', $employee_id);
 
-        } else if ( ! $enable_manager && user_can( $user, $hr_manager_role ) ) {
+        if ($enable_manager && !user_can($user, $hr_manager_role)) {
 
-            $user->remove_role( $hr_manager_role );
+            $user->add_role($hr_manager_role);
+        } else if (!$enable_manager && user_can($user, $hr_manager_role)) {
+
+            $user->remove_role($hr_manager_role);
         }
-		if( $enable_manager ){
-			update_user_meta( $employee_id, 'receive_mail_for_leaves', $receive_mail_for_leaves );
-			update_user_meta( $employee_id, 'manage_leave_of_employees', $manage_leave_of_employees );
-		}
-		
-        do_action( 'wphr_hr_after_employee_permission_set', $_POST, $user );
+        if ($enable_manager) {
+            update_user_meta($employee_id, 'receive_mail_for_leaves', $receive_mail_for_leaves);
+            update_user_meta($employee_id, 'manage_leave_of_employees', $manage_leave_of_employees);
+        }
+
+        do_action('wphr_hr_after_employee_permission_set', $_POST, $user);
     }
 
     /**
@@ -908,18 +982,18 @@ class Form_Handler {
      */
     public function reporting_headcount_bulk_action() {
 
-        if ( isset( $_REQUEST['filter_headcount'] ) ) {
+        if (isset($_REQUEST['filter_headcount'])) {
 
-            if ( ! $this->verify_current_page_screen( 'wphr-hr-reporting', 'epr-rep-headcount' ) ) {
+            if (!$this->verify_current_page_screen('wphr-hr-reporting', 'epr-rep-headcount')) {
                 return;
             }
 
-            $redirect = remove_query_arg( array( '_wp_http_referer', '_wpnonce', 'filter_headcount' ), wp_unslash( $_SERVER['REQUEST_URI'] ) );
+            $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce', 'filter_headcount'), wp_unslash($_SERVER['REQUEST_URI']));
 
-            wp_redirect( $redirect );
+            wp_redirect($redirect);
         }
-
     }
+
 }
 
 new Form_Handler();

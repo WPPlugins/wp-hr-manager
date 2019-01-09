@@ -4,8 +4,8 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 4.9.8
-Stable tag: 1.0
+Tested up to: 5.0.2
+Stable tag: 1.1
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -164,6 +164,18 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v1.1 -> 07 January 2019 =
+ * Feature - Resend Welcome Email
+ * Feature - Enable more than one leave per day
+ * Feature - Leave Emails to Show Hours
+ * Feature - Archive old leave requests  (PRO VERSION ONLY)
+ * Feature - Calculate leave from start date (by months left in the year) 
+ * Update - Freemius SDK updated to Version 2.2.2  
+ * Translation - Added Turkish translation thanks to Kaya Zeren
+ * Translation - Added Arabic translation draft
+ * Fix - Affiliate scheme settings  
+ * Tweak - some English (UK) translations 
+ 
 = v1.0 -> 08 November 2018 =
  * Tweak - Enable WP-HR Mobile Check In to work with WP-HR Manager Pro
  * Tweak - Enable WP-HR SMS WP-HR Manager 
@@ -249,7 +261,18 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Upgrade Notice ==
 
-
+= v1.1 -> 07 January 2019 =
+Feature - Resend Welcome Email
+Feature - Enable more than one leave per day
+Feature - Leave Emails to Show Hours
+Feature - Archive old leave requests  (PRO VERSION ONLY)
+Feature - Calculate leave from start date (by months left in the year) 
+Update - Freemius SDK updated to Version 2.2.2  
+Translation - Added Turkish translation thanks to Kaya Zeren
+Translation - Added Arabic translation draft
+Fix - Affiliate scheme settings 
+Tweak - some English (UK) translations 
+ 
 = v1.0 -> 08 November 2018 =
 Tweak - Enable WP-HR Mobile Check In to work with WP-HR Manager Pro
 Tweak - Enable WP-HR SMS WP-HR Manager 

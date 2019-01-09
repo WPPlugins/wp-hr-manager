@@ -28,6 +28,7 @@ class Rejected_Leave_Request extends Email {
             'reason'       => '{reject_reason}',
         ];
 
+        remove_all_actions('wphr_admin_field_' . $this->id . '_help_texts');
         $this->action( 'wphr_admin_field_' . $this->id . '_help_texts', 'replace_keys' );
 
         parent::__construct();
@@ -53,12 +54,39 @@ class Rejected_Leave_Request extends Email {
         $this->heading     = $this->get_option( 'heading', $this->heading );
         $this->subject     = $this->get_option( 'subject', $this->subject );
 
+        $format = 'd-m-Y';
+        $days = $request->days;
+        $days = $days > 1 ? sprintf(__('%d Days', 'hrm'), $days) : sprintf(__('%d Day', 'hrm'), $days);
+        
+        if (wphr_format_date($request->start_date) == wphr_format_date($request->end_date)) {
+            $start_time = strtotime($request->start_date);
+            $end_time = strtotime($request->end_date);
+            $time_difference = $end_time - $start_time;
+            $hours = date('G', $time_difference);
+            $minutes = date('i', $time_difference);
+            //$hours = ( $end_time - $start_time );
+            $display_time = '';
+            if ($hours < 23) {
+                $format = 'd-m-Y H:i:s';
+                if ($hours > 0) {
+                    $display_time .= $hours > 1 ? sprintf(__('%d Hours', 'hrm'), $hours) : sprintf(__('%d Hour', 'hrm'), $hours);
+                }
+                if ($minutes > 0) {
+                    $display_time .= ' ' . sprintf(__('%d Minutes', 'hrm'), $minutes);
+                }
+                $days = $display_time;
+            } else {
+                $days = $days > 1 ? sprintf(__('%d Days', 'hrm'), $days) : sprintf(__('%d Day', 'hrm'), $days);
+            }
+            
+        }
+        
         $this->replace = [
             'full-name'    => $request->display_name,
             'leave_type'   => $request->policy_name,
-            'date_from'    => wphr_format_date( $request->start_date ),
-            'date_to'      => wphr_format_date( $request->end_date ),
-            'no_days'      => $request->days,
+            'date_from'    => wphr_format_date( $request->start_date, $format ),
+            'date_to'      => wphr_format_date( $request->end_date, $format ),
+            'no_days'      => $days,
             'reason'       => $request->comments,
         ];
 

@@ -20,6 +20,9 @@ if( $employee_details->ID ){
                 } elseif ( $_GET['msg'] == 'error' ) {
                     wphr_html_show_notice( __( 'Something went wrong.', 'wphr' ), 'error' );
                 }
+                elseif ( $_GET['msg'] == 'leave_exist' ) {
+                    wphr_html_show_notice( __( 'Existing Leave Record found within selected range!', 'wphr' ), 'error' );
+                }
 
             } ?>
 

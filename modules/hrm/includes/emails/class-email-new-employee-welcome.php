@@ -33,9 +33,11 @@ class New_Employee_Welcome extends Email {
             'compnay-address' => '{company_address}',
             'compnay-phone'   => '{company_phone}',
             'compnay-website' => '{company_website}',
-            'login-info'      => '{login_info}'
+            'login-info'      => '{login_info}',
+            'siteurl'         => '{siteurl}'
         ];
 
+        remove_all_actions('wphr_admin_field_' . $this->id . '_help_texts');
         $this->action( 'wphr_admin_field_' . $this->id . '_help_texts', 'replace_keys' );
 
         parent::__construct();
@@ -70,7 +72,8 @@ class New_Employee_Welcome extends Email {
             'compnay-address' => $company->get_formatted_address(),
             'compnay-phone'   => $company->phone,
             'compnay-website' => $company->website,
-            'login-info'      => ''
+            'login-info'      => '',
+            'siteurl'         => site_url()
         ];
 
         if ( $send_login ) {
@@ -80,11 +83,15 @@ class New_Employee_Welcome extends Email {
             $key = wp_generate_password( 20, false );
 
             // Now insert the key, hashed, into the DB.
-            if ( empty( $wp_hasher ) ) {
+            /*if ( empty( $wp_hasher ) ) {
                 require_once ABSPATH . WPINC . '/class-phpass.php';
                 $wp_hasher = new PasswordHash( 8, true );
-            }
+            }*/
 
+            if(function_exists('wp_hash_password')){
+                $hashed = time() . ':' . wp_hash_password($key);
+            }
+            
             $hashed = time() . ':' . $wp_hasher->HashPassword( $key );
             $wpdb->update( $wpdb->users, array( 'user_activation_key' => $hashed ), array( 'user_login' => $employee->user_login ) );
 

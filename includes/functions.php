@@ -696,7 +696,7 @@ function wphr_format_date( $date, $format = false ) {
  *
  * @return array
  */
-function wphr_extract_dates( $start_date, $end_date ) {
+function wphr_extract_dates( $start_date, $end_date, $format = 'Y-m-d' ) {
     // if start date has no time set, then add 00:00:00 or 12:00 AM
     if ( ! preg_match( '/\d{2}:\d{2}:\d{2}$/' , $start_date ) ) {
         $start_date = $start_date . ' 00:00:00';
@@ -706,23 +706,23 @@ function wphr_extract_dates( $start_date, $end_date ) {
     if ( ! preg_match( '/\d{2}:\d{2}:\d{2}$/' , $end_date ) ) {
         $end_date = $end_date . ' 23:59:59';
     }
-
+    
     $start_date = new DateTime( $start_date );
     $end_date   = new DateTime( $end_date );
     $diff = $start_date->diff( $end_date );
-
+    
     // we got a negative date
     if ( $diff->invert ) {
         return new WP_Error( 'invalid-date', __( 'Invalid date provided', 'wphr' ) );
     }
-
+    
     $interval = DateInterval::createFromDateString( '1 day' );
     $period   = new DatePeriod( $start_date, $interval, $end_date );
 
     // prepare the periods
     $dates = array();
     foreach ( $period as $dt ) {
-        $dates[] = $dt->format( 'Y-m-d' );
+        $dates[] = $dt->format( $format );
     }
 
     return $dates;
@@ -2499,6 +2499,7 @@ function get_financial_year_from_date( $date ) {
 * @return array
 */
 function get_office_timing(){
+	global $wpdb;
 	$time_slot = array();
 	$user = wp_get_current_user();
 	$office_end_time = $office_start_time = 0;
@@ -2510,7 +2511,7 @@ function get_office_timing(){
 		}else{
 			$location_id = 0;
 		}
-			$office_timing =  WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('*')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
+			$office_timing =  WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('*')->from($wpdb->prefix.'wphr_company_locations')->where('id',$location_id)->get()->toArray();
 			if( is_array( $office_timing ) ){
 				$office_start_time = isset( $office_timing[0]['office_start_time'] ) ? strtotime( $office_timing[0]['office_start_time'] ) : 0;
 				$office_end_time = isset( $office_timing[0]['office_end_time'] ) ? strtotime( $office_timing[0]['office_end_time'] ) : 0;
@@ -2558,8 +2559,10 @@ function get_employee_working_hours( $employee_id ){
 	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN {$wpdb->prefix}wphr_hr_employees AS E ON L.id = E.location";
 	$query .= " WHERE E.user_id = %d";
 	
+        $working_hours = $wpdb->get_var( $wpdb->prepare( $query, $employee_id ) );
+        $working_hours = $working_hours ? $working_hours : 9;
 	//return 9;
-	return $wpdb->get_var( $wpdb->prepare( $query, $employee_id ) );
+	return $working_hours;
 }
 
 /**

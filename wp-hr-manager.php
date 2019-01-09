@@ -6,7 +6,7 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 1.0
+ * Version: 1.1
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
@@ -40,53 +40,61 @@
 if ( !defined( 'ABSPATH' ) ) {
     die;
 }
-// Create a helper function for easy SDK access.
-function wphr_fs()
-{
-    global  $wphr_fs ;
-    
-    if ( !isset( $wphr_fs ) ) {
-        // Include Freemius SDK.
-        require_once dirname( __FILE__ ) . '/freemius/start.php';
-        $wphr_fs = fs_dynamic_init( array(
-            'id'             => '1296',
-            'slug'           => 'wp-hr-manager',
-            'type'           => 'plugin',
-            'public_key'     => 'pk_3dcdd297d8b052f4cc1fa5e68338b',
-            'is_premium'     => false,
-            'has_addons'     => true,
-            'has_paid_plans' => true,
-            'trial'          => array(
-            'days'               => 14,
-            'is_require_payment' => true,
-        ),
-            'menu'           => array(
-            'slug'           => 'wphr-settings',
-            'override_exact' => true,
-            'parent'         => array(
-            'slug' => 'wphr-support',
-        ),
-        ),
-            'is_live'        => true,
-        ) );
+// Freemius Code starts here
+
+if ( !function_exists( 'wphr_fs' ) ) {
+    // Create a helper function for easy SDK access.
+    function wphr_fs()
+    {
+        global  $wphr_fs ;
+        
+        if ( !isset( $wphr_fs ) ) {
+            // Include Freemius SDK.
+            require_once dirname( __FILE__ ) . '/freemius/start.php';
+            $wphr_fs = fs_dynamic_init( array(
+                'id'              => '1296',
+                'slug'            => 'wp-hr-manager',
+                'type'            => 'plugin',
+                'public_key'      => 'pk_3dcdd297d8b052f4cc1fa5e68338b',
+                'is_premium'      => false,
+                'premium_suffix'  => 'Premium',
+                'has_addons'      => true,
+                'has_paid_plans'  => true,
+                'trial'           => array(
+                'days'               => 14,
+                'is_require_payment' => true,
+            ),
+                'has_affiliation' => 'all',
+                'menu'            => array(
+                'slug'           => 'wphr-settings',
+                'override_exact' => true,
+                'affiliation'    => false,
+                'parent'         => array(
+                'slug' => 'wphr-support',
+            ),
+            ),
+                'is_live'         => true,
+            ) );
+        }
+        
+        return $wphr_fs;
     }
     
-    return $wphr_fs;
+    // Init Freemius.
+    wphr_fs();
+    // Signal that SDK was initiated.
+    do_action( 'wphr_fs_loaded' );
+    function wphr_fs_settings_url()
+    {
+        return admin_url( 'admin.php?page=wphr-settings' );
+    }
+    
+    wphr_fs()->add_filter( 'connect_url', 'wphr_fs_settings_url' );
+    wphr_fs()->add_filter( 'after_skip_url', 'wphr_fs_settings_url' );
+    wphr_fs()->add_filter( 'after_connect_url', 'wphr_fs_settings_url' );
+    wphr_fs()->add_filter( 'after_pending_connect_url', 'wphr_fs_settings_url' );
 }
 
-// Init Freemius.
-wphr_fs();
-// Signal that SDK was initiated.
-do_action( 'wphr_fs_loaded' );
-function wphr_fs_settings_url()
-{
-    return admin_url( 'admin.php?page=wphr-settings' );
-}
-
-wphr_fs()->add_filter( 'connect_url', 'wphr_fs_settings_url' );
-wphr_fs()->add_filter( 'after_skip_url', 'wphr_fs_settings_url' );
-wphr_fs()->add_filter( 'after_connect_url', 'wphr_fs_settings_url' );
-wphr_fs()->add_filter( 'after_pending_connect_url', 'wphr_fs_settings_url' );
 //Fremius ends here
 /**
  * clsWP_HR class

@@ -35,40 +35,40 @@ if ($policies) {
                 $days = 0;
                 $hours = 0;
                 $minutes = 0;
-				$scheduled_days = $scheduled_hours = $scheduled_minutes = 0;
-				$available_balance_string = $scheduled_balance_string = '-';	
+                $scheduled_days = $scheduled_hours = $scheduled_minutes = 0;
+                $available_balance_string = $scheduled_balance_string = '-';
                 if (array_key_exists($policy->id, $balance)) {
                     $current = $balance[$policy->id]['entitlement'];
                     $scheduled = $balance[$policy->id]['scheduled'];
                     if (isset($balance[$policy->id]['entitlement_hours']) && isset($balance[$policy->id]['total_approved_minutes']) && isset($balance[$policy->id]['working_hours'])) {
-                        
+
                         $working_hours = $balance[$policy->id]['working_hours'];
                         $total_approved_minutes = $balance[$policy->id]['total_approved_minutes'];
                         $total_minutes = $balance[$policy->id]['total_minutes'];
-                        
-                        
+
+
                         $scheduled_arr = wphr_get_balance_details_from_minutes($total_approved_minutes, $working_hours);
                         if (!empty($scheduled_arr)) {
                             $scheduled_days = $scheduled_arr['days'];
                             $scheduled_hours = $scheduled_arr['hours'];
                             $scheduled_minutes = $scheduled_arr['minutes'];
                             $scheduled_balance_string = $scheduled_arr['balance_string'];
-                        }else{
+                        } else {
                             $scheduled_days = 0;
                             $scheduled_hours = 0;
                             $scheduled_minutes = 0;
                             $scheduled_balance_string = '-';
                         }
-               
-                        
-                        $available_arr = wphr_get_balance_details_from_minutes( ( $total_minutes - $total_approved_minutes ) , $working_hours );
-                      
+
+
+                        $available_arr = wphr_get_balance_details_from_minutes(( $total_minutes - $total_approved_minutes), $working_hours);
+
                         if (!empty($available_arr)) {
                             $available = $days = $available_arr['days'];
                             $hours = $available_arr['hours'];
                             $minutes = $available_arr['minutes'];
                             $available_balance_string = $available_arr['balance_string'];
-                        }else{
+                        } else {
                             $available = $days = 0;
                             $hours = 0;
                             $minutes = 0;
@@ -87,7 +87,7 @@ if ($policies) {
                     <td><?php echo $en ? sprintf(__('%d days', 'wphr'), number_format_i18n($en->days)) : '-'; ?></td>
                     <td><?php echo ( $scheduled_balance_string ) ? $scheduled_balance_string : '-'; ?></td>
                     <td>
-                        <?php echo ( $available_balance_string ) ? '<span class="green">'.$available_balance_string .'</span>' : '-'; ?>
+                        <?php echo ( $available_balance_string ) ? '<span class="green">' . $available_balance_string . '</span>' : '-'; ?>
                     </td>
                     <td>
                         <?php

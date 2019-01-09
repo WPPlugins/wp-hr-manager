@@ -155,10 +155,12 @@ class Human_Resource
             $version,
             true
         );
-        $version = filemtime( WPHR_HRM_PATH . "/assets/js/leave{$suffix}.js" );
+        //        $version = filemtime( WPHR_HRM_PATH . "/assets/js/leave$suffix.js" );
+        //        wp_enqueue_script( 'wp-wphr-hr-leave', WPHR_HRM_ASSETS . "/js/leave$suffix.js", array(
+        $version = filemtime( WPHR_HRM_PATH . "/assets/js/leave.js" );
         wp_enqueue_script(
             'wp-wphr-hr-leave',
-            WPHR_HRM_ASSETS . "/js/leave{$suffix}.js",
+            WPHR_HRM_ASSETS . "/js/leave.js",
             array( 'wphr-script', 'wp-color-picker' ),
             $version,
             true

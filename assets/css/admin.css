@@ -1992,6 +1992,9 @@ table.leaves td.column-status .status-2 {
 table.leaves td.column-status .status-3 {
   background: #dd3d36;
 }
+table.leaves td.column-status .status-4 {
+    background-color: #568236;
+}
 .wphr-hr-leave-request-new .show-days {
   width: 97%;
 }
