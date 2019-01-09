@@ -178,6 +178,7 @@ class Company {
      * @return \WP_Error
      */
     public function create_location( $args = [] ) {
+		$company_financial_year = wphr_get_financial_year_dates();
         $defaults = array(
             'id'         => 0,
             'name'       => '',
@@ -190,6 +191,7 @@ class Company {
             'office_start_time'        => '',
             'office_end_time'    => '',
             'office_working_hours'    => 9,
+			'office_financial_year_start' => $company_financial_year['start'],
         );
         $fields = wp_parse_args( $args, $defaults );
         $location_id = intval( $fields['id'] );

@@ -524,7 +524,13 @@ function wphr_hr_apply_leave_policy( $user_id, $policy )
 function wphr_hr_leave_insert_entitlement( $args = array() )
 {
     global  $wpdb ;
-    $financial_year = wphr_get_financial_year_dates();
+    
+    if ( isset( $args['user_id'] ) && $args['user_id'] ) {
+        $financial_year = wphr_get_financial_year_dates_by_user( $args['user_id'] );
+    } else {
+        $financial_year = wphr_get_financial_year_dates();
+    }
+    
     $defaults = array(
         'id'         => null,
         'user_id'    => 0,

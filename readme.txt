@@ -5,7 +5,7 @@ Contributors: wphrmanager, blackandwhitedigital, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
 Tested up to: 5.0.2
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -79,6 +79,7 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 * [Extensions](http://www.wphrmanager.com/shop/)
 
 = Translations (full or partial) =
+* Arabic / العربية
 * Bulgarian / Български
 * Chinese (China) / 简体中文
 * Danish / Dansk
@@ -90,6 +91,7 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 * Persian (Iranian)
 * Spanish (Spain) / Español
 * Swedish / Svenska
+* Turkish / Türkçe
 
 If you would like to help with translating this plugin, please go [here](https://translate.wordpress.org/projects/wp-plugins/wp-hr-manager/) 
 
@@ -164,6 +166,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v1.2 -> 08 January 2019 =
+ * Fix - Leave requests not displaying issue
+ 
 = v1.1 -> 07 January 2019 =
  * Feature - Resend Welcome Email
  * Feature - Enable more than one leave per day
@@ -260,6 +265,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v1.2 -> 08 January 2019 =
+Fix - Leave requests not displaying issue
 
 = v1.1 -> 07 January 2019 =
 Feature - Resend Welcome Email

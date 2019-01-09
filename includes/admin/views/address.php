@@ -99,7 +99,18 @@
 							'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
                         ) ); ?>
 	</li>
-
+	<li class="row" data-selected="{{ data.office_financial_year_start }}">
+	<?php wphr_html_form_input( array(
+                            'label'    => __( 'Office financial year start', 'wphr' ),
+                            'name'     => 'office_financial_year_start',
+                            'id'       => 'office_financial_year_start',
+                            'class'    => 'wphr-office-financial-year-start',
+                            'type'     => 'select', 
+                            'options'  => wphr_months_dropdown(),
+                            'value'    => '{{ data.office_financial_year_start }}',
+                            'required' => true,
+                        ) ); ?>
+	</li>
     <li class="row">
         <?php wphr_html_form_input( array(
             'label'     => __( 'Office working hours', 'wphr' ),

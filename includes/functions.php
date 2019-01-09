@@ -2590,3 +2590,69 @@ function get_office_timezone(){
     }
     return $structure;
 }
+
+
+/** 
+ * Get financial year by user location
+ * 
+ * @since 1.2.0
+ *
+ * @return array
+ */
+function wphr_get_financial_year_dates_by_user( $user_id ){
+    
+    global  $wpdb;
+    
+    $user_location = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where('user_id', $user_id)->get()->toArray();
+    $user_location = $user_location[0]['location'];
+    
+    
+    $office_financial_year_start = $wpdb->get_results( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+    
+    $start_month = $office_financial_year_start[0]->office_financial_year_start;
+
+    $year = date( 'Y' );
+    $current_month = date( 'n' );
+
+    /**
+     * Suppose, $start_month is July and today is May 2017. Then we should get
+     * start = 2016-07-01 00:00:00 and end = 2017-06-30 23:59:59.
+     *
+     * On the other hand, if $start_month = January, then we should get
+     * start = 2017-01-01 00:00:00 and end = 2017-12-31 23:59:59.
+     */
+    if ( $current_month < $start_month ) {
+        $year = $year - 1;
+    }
+
+    $months = wphr_months_dropdown();
+    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+    $end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
+    return [
+        'start' => $start,
+        'end'   => $end
+    ];
+    
+}
+
+
+/**
+ * This function is used to check if column is exist or not
+ *
+ * On adding column this function will be used to check if column is already exist
+ *  and returns true if column exist else false
+ * 
+ * 
+ * @return bool true/false on checking existence of column
+ */
+function check_table_column_exists($table_name, $column_name) {
+    global $wpdb;
+    $column = $wpdb->get_col($wpdb->prepare(
+                    "SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = %s AND TABLE_NAME = %s AND COLUMN_NAME = %s ", $wpdb->dbname, $table_name, $column_name
+    ));
+    
+    if (!empty($column)) {
+        return true;
+    }
+    return false;
+}
