@@ -150,7 +150,7 @@ function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end
     $exist = array();
     if ( $results2 ) {
         foreach ( $results2 as $key => $value ) {
-            if ( $start_dateTime > $value->start_date && $start_dateTime < $value->end_date || $end_dateTime > $value->start_date && $end_dateTime < $value->end_date ) {
+            if ( $start_dateTime > $value->start_date && $start_dateTime < $value->end_date || $end_dateTime > $value->start_date && $end_dateTime < $value->end_date || $start_dateTime == $value->start_date && $end_dateTime == $value->end_date ) {
                 $exist[] = $value;
             }
         }
@@ -212,45 +212,42 @@ function wphr_hrm_is_valid_leave_duration(
     }
     $financial_start_date = date( 'Y-m-d', strtotime( wphr_financial_start_date() ) );
     $financial_end_date = date( 'Y-m-d', strtotime( wphr_financial_end_date() ) );
+    /*if ($end_date > $financial_end_date) {
+            $financial_start_date = date('Y-m-d', strtotime("$financial_end_date + 1 Day"));
+            $financial_end_date = date('Y-m-d', strtotime("$financial_start_date +12 Month -1 Day"));
     
-    if ( $end_date > $financial_end_date ) {
-        $financial_start_date = date( 'Y-m-d', strtotime( "{$financial_end_date} + 1 Day" ) );
-        $financial_end_date = date( 'Y-m-d', strtotime( "{$financial_start_date} +12 Month -1 Day" ) );
-        
-        if ( $end_date > $financial_end_date ) {
-            $year = wphr_hrm_calculate_financial_year_from_date( $end_date, $financial_start_date, $financial_end_date );
-            
-            if ( $year ) {
-                $new_financial_start_date = $year['new_financial_start_date'];
-                $new_financial_end_date = $year['new_financial_end_date'];
-                $error_msg = sprintf( __( 'Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm' ), $new_financial_start_date, $new_financial_end_date );
-            } else {
-                $error_msg = __( 'Sorry, you are not allowed to send leave request between provided financial year', 'wphr' );
+            if ($end_date > $financial_end_date) {
+    
+                $year = wphr_hrm_calculate_financial_year_from_date($end_date, $financial_start_date, $financial_end_date);
+    
+                if ($year) {
+                    $new_financial_start_date = $year['new_financial_start_date'];
+                    $new_financial_end_date = $year['new_financial_end_date'];
+                    $error_msg = sprintf(__('Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm'), $new_financial_start_date, $new_financial_end_date);
+                } else {
+                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wphr');
+                }
+    
+                wp_die($error_msg);
             }
-            
-            wp_die( $error_msg );
-        }
+        } elseif ($end_date < $financial_start_date) {
+            $financial_start_date = date('Y-m-01', strtotime("$financial_start_date -12 Month"));
+            $financial_end_date = date('Y-m-d', strtotime("$financial_start_date - 1 Day"));
     
-    } elseif ( $end_date < $financial_start_date ) {
-        $financial_start_date = date( 'Y-m-01', strtotime( "{$financial_start_date} -12 Month" ) );
-        $financial_end_date = date( 'Y-m-d', strtotime( "{$financial_start_date} - 1 Day" ) );
-        
-        if ( $end_date < $financial_start_date || $start_date < $financial_start_date ) {
-            $year = wphr_hrm_calculate_financial_year_from_date( $start_date, $financial_start_date, $financial_end_date );
-            
-            if ( $year ) {
-                $new_financial_start_date = $year['new_financial_start_date'];
-                $new_financial_end_date = $year['new_financial_end_date'];
-                $error_msg = sprintf( __( 'Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm' ), $new_financial_start_date, $new_financial_end_date );
-            } else {
-                $error_msg = __( 'Sorry, you are not allowed to send leave request between provided financial year', 'wphr' );
+            if ($end_date < $financial_start_date || $start_date < $financial_start_date) {
+                $year = wphr_hrm_calculate_financial_year_from_date($start_date, $financial_start_date, $financial_end_date);
+    
+                if ($year) {
+                    $new_financial_start_date = $year['new_financial_start_date'];
+                    $new_financial_end_date = $year['new_financial_end_date'];
+                    $error_msg = sprintf(__('Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm'), $new_financial_start_date, $new_financial_end_date);
+                } else {
+                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wphr');
+                }
+    
+                wp_die($error_msg);
             }
-            
-            wp_die( $error_msg );
-        }
-    
-    }
-    
+        }*/
     $user_request = new \WPHR\HR_MANAGER\HRM\Models\Leave_request();
     $policy = new \WPHR\HR_MANAGER\HRM\Models\Leave_Policies();
     $user_request = $user_request->where( function ( $condition ) use(
@@ -573,7 +570,7 @@ function wphr_hr_leave_insert_entitlement( $args = array() )
     $diff = $diff1 = $diff2 = 0;
     $joined_date = \WPHR\HR_MANAGER\HRM\Models\Employee::select( 'hiring_date' )->where( 'user_id', $user_id )->get()->toArray();
     $joined_date = date( 'Y-m-d H:i:s', strtotime( $joined_date[0]['hiring_date'] ) );
-    $policy = $wpdb->get_row( "SELECT * FROM `wp_wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
+    $policy = $wpdb->get_row( "SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
     $from_date = ( !empty($policy->effective_date) ? $policy->effective_date : $financial_start_date );
     $from_date_timestamp = strtotime( $from_date );
     $financial_year_start_timestamp = strtotime( $financial_start_date );
@@ -1143,9 +1140,9 @@ function wphr_hr_leave_insert_request( $args = array() )
             'created_by' => get_current_user_id(),
             'created_on' => current_time( 'mysql' ),
         ] );
-        if ( is_admin() ) {
-            $record_exist = wphr_hrm_is_leave_recored_exist_between_dateTime( $start_date, $end_date, $user_id );
-        }
+        //if (is_admin()) {
+        $record_exist = wphr_hrm_is_leave_recored_exist_between_dateTime( $start_date, $end_date, $user_id );
+        //}
         
         if ( count( $record_exist ) == 0 ) {
             
@@ -1542,12 +1539,18 @@ function wphr_hr_leave_get_entitlements( $args = array() )
         $where .= " AND en.from_date >= date('{$from_date}') AND en.to_date <= date('{$to_date}')";
     }
     
-    if ( !empty($args['from_date']) ) {
-        $where .= ' AND en.from_date >= "' . $args['from_date'] . '"';
+    
+    if ( !empty($args['from_date']) && !empty($args['to_date']) ) {
+        $where .= ' AND ( YEAR(en.from_date) = "' . $args['from_date'] . '" OR  YEAR(en.to_date) = "' . $args['to_date'] . '" )';
+    } else {
+        if ( !empty($args['from_date']) ) {
+            $where .= ' AND YEAR(en.from_date) = "' . $args['from_date'] . '"';
+        }
+        if ( !empty($args['to_date']) ) {
+            $where .= ' AND YEAR(en.to_date) = "' . $args['to_date'] . '"';
+        }
     }
-    if ( !empty($args['to_date']) ) {
-        $where .= ' AND en.to_date <= "' . $args['to_date'] . '"';
-    }
+    
     if ( $args['employee_id'] ) {
         $where .= " AND en.user_id = " . intval( $args['employee_id'] );
     }
@@ -1676,17 +1679,21 @@ function wphr_get_balance_details_from_minutes( $total_minutes, $working_hours )
  * @since 0.1
  * @since 1.1.18 Add start_date in where clause
  * @since 1.2.1  Fix main query statement
+ * @since 1.2  Add new $leave_date for future and last leave request
  *
  * @param  integer $user_id
+ * @param  date $leave_date
  *
  * @return float|boolean
  */
-function wphr_hr_leave_get_balance( $user_id )
+function wphr_hr_leave_get_balance( $user_id, $leave_date = false )
 {
     global  $wpdb ;
-    $financial_year_dates = wphr_get_financial_year_dates();
-    $from_date = date( 'Y-m-d H:i:s', strtotime( $financial_year_dates['start'] ) );
-    $to_date = date( 'Y-m-d H:i:s', strtotime( $financial_year_dates['end'] ) );
+    /**
+     * Get finacial year base on user
+     */
+    $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_date );
+    list( $from_date, $to_date ) = array_values( $finacial_year );
     $query = "select en.policy_id, en.days";
     $query .= " from {$wpdb->prefix}wphr_hr_leave_entitlements AS en";
     $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id";
@@ -1716,8 +1723,10 @@ function wphr_hr_leave_get_balance( $user_id )
         
         }
     }
-    $financial_start_date = wphr_financial_start_date();
-    $financial_end_date = wphr_financial_end_date();
+    $financial_start_date = $from_date;
+    //wphr_financial_start_date();
+    $financial_end_date = $to_date;
+    //wphr_financial_end_date();
     $query = "SELECT req.id, req.days, req.policy_id, req.start_date, req.end_date, en.days as entitlement";
     $query .= " FROM {$wpdb->prefix}wphr_hr_leave_requests AS req";
     $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_entitlements as en on (req.user_id = en.user_id and req.policy_id = en.policy_id and en.from_date >= '{$financial_start_date}' )";
@@ -2081,4 +2090,53 @@ function get_entitlement_financial_years()
     
     }
     return $years;
+}
+
+/**
+ * Add leave entitlement for past and future
+ *
+ * @since 1.2
+ *
+ * @param  int    $user_id
+ * @param  int 	  $policy_id
+ * @param  date	  $leave_start_date
+ * @param  date	  $$leave_end_date
+ *
+ * @return void
+ */
+function wphr_hr_add_custom_leave_entitlements(
+    $user_id,
+    $policy_id,
+    $leave_start_date,
+    $leave_end_date
+)
+{
+    global  $wpdb ;
+    $policy = $wpdb->get_row( "SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
+    $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_start_date );
+    list( $from_date, $to_date ) = array_values( $finacial_year );
+    $policy = [
+        'user_id'   => $user_id,
+        'policy_id' => $policy->id,
+        'days'      => $policy->value,
+        'from_date' => $from_date,
+        'to_date'   => $to_date,
+        'comments'  => $policy->description,
+    ];
+    wphr_hr_leave_insert_entitlement( $policy );
+    
+    if ( $to_date > $leave_end_date ) {
+        $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_end_date );
+        list( $from_date, $to_date ) = array_values( $finacial_year );
+        $policy = [
+            'user_id'   => $user_id,
+            'policy_id' => $policy->id,
+            'days'      => $policy->value,
+            'from_date' => $from_date,
+            'to_date'   => $to_date,
+            'comments'  => $policy->description,
+        ];
+        wphr_hr_leave_insert_entitlement( $policy );
+    }
+
 }

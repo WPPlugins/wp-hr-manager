@@ -2553,7 +2553,7 @@ function get_office_timing(){
 function get_employee_working_hours( $employee_id ){
 	global $wpdb;
 	$query = "SELECT TIMESTAMPDIFF(HOUR, L.office_start_time, L.office_end_time) AS working_hours";
-	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN wp_wphr_hr_employees AS E ON L.id = E.location";
+	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN {$wpdb->prefix}wphr_hr_employees AS E ON L.id = E.location";
 	$query .= " WHERE E.user_id = %d";
 	$query = "SELECT L.office_working_hours AS working_hours";
 	$query .= " FROM `{$wpdb->prefix}wphr_company_locations` AS L LEFT JOIN {$wpdb->prefix}wphr_hr_employees AS E ON L.id = E.location";
@@ -2599,17 +2599,27 @@ function get_office_timezone(){
  *
  * @return array
  */
-function wphr_get_financial_year_dates_by_user( $user_id ){
+function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
     
     global  $wpdb;
     
-    $user_location = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where('user_id', $user_id)->get()->toArray();
-    $user_location = $user_location[0]['location'];
-    
-    
-    $office_financial_year_start = $wpdb->get_results( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
-    
-    $start_month = $office_financial_year_start[0]->office_financial_year_start;
+	$employee      = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
+	
+	$office_financial_year_start = $employee->get_leave_year();
+	if( !$employee->get_apply_leave_year() ){
+	    $user_location = $employee->get_work_location_id();
+	    $office_financial_year_start = $wpdb->get_var( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+	}
+    /**
+	* Check finacial year is set or not
+	*/
+	if( !$office_financial_year_start && !$leave_date ){
+		return false;
+	}
+	if( !$office_financial_year_start ){
+		$office_financial_year_start = wphr_get_option( 'gen_financial_month', 'wphr_settings_general', 1 );
+	}
+    $start_month = $office_financial_year_start;
 
     $year = date( 'Y' );
     $current_month = date( 'n' );
@@ -2628,6 +2638,27 @@ function wphr_get_financial_year_dates_by_user( $user_id ){
     $months = wphr_months_dropdown();
     $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
     $end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
+	
+	if( !$office_financial_year_start ){
+		$financial_year_dates = wphr_get_financial_year_dates();
+		$start = $financial_year_dates['start'];
+		$end = $financial_year_dates['end'];
+	}
+    $from_date =  $start;
+    $to_date = $end;
+	if( $leave_date ){
+		$leave_date = date( 'Y-m-d 00:00:00', strtotime( $leave_date ) );
+		$start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+		if( $leave_date > $to_date || $leave_date < $from_date ){
+			$year = date( 'Y', strtotime( $leave_date ) );
+		    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+			if( $start > $leave_date ){
+				$year--;
+			    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+			}
+		}
+		$end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
+	}
     return [
         'start' => $start,
         'end'   => $end
@@ -2655,4 +2686,25 @@ function check_table_column_exists($table_name, $column_name) {
         return true;
     }
     return false;
+}
+
+
+/**
+ * Get list of leave year userwise
+ *
+ * @since 1.2
+ *
+ * @param  int    $user_id
+ *
+ * @return array
+ */
+
+function get_user_leave_years( $user_id ){
+	global $wpdb;
+	$sql = "SELECT DISTINCT YEAR(start_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests`  WHERE user_id = $user_id AND status = 1";
+	$start_date_list = $wpdb->get_col( $sql );
+	$sql = "SELECT DISTINCT YEAR(end_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests`  WHERE user_id = $user_id AND status = 1";
+	$end_date_list = $wpdb->get_col( $sql );
+	//print_r($end_date_list);
+	return array_unique( array_merge( (array)$start_date_list, (array)$end_date_list ) );
 }

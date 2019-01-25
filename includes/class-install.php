@@ -653,6 +653,11 @@ Company'
 			$wpdb->query("UPDATE `{$wpdb->prefix}wphr_hr_employees` SET `send_mail_to_reporter` = 'on', `manage_leave_by_reporter` = 'on' WHERE `reporting_to` > 0");
 		}
 		
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'leave_year')) {
+            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD leave_year int(2) DEFAULT 1");
+            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD apply_leave_year varchar(2) DEFAULT NULL");
+        }
+		
 		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_leave_requests', 'is_archived')) {
             $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_leave_requests` ADD is_archived int NULL DEFAULT 0");
         }

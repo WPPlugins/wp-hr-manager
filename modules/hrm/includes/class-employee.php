@@ -34,7 +34,9 @@ class Employee {
         'pay_rate',
         'pay_type',
         'type',
-        'status'
+        'status',
+        'leave_year',
+        'apply_leave_year'
     );
 
     /**
@@ -133,6 +135,8 @@ class Employee {
                 'pay_type'      => '',
                 'type'          => '',
                 'status'        => '',
+                'leave_year'       => 1,
+                'apply_leave_year'	=> '',
             ),
             'personal'        => array(
                 'other_email'     => '',
@@ -487,6 +491,24 @@ class Employee {
      */
     public function get_city() {
         return ( $this->city ) ? $this->city : '—';
+    }
+
+    /**
+     * Get leave year
+     *
+     * @return int
+     */
+    public function get_leave_year() {
+        return ( $this->leave_year ) ? $this->leave_year : 1;
+    }
+	
+    /**
+     * Get leave year
+     *
+     * @return int
+     */
+    public function get_apply_leave_year() {
+        return ( $this->apply_leave_year ) ? $this->apply_leave_year : '';
     }
 
     /**

@@ -74,7 +74,7 @@ class Leave_Requests_List_Table extends \WP_List_Table
             case 'status':
                 return '<span class="status-' . $item->status . '">' . wphr_hr_leave_request_get_statuses( $item->status ) . '</span>';
             case 'available':
-                $balance = wphr_hr_leave_get_balance( $item->user_id );
+                $balance = wphr_hr_leave_get_balance( $item->user_id, $item->start_date );
                 $policy = wphr_hr_leave_get_policy( $item->policy_id );
                 $days = 0;
                 $hours = 0;

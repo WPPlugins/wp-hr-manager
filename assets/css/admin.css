@@ -2024,6 +2024,9 @@ table.leaves td.column-status .status-4 {
   width: 400px;
   margin: 10px 0px;
 }
+.wphr-hr-leave-request-new.wphr-hr-leave-reqs-wrap .wphr-hr-leave-type-wrapper {
+    width: 450px;
+}
 .wphr-hr-leave-request-new.wphr-hr-leave-reqs-wrap .row:before,
 .wphr-hr-leave-request-new.wphr-hr-leave-reqs-wrap .row:after {
   content: " ";

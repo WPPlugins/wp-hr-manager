@@ -101,7 +101,7 @@
 	</li>
 	<li class="row" data-selected="{{ data.office_financial_year_start }}">
 	<?php wphr_html_form_input( array(
-                            'label'    => __( 'Office financial year start', 'wphr' ),
+                            'label'    => __( 'Location Leave Year Starts', 'wphr' ),
                             'name'     => 'office_financial_year_start',
                             'id'       => 'office_financial_year_start',
                             'class'    => 'wphr-office-financial-year-start',

@@ -48,6 +48,8 @@ function wphr_hr_employee_create( $args = array() ) {
             'pay_type'      => '',
             'type'          => '',
             'status'        => '',
+            'leave_year'	=> 1,
+            'apply_leave_year'	=> '',
         ),
         'personal'        => array(
             'photo_id'        => 0,
@@ -177,6 +179,8 @@ function wphr_hr_employee_create( $args = array() ) {
 		'reporting_to'	=> $data['work']['reporting_to'],
 		'manage_leave_by_reporter' => $data['work']['manage_leave_by_reporter'],
 		'send_mail_to_reporter' => $data['work']['send_mail_to_reporter'],
+		'leave_year' => $data['work']['leave_year'],
+		'apply_leave_year' =>  isset( $data['work']['apply_leave_year'] ) ? $data['work']['apply_leave_year'] : '',
     );
 
     // employees should not be able to change hiring date, unset when their profile

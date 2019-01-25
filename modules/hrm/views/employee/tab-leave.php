@@ -118,8 +118,13 @@ $requests = wphr_hr_get_leave_requests(array(
     'orderby' => 'req.start_date',
     'number' => -1
         ));
-
+$leave_years = get_user_leave_years($employee->id);
 $working_hours = get_employee_working_hours($employee->id);
+for ($i = $cur_year; $i > $cur_year - 5; $i--) {
+	$leave_years[] = $i;
+}
+$leave_years = array_unique( $leave_years );
+arsort( $leave_years );
 ?>
 
 <form action="#" id="wphr-hr-empl-leave-history">
@@ -132,8 +137,12 @@ $working_hours = get_employee_working_hours($employee->id);
     ?>
 
     <select name="year" id="year">
-        <?php for ($i = $cur_year; $i > $cur_year - 5; $i--) { ?>
-            <option value="<?php echo $i; ?>"><?php echo $i; ?></option>
+        <?php
+			$selected = '';
+			foreach ($leave_years as $year ) { 
+				$selected = ( $year == $cur_year ? 'selected' : '' );
+			?>
+            <option <?php echo $selected; ?> value="<?php echo $year; ?>"><?php echo $year; ?></option>
         <?php } ?>
     </select>
 

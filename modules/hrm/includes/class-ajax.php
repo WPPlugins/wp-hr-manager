@@ -1659,8 +1659,42 @@ class Ajax_Handler {
 
         $leave_count = $days['total'];
         $days['total'] = sprintf('%d %s', $days['total'], _n('day', 'days', $days['total'], 'wphr'));
+		
+		/**
+		* Display leave message base on leave request finacial year
+		*/
+        $balance = wphr_hr_leave_get_balance($employee_id, $start_date);
+		$financial_year_dates = wphr_get_financial_year_dates_by_user( $employee_id, $start_date );
+		$financial_start_date = date('M-Y', strtotime( $financial_year_dates['start'] ) );
+		$financial_end_date = date('M-Y', strtotime( $financial_year_dates['end'] ) );
+        if (array_key_exists($policy_id, $balance)) {
+            $available = $balance[$policy_id]['entitlement'] - $balance[$policy_id]['total'];
+            $working_hours = $balance[$policy_id]['working_hours'];
+            $total_approved_minutes = $balance[$policy_id]['total_approved_minutes'];
+            $total_minutes = $balance[$policy_id]['total_minutes'];
+            $available_arr = wphr_get_balance_details_from_minutes(( $total_minutes - $total_approved_minutes), $working_hours);
 
-        $this->send_success(array('print' => $days, 'leave_count' => $leave_count, 'time_slot' => $time_slot));
+            if (!empty($available_arr)) {
+                $available = $available_arr['days'];
+                $hours = $available_arr['hours'];
+                $minutes = $available_arr['minutes'];
+            } else {
+                $available = 0;
+                $hours = 0;
+                $minutes = 0;
+            }
+        }
+
+        if ($available < 0) {
+            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description red\'>' . $available_arr['balance_string'] . ' are available ( '.$financial_start_date.' to '.$financial_end_date.' )</span>' : '-';
+        } elseif ($available > 0) {
+            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description green\'>' . $available_arr['balance_string'] . ' are available ( '.$financial_start_date.' to '.$financial_end_date.' )</span>' : '-';
+        } else {
+            $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
+            $content = sprintf('<span class=\'description\'>%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'), $financial_start_date, $financial_end_date );
+        }
+
+        $this->send_success(array('print' => $days, 'leave_count' => $leave_count, 'time_slot' => $time_slot, 'message' => $content));
     }
 
     /**
@@ -1841,14 +1875,16 @@ class Ajax_Handler {
                 $minutes = 0;
             }
         }
-
+		$financial_year_dates = wphr_get_financial_year_dates_by_user( $employee_id );
+		$start = date('M-Y', strtotime( $financial_year_dates['start'] ) );
+		$end = date('M-Y', strtotime( $financial_year_dates['end'] ) );
         if ($available < 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class="description red">' . $available_arr['balance_string'] . ' are available</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class="description red">' . $available_arr['balance_string'] . ' are available ( '.$start.' to '.$end.' )</span>' : '-';
         } elseif ($available > 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class="description green">' . $available_arr['balance_string'] . ' are available</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class="description green">' . $available_arr['balance_string'] . ' are available ( '.$start.' to '.$end.' )</span>' : '-';
         } else {
             $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
-            $content = sprintf('<span class="description">%d %s</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'));
+            $content = sprintf('<span class="description">%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'), $start, $end);
         }
         $this->send_success($content);
     }
@@ -1901,8 +1937,9 @@ class Ajax_Handler {
 
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
-            $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
-            $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
+			$finacial_year = wphr_get_financial_year_dates_by_user( $employee_id, $start_date );
+            $financial_start_date = date('Y-m-d 00:00:00', strtotime($finacial_year['start']));
+            $financial_end_date = date('Y-m-d 23:59:59', strtotime($finacial_year['end']));
 
             $count = 0;
             $loop_count = 1;
@@ -1998,6 +2035,9 @@ class Ajax_Handler {
 
             if ($is_policy_valid) {
                 $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
+            }else{
+            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
             }
         } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
             $new_start_date = $financial_start_date;
@@ -2005,8 +2045,12 @@ class Ajax_Handler {
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
             if ($is_policy_valid) {
                 $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
+            }else{
+            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
             }
         } else {
+			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
         }
 
@@ -2027,6 +2071,8 @@ class Ajax_Handler {
         if (sizeof($date_array) > 1) {
             $inserted = true;
             foreach ($date_array as $key => $value) {
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $value['from_time'], $value['to_time'] );
+				
                 $request_id[$request_count] = wphr_hr_leave_insert_request(array(
                     'user_id' => $employee_id,
                     'leave_policy' => $leave_policy,
@@ -2061,6 +2107,8 @@ class Ajax_Handler {
                 }
             }
         } else {
+			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
+			
             $request_id = wphr_hr_leave_insert_request(array(
                 'user_id' => $employee_id,
                 'leave_policy' => $leave_policy,

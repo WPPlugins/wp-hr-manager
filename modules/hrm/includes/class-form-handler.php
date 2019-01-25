@@ -631,9 +631,9 @@ class Form_Handler {
 
             $startFrom = strtotime($start_date);
             $endFrom = strtotime($end_date);
-            $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
-            $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
-
+			$finacial_year = wphr_get_financial_year_dates_by_user( $employee_id, $start_date );
+            $financial_start_date = date('Y-m-d 00:00:00', strtotime($finacial_year['start']));
+            $financial_end_date = date('Y-m-d 23:59:59', strtotime($finacial_year['end']));
             $count = 0;
             $loop_count = 1;
             $inserted = false;
@@ -647,7 +647,6 @@ class Form_Handler {
                 );
             }
             elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
-                
                 $new_start_date = $financial_start_date;
                 $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
                 
@@ -656,7 +655,6 @@ class Form_Handler {
                     array(strtotime($new_start_date), $endFrom),
                 );
             }
-            
             //to get array of leave dates between selected range
             foreach ($request_days_list as $key => $_dates) {
                 $startFrom = $_dates[0];
@@ -719,13 +717,15 @@ class Form_Handler {
             $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' ' . date('H:i:s', $to_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $to_time);
         }
         $leave_reason = isset($_POST['leave_reason']) ? strip_tags($_POST['leave_reason']) : '';
-
         if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
             $new_end_date = $financial_end_date;
             $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true);
             if ($is_policy_valid) {
                 $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
+            }else{
+            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
             }
         } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
             $new_start_date = $financial_start_date;
@@ -733,11 +733,14 @@ class Form_Handler {
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
             if ($is_policy_valid) {
                 $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
+            }else{
+            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
             }
         } else {
+			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
         }
-
         if (!$is_policy_valid) {
             wp_die(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
         }
@@ -750,10 +753,11 @@ class Form_Handler {
         //insert new leaves
         $request_success = false;
         $request_count = 0;
-
-        if (sizeof($date_array) > 1) {
+		if (sizeof($date_array) > 1) {
             $inserted = true;
             foreach ($date_array as $key => $value) {
+				wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $value['from_time'], $value['to_time'] );
+				
                 $request_id[$request_count] = wphr_hr_leave_insert_request(array(
                     'user_id' => $employee_id,
                     'leave_policy' => $leave_policy,
@@ -784,6 +788,8 @@ class Form_Handler {
                 $redirect_to = admin_url('admin.php?page=wphr-leave&view=new&msg=error');
             }
         } else {
+			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
+			
             $insert = wphr_hr_leave_insert_request(array(
                 'user_id' => $employee_id,
                 'leave_policy' => $leave_policy,

@@ -18,7 +18,8 @@ class Employee extends Model {
     protected $fillable = [
         'user_id', 'employee_id', 'designation', 'department', 'location',
         'hiring_source', 'hiring_date', 'termination_data', 'date_of_birth',
-        'reporting_to', 'pay_rate', 'pay_type', 'type', 'status', 'delete_at'
+        'reporting_to', 'pay_rate', 'pay_type', 'type', 'status', 'delete_at', 
+		'apply_leave', 'apply_leave_year'
     ];
 
     /**

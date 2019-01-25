@@ -494,7 +494,7 @@
                     title: wpHr.popup.desig_update,
                     button: wpHr.popup.desig_update,
                     content: wp.template( 'wphr-new-desig' )().trim(),
-                    id: 'wphr-new-designation',
+                    id: 'wphr-update-designation',
                     extraClass: 'smaller',
                     onReady: function() {
                         var modal = this;

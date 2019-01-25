@@ -204,9 +204,9 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     }*/
 
     $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
-    
-    $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
-
+    if( $location_id ){
+	    $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
+	}
     $events         = [];
     $holiday_events = [];
     $event_data     = [];
@@ -249,8 +249,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     }
 
     $event_data = array_merge( $events, $holiday_events );
-
-    ?>
+	?>
     <style>
         .fc-time {
             display:none;

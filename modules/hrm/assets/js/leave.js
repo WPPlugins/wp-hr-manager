@@ -674,8 +674,11 @@
                     submit = $(this).closest('form').find('input[type=submit]'),
                     user_id = parseInt( $( '#wphr-hr-leave-req-employee-id').val() ),
                     type = $('#wphr-hr-leave-req-leave-policy').val();
-
-
+				
+					if( !$(this).closest('form').find('input[type=submit]').length ){
+						submit = $(this).closest('form').find('button[type=submit]');
+					}
+					
                 if ( from !== '' && to !== '' ) {
 
                     wp.ajax.send( 'wphr-hr-leave-request-req-date', {
@@ -703,7 +706,10 @@
                                 $('.wphr-leave-time-slot').parents('div.row').hide();
                                 $('.show-days').show();  
                             }
-                            
+	                        
+							$('#wphr-hr-leave-req-leave-policy').closest('div.row').find('span.description').remove();
+	                        $(resp.message).insertAfter('#wphr-hr-leave-req-leave-policy');
+							
                             $('div.wphr-hr-leave-req-show-days').html( html );
 
                             var timeslots = $('select.time-slot');
