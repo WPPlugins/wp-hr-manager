@@ -164,6 +164,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v1.4 -> 29 January 2019 =
+ * Fix - Licence code bug
+
 = v1.3 -> 25 January 2019 =
  * Feature - Enable Leave for Future and Past Years
  
@@ -266,6 +269,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v1.4 -> 29 January 2019 =
+Fix - Licence code bug
 
 = v1.3 -> 25 January 2019 =
 Feature - Enable Leave for Future and Past Years

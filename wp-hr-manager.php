@@ -6,13 +6,13 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 1.3
+ * Version: 1.4
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
  * Domain Path: /i18n/languages/
  *
- * Copyright (c) 2017, 2018 wphrmanager (email: info@wphrmanager.com). All rights reserved.
+ * Copyright (c) 2017-2019 wphrmanager (email: info@wphrmanager.com). All rights reserved.
  *
  * Released under the GPL license
  * http://www.opensource.org/licenses/gpl-license.php
