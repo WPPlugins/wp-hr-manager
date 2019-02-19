@@ -2608,6 +2608,9 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 	$office_financial_year_start = $employee->get_leave_year();
 	if( !$employee->get_apply_leave_year() ){
 	    $user_location = $employee->get_work_location_id();
+		if( !$user_location ){
+			return false;
+		}
 	    $office_financial_year_start = $wpdb->get_var( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
 	}
     /**

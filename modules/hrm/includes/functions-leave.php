@@ -1693,6 +1693,9 @@ function wphr_hr_leave_get_balance( $user_id, $leave_date = false )
      * Get finacial year base on user
      */
     $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_date );
+    if ( !is_array( $finacial_year ) ) {
+        $finacial_year = wphr_get_financial_year_dates();
+    }
     list( $from_date, $to_date ) = array_values( $finacial_year );
     $query = "select en.policy_id, en.days";
     $query .= " from {$wpdb->prefix}wphr_hr_leave_entitlements AS en";
@@ -2114,8 +2117,11 @@ function wphr_hr_add_custom_leave_entitlements(
     global  $wpdb ;
     $policy = $wpdb->get_row( "SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
     $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_start_date );
+    if ( !is_array( $finacial_year ) ) {
+        $finacial_year = wphr_get_financial_year_dates();
+    }
     list( $from_date, $to_date ) = array_values( $finacial_year );
-    $policy = [
+    $policy_arg = [
         'user_id'   => $user_id,
         'policy_id' => $policy->id,
         'days'      => $policy->value,
@@ -2123,10 +2129,13 @@ function wphr_hr_add_custom_leave_entitlements(
         'to_date'   => $to_date,
         'comments'  => $policy->description,
     ];
-    wphr_hr_leave_insert_entitlement( $policy );
+    wphr_hr_leave_insert_entitlement( $policy_arg );
     
     if ( $to_date > $leave_end_date ) {
         $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_end_date );
+        if ( !is_array( $finacial_year ) ) {
+            $finacial_year = wphr_get_financial_year_dates();
+        }
         list( $from_date, $to_date ) = array_values( $finacial_year );
         $policy = [
             'user_id'   => $user_id,
