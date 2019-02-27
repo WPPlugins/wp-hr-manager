@@ -4,7 +4,7 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.0.3
+Tested up to: 5.1
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -164,7 +164,12 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
-= v1.5 -> 29 January 2019 =
+= v1.6 -> 26 February 2019 =
+ * Fix - Fixed Date of Hire Incorrectly showing Today's Date
+ * Fix - User nicename adding 2-2-2-2 
+ * Fix - Updated Freemius SDK to fix security issue
+
+= v1.5 -> 19 February 2019 =
  * Tweak - Handle invalid location
  
 = v1.4 -> 29 January 2019 =
@@ -199,7 +204,7 @@ If you are unable to use any of the methods due to internet connectivity and fil
  * Tweak - Enable integration with Documents addon (amended functions-capabilities.php)
 
 = v0.1.8.4 -> 7 August 2018 =
- * Second attemmpt
+ * Second attempt
 
 = v0.1.8.3 -> 7 August 2018 =
  * Fix - missing files
@@ -273,7 +278,12 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Upgrade Notice ==
 
-= v1.5 -> 29 January 2019 =
+= v1.6 -> 26 February 2019 =
+Fix - Fixed Date of Hire Incorrectly showing Today's Date
+Fix - User nicename adding 2-2-2-2 
+Fix - Updated Freemius SDK to fix security issue
+
+= v1.5 -> 19 February 2019 =
 Tweak - Handle invalid location
 
 = v1.4 -> 29 January 2019 =

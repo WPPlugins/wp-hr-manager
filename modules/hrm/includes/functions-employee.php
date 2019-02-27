@@ -137,6 +137,11 @@ function wphr_hr_employee_create( $args = array() ) {
 
         $user_id = wp_update_user( $userdata );
 
+		wp_update_user( array(
+            'ID'  => $user_id,
+            'user_nicename' => $wp_user->data->user_nicename
+        ) );
+		
     } else {
         $user_id  = wp_insert_user( $userdata );
     }
@@ -177,8 +182,8 @@ function wphr_hr_employee_create( $args = array() ) {
         'employee_id'   => $data['personal']['employee_id'],
         'location'      => $data['work']['location'],
 		'reporting_to'	=> $data['work']['reporting_to'],
-		'manage_leave_by_reporter' => $data['work']['manage_leave_by_reporter'],
-		'send_mail_to_reporter' => $data['work']['send_mail_to_reporter'],
+		'manage_leave_by_reporter' => isset( $data['work']['manage_leave_by_reporter'] ) ? $data['work']['manage_leave_by_reporter'] : '',
+		'send_mail_to_reporter' => isset( $data['work']['send_mail_to_reporter'] ) ? $data['work']['send_mail_to_reporter'] : '',
 		'leave_year' => $data['work']['leave_year'],
 		'apply_leave_year' =>  isset( $data['work']['apply_leave_year'] ) ? $data['work']['apply_leave_year'] : '',
     );
@@ -193,8 +198,13 @@ function wphr_hr_employee_create( $args = array() ) {
     }
 
     // update the wphr table
-  
-    $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $user_id ) );
+  	$employee_row_id = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix . 'wphr_hr_employees WHERE user_id = '.$user_id );
+	if( $employee_row_id ){
+		$wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $user_id ) );
+	}else{
+		$employee_table_data['user_id'] = $user_id;
+		$wpdb->insert( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data );
+	}
 
     foreach ( $data['personal'] as $key => $value ) {
 

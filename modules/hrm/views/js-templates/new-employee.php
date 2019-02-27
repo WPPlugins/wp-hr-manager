@@ -237,7 +237,7 @@
                     <?php wphr_html_form_input( array(
                         'label'   => __( 'Work Phone', 'wphr' ),
                         'name'    => 'personal[work_phone]',
-                        'value'   => '{{ data.personal.apply_leave_year }}'
+                        'value'   => '{{ data.personal.work_phone }}'
                     ) ); ?>
                 </li>
 
