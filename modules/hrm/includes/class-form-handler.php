@@ -562,7 +562,7 @@ class Form_Handler {
             if (!$policy) {
                 return;
             }
-
+            $affected = 0;
             foreach ($employees as $employee) {
                 $data = array(
                     'user_id' => $employee->id,
@@ -580,7 +580,9 @@ class Form_Handler {
                     $affected += 1;
                 }
             }
-
+            if( $affected ){
+                wphr_hr_update_leave_entities();
+            }
             $redirect_to = add_query_arg(array('affected' => $affected), $page_url);
             wp_safe_redirect($redirect_to);
             exit;
@@ -611,8 +613,8 @@ class Form_Handler {
         $leave_policy = isset($_POST['leave_policy']) ? intval($_POST['leave_policy']) : 0;
 
         // @todo: date format may need to be changed when partial leave introduced
-        $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
-        $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
+        $start_date = isset($_POST['leave_from']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_from'] ) . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
+        $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ) . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
         $date_array = array();
         if ($_POST['leave_from'] != $_POST['leave_to']) {
@@ -947,7 +949,7 @@ class Form_Handler {
         if (!wp_verify_nonce($_POST['_wpnonce'], 'wp-wphr-hr-employee-permission-nonce')) {
             return;
         }
-
+        global $wpdb;
         $hr_manager_role = wphr_hr_get_manager_role();
 
         if (!current_user_can($hr_manager_role)) {
@@ -958,6 +960,7 @@ class Form_Handler {
         $enable_manager = isset($_POST['enable_manager']) ? filter_var($_POST['enable_manager'], FILTER_VALIDATE_BOOLEAN) : false;
         $receive_mail_for_leaves = isset($_POST['receive_mail_for_leaves']) ? filter_var($_POST['receive_mail_for_leaves'], FILTER_VALIDATE_BOOLEAN) : 0;
         $manage_leave_of_employees = isset($_POST['manage_leave_of_employees']) ? filter_var($_POST['manage_leave_of_employees'], FILTER_VALIDATE_BOOLEAN) : 0;
+        $enable_profile_redirect = isset($_POST['enable_profile_redirect']) ? filter_var($_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN) : 0;
         $enable_profile_redirect = isset($_POST['enable_profile_redirect']) ? filter_var($_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN) : 0;
 
         update_user_meta($employee_id, 'enable_profile_redirect', $enable_profile_redirect);
@@ -974,6 +977,26 @@ class Form_Handler {
         if ($enable_manager) {
             update_user_meta($employee_id, 'receive_mail_for_leaves', $receive_mail_for_leaves);
             update_user_meta($employee_id, 'manage_leave_of_employees', $manage_leave_of_employees);
+        }
+
+        /**
+        * Update the emp leave year
+        */
+        $apply_leave_year =  isset($_POST['emp_apply_leave_year']) ? 'on' : '';
+        $current_apply_leave_year =  isset($_POST['current_emp_apply_leave_year']) ? 'on' : '';
+        $employee_table_data = [
+            'leave_year' => $_POST['emp_leave_year'],
+            'apply_leave_year' =>  isset($_POST['emp_apply_leave_year']) ? 'on' : '',
+        ];
+        $employee_row_id = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix . 'wphr_hr_employees WHERE user_id = '.$employee_id );
+        if( $employee_row_id ){
+            $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $employee_id ) );
+        }else{
+            $employee_table_data['user_id'] = $employee_id;
+            $wpdb->insert( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data );
+        }
+        if( $apply_leave_year != $current_apply_leave_year || $_POST['current_emp_leave_year'] != $_POST['emp_leave_year'] ){
+            wphr_hr_update_leave_entities( $employee_id );
         }
 
         do_action('wphr_hr_after_employee_permission_set', $_POST, $user);

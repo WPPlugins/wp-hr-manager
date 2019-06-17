@@ -970,7 +970,9 @@ function wphr_hr_delete_holidays( $holidays_id )
  */
 function wphr_hr_leave_get_policies_dropdown_raw()
 {
-    $policies = wphr_hr_leave_get_policies();
+    $policies = wphr_hr_leave_get_policies( array(
+        'number' => 999,
+    ) );
     $dropdown = array();
     foreach ( $policies as $policy ) {
         $dropdown[$policy->id] = stripslashes( $policy->name );
@@ -1025,6 +1027,13 @@ function wphr_hr_get_assign_policy_from_entitlement( $employee_id )
     $en_tb = $wpdb->prefix . 'wphr_hr_leave_entitlements';
     $financial_start_date = wphr_financial_start_date();
     $financial_end_date = wphr_financial_end_date();
+    $emp_financial_year = wphr_get_financial_year_dates_by_user( $employee_id );
+    
+    if ( is_array( $emp_financial_year ) && isset( $emp_financial_year['start'] ) ) {
+        $financial_start_date = $emp_financial_year['start'];
+        $financial_end_date = $emp_financial_year['end'];
+    }
+    
     $policies = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select( $policy_tb . '.name', $policy_tb . '.id' )->leftjoin(
         $en_tb,
         $en_tb . '.policy_id',
@@ -1371,7 +1380,9 @@ function wphr_hr_leave_get_requests_count( $args = array() )
         }
         $counts['all']['count'] += (int) $row->num;
     }
-    $counts['all']['count'] -= $counts[4]['count'];
+    if ( isset( $counts[4] ) ) {
+        $counts['all']['count'] -= $counts[4]['count'];
+    }
     return $counts;
 }
 
@@ -1516,6 +1527,9 @@ function wphr_hr_leave_get_entitlements( $args = array() )
 {
     global  $wpdb ;
     $financial_year_dates = wphr_get_financial_year_dates();
+    if ( isset( $args['employee_id'] ) ) {
+        $financial_year_dates = wphr_get_financial_year_dates_by_user( $args['employee_id'] );
+    }
     $defaults = array(
         'employee_id' => 0,
         'policy_id'   => 0,
@@ -2129,7 +2143,7 @@ function wphr_hr_add_custom_leave_entitlements(
         'to_date'   => $to_date,
         'comments'  => $policy->description,
     ];
-    wphr_hr_leave_insert_entitlement( $policy_arg );
+    $entitlement_id = wphr_hr_leave_insert_entitlement( $policy_arg );
     
     if ( $to_date > $leave_end_date ) {
         $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_end_date );
@@ -2145,7 +2159,112 @@ function wphr_hr_add_custom_leave_entitlements(
             'to_date'   => $to_date,
             'comments'  => $policy->description,
         ];
-        wphr_hr_leave_insert_entitlement( $policy );
+        $entitlement_id = wphr_hr_leave_insert_entitlement( $policy );
+    }
+    
+    return $entitlement_id;
+}
+
+/**
+ * Update leave entitlement for past and future
+ *
+ * @since 1.7
+ *
+ * @param  int    $user_id
+ *
+ * @return void
+ */
+function wphr_hr_update_leave_entities( $user_id = 0 )
+{
+    global  $wpdb ;
+    $db = \WPHR\ORM\Eloquent\Facades\DB::instance();
+    $prefix = $db->db->prefix;
+    $result = [];
+    
+    if ( $user_id ) {
+        $result = $db->table( 'wphr_hr_leave_entitlements' )->select( '*' )->where( 'user_id', $user_id )->get();
+    } else {
+        $result = $db->table( 'wphr_hr_leave_entitlements' )->select( '*' )->get();
+    }
+    
+    
+    if ( $result ) {
+        $user_entitlement = [];
+        foreach ( $result as $row ) {
+            $entitlement_id = wphr_hr_add_custom_leave_entitlements(
+                $row->user_id,
+                $row->policy_id,
+                $row->from_date,
+                $row->to_date
+            );
+            
+            if ( $entitlement_id && $entitlement_id != $row->id ) {
+                $db->table( 'wphr_hr_leave_entitlements' )->where( 'id', $row->id )->delete();
+                
+                if ( !isset( $user_entitlement[$row->user_id] ) ) {
+                    $user_entitlement[$row->user_id] = [
+                        'min' => $row->from_date,
+                        'max' => $row->to_date,
+                    ];
+                } else {
+                    if ( $user_entitlement[$row->user_id]['min'] < $row->from_date ) {
+                        $user_entitlement[$row->user_id]['min'] = $row->from_date;
+                    }
+                    if ( $user_entitlement[$row->user_id]['max'] < $row->to_date ) {
+                        $user_entitlement[$row->user_id]['max'] = $row->to_date;
+                    }
+                }
+            
+            }
+        
+        }
+        if ( count( $user_entitlement ) ) {
+            foreach ( $user_entitlement as $user_id => $value ) {
+                $result = $db->table( 'wphr_hr_leave_requests' )->select( '*' )->where( 'user_id', $user_id )->where( function ( $query ) use( $value ) {
+                    $query->where( 'start_date', '<', $value['min'] )->orWhere( 'end_date', '>', $value['max'] );
+                } )->get();
+                if ( count( $result ) ) {
+                    foreach ( $result as $row ) {
+                        wphr_hr_add_custom_leave_entitlements(
+                            $row->user_id,
+                            $row->policy_id,
+                            $row->start_date,
+                            $row->end_date
+                        );
+                    }
+                }
+            }
+        }
     }
 
+}
+
+/**
+* Convert leave date format to standard sql format
+*
+* @param $date date
+* @return date
+* @since 1.7
+*/
+function convert_to_data_format( $date )
+{
+    $format = wphr_get_option( 'date_format', 'wphr_settings_general', 'd-m-Y' );
+    switch ( $format ) {
+        case 'm-d-Y':
+            list( $m, $d, $y ) = explode( '-', $date );
+            break;
+        case 'd-m-Y':
+            list( $d, $m, $y ) = explode( '-', $date );
+            break;
+        case 'm/d/Y':
+            list( $m, $d, $y ) = explode( '/', $date );
+            break;
+        case 'd/m/Y':
+            list( $d, $m, $y ) = explode( '/', $date );
+            break;
+        case 'Y-m-d':
+            list( $y, $m, $d ) = explode( '-', $date );
+            break;
+    }
+    return "{$y}-{$m}-{$d}";
 }

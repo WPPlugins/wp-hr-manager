@@ -170,7 +170,7 @@
 
         initDateField: function() {
             $( '.wphr-date-field').datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeMonth: true,
                 changeYear: true,
                 yearRange: '-100:+5',

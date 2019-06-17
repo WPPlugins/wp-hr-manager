@@ -1,6 +1,7 @@
 <?php
 	$time_slot = get_office_timing();
 	$timezone  = get_office_timezone();
+	$day_dropdown = function_exists( 'wphr_day_dropdown' ) ? wphr_day_dropdown() : [];
 ?>
 <ul class="edit-address">
     <li class="row">
@@ -99,9 +100,23 @@
 							'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
                         ) ); ?>
 	</li>
-	<li class="row" data-selected="{{ data.office_financial_year_start }}">
-	<?php wphr_html_form_input( array(
-                            'label'    => __( 'Location Leave Year Starts', 'wphr' ),
+    <li class="row inline-block" data-selected="{{ data.office_financial_day_start }}">
+        <input type="hidden" name="current_office_financial_day_start" value="{{ data.office_financial_day_start }}" />
+    <?php wphr_html_form_input( array(
+                            'label'    => __( 'Employee Leave Year Starts', 'wphr' ),
+                            'name'     => 'office_financial_day_start',
+                            'id'       => 'office_financial_day_start',
+                            'class'    => 'wphr-office-financial-day-start',
+                            'type'     => 'select', 
+                            'options'  => $day_dropdown,
+                            'value'    => '{{ data.office_financial_day_start }}',
+                            'required' => true,
+                        ) ); ?>
+    </li>
+    <li class="row inline-block" data-selected="{{ data.office_financial_year_start }}">
+    <input type="hidden" name="current_office_financial_year_start" value="{{ data.office_financial_year_start }}" />
+    <?php wphr_html_form_input( array(
+                            'label'    => __( ' / ', 'wphr' ),
                             'name'     => 'office_financial_year_start',
                             'id'       => 'office_financial_year_start',
                             'class'    => 'wphr-office-financial-year-start',
@@ -110,7 +125,7 @@
                             'value'    => '{{ data.office_financial_year_start }}',
                             'required' => true,
                         ) ); ?>
-	</li>
+    </li>
     <li class="row">
         <?php wphr_html_form_input( array(
             'label'     => __( 'Office working hours', 'wphr' ),

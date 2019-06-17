@@ -181,7 +181,11 @@ class Employee {
             }
 
             foreach ($fields['work'] as $key => $value) {
-                $fields['work'][ $key ] = $this->$key;
+                if( $key == 'date_of_birth' || $key == 'hiring_date' ){
+                    $fields['work'][ $key ] = wphr_format_date( $this->$key );    
+                }else{
+                    $fields['work'][ $key ] = $this->$key;    
+                }
             }
 
             foreach ($fields['personal'] as $key => $value) {

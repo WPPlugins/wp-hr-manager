@@ -47,7 +47,30 @@ wphr_html_form_input( array(
     'help'          => __( 'If it is checked then this HR manager can able to view and manage leave requests of all employees', 'wphr' ),
 ) );
 ?>
-
+<input type="hidden" name="current_emp_leave_year" value="<?php 
+echo  $employee->wphr->leave_year ;
+?>" />
+<input type="hidden" name="current_emp_apply_leave_year" value="<?php 
+echo  $employee->wphr->apply_leave_year ;
+?>" />
+<?php 
+wphr_html_form_input( array(
+    'label'    => __( 'Leave Year', 'wphr' ),
+    'name'     => 'emp_leave_year',
+    'type'     => 'select',
+    'tag'      => 'div',
+    'options'  => wphr_months_dropdown(),
+    'value'    => $employee->wphr->leave_year,
+    'required' => true,
+) );
+wphr_html_form_input( array(
+    'label' => __( 'Apply This Leave Year?', 'wphr' ),
+    'name'  => 'emp_apply_leave_year',
+    'tag'   => 'div',
+    'type'  => 'checkbox',
+    'value' => $employee->wphr->apply_leave_year,
+) );
+?>
 
         <?php 
 do_action( 'wphr_hr_permission_management', $employee );

@@ -174,8 +174,8 @@ class Ajax_Handler {
         }
 
         $holiday = (array) reset($holiday);
-        $holiday['end'] = date('Y-m-d', strtotime($holiday['end'] . '-1day'));
-        $holiday['start'] = date('Y-m-d', strtotime($holiday['start']));
+        $holiday['end'] = wphr_format_date( date('Y-m-d', strtotime($holiday['end'] . '-1day')) );
+        $holiday['start'] = wphr_format_date( date('Y-m-d', strtotime($holiday['start'])) );
 
         $this->send_success(array('holiday' => $holiday));
     }
@@ -267,9 +267,6 @@ class Ajax_Handler {
                         'location_id' => $location_id
                     ));
                 }
-            } else {
-                echo 2;
-                die;
             }
         }
 
@@ -661,7 +658,7 @@ class Ajax_Handler {
 
         if ($employee->id) {
             do_action('wphr_hr_employee_employment_status_create', $employee->id);
-            $employee->update_employment_status($status, $date, $comment);
+            $employee->update_employment_status($status, convert_to_data_format( $date ), $comment);
             $this->send_success();
         }
 
@@ -708,7 +705,7 @@ class Ajax_Handler {
 
         if ($employee->id) {
             do_action('wphr_hr_employee_compensation_create', $employee->id);
-            $employee->update_compensation($pay_rate, $pay_type, $reason, $date, $comment);
+            $employee->update_compensation($pay_rate, $pay_type, $reason, convert_to_data_format( $date ), $comment);
             $this->send_success();
         }
 
@@ -772,7 +769,7 @@ class Ajax_Handler {
             }
 
             do_action('wphr_hr_employee_job_info_create', $employee->id);
-            $employee->update_job_info($department, $designation, $reporting_to, $location, $date);
+            $employee->update_job_info($department, $designation, $reporting_to, $location, convert_to_data_format( $date ) );
             $this->send_success();
         }
 
@@ -1071,7 +1068,7 @@ class Ajax_Handler {
                 'communication' => $communication,
                 'dependablity' => $dependablity,
                 'type' => $type,
-                'performance_date' => $performance_date
+                'performance_date' => convert_to_data_format( $performance_date )
             ];
         }
 
@@ -1094,7 +1091,7 @@ class Ajax_Handler {
                 'reviewer' => $reviewer,
                 'comments' => $comments,
                 'type' => $type,
-                'performance_date' => $performance_date
+                'performance_date' => convert_to_data_format( $performance_date )
             ];
         }
 
@@ -1117,13 +1114,13 @@ class Ajax_Handler {
 
             $fields = [
                 'employee_id' => $employee_id,
-                'completion_date' => $completion_date,
+                'completion_date' => convert_to_data_format( $completion_date ),
                 'goal_description' => $goal_description,
                 'employee_assessment' => $employee_assessment,
                 'supervisor' => $supervisor,
                 'supervisor_assessment' => $supervisor_assessment,
                 'type' => $type,
-                'performance_date' => $performance_date
+                'performance_date' => convert_to_data_format( $performance_date )
             ];
         }
 
@@ -1180,8 +1177,8 @@ class Ajax_Handler {
         $exp_id = isset($_POST['exp_id']) ? intval($_POST['exp_id']) : 0;
         $company_name = isset($_POST['company_name']) ? strip_tags($_POST['company_name']) : '';
         $job_title = isset($_POST['job_title']) ? strip_tags($_POST['job_title']) : '';
-        $from = isset($_POST['from']) ? strip_tags($_POST['from']) : '';
-        $to = isset($_POST['to']) ? strip_tags($_POST['to']) : '';
+        $from = isset($_POST['from']) ? convert_to_data_format( strip_tags($_POST['from']) ) : '';
+        $to = isset($_POST['to']) ? convert_to_data_format( strip_tags($_POST['to']) ) : '';
         $description = isset($_POST['description']) ? strip_tags($_POST['description']) : '';
 
         // some basic validations
@@ -1347,7 +1344,7 @@ class Ajax_Handler {
         $dep_id = isset($_POST['dep_id']) ? intval($_POST['dep_id']) : 0;
         $name = isset($_POST['name']) ? strip_tags($_POST['name']) : '';
         $relation = isset($_POST['relation']) ? strip_tags($_POST['relation']) : '';
-        $dob = isset($_POST['dob']) ? strip_tags($_POST['dob']) : '';
+        $dob = isset($_POST['dob']) ? convert_to_data_format( strip_tags($_POST['dob']) ): '';
 
         // some basic validations
         $requires = [
@@ -1431,7 +1428,7 @@ class Ajax_Handler {
         $activate = isset($_POST['rateTransitions']) ? intval($_POST['rateTransitions']) : 1;
         $description = isset($_POST['description']) ? $_POST['description'] : '';
         $after_x_day = isset($_POST['no_of_days']) ? intval($_POST['no_of_days']) : '';
-        $effective_date = isset($_POST['effective_date']) ? $_POST['effective_date'] : '';
+        $effective_date = isset($_POST['effective_date']) ? convert_to_data_format( $_POST['effective_date'] ) : '';
         $location = isset($_POST['location']) ? $_POST['location'] : '';
         $instant_apply = isset($_POST['apply']) ? $_POST['apply'] : '';
 
@@ -1477,8 +1474,8 @@ class Ajax_Handler {
 
         $holiday_id = isset($_POST['holiday_id']) ? intval($_POST['holiday_id']) : 0;
         $title = isset($_POST['title']) ? sanitize_text_field($_POST['title']) : '';
-        $start_date = isset($_POST['start_date']) ? $_POST['start_date'] : '';
-        $end_date = isset($_POST['end_date']) && !empty($_POST['end_date']) ? $_POST['end_date'] : $start_date;
+        $start_date = isset($_POST['start_date']) ? convert_to_data_format( $_POST['start_date'] ): '';
+        $end_date = isset($_POST['end_date']) && !empty($_POST['end_date']) ? convert_to_data_format( $_POST['end_date'] ) : $start_date;
         $end_date = date('Y-m-d H:i:s', strtotime($end_date . ' +1 day'));
         $description = isset($_POST['description']) ? $_POST['description'] : '';
         $range_status = isset($_POST['range']) ? $_POST['range'] : 'off';
@@ -1497,7 +1494,7 @@ class Ajax_Handler {
         $holiday_data = array(
             'id' => $holiday_id,
             'title' => $title,
-            'start' => $start_date,
+            'start' =>  $start_date,
             'end' => $end_date,
             'description' => $description,
             'location_id' => $location_id,
@@ -1665,8 +1662,8 @@ class Ajax_Handler {
 		*/
         $balance = wphr_hr_leave_get_balance($employee_id, $start_date);
 		$financial_year_dates = wphr_get_financial_year_dates_by_user( $employee_id, $start_date );
-		$financial_start_date = date('M-Y', strtotime( $financial_year_dates['start'] ) );
-		$financial_end_date = date('M-Y', strtotime( $financial_year_dates['end'] ) );
+		$financial_start_date = wphr_format_date( $financial_year_dates['start'] );
+		$financial_end_date = wphr_format_date( $financial_year_dates['end'] );
         if (array_key_exists($policy_id, $balance)) {
             $available = $balance[$policy_id]['entitlement'] - $balance[$policy_id]['total'];
             $working_hours = $balance[$policy_id]['working_hours'];
@@ -1876,8 +1873,8 @@ class Ajax_Handler {
             }
         }
 		$financial_year_dates = wphr_get_financial_year_dates_by_user( $employee_id );
-		$start = date('M-Y', strtotime( $financial_year_dates['start'] ) );
-		$end = date('M-Y', strtotime( $financial_year_dates['end'] ) );
+		$start = wphr_format_date( $financial_year_dates['start'] );
+		$end = wphr_format_date( $financial_year_dates['end'] );
         if ($available < 0) {
             $content = ( $available_arr['balance_string'] ) ? '<span class="description red">' . $available_arr['balance_string'] . ' are available ( '.$start.' to '.$end.' )</span>' : '-';
         } elseif ($available > 0) {
@@ -1917,8 +1914,8 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) ? intval($_POST['employee_id']) : 0;
         $leave_policy = isset($_POST['leave_policy']) ? intval($_POST['leave_policy']) : 0;
         // @todo: date format may need to be changed when partial leave introduced
-        $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
-        $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
+        $start_date = isset($_POST['leave_from']) ? sanitize_text_field( convert_to_data_format( $_POST['leave_from'] ) . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
+        $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ). ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
         $date_array = array();
         if ($_POST['leave_from'] != $_POST['leave_to']) {

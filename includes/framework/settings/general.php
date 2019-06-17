@@ -57,6 +57,17 @@ class WPHR_Settings_General extends WPHR_Settings_Page
         ],
         ),
             array(
+            'title'   => __( 'Display Employee Leave Publicly?', 'wphr' ),
+            'id'      => 'employee_leave_public',
+            'desc'    => __( 'All employees can see other employee\'s leave on their dashboard.', 'wphr' ),
+            'tooltip' => true,
+            'type'    => 'select',
+            'options' => [
+            '0' => __( 'No', 'wphr' ),
+            '1' => __( 'Yes', 'wphr' ),
+        ],
+        ),
+            array(
             'title'   => __( 'Currency', 'wphr' ),
             'id'      => 'wphr_currency',
             'type'    => 'select',

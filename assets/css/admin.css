@@ -3577,6 +3577,17 @@ trix-editor ul {
 .wphr-hr-managers-wrap th#received_mail, .wphr-hr-managers-wrap th#manage_leave {
     width: 100px;
 }
+.wphr-modal .content .row.inline-block {
+    display: inline-block;
+}
+
+.wphr-modal .content .row.inline-block label {
+    min-width: 10px;
+}
+
+.wphr-modal .content .row.inline-block label[for="office_financial_year_start"] span {
+    display: none;
+}
 /*****/
 /**
 * Media Query for responsive

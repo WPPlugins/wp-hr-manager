@@ -113,7 +113,7 @@
             <?php wphr_html_form_input( array(
                 'label'    => __( 'Effective Date', 'wphr' ),
                 'name'     => 'effective_date',
-                'value'    => date( 'Y-m-d', strtotime( $financial_year_dates['start'] ) ),
+                'value'    => wphr_format_date( date( 'Y-m-d', strtotime( $financial_year_dates['start'] ) ) ),
                 'class'    => 'wphr-leave-date-field',
                 'help'    => __( 'If this policy is for a future leave period, you may still want to set this date from now, so you can add leave requests to the policy immediately.  If you set a future date, you won’t be able to add requests until that time.', 'wphr' )
             ) ); ?>

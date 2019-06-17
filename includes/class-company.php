@@ -192,6 +192,7 @@ class Company {
             'office_end_time'    => '',
             'office_working_hours'    => 9,
 			'office_financial_year_start' => $company_financial_year['start'],
+            'office_financial_day_start'  => 1  
         );
         $fields = wp_parse_args( $args, $defaults );
         $location_id = intval( $fields['id'] );

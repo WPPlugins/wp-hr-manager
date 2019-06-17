@@ -36,8 +36,8 @@ class Leave_Holiday_List_Table extends WP_List_Table
         if ( $which != 'top' ) {
             return;
         }
-        $from = ( isset( $_GET['from'] ) ? $_GET['from'] : date( 'Y-01-01' ) );
-        $to = ( isset( $_GET['to'] ) ? $_GET['to'] : date( 'Y-12-31' ) );
+        $from = ( isset( $_GET['from'] ) ? $_GET['from'] : wphr_format_date( date( 'Y-01-01' ) ) );
+        $to = ( isset( $_GET['to'] ) ? $_GET['to'] : wphr_format_date( date( 'Y-12-31' ) ) );
         ?>
 
         <label class="screen-reader-text" for="new_role"><?php 
@@ -163,6 +163,8 @@ class Leave_Holiday_List_Table extends WP_List_Table
      */
     function single_row( $item )
     {
+        $item->start = wphr_format_date( $item->start );
+        $item->end = wphr_format_date( $item->end );
         ?>
             <tr data-json='<?php 
         echo  json_encode( $item ) ;
@@ -264,14 +266,14 @@ class Leave_Holiday_List_Table extends WP_List_Table
         }
         
         if ( isset( $_GET['from'] ) && $_GET['from'] != '' ) {
-            $args['from'] = date( 'Y-m-d', strtotime( $_GET['from'] ) );
+            $args['from'] = date( 'Y-m-d', strtotime( convert_to_data_format( $_GET['from'] ) ) );
         } else {
             $args['from'] = date( 'Y-01-01' );
         }
         
         
         if ( isset( $_GET['to'] ) && $_GET['to'] != '' ) {
-            $args['to'] = date( 'Y-m-d', strtotime( $_GET['to'] . '+1day' ) );
+            $args['to'] = date( 'Y-m-d', strtotime( convert_to_data_format( $_GET['to'] ) . '+1day' ) );
         } else {
             $args['to'] = date( 'Y-12-31' );
         }

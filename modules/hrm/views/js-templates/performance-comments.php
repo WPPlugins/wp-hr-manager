@@ -5,7 +5,7 @@
         <?php wphr_html_form_input( array(
             'label'    => __( 'Reference Date', 'wphr' ),
             'name'     => 'performance_date',
-            'value'    => date( 'Y-m-d', current_time( 'timestamp' ) ),
+            'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
             'class'    => 'wphr-date-field'
         ) ); ?>

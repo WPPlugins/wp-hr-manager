@@ -115,7 +115,7 @@ class Leave_Policies_List_Table extends WP_List_Table {
      * @return void
      */
     function single_row( $item ) {
-        $item->effective_date = preg_replace( '/\s.+$/', '', $item->effective_date );
+        $item->effective_date = wphr_format_date( preg_replace( '/\s.+$/', '', $item->effective_date ) );
         ?>
             <tr data-json='<?php echo json_encode( $item ); ?>'>
                 <?php $this->single_row_columns( $item ); ?>

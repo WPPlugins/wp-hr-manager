@@ -90,7 +90,8 @@ class Ajax {
         $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_end_time'] ) ) : '';
 		$office_working_hours = isset( $_POST['office_working_hours'] ) ? $_POST['office_working_hours'] : 9; 
 		$office_timezone	  = isset( $_POST['office_timezone'] ) ? sanitize_text_field( $_POST['office_timezone'] ) : '';	
-		$office_financial_year_start = isset( $_POST['office_financial_year_start'] ) ? $_POST['office_financial_year_start'] : '';
+        $office_financial_year_start = isset( $_POST['office_financial_year_start'] ) ? $_POST['office_financial_year_start'] : '';
+        $office_financial_day_start = isset( $_POST['office_financial_day_start'] ) ? $_POST['office_financial_day_start'] : '';
         $args = [
             'id'         => $location_id,
             'name'       => $location_name,
@@ -104,12 +105,15 @@ class Ajax {
             'office_end_time'    => $office_end_time,
 			'office_working_hours' => $office_working_hours,
 			'office_timezone'	=>	$office_timezone,
-            'office_financial_year_start' => $office_financial_year_start
+            'office_financial_year_start' => $office_financial_year_start,
+            'office_financial_day_start' => $office_financial_day_start  
         ];
 
         $company = new Company();
         $location_id = $company->create_location( $args );
-
+        if( $office_financial_day_start != $_POST['current_office_financial_day_start'] || $office_financial_year_start != $_POST['current_office_financial_year_start'] ){
+            wphr_hr_update_leave_entities();    
+        }
         if ( is_wp_error( $location_id ) ) {
             $this->send_error( $location_id->get_error_message() );
         }

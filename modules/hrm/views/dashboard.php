@@ -70,6 +70,9 @@
             <?php do_action( 'wphr_hr_dashboard_widgets_right' ); ?>
 
         </div>
-
+        <div class="clearfix"></div>
+        <div class="wphr-area-full">
+            <?php do_action( 'wphr_hr_dashboard_widgets_full' ); ?>
+        </div>
     </div>
 </div>

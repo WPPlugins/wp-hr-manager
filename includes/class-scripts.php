@@ -57,7 +57,8 @@ class Scripts {
         wp_register_script( 'wphr-select2', $vendor . '/select2/select2.full.min.js', array( 'jquery' ), $this->version, true );
         wp_register_script( 'wphr-tiptip', $vendor . '/tiptip/jquery.tipTip.min.js', array( 'jquery' ), $this->version, true );
         wp_register_script( 'wphr-momentjs', $vendor . '/moment/moment.min.js', false, $this->version, true );
-        wp_register_script( 'wphr-fullcalendar', $vendor . '/fullcalendar/fullcalendar' . $this->suffix . '.js', array( 'jquery', 'wphr-momentjs' ), $this->version, true );
+        //wp_register_script( 'wphr-fullcalendar', $vendor . '/fullcalendar/fullcalendar' . $this->suffix . '.js', array( 'jquery', 'wphr-momentjs' ), $this->version, true );
+        wp_register_script( 'wphr-fullcalendar', '//cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.0/fullcalendar'. $this->suffix .'.js', array( 'jquery', 'wphr-momentjs' ), $this->version, true );
         wp_register_script( 'wphr-timepicker', $vendor . '/timepicker/jquery.timepicker.min.js', array( 'jquery', 'wphr-momentjs' ), $this->version, true );
         wp_register_script( 'wphr-vuejs', $vendor . '/vue/vue' . $this->suffix . '.js', array( 'jquery' ), $this->version, true );
         wp_register_script( 'wphr-trix-editor', $vendor . '/trix/trix.js', array( 'jquery' ), $this->version, true );

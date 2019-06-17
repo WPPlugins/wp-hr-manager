@@ -221,6 +221,7 @@ class Human_Resource
             __( 'Create Entitlement', 'wphr' ),
             __( 'Create Entitlement', 'wphr' )
         ),
+            'date_format'            => str_replace( [ 'd', 'm', 'Y' ], [ 'dd', 'mm', 'yy' ], wphr_get_option( 'date_format', 'wphr_settings_general', 'd-m-Y' ) ),
         ) );
         // if its an employee page
         

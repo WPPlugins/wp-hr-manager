@@ -52,7 +52,7 @@ class Leave_Requests_List_Table extends \WP_List_Table
                     $end_time = strtotime( $item->end_date );
                     $hours = ($end_time - $start_time) / 3600;
                     if ( $hours < 23 ) {
-                        $from_date = $item->start_date;
+                        $from_date .= date( ' H:i:s', $start_time );
                     }
                 }
                 
@@ -66,7 +66,7 @@ class Leave_Requests_List_Table extends \WP_List_Table
                     $end_time = strtotime( $item->end_date );
                     $hours = ($end_time - $start_time) / 3600;
                     if ( $hours < 23 ) {
-                        $to_date = $item->end_date;
+                        $to_date .= date( ' H:i:s', $end_time );
                     }
                 }
                 

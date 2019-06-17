@@ -900,6 +900,39 @@ function wphr_months_dropdown( $title = false ) {
 }
 
 /**
+ * Get day array
+ *
+ * @param string $title
+ *
+ * @since  1.6
+ *
+ * @return array
+ */
+function wphr_day_dropdown(){
+    $day = [];
+
+    for ( $m = 1; $m <= 31; $m++ ) {
+        $text = $m;
+        switch ($m) {
+            case 1:
+                $text .= 'st';
+                break;
+            case 2:
+                $text .= 'nd';
+                break;
+            case 3:
+                $text .= 'rd';
+                break;
+            default:
+                $text .= 'th';
+                break;
+        }
+        $day[$m] = $text;
+    }
+
+    return $day;
+}
+/**
  * Get Company financial start date
  *
  * @since  0.1
@@ -2606,13 +2639,20 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 	$employee      = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
 	
 	$office_financial_year_start = $employee->get_leave_year();
+    $user_location = $employee->get_work_location_id();
+    $office_financial_day_start = 1;
 	if( !$employee->get_apply_leave_year() ){
-	    $user_location = $employee->get_work_location_id();
 		if( !$user_location ){
 			return false;
 		}
-	    $office_financial_year_start = $wpdb->get_var( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+        $office_financial_year_start = $wpdb->get_var( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
 	}
+    if( $user_location ){
+        $start_day = $wpdb->get_var( "SELECT office_financial_day_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+        if( $start_day ){
+            $office_financial_day_start = $start_day;
+        }
+    }
     /**
 	* Check finacial year is set or not
 	*/
@@ -2626,6 +2666,7 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 
     $year = date( 'Y' );
     $current_month = date( 'n' );
+    $current_day = date( 'j' );
 
     /**
      * Suppose, $start_month is July and today is May 2017. Then we should get
@@ -2637,9 +2678,12 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
     if ( $current_month < $start_month ) {
         $year = $year - 1;
     }
+    if ( $current_month == $start_month && $office_financial_day_start > $current_day ) {
+        $year = $year - 1;
+    }
 
     $months = wphr_months_dropdown();
-    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+    $start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
     $end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
 	
 	if( !$office_financial_year_start ){
@@ -2651,13 +2695,13 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
     $to_date = $end;
 	if( $leave_date ){
 		$leave_date = date( 'Y-m-d 00:00:00', strtotime( $leave_date ) );
-		$start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+		$start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
 		if( $leave_date > $to_date || $leave_date < $from_date ){
 			$year = date( 'Y', strtotime( $leave_date ) );
-		    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+		    $start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
 			if( $start > $leave_date ){
 				$year--;
-			    $start  = date( 'Y-m-d 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
+			    $start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
 			}
 		}
 		$end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );

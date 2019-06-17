@@ -2,7 +2,7 @@
 
 <?php
 global $wpdb;
-$policies = wphr_hr_leave_get_policies();
+$policies = wphr_hr_leave_get_policies( array( 'number' => 999 ) );
 $entitlements = wphr_hr_leave_get_entitlements(array('employee_id' => $employee->id));
 $entitlements_pol = wp_list_pluck($entitlements, 'policy_id');
 $balance = wphr_hr_leave_get_balance($employee->id);

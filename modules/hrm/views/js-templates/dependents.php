@@ -26,7 +26,7 @@
             'name'        => 'dob',
             'value'       => '{{ data.dob }}',
             'class'       => 'wphr-date-field',
-            'placeholder' => '1988-03-18'
+            'placeholder' => wphr_format_date( '1988-03-18' )
         ) ); ?>
     </div>
 

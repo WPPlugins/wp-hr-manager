@@ -12,9 +12,15 @@ function wphr_hr_dashboard_widget_announcement_callback() {
     wphr_admin_dash_metabox( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wphr' ), 'wphr_hr_dashboard_widget_leave_calendar' );
 }
 
+function wphr_hr_dashboard_widget_calendar_callback(){
+    if( wphr_get_option( 'employee_leave_public', 'wphr_settings_general', 0 ) ):
+        wphr_admin_dash_metabox( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wphr' ), 'wphr_hr_dashboard_widget_leave_calendar' );   
+    endif;
+}
 
 add_action( 'wphr_hr_dashboard_widgets_right', 'wphr_hr_dashboard_widget_birthday_callback' );
 add_action( 'wphr_hr_dashboard_widgets_left', 'wphr_hr_dashboard_widget_announcement_callback' );
+//add_action( 'wphr_hr_dashboard_widgets_full', 'wphr_hr_dashboard_widget_calendar_callback' );
 
 /** Widgets *****************************/
 
@@ -132,7 +138,9 @@ function wphr_hr_dashboard_widget_latest_announcement() {
 function wphr_hr_dashboard_widget_whoisout() {
     $leave_requests           = wphr_hr_get_current_month_leave_list();
     $leave_requests_nextmonth = wphr_hr_get_next_month_leave_list();
+    $month = strtolower( date('F_Y') );
     ?>
+    <div class="<?php echo $month; ?>_month_leave_list month_leave_list">
     <?php if ( $leave_requests ) { ?>
 
         <h4><?php _e( 'This Month', 'wphr' ); ?></h4>
@@ -140,9 +148,20 @@ function wphr_hr_dashboard_widget_whoisout() {
         <ul class="wphr-list list-two-side list-sep">
             <?php foreach ( $leave_requests as $key => $leave ): ?>
                 <?php $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $leave->user_id ) ); ?>
+                <?php
+                    $start_date = wphr_format_date( $leave->start_date, 'M d' );
+                    $end_date = wphr_format_date( $leave->end_date, 'M d' );
+                    $seperator = ' - ';
+                    if( $start_date == $end_date ):
+                        if( wphr_format_date( $leave->start_date, 'g:i A' ) != '12:00 AM' ):
+                            $seperator = ' ';
+                            $end_date = wphr_format_date( $leave->start_date, 'g:i A' );
+                        endif;
+                    endif;
+                ?>
                 <li>
                     <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><i class="fa fa-calendar"></i> <?php echo wphr_format_date( $leave->start_date, 'M d' ) . ' - '. wphr_format_date( $leave->end_date, 'M d' ); ?></span>
+                    <span><i class="fa fa-calendar"></i> <?php echo $start_date . $seperator . $end_date; ?></span>
                 </li>
             <?php endforeach ?>
         </ul>
@@ -154,21 +173,33 @@ function wphr_hr_dashboard_widget_whoisout() {
         <ul class="wphr-list list-two-side list-sep">
             <?php foreach ( $leave_requests_nextmonth as $key => $leave ): ?>
                 <?php $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $leave->user_id ) ); ?>
+                <?php
+                    $start_date = wphr_format_date( $leave->start_date, 'M d' );
+                    $end_date = wphr_format_date( $leave->end_date, 'M d' );
+                    $seperator = ' - ';
+                    if( $start_date == $end_date ):
+                        if( wphr_format_date( $leave->start_date, 'g:i A' ) != '12:00 AM' ):
+                            $seperator = ' ';
+                            $end_date = wphr_format_date( $leave->start_date, 'g:i A' );
+                        endif;
+                    endif;
+                ?>
                 <li>
                     <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><i class="fa fa-calendar"></i> <?php echo wphr_format_date( $leave->start_date, 'M d' ) . ' - '. wphr_format_date( $leave->end_date, 'M d' ); ?></span>
+                    <span><i class="fa fa-calendar"></i> <?php echo $start_date . $seperator . $end_date; ?></span>
                 </li>
             <?php endforeach ?>
         </ul>
 
     <?php } ?>
-
-    <?php if ( ! $leave_requests && ! $leave_requests_nextmonth ) { ?>
+    </div>
+    <div class="zero_leave_list">
+    <?php //if ( ! $leave_requests && ! $leave_requests_nextmonth ) { ?>
 
         <?php _e( 'No one is on vacation on this or next month', 'wphr' ); ?>
 
-    <?php } ?>
-
+    <?php //} ?>
+    </div>
     <?php
 }
 
@@ -194,7 +225,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
 	}else{
 		$location_id = 0;
 	}
-
+    $display_leave_publicaly = wphr_get_option( 'employee_leave_public', 'wphr_settings_general', 0 );
 	/*
     $country_val = WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('country')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
     if( count( $country_val ) ){
@@ -202,8 +233,12 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     }else{
     	$country_val = '';
     }*/
-
-    $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+    if( $display_leave_publicaly ):
+        $leave_requests = wphr_hr_get_calendar_leave_events( false, false, true );
+    else:
+        $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+    endif;
+    
     if( $location_id ){
 	    $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
 	}
@@ -226,13 +261,43 @@ function wphr_hr_dashboard_widget_leave_calendar() {
             $policy = wphr_hr_leave_get_policy( $leave_request->policy_id );
             $event_label .= sprintf( ' ( %s ) ', __( 'Pending', 'wphr' ) );
         }
+        $list = $url = '';
+        $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $leave_request->user_id ) );
+        $event_label = $employee->get_full_name();
+
+        $time = date( 'g:i A', strtotime( $leave_request->start_date ) );
+        if( $time != '12:00 AM' ):
+            $event_label = $time .' '. $event_label;
+        endif;
+
+        $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $leave_request->user_id ) );
+        $start_date = wphr_format_date( $leave_request->start_date, 'M d' );
+        $end_date = wphr_format_date( $leave_request->end_date, 'M d' );
+        $seperator = ' - ';
+        if( $start_date == $end_date ):
+            if( wphr_format_date( $leave_request->start_date, 'g:i A' ) != '12:00 AM' ):
+                $seperator = ' ';
+                $end_date = wphr_format_date( $leave_request->start_date, 'g:i A' );
+            endif;
+        endif;
+        $list = sprintf( '<li><a href="%s">%s</a><span><i class="fa fa-calendar"></i> %s</span></li>', $employee->get_details_url(), $employee->get_full_name(), $start_date . $seperator . $end_date );
+        if( $display_leave_publicaly ):
+            $url = $employee->get_details_url();
+        else:
+            $url = wphr_hr_url_single_employee( $leave_request->user_id, 'leave' );
+        endif;
+        $month = date('F_Y', strtotime( $leave_request->start_date ));
+        $month_title = str_replace('_', ' ', $month );
         $events[] = array(
             'id'        => $leave_request->id,
             'title'     => $event_label,
             'start'     => $leave_request->start_date,
             'end'       => $leave_request->end_date,
-            'url'       => wphr_hr_url_single_employee( $leave_request->user_id, 'leave' ),
+            'url'       => $url,
             'color'     => $leave_request->color,
+            'list'      => $list,
+            'month'     => strtolower( $month ),
+            'month_title' => $month_title
         );
     }
 
@@ -247,7 +312,6 @@ function wphr_hr_dashboard_widget_leave_calendar() {
             'holiday'   => true
         ];
     }
-
     $event_data = array_merge( $events, $holiday_events );
 	?>
     <style>
@@ -265,6 +329,9 @@ function wphr_hr_dashboard_widget_leave_calendar() {
         .fc-title {
             position: relative;
         }
+        #wphr-hr-calendar table{
+            margin:0;
+        }
     </style>
 
     <?php if ( wphr_hr_get_assign_policy_from_entitlement( $user_id ) ): ?>
@@ -277,21 +344,49 @@ function wphr_hr_dashboard_widget_leave_calendar() {
 
     <script>
     ;jQuery(document).ready(function($) {
-
+        var current_month_leave_list = [];
+        var current_month_title = [];
         $('#wphr-hr-calendar').fullCalendar({
             header: {
                 left: 'prev,next today',
                 center: 'title',
-                right: 'month,agendaWeek,agendaDay'
+                right: 'month'
             },
             editable: false,
             eventLimit: true,
             events: <?php echo json_encode( $event_data ); ?>,
             eventRender: function(event, element, calEvent) {
+                if( !event.month ){
+                    return;
+                }
+                    console.log( event );
+                current_month = event.month;
+                if( current_month_leave_list[ current_month ] != undefined ){
+                    current_month_leave_list[ current_month ] += event.list;
+                }else{
+                    current_month_leave_list[ current_month ] = event.list;
+                }
+                current_month_title[ current_month ] = event.month_title;
                 if ( event.holiday ) {
                     element.find('.fc-content').find('.fc-title').css({ 'top':'0px', 'left' : '3px', 'fontSize' : '13px', 'padding':'2px' });
                 };
             },
+            eventAfterAllRender:function( view ){
+                for( current_month in current_month_leave_list ){
+                    current_month_list = current_month_leave_list[ current_month ];
+                    if( ! $( '.'+ current_month + '_month_leave_list').length ){
+                        $('.month_leave_list').parent().append( '<div class="' + current_month + '_month_leave_list month_leave_list"><h4>' + current_month_title[ current_month ] + '</h4><ul class="wphr-list list-two-side list-sep">' + current_month_list + '</ul></div>' );
+                    }    
+                }
+                current_month = view.title.trim().replace(' ', '_').toLowerCase();
+                $('.month_leave_list').hide();
+                if( $( '.'+ current_month + '_month_leave_list').length && $( '.'+ current_month + '_month_leave_list').html().trim() != '' ){
+                    $('.zero_leave_list').hide();
+                    $( '.'+ current_month + '_month_leave_list').show();
+                }else{
+                    $('.zero_leave_list').show();
+                }
+            }
         });
     });
 

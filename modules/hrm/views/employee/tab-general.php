@@ -92,12 +92,15 @@
                     </thead>
                     <tbody>
                         <?php foreach ($experiences as $key => $experience) { ?>
-
+                            <?php
+                                $experience->from = wphr_format_date( $experience->from );
+                                $experience->to = wphr_format_date( $experience->to );
+                            ?>
                             <tr class="<?php echo $key % 2 == 0 ? 'alternate' : 'odd'; ?>">
                                 <td><?php echo esc_html( $experience->company_name ); ?></td>
                                 <td><?php echo esc_html( $experience->job_title ); ?></td>
-                                <td><?php echo wphr_format_date( $experience->from ); ?></td>
-                                <td><?php echo wphr_format_date( $experience->to ); ?></td>
+                                <td><?php echo $experience->from; ?></td>
+                                <td><?php echo $experience->to; ?></td>
                                 <td><?php echo esc_html( $experience->description ); ?></td>
                                 <td width="10%">
                                     <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
@@ -200,11 +203,11 @@
                     </thead>
                     <tbody>
                         <?php foreach ($dependents as $key => $dependent) { ?>
-
+                            <?php $dependent->dob = wphr_format_date( $dependent->dob ); ?>
                             <tr class="<?php echo $key % 2 == 0 ? 'alternate' : 'odd'; ?>">
                                 <td><?php echo esc_html( $dependent->name ); ?></td>
                                 <td><?php echo esc_html( $dependent->relation ); ?></td>
-                                <td><?php echo wphr_format_date( $dependent->dob ); ?></td>
+                                <td><?php echo $dependent->dob; ?></td>
                                 <td width="10%">
                                     <?php if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) : ?>
                                         <div class="row-actions wphr-hide-print">

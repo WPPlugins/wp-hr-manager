@@ -288,14 +288,14 @@ window.wphr = window.wphr || {};
 
         initFields: function() {
             $( '.wphr-date-field').datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeMonth: true,
                 changeYear: true,
                 yearRange: '-100:+5',
             });
 
             $( ".wphr-date-picker-from" ).datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeYear: true,
                 changeMonth: true,
                 numberOfMonths: 1,
@@ -305,7 +305,7 @@ window.wphr = window.wphr || {};
             });
 
             $( ".wphr-date-picker-to" ).datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeMonth: true,
                 changeYear: true,
                 numberOfMonths: 1,

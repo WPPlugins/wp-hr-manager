@@ -127,7 +127,7 @@
 
         initDateField: function() {
             $( '.wphr-leave-date-field' ).datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeMonth: true,
                 changeYear: true
             });
@@ -140,7 +140,7 @@
              });
 
             $( ".wphr-leave-date-picker-from" ).datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeYear: true,
                 changeMonth: true,
                 numberOfMonths: 1,
@@ -150,7 +150,7 @@
             });
 
             $( ".wphr-leave-date-picker-to" ).datepicker({
-                dateFormat: 'yy-mm-dd',
+                dateFormat: wpHr.date_format,
                 changeMonth: true,
                 changeYear: true,
                 numberOfMonths: 1,

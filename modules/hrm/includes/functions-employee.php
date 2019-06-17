@@ -48,8 +48,6 @@ function wphr_hr_employee_create( $args = array() ) {
             'pay_type'      => '',
             'type'          => '',
             'status'        => '',
-            'leave_year'	=> 1,
-            'apply_leave_year'	=> '',
         ),
         'personal'        => array(
             'photo_id'        => 0,
@@ -137,11 +135,6 @@ function wphr_hr_employee_create( $args = array() ) {
 
         $user_id = wp_update_user( $userdata );
 
-		wp_update_user( array(
-            'ID'  => $user_id,
-            'user_nicename' => $wp_user->data->user_nicename
-        ) );
-		
     } else {
         $user_id  = wp_insert_user( $userdata );
     }
@@ -177,15 +170,13 @@ function wphr_hr_employee_create( $args = array() ) {
     $employee_table_data = array(
         'hiring_source' => $data['work']['hiring_source'],
         'job_title_detail' => $data['work']['job_title_detail'],
-        'hiring_date'   => $hiring_date,
-        'date_of_birth' => $data['work']['date_of_birth'],
+        'hiring_date'   => convert_to_data_format( $hiring_date ),
+        'date_of_birth' => isset( $data['work']['date_of_birth'] ) ? convert_to_data_format( $data['work']['date_of_birth'] ) : '',
         'employee_id'   => $data['personal']['employee_id'],
         'location'      => $data['work']['location'],
 		'reporting_to'	=> $data['work']['reporting_to'],
 		'manage_leave_by_reporter' => isset( $data['work']['manage_leave_by_reporter'] ) ? $data['work']['manage_leave_by_reporter'] : '',
 		'send_mail_to_reporter' => isset( $data['work']['send_mail_to_reporter'] ) ? $data['work']['send_mail_to_reporter'] : '',
-		'leave_year' => $data['work']['leave_year'],
-		'apply_leave_year' =>  isset( $data['work']['apply_leave_year'] ) ? $data['work']['apply_leave_year'] : '',
     );
 
     // employees should not be able to change hiring date, unset when their profile
