@@ -370,6 +370,13 @@ class WPHR_Settings_Page {
                         $value['class'] .= 'colorpick';
                     }
 
+                    if( $value['class'] == 'wphr-date-field' ){
+                        $option_value = wphr_format_date( $option_value );
+                        if( !$option_value ){
+                            $option_value   = $this->get_option( $value['id'], $value['default'] );                            
+                        }
+                    }
+
                     ?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?></label>

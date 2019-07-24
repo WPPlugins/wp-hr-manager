@@ -684,7 +684,9 @@ function wphr_format_date( $date, $format = false ) {
     }
 
     $time = strtotime( $date );
-
+    if( $time < 0 ){
+        return '';
+    }
     return date_i18n( $format, $time );
 }
 

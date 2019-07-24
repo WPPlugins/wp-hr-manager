@@ -1597,8 +1597,8 @@ class Ajax_Handler {
             $this->send_error(__('Please select a policy', 'wphr'));
         }
 
-        $start_date = isset($_POST['from']) ? sanitize_text_field($_POST['from']) : date_i18n('Y-m-d');
-        $end_date = isset($_POST['to']) ? sanitize_text_field($_POST['to']) : date_i18n('Y-m-d');
+        $start_date = isset($_POST['from']) ? convert_to_data_format( sanitize_text_field($_POST['from']) ) : date_i18n('Y-m-d');
+        $end_date = isset($_POST['to']) ? convert_to_data_format( sanitize_text_field($_POST['to']) ) : date_i18n('Y-m-d');
         $valid_date_range = true;
         //$valid_date_range = wphr_hrm_is_valid_leave_date_range_within_financial_date_range($start_date, $end_date);
         $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
@@ -2018,10 +2018,10 @@ class Ajax_Handler {
         }
 
         if ($from_time) {
-            $start_date = isset($_POST['leave_from']) ? sanitize_text_field($_POST['leave_from'] . ' ' . date('H:i:s', $from_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $from_time);
+            $start_date = isset($_POST['leave_from']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_from'] ) . ' ' . date('H:i:s', $from_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $from_time);
         }
         if ($to_time) {
-            $end_date = isset($_POST['leave_to']) ? sanitize_text_field($_POST['leave_to'] . ' ' . date('H:i:s', $to_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $to_time);
+            $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ) . ' ' . date('H:i:s', $to_time)) : date_i18n('Y-m-d') . ' ' . date('H:i:s', $to_time);
         }
         $leave_reason = isset($_POST['leave_reason']) ? strip_tags($_POST['leave_reason']) : '';
 
@@ -2064,7 +2064,7 @@ class Ajax_Handler {
         //insert new leaves
         $request_success = false;
         $request_count = 0;
-
+        
         if (sizeof($date_array) > 1) {
             $inserted = true;
             foreach ($date_array as $key => $value) {

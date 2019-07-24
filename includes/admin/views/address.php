@@ -1,7 +1,7 @@
 <?php
 	$time_slot = get_office_timing();
 	$timezone  = get_office_timezone();
-	$day_dropdown = function_exists( 'wphr_day_dropdown' ) ? wphr_day_dropdown() : [];
+    $day_dropdown = function_exists( 'wphr_day_dropdown' ) ? wphr_day_dropdown() : [];
 ?>
 <ul class="edit-address">
     <li class="row">

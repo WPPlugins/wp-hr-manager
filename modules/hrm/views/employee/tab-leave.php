@@ -24,6 +24,7 @@ if ($policies) {
         <tbody>
 
             <?php
+            $hasPolicy = false;
             foreach ($policies as $num => $policy) {
 
                 $key = array_search($policy->id, $entitlements_pol);
@@ -78,8 +79,8 @@ if ($policies) {
                 }
 
                 if (false !== $key) {
+                    $hasPolicy = true;
                     $en = $entitlements[$key];
-                }
                 ?>
 
                 <tr class="<?php echo $num % 2 == 0 ? 'alternate' : 'odd'; ?>">
@@ -101,6 +102,12 @@ if ($policies) {
                 </tr>
 
             <?php } ?>
+        <?php } ?>
+        <?php if( !$hasPolicy ): ?>
+            <tr>
+                <td colspan="5"><?php _e('No Policy', 'wphr'); ?></td>
+            </tr>
+        <?php endif; ?>
         </tbody>
 
     </table>

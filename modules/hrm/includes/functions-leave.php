@@ -1189,7 +1189,7 @@ function wphr_hr_leave_insert_request( $args = array() )
 function wphr_hr_get_leave_request( $request_id )
 {
     global  $wpdb ;
-    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date\n        FROM {$wpdb->prefix}wphr_hr_leave_requests AS req\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id\n        LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID\n        WHERE req.id = %d";
+    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date\r\n        FROM {$wpdb->prefix}wphr_hr_leave_requests AS req\r\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id\r\n        LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID\r\n        WHERE req.id = %d";
     $row = $wpdb->get_row( $wpdb->prepare( $sql, $request_id ) );
     return $row;
 }
@@ -1299,7 +1299,7 @@ function wphr_hr_get_leave_requests( $args = array() )
     $cache_key = 'wphr_hr_leave_requests_' . md5( serialize( $args ) );
     $requests = wp_cache_get( $cache_key, 'wphr' );
     $limit = ( $args['number'] == '-1' ? '' : 'LIMIT %d, %d' );
-    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date\n        FROM {$wpdb->prefix}wphr_hr_leave_requests AS req\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id\n        LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID\n        {$where}\n        ORDER BY {$args['orderby']} {$args['order']}\n        {$limit}";
+    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date\r\n        FROM {$wpdb->prefix}wphr_hr_leave_requests AS req\r\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id\r\n        LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID\r\n        {$where}\r\n        ORDER BY {$args['orderby']} {$args['order']}\r\n        {$limit}";
     
     if ( $requests === false ) {
         
@@ -1502,7 +1502,7 @@ function wphr_hr_leave_has_employee_entitlement( $employee_id, $policy_id, $year
     global  $wpdb ;
     $from_date = $year . '-01-01';
     $to_date = $year . '-12-31';
-    $query = "SELECT id FROM {$wpdb->prefix}wphr_hr_leave_entitlements\n        WHERE user_id = %d AND policy_id = %d AND from_date = %s AND to_date = %s";
+    $query = "SELECT id FROM {$wpdb->prefix}wphr_hr_leave_entitlements\r\n        WHERE user_id = %d AND policy_id = %d AND from_date = %s AND to_date = %s";
     $result = $wpdb->get_var( $wpdb->prepare(
         $query,
         $employee_id,
@@ -1571,7 +1571,7 @@ function wphr_hr_leave_get_entitlements( $args = array() )
     if ( $args['policy_id'] ) {
         $where .= " AND en.policy_id = " . intval( $args['policy_id'] );
     }
-    $query = "SELECT en.*, u.display_name as employee_name, pol.name as policy_name\n        FROM `{$wpdb->prefix}wphr_hr_leave_entitlements` AS en\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id\n        LEFT JOIN {$wpdb->users} AS u ON en.user_id = u.ID\n        {$where}\n        ORDER BY {$args['orderby']} {$args['order']}\n        LIMIT %d,%d;";
+    $query = "SELECT en.*, u.display_name as employee_name, pol.name as policy_name\r\n        FROM `{$wpdb->prefix}wphr_hr_leave_entitlements` AS en\r\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id\r\n        LEFT JOIN {$wpdb->users} AS u ON en.user_id = u.ID\r\n        {$where}\r\n        ORDER BY {$args['orderby']} {$args['order']}\r\n        LIMIT %d,%d;";
     $sql = $wpdb->prepare( $query, absint( $args['offset'] ), absint( $args['number'] ) );
     $results = $wpdb->get_results( $sql );
     return $results;

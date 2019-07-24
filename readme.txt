@@ -4,7 +4,7 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.2
+Tested up to: 5.2.2
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -81,18 +81,15 @@ These extensions can be added from with the WPHR Settings menu on your WordPress
 = Translations (full or partial) =
 * Bulgarian / Български
 * Chinese (China) / 简体中文
-* Chinese (Hong Kong) / 香港中文版
 * Danish / Dansk
 * Dutch / Nederlands
 * German / Deutsch
-* Italian / Italiano
 * Japanese / 日本語 
 * Norwegian (Bokmål) / Norsk bokmål
 * Polish / Polski
 * Persian (Iranian)
 * Spanish (Spain) / Español
 * Swedish / Svenska
-* Turkish / Türkçe
 
 If you would like to help with translating this plugin, please go [here](https://translate.wordpress.org/projects/wp-plugins/wp-hr-manager/) 
 
@@ -167,17 +164,19 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
-= v1.8 -> 15 June 2019 =
- * Fix     - Invalid function issue during updates
+= v1.9 -> 20 July 2019 =
+ * Tweak   - Display only assigned a policy to the employee
+ * Fix     - Date format issue during leave request
+
+= v1.8 -> 14 June 2019 =
+ * Fix     - Invalid function issue during update
 
 = v1.7 -> 13 June 2019 =
  * Feature - Display all employees to the calendar of who is going to be off throughout the year
  * Feature - Sync "Who is out" widget with the calendar
- * Feature - Added full translations for Turkish and Hong Kong Chinese and partial Italian translation
  * Fix     - Date standardisations bug
  * Fix     - Policy limit issue
  * Fix     - Import leave issue
-
 
 = v1.6 -> 26 February 2019 =
  * Tweak - Fixed Date of Hire Incorrectly shows Today's Date
@@ -291,17 +290,19 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Upgrade Notice ==
 
-= v1.8 -> 15 June 2019 =
-Fix     - Invalid function issue during updates
+= v1.9 -> 16 July 2019 =
+Tweak   - Display only assigned a policy to the employee
+Fix     - Date formate issue during leave request
+
+= v1.8 -> 14 June 2019 =
+Fix     - Invalid function issue during update
 
 = v1.7 -> 13 June 2019 =
 Feature - Display all employees to the calendar of who is going to be off throughout the year
 Feature - Sync "Who is out" widget with the calendar
-Feature - Added full translations for Turkish and Hong Kong Chinese and partial Italian translation
 Fix     - Date standardisations bug
 Fix     - Policy limit issue
 Fix     - Import leave issue
-Update	- Licensing SDK
 
 = v1.6 -> 26 February 2019 =
 Tweak - Fixed Date of Hire Incorrectly shows Today's Date
