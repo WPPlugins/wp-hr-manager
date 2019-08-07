@@ -164,9 +164,13 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v2.0 -> 7 August 2019 =
+ * Feature - Add option to display assigned a policy to the employee
+ * Feature - Add option to display employee leaves to the line manager
+
 = v1.9 -> 20 July 2019 =
  * Tweak   - Display only assigned a policy to the employee
- * Fix     - Date format issue during leave request
+ * Fix     - Date formate issue during leave request
 
 = v1.8 -> 14 June 2019 =
  * Fix     - Invalid function issue during update
@@ -289,6 +293,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v2.0 -> 7 August 2019 =
+Feature - Add option to only display assigned leave policies to the employee
+Feature - Add option to display employee leave to line managers
 
 = v1.9 -> 16 July 2019 =
 Tweak   - Display only assigned a policy to the employee

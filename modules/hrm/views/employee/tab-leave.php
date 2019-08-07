@@ -6,7 +6,7 @@ $policies = wphr_hr_leave_get_policies( array( 'number' => 999 ) );
 $entitlements = wphr_hr_leave_get_entitlements(array('employee_id' => $employee->id));
 $entitlements_pol = wp_list_pluck($entitlements, 'policy_id');
 $balance = wphr_hr_leave_get_balance($employee->id);
-
+$visible_only_assigned_policy = wphr_get_option( 'employee_assigned_leave_policy', 'wphr_settings_general', 1 );
 if ($policies) {
     ?>
 
@@ -77,10 +77,12 @@ if ($policies) {
                         }
                     }
                 }
-
+                if( !$visible_only_assigned_policy && false === $key ){
+                    $key = -1;
+                }
                 if (false !== $key) {
                     $hasPolicy = true;
-                    $en = $entitlements[$key];
+                    $en = isset( $entitlements[$key] ) ?  $entitlements[$key] : false;
                 ?>
 
                 <tr class="<?php echo $num % 2 == 0 ? 'alternate' : 'odd'; ?>">

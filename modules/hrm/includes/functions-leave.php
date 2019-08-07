@@ -1594,7 +1594,12 @@ function wphr_hr_leave_count_entitlements( $args = array() )
         'to_date'   => $financial_year_dates['end'],
     ];
     $args = wp_parse_args( $args, $defaults );
-    return \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::where( 'from_date', '>=', $args['from_date'] )->where( 'to_date', '<=', $args['to_date'] )->count();
+    return \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::whereYear( 'from_date', '=', date( 'Y', strtotime( $args['from_date'] ) ) )->whereYear(
+        'to_date',
+        '=',
+        date( 'Y', strtotime( $args['to_date'] ) ),
+        'OR'
+    )->count();
 }
 
 /**

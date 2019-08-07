@@ -2687,7 +2687,7 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
     $months = wphr_months_dropdown();
     $start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
     $end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
-	
+	$start  = date( 'Y-m-d 00:00:00', strtotime( $start ) );
 	if( !$office_financial_year_start ){
 		$financial_year_dates = wphr_get_financial_year_dates();
 		$start = $financial_year_dates['start'];
@@ -2698,7 +2698,7 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 	if( $leave_date ){
 		$leave_date = date( 'Y-m-d 00:00:00', strtotime( $leave_date ) );
 		$start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
-		if( $leave_date > $to_date || $leave_date < $from_date ){
+        if( $leave_date > $to_date || $leave_date < $from_date ){
 			$year = date( 'Y', strtotime( $leave_date ) );
 		    $start  = date( 'Y-m-'.$office_financial_day_start.' 00:00:00', strtotime( "first day of $months[$start_month] $year" ) );
 			if( $start > $leave_date ){
@@ -2709,7 +2709,7 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 		$end    = date( 'Y-m-d 23:59:59', strtotime( "$start + 12 months - 1 day" ) );
 	}
     return [
-        'start' => $start,
+        'start' => date( 'Y-m-d 00:00:00', strtotime( $start ) ),
         'end'   => $end
     ];
     

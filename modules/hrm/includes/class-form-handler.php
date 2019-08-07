@@ -556,7 +556,7 @@ class Form_Handler {
 
         if ($employees) {
             $from_date = $leave_period;
-            $to_date = date('Y-m-t H:i:s', strtotime('+11 month', strtotime($leave_period)));
+            $to_date = date('Y-m-t 23:59:59', strtotime('+11 month', strtotime($leave_period)));
             $policy = wphr_hr_leave_get_policy($leave_policy);
 
             if (!$policy) {

@@ -226,6 +226,8 @@ function wphr_hr_dashboard_widget_leave_calendar() {
 		$location_id = 0;
 	}
     $display_leave_publicaly = wphr_get_option( 'employee_leave_public', 'wphr_settings_general', 0 );
+    $show_leaves_to_manager = wphr_get_option( 'line_manager_show_leaves', 'wphr_settings_general', 1 );
+
 	/*
     $country_val = WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('country')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
     if( count( $country_val ) ){
@@ -236,7 +238,19 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     if( $display_leave_publicaly ):
         $leave_requests = wphr_hr_get_calendar_leave_events( false, false, true );
     else:
-        $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+        if( $show_leaves_to_manager ):
+            $users = get_users_under_line_manager( $user_id );
+            if( is_array( $users ) && count( $users ) ):
+                $user_leave_requests = [];
+                foreach ($users as $user_value):
+                    $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_value, false );
+                    $user_leave_requests = array_merge( $user_leave_requests, (array) $leave_requests ); 
+                endforeach;
+                $leave_requests = (object) $user_leave_requests; 
+            endif;
+        else:
+            $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+        endif;
     endif;
     
     if( $location_id ){

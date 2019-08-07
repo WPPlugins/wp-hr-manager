@@ -68,6 +68,27 @@ class WPHR_Settings_General extends WPHR_Settings_Page
         ],
         ),
             array(
+            'title'   => __( 'Display Only Assigned Leave Publicly To The Employee?', 'wphr' ),
+            'id'      => 'employee_assigned_leave_policy',
+            'desc'    => __( 'Under the employee’s profile, it can only show the assigned leave policies. The user can\'t see non-related policies.', 'wphr' ),
+            'tooltip' => true,
+            'type'    => 'select',
+            'options' => [
+            '1' => __( 'Yes', 'wphr' ),
+            '0' => __( 'No', 'wphr' ),
+        ],
+        ),
+            array(
+            'title'   => __( 'Line Manager Can See Employee Leaves On Calendar?', 'wphr' ),
+            'id'      => 'line_manager_show_leaves',
+            'tooltip' => true,
+            'type'    => 'select',
+            'options' => [
+            '1' => __( 'Yes', 'wphr' ),
+            '0' => __( 'No', 'wphr' ),
+        ],
+        ),
+            array(
             'title'   => __( 'Currency', 'wphr' ),
             'id'      => 'wphr_currency',
             'type'    => 'select',
