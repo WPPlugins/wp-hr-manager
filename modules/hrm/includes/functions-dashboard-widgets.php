@@ -239,14 +239,16 @@ function wphr_hr_dashboard_widget_leave_calendar() {
         $leave_requests = wphr_hr_get_calendar_leave_events( false, false, true );
     else:
         if( $show_leaves_to_manager ):
-            $users = get_users_under_line_manager( $user_id );
+			$users = get_users_under_line_manager( $user_id );
             if( is_array( $users ) && count( $users ) ):
-                $user_leave_requests = [];
+                $user_leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );;
                 foreach ($users as $user_value):
                     $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_value, false );
                     $user_leave_requests = array_merge( $user_leave_requests, (array) $leave_requests ); 
                 endforeach;
                 $leave_requests = (object) $user_leave_requests; 
+			else:
+				$leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
             endif;
         else:
             $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );

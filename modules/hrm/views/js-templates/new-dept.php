@@ -8,6 +8,14 @@
     </div>
 
     <div class="row">
+        <?php wphr_html_form_label( __( 'User Profile Label', 'wphr' ), 'emp_profile_label' ); ?>
+
+        <span class="field">
+            <input type="text" id="emp-profile-label" name="emp_profile_label" placeholder="<?php _e( 'Employee', 'wphr' ); ?>" value="">
+        </span>
+    </div>
+
+    <div class="row">
         <?php wphr_html_form_label( __( 'Description', 'wphr' ), 'dept-desc' ); ?>
 
         <span class="field">

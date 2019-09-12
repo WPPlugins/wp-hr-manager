@@ -362,6 +362,7 @@ class Ajax_Handler {
         }
 
         $title = isset($_POST['title']) ? trim(strip_tags($_POST['title'])) : '';
+        $emp_profile_label = isset($_POST['emp_profile_label']) ? trim(strip_tags($_POST['emp_profile_label'])) : '';
         $desc = isset($_POST['dept-desc']) ? trim(strip_tags($_POST['dept-desc'])) : '';
         $dept_id = isset($_POST['dept_id']) ? intval($_POST['dept_id']) : 0;
         $lead = isset($_POST['lead']) ? intval($_POST['lead']) : 0;
@@ -375,6 +376,7 @@ class Ajax_Handler {
         $dept_id = wphr_hr_create_department(array(
             'id' => $dept_id,
             'title' => $title,
+            'employee_label'  =>  $emp_profile_label,
             'description' => $desc,
             'lead' => $lead,
             'parent' => $parent

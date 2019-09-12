@@ -11,5 +11,5 @@ use WPHR\HR_MANAGER\Framework\Model;
 class Department extends Model {
 	protected $primaryKey = 'id';
     protected $table = 'wphr_hr_depts';
-    protected $fillable = [ 'title', 'description', 'lead', 'parent', 'status' ];
+    protected $fillable = [ 'title', 'employee_label', 'description', 'lead', 'parent', 'status' ];
 }

@@ -22,6 +22,7 @@ class Employee {
         'designation_title',
         'job_title_detail',
         'department',
+        'department_profile_label',
         'department_title',
         'location',
         'location_name',
@@ -211,7 +212,7 @@ class Employee {
             $row       = wp_cache_get( $cache_key, 'wphr', $force );
 
             if ( false === $row ) {
-                $query = "SELECT e.*, d.title as designation_title, dpt.title as department_title, loc.name as location_name
+                $query = "SELECT e.*, d.title as designation_title, dpt.title as department_title, dpt.employee_label as department_profile_label, loc.name as location_name
                     FROM {$wpdb->prefix}wphr_hr_employees AS e
                     LEFT JOIN {$wpdb->prefix}wphr_hr_designations AS d ON d.id = e.designation
                     LEFT JOIN {$wpdb->prefix}wphr_hr_depts AS dpt ON dpt.id = e.department
@@ -336,6 +337,15 @@ class Employee {
         if ( $this->id && $this->department_title ) {
             return stripslashes( $this->department_title );
         }
+    }
+
+    /**
+     * Get the department wise employee label
+     *
+     * @return string
+     */
+    public function get_department_emp_label() {
+        return stripslashes( $this->department_profile_label );
     }
 
     /**

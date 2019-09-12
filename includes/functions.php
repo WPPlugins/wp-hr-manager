@@ -2757,3 +2757,67 @@ function get_user_leave_years( $user_id ){
 	//print_r($end_date_list);
 	return array_unique( array_merge( (array)$start_date_list, (array)$end_date_list ) );
 }
+
+/**
+* Change the label "Employee" by departmen 
+* 
+* @since 2.1
+*
+* @param varchar $title
+*
+* @return string
+*
+*/
+function wphr_user_profile_label( $title ){
+    if (!is_page()){
+        return $title;
+    }
+    global $post;
+    if ( has_shortcode( $post->post_content, 'wp-hr-employee-profile' ) ){
+        $user_id = isset( $_GET['id'] ) && $_GET['id'] ? $_GET['id'] : 0;
+        if( !$user_id ){
+            $user_id = get_current_user_id();
+        }
+        if( !$user_id ){
+            return $title;
+        }
+        $employee = new WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
+        $emp_label = $employee->get_department_emp_label();
+        if( $emp_label && strtolower( $post->post_title ) == strtolower( $title ) ){
+            return $emp_label.' '. __( 'Profile', 'wphr' );
+        }
+    }
+
+    //if wordpress can't find the title return the default
+    return $title;
+}
+
+/**
+* Remove title filter for menus
+* 
+* @since 2.1
+*
+* @param array $nav_menu
+*
+* @return array
+*
+*/
+function wphr_remove_title_filter( $nav_menu ){
+    remove_filter( 'the_title', 'wphr_user_profile_label' );
+    return $nav_menu; 
+}
+
+/**
+* Add title filter after menu generated
+* 
+* @since 2.1
+*
+* @param array $nav_menu
+*
+* @return array
+*
+*/
+function wphr_add_title_filter( $nav_menu ){
+    add_filter( 'the_title', 'wphr_user_profile_label' );
+    return $nav_menu;
+}

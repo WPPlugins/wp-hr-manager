@@ -225,6 +225,16 @@ class Department_List_Table extends \WP_List_Table {
                     echo '</td>';
                     break;
 
+                case 'employee_label':
+                    echo '<td>';
+                    if( $department->employee_label ):
+                        echo $department->employee_label;
+                    else:
+                        echo '-';
+                    endif;
+                    echo '</td>';
+                    break;
+
                 case 'number_employee':
                     echo '<td>';
                         echo $department->num_of_employees();
@@ -265,6 +275,7 @@ class Department_List_Table extends \WP_List_Table {
         $columns = array(
             'cb'              => '<input type="checkbox" />',
             'name'            => __( 'Department', 'wphr' ),
+            'employee_label'  => __( 'Employees Label', 'wphr' ),
             'lead'            => __( 'Department Lead', 'wphr' ),
             'number_employee' => __( 'No. of Employees', 'wphr' )
         );

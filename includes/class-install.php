@@ -669,6 +669,10 @@ Company'
         if (!check_table_column_exists($wpdb->prefix . 'wphr_company_locations', 'office_financial_day_start')) {
             $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_financial_day_start` int(2) DEFAULT 1 after `office_working_hours`");
         }
+
+        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_depts', 'employee_label')) {
+            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_depts` add `employee_label` varchar(50) DEFAULT NULL after `title`");
+        }
     }
 
     /**

@@ -406,6 +406,7 @@
 }
 .wp-hr-frontend ul.wphr-list {
   width: 100%;
+  margin:0;
 }
 .wp-hr-frontend ul.wphr-list.list-inline li {
   display: inline-block;
@@ -1796,6 +1797,9 @@
 }
 .wphr-work-experience-wrap, .wphr-work-experience-wrap + div, .wphr-work-experience-wrap + div + div {
 	padding-bottom: 12px;
+}
+#wphr-hr-calendar th, #wphr-hr-calendar td {
+    padding: 0;
 }
 /* ================ New Codes 02.10.2017 ==============*/
 @media all and (max-width: 736px) {

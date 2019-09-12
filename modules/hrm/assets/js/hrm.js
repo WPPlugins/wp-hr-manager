@@ -361,6 +361,7 @@
                                 $( '.loader', modal).remove();
 
                                 $('#dept-title', modal).val( response.name );
+                                $('#emp-profile-label', modal).val( response.data.employee_label );
                                 $('#dept-desc', modal).val( response.data.description );
                                 $('#dept-parent', modal).val( response.data.parent );
                                 $('#dept-lead', modal).val( response.data.lead );
