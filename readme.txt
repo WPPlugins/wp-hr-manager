@@ -164,6 +164,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v2.2 -> 16 September 2019 =
+ * Fix - Minor issue
+
 = v2.1 -> 6 September 2019 =
  * Feature - Change employee profile title base on the department
 
@@ -296,6 +299,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v2.2 -> 16 September 2019 =
+Fix - Minor issue
 
 = v2.1 -> 6 September 2019 =
 Feature - Change employee profile title base on the department 
