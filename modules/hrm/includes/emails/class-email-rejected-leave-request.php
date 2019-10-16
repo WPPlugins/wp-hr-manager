@@ -54,7 +54,7 @@ class Rejected_Leave_Request extends Email {
         $this->heading     = $this->get_option( 'heading', $this->heading );
         $this->subject     = $this->get_option( 'subject', $this->subject );
 
-        $format = 'd-m-Y';
+        $format = wphr_get_option( 'date_format', 'wphr_settings_general', 'd-m-Y' );
         $days = $request->days;
         $days = $days > 1 ? sprintf(__('%d Days', 'hrm'), $days) : sprintf(__('%d Day', 'hrm'), $days);
         
@@ -67,7 +67,7 @@ class Rejected_Leave_Request extends Email {
             //$hours = ( $end_time - $start_time );
             $display_time = '';
             if ($hours < 23) {
-                $format = 'd-m-Y H:i:s';
+                $format = $format.' H:i:s';
                 if ($hours > 0) {
                     $display_time .= $hours > 1 ? sprintf(__('%d Hours', 'hrm'), $hours) : sprintf(__('%d Hour', 'hrm'), $hours);
                 }

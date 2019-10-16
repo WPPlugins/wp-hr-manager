@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Plugin Name: WP-HR Manager
+ * Plugin Name: WP-HR Manager Premium
  * Description: Manage your HR processes and information within WordPress
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 2.2
+ * Version: 2.3
  * License: GPL2
  * Text Domain: wphr
  * Forked from a plugin by weDevs
