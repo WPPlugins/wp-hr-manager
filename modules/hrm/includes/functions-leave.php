@@ -145,7 +145,7 @@ function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end
         $condition->where( 'end_date', '>=', $end_dateTime );
     } );
     $results = $leave_requests->get()->toArray();
-    $query = "select * from `wp_wphr_hr_leave_requests` where `status` in (1, 2) and `user_id` = {$user_id} and ( `start_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' OR  `end_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' )";
+    $query = "select * from `{$wpdb->prefix}wphr_hr_leave_requests` where `status` in (1, 2) and `user_id` = {$user_id} and ( `start_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' OR  `end_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' )";
     $results2 = $wpdb->get_results( $query );
     $exist = array();
     if ( $results2 ) {

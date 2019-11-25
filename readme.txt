@@ -4,7 +4,7 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.2.4
+Tested up to: 5.3
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -164,6 +164,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 == Changelog ==
 
+= v2.4 -> 25 November 2019 =
+ * Fix - Fix minor issues
+
 = v2.3 -> 3 October 2019 =
  * Fix - Fix date formatting issue in email
 
@@ -302,6 +305,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v2.4 -> 25 November 2019 =
+Fix - Fix minor issues
 
 = v2.3 -> 3 October 2019 =
 Fix - Fix date formatting issue in email
