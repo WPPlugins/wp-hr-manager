@@ -51,6 +51,7 @@ class Ajax_Handler {
         $this->action('wp_ajax_wphr-hr-emp-update-jobinfo', 'employee_update_job_info');
         $this->action('wp_ajax_wphr-hr-empl-leave-history', 'get_employee_leave_history');
         $this->action('wp_ajax_wphr-hr-employee-new-note', 'employee_add_note');
+         $this->action('wp_ajax_wphr-hr-emp-update-notes', 'employee_update_notes');
         $this->action('wp_ajax_wphr-load-more-notes', 'employee_load_note');
         $this->action('wp_ajax_wphr-delete-employee-note', 'employee_delete_note');
         $this->action('wp_ajax_wphr-hr-emp-update-terminate-reason', 'employee_terminate');
@@ -502,12 +503,13 @@ class Ajax_Handler {
         $this->send_error(__('Something went wrong!', 'wphr'));
     }
 
-    /**
+   /**
      * Create/update an employee
      *
      * @return void
      */
     public function employee_create() {
+
         $this->verify_nonce('wp-wphr-hr-employee-nonce');
 
         unset($_POST['_wp_http_referer']);
@@ -515,6 +517,7 @@ class Ajax_Handler {
         unset($_POST['action']);
 
         $posted = array_map('strip_tags_deep', $_POST);
+
         $posted['type'] = 'customer';
 
         // Check permission for editing and adding new employee
@@ -529,7 +532,8 @@ class Ajax_Handler {
         }
 
         $employee_id = wphr_hr_employee_create($posted);
-
+  // print_r($employee_id);
+    //    die();
         if (is_wp_error($employee_id)) {
             $this->send_error($employee_id->get_error_message());
         }
@@ -539,6 +543,8 @@ class Ajax_Handler {
 
         $employee = new Employee($employee_id);
         $data = $employee->to_array();
+       // print_r($employee);
+       // die();
         $data['work']['joined'] = $employee->get_joined_date();
         $data['work']['type'] = $employee->get_type();
         $data['url'] = $employee->get_details_url();
@@ -651,23 +657,22 @@ class Ajax_Handler {
         $comment = strip_tags($_POST['comment']);
         $status = strip_tags($_POST['status']);
         $types = wphr_hr_get_employee_types();
-
+        $additional = serialize($_POST['additional']);
+    
         if (!array_key_exists($status, $types)) {
             $this->send_error(__('Status error', 'wphr'));
         }
-
         $employee = new Employee($employee_id);
 
         if ($employee->id) {
             do_action('wphr_hr_employee_employment_status_create', $employee->id);
-            $employee->update_employment_status($status, convert_to_data_format( $date ), $comment);
+            $employee->update_employment_status($status, convert_to_data_format( $date ), $comment, $additional);
             $this->send_success();
         }
-
         $this->send_error(__('Something went wrong!', 'wphr'));
     }
 
-    /**
+     /**
      * Update employee compensation
      *
      * @return void
@@ -687,7 +692,7 @@ class Ajax_Handler {
         $pay_rate = number_format($_POST['pay_rate'], 2);
         $pay_type = strip_tags($_POST['pay_type']);
         $reason = strip_tags($_POST['change-reason']);
-
+         $additional = serialize($_POST['additional']); 
         $types = wphr_hr_get_pay_type();
         $reasons = wphr_hr_get_pay_change_reasons();
 
@@ -707,7 +712,7 @@ class Ajax_Handler {
 
         if ($employee->id) {
             do_action('wphr_hr_employee_compensation_create', $employee->id);
-            $employee->update_compensation($pay_rate, $pay_type, $reason, convert_to_data_format( $date ), $comment);
+            $employee->update_compensation($pay_rate, $pay_type, $reason, convert_to_data_format( $date ), $comment,$additional);
             $this->send_success();
         }
 
@@ -746,7 +751,7 @@ class Ajax_Handler {
         $this->send_success();
     }
 
-    /**
+      /**
      * Update job information
      *
      * @return void
@@ -761,9 +766,8 @@ class Ajax_Handler {
         $designation = isset($_POST['designation']) ? intval($_POST['designation']) : 0;
         $reporting_to = isset($_POST['reporting_to']) ? intval($_POST['reporting_to']) : 0;
         $date = ( empty($_POST['date']) ) ? current_time('mysql') : $_POST['date'];
-
+        $additional=serialize($_POST['additional']);
         $employee = new Employee($employee_id);
-
         if ($employee->id) {
             // Check permission
             if (!current_user_can('wphr_edit_employee', $employee->id)) {
@@ -771,26 +775,28 @@ class Ajax_Handler {
             }
 
             do_action('wphr_hr_employee_job_info_create', $employee->id);
-            $employee->update_job_info($department, $designation, $reporting_to, $location, convert_to_data_format( $date ) );
+            $employee->update_job_info($department, $designation, $reporting_to, $location, convert_to_data_format( $date ),$additional );
             $this->send_success();
         }
 
         $this->send_error(__('Something went wrong!', 'wphr'));
     }
 
-    /**
-     * Add a new note
+
+ /**
+     * Add a extra Field in note
      *
      * @return void
      */
-    public function employee_add_note() {
+    public function employee_update_notes() {
         $this->verify_nonce('wp-wphr-hr-employee-nonce');
-
-        $employee_id = isset($_POST['user_id']) ? intval($_POST['user_id']) : 0;
-        $note = isset($_POST['note']) ? strip_tags($_POST['note']) : 0;
-        $note_by = get_current_user_id();
-
+        $employee_id = isset($_POST['employee_id']) ? intval($_POST['employee_id']) : 0;
+       // $note = isset($_POST['note']) ? strip_tags($_POST['note']) : 0;
+     //   $note_by = get_current_user_id();
+      //  $additional=isset($_POST['additional']) ? strip_tags($_POST['additional']) :0;
+        $additional=serialize($_POST['additional']);
         $employee = new Employee($employee_id);
+        print_r($additional);
 
         if ($employee->id) {
             // Check permission
@@ -798,12 +804,43 @@ class Ajax_Handler {
                 $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
             }
 
-            $employee->add_note($note, $note_by);
+            $employee->add_note_field($note_by,$additional);
         }
 
         $this->send_success();
     }
 
+
+
+
+
+
+
+    /**
+     * Add a new note
+     *
+     * @return void
+     */
+    public function employee_add_note() {  
+         
+        $this->verify_nonce('wp-wphr-hr-employee-nonce');
+
+        $employee_id = isset($_POST['user_id']) ? intval($_POST['user_id']) : 0;
+
+        $note = isset($_POST['note']) ? strip_tags($_POST['note']) : 0;
+        $note_by = get_current_user_id();
+        $additional=isset($_POST['additional']) ? $_POST['additional'] : 0;
+        $employee = new Employee($employee_id);
+        if ($employee->id) {
+            // Check permission
+            if (!current_user_can('wphr_edit_employee', $employee_id)) {
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            }
+          $employee->add_note($note, $note_by, $additional);
+        }
+
+        $this->send_success();
+    }
     /**
      * Employee Load more note
      *
@@ -1028,7 +1065,7 @@ class Ajax_Handler {
         $this->send_success($post_data);
     }
 
-    /**
+     /**
      * Employee Update Performance Reviews
      *
      * @since 0.1
@@ -1054,6 +1091,7 @@ class Ajax_Handler {
             $communication = isset($_POST['communication']) ? intval($_POST['communication']) : 0;
             $dependablity = isset($_POST['dependablity']) ? intval($_POST['dependablity']) : 0;
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : $_POST['performance_date'];
+           $additional=serialize($_POST['additional']);
 
             // some basic validations
             $requires = [
@@ -1070,8 +1108,12 @@ class Ajax_Handler {
                 'communication' => $communication,
                 'dependablity' => $dependablity,
                 'type' => $type,
-                'performance_date' => convert_to_data_format( $performance_date )
+                'performance_date' => convert_to_data_format( $performance_date ),
+                'additional'=>$additional
+
             ];
+          //  print_r($fields);
+          //  die();
         }
 
         if ($type && $type == 'comments') {
@@ -1081,6 +1123,7 @@ class Ajax_Handler {
             $reviewer = isset($_POST['reviewer']) ? intval($_POST['reviewer']) : 0;
             $comments = isset($_POST['comments']) ? esc_textarea($_POST['comments']) : '';
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : $_POST['performance_date'];
+            $additional=serialize($_POST['additional']);
 
             // some basic validations
             $requires = [
@@ -1093,7 +1136,8 @@ class Ajax_Handler {
                 'reviewer' => $reviewer,
                 'comments' => $comments,
                 'type' => $type,
-                'performance_date' => convert_to_data_format( $performance_date )
+                'performance_date' => convert_to_data_format( $performance_date ),
+                'additional'=>$additional
             ];
         }
 
@@ -1107,6 +1151,7 @@ class Ajax_Handler {
             $supervisor = isset($_POST['supervisor']) ? intval($_POST['supervisor']) : 0;
             $supervisor_assessment = isset($_POST['supervisor_assessment']) ? esc_textarea($_POST['supervisor_assessment']) : '';
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : $_POST['performance_date'];
+            $additional=serialize($_POST['additional']);
 
             // some basic validations
             $requires = [
@@ -1122,7 +1167,9 @@ class Ajax_Handler {
                 'supervisor' => $supervisor,
                 'supervisor_assessment' => $supervisor_assessment,
                 'type' => $type,
-                'performance_date' => convert_to_data_format( $performance_date )
+                'performance_date' => convert_to_data_format( $performance_date ),
+                'additional'=>$additional
+
             ];
         }
 

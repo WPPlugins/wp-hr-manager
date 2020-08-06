@@ -1,6 +1,22 @@
 <div class="permission-tab-wrap">
     <h3><?php 
 _e( 'Permission Management', 'wphr' );
+
+//$leave=get_option('wphr-emp');
+$fields = get_option( 'wphr-employee-fields');
+$permissionarray = array();
+
+if(!empty($fields))
+{
+foreach ($fields as $key => $field)
+ {
+   if($field['tab']=='permission' && $field['section']=='permission')
+    {
+   array_push($permissionarray, $field);
+   }
+}
+
+}
 ?>
 </h3>
 
@@ -16,6 +32,9 @@ if ( $is_manager == 'on' ) {
     $is_manage_leave_of_employees = get_user_meta( $employee->id, 'manage_leave_of_employees', true );
     $is_receive_mail_for_leaves = ( $is_receive_mail_for_leaves ? 'on' : 'off' );
     $is_manage_leave_of_employees = ( $is_manage_leave_of_employees ? 'on' : 'off' );
+
+
+
 } else {
     $class .= 'hide';
 }
@@ -70,7 +89,55 @@ wphr_html_form_input( array(
     'type'  => 'checkbox',
     'value' => $employee->wphr->apply_leave_year,
 ) );
+
+foreach ($permissionarray as $key => $value)
+ {
+
+    ?>
+
+    <label><?php echo $value['label']; ?>:</label>
+    <?php
+    # code...
+    $name = 'additional['.$value['name'].']';
+   // $name='additional['.$value['name'].']';
+           wphr_html_form_input( array(
+            'name'        => $name,
+            'required'    => true,
+            'placeholder' => __( 'Add a extra field data', 'wphr' ),
+            'type'        => 'text',
+            'custom_attr' => array( 'rows' => 2, 'cols' => 30 )
+        ) ); 
+        ?>
+    </br>
+        <?php
+}?>
+<h3>Extra Field data</h3>
+<?php
+    $additional = unserialize( get_user_meta( $employee->id, 'additional', true ));
+   // print_r($additional);
+foreach ($permissionarray as $key1 => $value1)
+ {
+
+    ?>
+    
+    <label><?php echo $value1['label']; ?>:</label>
+<?php }
+if($additional)
+{
+  foreach ($additional as $key2 => $value2) 
+  {?>
+   <label> <?php
+    echo $value2;
+    ?>
+    </label>
+    <?php
+    # code...
+}  
+}
+
 ?>
+
+
 
         <?php 
 do_action( 'wphr_hr_permission_management', $employee );
@@ -81,13 +148,15 @@ echo  $employee->id ;
 ?>
 ">
         <input type="hidden" name="wphr-action" id="wphr-employee-action" value="wphr-hr-employee-permission">
-		
+        
         <?php 
 wp_nonce_field( 'wp-wphr-hr-employee-permission-nonce' );
 ?>
         <?php 
 submit_button( __( 'Update Permission', 'wphr' ), 'primary' );
+
 ?>
+
     </form>
 
 </div>

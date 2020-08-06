@@ -78,10 +78,9 @@
                     'type'     => 'email'
                 ) ); ?>
             </li>
-
-
             <?php do_action( 'wphr-hr-employee-form-basic' ); ?>
         </ol>
+
     </fieldset>
     <?php if( current_user_can( 'wphr_edit_employee' ) ): ?>
         <fieldset>
@@ -113,14 +112,14 @@
                         'options' => wphr_hr_get_designation_dropdown_raw()
                     ) ); ?>
                 </li>
-				<li>
-					<?php wphr_html_form_input( array(
-						'label'   => __( 'Detailed Title', 'wphr' ),
-						'name'    => 'work[job_title_detail]',
-						'value'   => '{{ data.work.job_title_detail }}',
-						'type'    => 'text'
-					) ); ?>
-				</li>
+                <li>
+                    <?php wphr_html_form_input( array(
+                        'label'   => __( 'Detailed Title', 'wphr' ),
+                        'name'    => 'work[job_title_detail]',
+                        'value'   => '{{ data.work.job_title_detail }}',
+                        'type'    => 'text'
+                    ) ); ?>
+                </li>
 
                 <li data-selected="{{ data.work.type }}">
                     <?php
@@ -212,7 +211,7 @@
                         'options' => wphr_company_get_location_dropdown_raw()
                     ) ); ?>
                 </li>
-				
+                
                 <li>
                     <?php wphr_html_form_input( array(
                         'label'   => __( 'Work Phone', 'wphr' ),
@@ -223,42 +222,94 @@
 
                 <?php do_action( 'wphr-hr-employee-form-work' ); ?>
 
-            </ol>
-			<ol class="form-fields">
-	            <li class="full-width reporting-to-container clearfix">
-	                <?php wphr_html_form_label( __( 'Reporting To', 'wphr' ), 'reporting-to', true ); ?>
 
-	                <ol class="fields-inline">
-		                <li data-selected="{{ data.work.reporting_to }}">
-		                    <?php wphr_html_form_input( array(
-		                        'label'   => '',
-		                        'name'    => 'work[reporting_to]',
-		                        'value'   => '{{ data.work.reporting_to }}',
-		                        'class'   => 'wphr-hrm-select2',
-		                        'type'    => 'select',
-		                        'id'      => 'work_reporting_to',
-		                        'options' => wphr_hr_get_employees_dropdown_raw()
-		                    ) ); ?>
-		                </li>
-	                    <li data-selected="{{ data.work.send_mail_to_reporter }}">
-	                        <?php wphr_html_form_input( array(
-	                            'label'       => __( 'Receive E-mail Notification', 'wphr' ),
-	                            'name'        => 'work[send_mail_to_reporter]',
-	                            'id'          => 'send_mail_to_reporter',
-		                        'type'    	  => 'checkbox',
-	                        ) ); ?>
-	                    </li>
-	                    <li data-selected="{{ data.work.manage_leave_by_reporter }}">
-	                        <?php wphr_html_form_input( array(
-	                            'label'       => __( 'Manage Leave', 'wphr' ),
-	                            'name'        => 'work[manage_leave_by_reporter]',
-	                            'id'          => 'manage_leave_by_reporter',
-		                        'type'    	  => 'checkbox',
-	                        ) ); ?>
-	                    </li>
-	                </ol>
-	            </li>
-			</ol>
+            </ol>
+            <ol class="form-fields">
+                <li class="full-width reporting-to-container clearfix">
+                    <?php wphr_html_form_label( __( 'Reporting To', 'wphr' ), 'reporting-to', true ); ?>
+
+                    <ol class="fields-inline">
+                        <li data-selected="{{ data.work.reporting_to }}">
+                            <?php wphr_html_form_input( array(
+                                'label'   => '',
+                                'name'    => 'work[reporting_to]',
+                                'value'   => '{{ data.work.reporting_to }}',
+                                'class'   => 'wphr-hrm-select2',
+                                'type'    => 'select',
+                                'id'      => 'work_reporting_to',
+                                'options' => wphr_hr_get_employees_dropdown_raw()
+                            ) ); ?>
+                        </li>
+                        <li data-selected="{{ data.work.send_mail_to_reporter }}">
+                            <?php wphr_html_form_input( array(
+                                'label'       => __( 'Receive E-mail Notification', 'wphr' ),
+                                'name'        => 'work[send_mail_to_reporter]',
+                                'id'          => 'send_mail_to_reporter',
+                                'type'        => 'checkbox',
+                            ) ); ?>
+                        </li>
+                        <li data-selected="{{ data.work.manage_leave_by_reporter }}">
+                            <?php wphr_html_form_input( array(
+                                'label'       => __( 'Manage Leave', 'wphr' ),
+                                'name'        => 'work[manage_leave_by_reporter]',
+                                'id'          => 'manage_leave_by_reporter',
+                                'type'        => 'checkbox',
+                            ) ); ?>
+                        </li>
+
+                        <?php
+                        $wed_birthday_option = wphr_get_option('ebirthday_id', 'wphr_settings_widget', 1 );
+                        if($wed_birthday_option=='yes')
+                        {?>
+
+                         <li data-selected="{{ data.work.anniversary_permission}}">
+                            <?php wphr_html_form_input( array(
+                                'label'       => __( 'Annual Anniversary', 'wphr' ),
+                                'name'        => 'work[anniversary_permission]',
+                                'id'          => 'anniversary_permission',
+                                'type'        => 'checkbox',
+                            ) ); ?>
+                        </li>
+                     <?php  }
+                        ?>
+                  
+                </li>
+                 <?php
+                        $wed_work_option = wphr_get_option('ework_id', 'wphr_settings_widget', 1 );
+                        if($wed_work_option=='yes')
+                        {?>
+
+                         <li data-selected="{{ data.work.work_permission}}">
+                            <?php wphr_html_form_input( array(
+                                'label'       => __( 'Work Anniversary', 'wphr' ),
+                                'name'        => 'work[work_permission]',
+                                'id'          => 'work_permission',
+                                'type'        => 'checkbox',
+                            ) ); ?>
+                        </li>
+                     <?php  }
+                        ?>
+                   
+                </li>
+
+                 <?php
+                        $wed_office_option = wphr_get_option('inout_id', 'wphr_settings_widget', 1 );
+                        if($wed_office_option=='yes')
+                        {?>
+
+                         <li data-selected="{{ data.work.inout_office}}">
+                            <?php wphr_html_form_input( array(
+                                'label'       => __( 'InOut office', 'wphr' ),
+                                'name'        => 'work[inout_office]',
+                                'id'          => 'inout_office',
+                                'type'        => 'checkbox',
+                            ) ); ?>
+                        </li>
+                     <?php  }
+                        ?>
+                  
+                </li>
+            </ol>
         </fieldset>
     <?php endif; ?>
     <fieldset>
@@ -389,7 +440,19 @@
                 </select>
             </li>
 
-            <li data-selected="{{ data.personal.state }}">
+             <li data-selected="{{ data.personal.state }}">
+                <?php wphr_html_form_input( array(
+                    'label'   => __( 'Province / State', 'wphr' ),
+                    'name'    => 'personal[state]',
+                    'value'   =>'{{data.personal.state}}'
+                  //  'id'      => 'wphr-state',
+                   // 'type'    => 'select',
+                   // 'class'   => 'wphr-state-select',
+                   // 'options' => array( '' => __( '- Select -', 'wphr' ) )
+                ) ); ?>
+            </li>
+
+            <!-- <li data-selected="{{ data.personal.state }}">
                 <?php wphr_html_form_input( array(
                     'label'   => __( 'Province / State', 'wphr' ),
                     'name'    => 'personal[state]',
@@ -398,7 +461,7 @@
                     'class'   => 'wphr-state-select',
                     'options' => array( '' => __( '- Select -', 'wphr' ) )
                 ) ); ?>
-            </li>
+            </li> -->
 
             <li>
                 <?php wphr_html_form_input( array(
@@ -445,14 +508,32 @@
                     ) ); ?>
                 </li>
             </ol>
+             
+   
         </fieldset>
 
     <# } #>
 
     <?php do_action( 'wphr-hr-employee-form-bottom' ); ?>
+   
+
 
     <input type="hidden" name="user_id" id="wphr-employee-id" value="{{ data.id }}">
     <input type="hidden" name="action" id="wphr-employee-action" value="wphr-hr-employee-new">
     <?php wp_nonce_field( 'wp-wphr-hr-employee-nonce' ); ?>
     <?php do_action( 'wphr_hr_employee_form' ); ?>
+   
+    <fieldset>
+            <ul class="form-fields"> 
+                <h3>Update Leave Tab Extra Field</h3>
+                <li>
+      <?php do_action( 'wphr-hr-employee-leave-balance' ); ?></li>
+     <li><?php do_action( 'wphr-hr-employee-leave-history' ); ?>
+ </li>
+       </ul>
+        </fieldset>
+        
+
+
+    
 </div>

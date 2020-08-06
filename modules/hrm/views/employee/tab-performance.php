@@ -1,6 +1,36 @@
 <div class="performance-tab-wrap">
 
-    <?php $performance = $employee->get_performance( $employee->id ); ?>
+
+    <?php $performance = $employee->get_performance( $employee->id );
+
+    $fields = get_option( 'wphr-employee-fields');
+$jobes = array();
+$jobes1 = array();
+$jobes2 = array();
+
+if(!empty($fields))
+{
+foreach ($fields as $key => $field)
+ {
+   if($field['tab']=='Performance' && $field['section']=='review')
+    {
+   array_push($jobes, $field);
+   }
+   elseif ($field['tab']=='Performance' && $field['section']=='comments')
+    {
+    array_push($jobes1, $field);
+       # code...
+   }
+   elseif ($field['tab']=='Performance' && $field['section']=='goal')
+    {
+
+    array_push($jobes2, $field);
+   }
+}
+
+}
+    ?>
+
 
     <?php $performance_rating = wphr_performance_rating(); ?>
 
@@ -25,6 +55,21 @@
                 <th><?php _e( 'Attendance/Punctuality', 'wphr' ) ?></th>
                 <th><?php _e( 'Communication/Listening', 'wphr' ) ?></th>
                 <th><?php _e( 'Dependablity', 'wphr' ) ?></th>
+             <?php 
+foreach ($jobes as $key => $value) {
+    # code...
+    ?>
+<th><?php echo $value['label']; ?></th>
+    <?php
+}
+
+?>
+
+
+
+
+
+
                 <th>&nbsp;</th>
             </tr>
         </thead>
@@ -57,6 +102,39 @@
 
                         <td><?php echo isset( $performance_rating[$row->dependablity] ) ? $performance_rating[$row->dependablity] : '-'; ?></td>
 
+                        <?php 
+                foreach ($jobes as $keyr => $valuex)
+                 {
+                ?>
+                        <td>
+                        <?php
+
+                        $additional = null;
+                        if($row->additional)
+                        {
+                         $additional = unserialize($row->additional);  
+                                            }
+                                            if($additional)
+                                             {
+                        foreach ($additional as $kxey => $value) 
+                        {
+                           if($kxey==$valuex['name'])
+                           {
+                            echo $value;
+                           }
+                        }
+                    }
+                    ?>
+
+                    </td>
+                        <?php
+                    }
+
+                    ?> 
+
+
+
+
                         <td class="action">
                             <?php if ( current_user_can( 'wphr_delete_review' ) ) { ?>
                                 <a href="#" class="performance-remove" data-id="<?php echo $row->id; ?>"><span class="dashicons dashicons-trash"></span></a>
@@ -73,11 +151,19 @@
                 </tr>
             <?php } ?>
         </tbody>
-    </table>
+        <tbody>
+            <tr><td><ul>
+                 <?php// do_action( 'wphr-hr-employee-single-performace-review', $employee ); ?></ul>
+            </td></tr>
+        </tbody>   
+         </table>
 </div>
     <h3><?php _e( 'Performance Comments', 'wphr' ); ?></h3>
     <?php if ( current_user_can( 'wphr_create_review' ) ) { ?>
-        <a href="#" id="wphr-empl-performance-comments" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-performance-comments" data-title="<?php _e( 'Performance Comments', 'wphr' ); ?>"><span class="dashicons dashicons-plus wphr-performance-dashicon"></span> <?php _e( 'Add Performance Comments', 'wphr' ); ?></a>
+        <a href="#" id="wphr-empl-performance-comments" class="action button" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-performance-comments" data-title="<?php _e( 'Performance Comments', 'wphr' ); ?>">
+            <span class="dashicons dashicons-plus wphr-performance-dashicon">
+                
+            </span> <?php _e( 'Add Performance Comments', 'wphr' ); ?></a>
     <?php } ?>
     <div class="inside">
     <table class="widefat">
@@ -86,6 +172,16 @@
                 <th><?php _e( 'Date', 'wphr' ) ?></th>
                 <th><?php _e( 'Reviewer', 'wphr' ) ?></th>
                 <th><?php _e( 'Comments', 'wphr' ) ?></th>
+                <?php 
+                foreach ($jobes1 as $key => $value) {
+                    # code...
+                    ?>
+                <th><?php echo $value['label']; ?></th>
+                    <?php
+                }
+
+                ?>
+
                 <th>&nbsp;</th>
             </tr>
         </thead>
@@ -109,6 +205,35 @@
                         </td>
 
                         <td><?php echo esc_textarea( $row->comments ); ?></td>
+                        <?php 
+                     foreach ($jobes1 as $keyr => $valuex)
+                 {
+                ?>
+                        <td>
+                        <?php
+
+                        $additional = null;
+                        if($row->additional)
+                        {
+                         $additional = unserialize($row->additional);  
+                                            }
+                                            if($additional)
+                                             {
+                        foreach ($additional as $kxey => $value) 
+                        {
+                           if($kxey==$valuex['name'])
+                           {
+                            echo $value;
+                           }
+                        }
+                    }
+                    ?>
+
+                    </td>
+                        <?php
+                    }
+
+                    ?> 
 
                         <td class="action">
                             <?php if ( current_user_can( 'wphr_delete_review' ) ) { ?>
@@ -126,6 +251,12 @@
                 </tr>
             <?php } ?>
         </tbody>
+        <tbody>
+            <tr><td><ul>
+                 <?php //do_action( 'wphr-hr-employee-single-performance-comments', $employee ); ?></ul>
+            </td></tr>
+        </tbody>   
+         </table>
     </table>
     </div>
     <h3><?php _e( 'Performance Goals', 'wphr' ); ?></h3>
@@ -142,6 +273,16 @@
                 <th><?php _e( 'Employee Assessment', 'wphr' ) ?></th>
                 <th><?php _e( 'Supervisor', 'wphr' ) ?></th>
                 <th><?php _e( 'Supervisor Assessment', 'wphr' ) ?></th>
+
+                 <?php 
+                foreach ($jobes2 as $key => $value) {
+                    # code...
+                    ?>
+                <th><?php echo $value['label']; ?></th>
+                    <?php
+                }
+
+                ?>
                 <th>&nbsp;</th>
             </tr>
         </thead>
@@ -165,6 +306,37 @@
                         </td>
                         <td><?php echo esc_textarea( $row->supervisor_assessment ); ?></td>
 
+
+                           <?php 
+                     foreach ($jobes2 as $keyr => $valuex)
+                 {
+                ?>
+                        <td>
+                        <?php
+
+                        $additional = null;
+                        if($row->additional)
+                        {
+                         $additional = unserialize($row->additional);  
+                                            }
+                                            if($additional)
+                                             {
+                        foreach ($additional as $kxey => $value) 
+                        {
+                           if($kxey==$valuex['name'])
+                           {
+                            echo $value;
+                           }
+                        }
+                    }
+                    ?>
+
+                    </td>
+                        <?php
+                    }
+
+                    ?> 
+
                         <td class="action">
                             <?php if ( current_user_can( 'wphr_delete_review' ) ) { ?>
                                 <a href="#" class="performance-remove" data-id="<?php echo $row->id; ?>"><span class="dashicons dashicons-trash"></span></a>
@@ -181,6 +353,11 @@
                 </tr>
             <?php } ?>
         </tbody>
+        <tbody>
+            <tr><td><ul>
+                 <?php //do_action( 'wphr-hr-employee-single-performance-goal', $employee ); ?></ul>
+            </td></tr>
+        </tbody>   
     </table>
     </div>
 </div>

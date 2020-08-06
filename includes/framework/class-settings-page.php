@@ -99,6 +99,7 @@ class WPHR_Settings_Page {
                         if ( ! isset( $update_options[ $option_name ] ) )
                              $update_options[ $option_name ] = get_option( $option_name, array() );
 
+
                         if ( ! is_array( $update_options[ $option_name ] ) )
                             $update_options[ $option_name ] = array();
 
@@ -116,9 +117,13 @@ class WPHR_Settings_Page {
                 // Custom handling
                 do_action( 'wphr_update_option', $value );
             }
+           
 
             // finally, update the option
             if ( $update_options ) {
+            //      echo "<prev";
+            // print_r($update_options);
+            //  echo "<prev";
 
                 if ( $this->single_option ) {
 
@@ -661,6 +666,51 @@ class WPHR_Settings_Page {
                         <?php
                     }
                 break;
+
+
+
+                case 'title2':
+                ?>
+                <tr valign="top">
+                    <th>
+                <?php
+
+                if ( ! empty( $value['title'] ) ) {
+                echo '<h3>' . esc_html( $value['title'] ) . '</h3>';
+                                    }
+                ?>
+                        
+                    </th>
+                </tr>
+            <?php
+                    
+                
+                break;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                 // Image width settings
                 case 'image_width' :

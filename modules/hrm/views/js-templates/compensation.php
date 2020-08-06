@@ -48,8 +48,14 @@
             'custom_attr' => array( 'rows' => 4, 'cols' => 25 )
         ) ); ?>
     </div>
+    <div class="row">
+    <ul> <?php do_action( 'wphr-hr-employee-job-compensation', $employee ); ?>     
+    </ul>
+    </div>
 
     <?php wp_nonce_field( 'employee_update_compensation' ); ?>
     <input type="hidden" name="action" id="status-action" value="wphr-hr-emp-update-comp">
     <input type="hidden" name="employee_id" id="emp-id" value="{{ data.id }}">
+    
+
 </div>

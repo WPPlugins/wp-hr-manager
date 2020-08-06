@@ -63,7 +63,10 @@
             'id'      => 'performance_supervisor_assessment',
         ) ); ?>
     </div>
-
+    <div class="row">
+        <ul>  <?php do_action( 'wphr-hr-employee-performance-goal' ); ?>
+         </ul>
+    </div>
     <?php wp_nonce_field( 'employee_update_performance' ); ?>
     <input type="hidden" name="type" value="goals">
     <input type="hidden" name="action" id="performance-goals-action" value="wphr-hr-emp-update-performance-goals">

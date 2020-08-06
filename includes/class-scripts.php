@@ -175,8 +175,7 @@ class Scripts {
             $country = \WPHR\HR_MANAGER\Countries::instance();
             wp_localize_script( 'wphr-script', 'wpHrCountries', $country->load_country_states() );
         }
-
-        if ( 'wphr-manager_page_wphr-hr-employee' == $hook ) {
+        if ( 'wphr-manager_page_wphr-hr-employee' == $hook || 'wphr-manager_page_wphr-hr-my-profile' == $hook ) {
 			$country = \WPHR\HR_MANAGER\Countries::instance();
             wp_localize_script( 'wphr-script', 'wpHrCountries', $country->load_country_states() );
         }

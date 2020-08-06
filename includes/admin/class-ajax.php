@@ -127,7 +127,7 @@ class Ajax {
      * @return void
      */
     public function location_remove() {
-        $this->verify_nonce( 'wphr-nonce' );
+        $this->verify_nonce( 'wp-wphr-hr-nonce' );
 
         $location_id   = isset( $_POST['id'] ) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 

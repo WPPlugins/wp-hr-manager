@@ -32,7 +32,7 @@
             'id'      => 'performance_comments',
         ) ); ?>
     </div>
-
+    <ul><?php do_action('wphr-hr-employee-performance-comments');?></ul>
     <?php wp_nonce_field( 'employee_update_performance' ); ?>
     <input type="hidden" name="type" value="comments">
     <input type="hidden" name="action" id="performance-comments-action" value="wphr-hr-emp-update-performance-comments">

@@ -137,7 +137,11 @@ class Employee {
                 'type'          => '',
                 'status'        => '',
                 'leave_year'       => 1,
-                'apply_leave_year'	=> '',
+                'apply_leave_year'  => '',
+                'anniversary_permission'  => '',
+                'work_permission'  => '',
+                'inout_office'  => '',
+
             ),
             'personal'        => array(
                 'other_email'     => '',
@@ -659,7 +663,7 @@ class Employee {
      * @param string  $date         date in mysql format
      * @param string  $comment      comment
      */
-    public function update_employment_status( $new_status, $date = '', $comment = '' ) {
+    public function update_employment_status( $new_status, $date = '', $comment = '', $additional='' ) {
         global $wpdb;
 
         $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', array(
@@ -677,13 +681,14 @@ class Employee {
             'module'  => 'employment',
             'type'    => $new_status,
             'comment' => $comment,
-            'date'    => $date
+            'date'    => $date,
+            'additional' => $additional
         );
-
+        
+        
         wphr_hr_employee_add_history( $data );
     }
-
-    /**
+/**
      * Update compensation of the employee
      *
      * @param  integer  $rate   the salary
@@ -694,7 +699,7 @@ class Employee {
      *
      * @return void
      */
-    public function update_compensation( $rate = 0, $type = '', $reason = '', $date = '', $comment = '' ) {
+    public function update_compensation( $rate = 0, $type = '', $reason = '', $date = '', $comment = '',$additional='' ) {
         global $wpdb;
 
         $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', array(
@@ -716,13 +721,17 @@ class Employee {
             'type'        => $rate,
             'comment'     => $comment,
             'data'        => $reason,
-            'date'        => $date
+            'date'        => $date,
+         'additional' =>$additional
+
         );
+         
 
         wphr_hr_employee_add_history( $data );
     }
 
-    /**
+
+      /**
      * Update job info
      *
      * @param  int   $department_id
@@ -732,7 +741,7 @@ class Employee {
      *
      * @return void
      */
-    public function update_job_info( $department_id, $designation_id, $reporting_to = 0, $location = 0, $date = '' ) {
+    public function update_job_info( $department_id, $designation_id, $reporting_to = 0, $location = 0, $date = '',$additional='' ) {
         global $wpdb;
 
         $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', array(
@@ -751,7 +760,7 @@ class Employee {
 
         // force update the value if cached
         $this->wphr = $this->get_wphr_row( true );
-        $date = empty( $date ) ? current_time( 'mysql' ) : $date;
+       $date = empty( $date ) ? current_time( 'mysql' ) : $date;
 
         $data = array(
             'user_id'     => $this->id,
@@ -760,7 +769,8 @@ class Employee {
             'type'        => $this->get_work_location(),
             'comment'     => $this->get_job_title(),
             'data'        => $reporting_to,
-            'date'        => $date
+            'date'        => $date,
+            'additional' =>$additional
         );
         wphr_hr_employee_add_history( $data );
     }
@@ -798,7 +808,7 @@ class Employee {
         return $history;
     }
 
-    /**
+   /**
      * Add a new note
      *
      * @param string  $note the note to be added
@@ -806,13 +816,17 @@ class Employee {
      *
      * @return int note id
      */
-    public function add_note( $note, $comment_by ) {
+    public function add_note( $note, $comment_by,$additional ) {
         global $wpdb;
+
+        //print_r($additional);
+        //die();
 
         $data = array(
             'user_id'    => $this->id,
             'comment'    => $note,
             'comment_by' => $comment_by,
+            'additional'=> serialize($additional)
         );
 
         $inserted = \WPHR\HR_MANAGER\HRM\Models\Employee_Note::create( $data );
@@ -826,6 +840,40 @@ class Employee {
 
         return false;
     }
+
+    /**
+     * Add a new note
+     *
+     * @param string  $note the note to be added
+     * @param int  $comment_by
+     *
+     * @return int note id
+     */
+    public function add_note_field( $comment_by,$additional ) {
+        global $wpdb;
+
+        $data = array(
+            'user_id'    => $this->id,
+           // 'comment'    => $note,
+            'comment_by' => $comment_by,
+            'additional'=>$additional
+        );
+
+        $inserted = \WPHR\HR_MANAGER\HRM\Models\Employee_Note::create( $data );
+
+        if ( $inserted->id ) {
+            $note_id = $inserted->id;
+            do_action( 'wphr_hr_employee_note_new', $note_id, $this->id );
+
+            return $note_id;
+        }
+
+        return false;
+    }
+
+
+
+
 
     /**
      * Get all notes

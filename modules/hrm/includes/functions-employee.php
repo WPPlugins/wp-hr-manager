@@ -80,6 +80,7 @@ function wphr_hr_employee_create( $args = array() ) {
     $posted = array_map( 'strip_tags_deep', $args );
     $posted = array_map( 'trim_deep', $posted );
     $data   = wphr_parse_args_recursive( $posted, $defaults );
+   
 
     // some basic validation
     if ( empty( $data['personal']['first_name'] ) ) {
@@ -99,6 +100,7 @@ function wphr_hr_employee_create( $args = array() ) {
         'user_login'   => $data['user_email'],
         'user_email'   => $data['user_email'],
         'first_name'   => $data['personal']['first_name'],
+        'middle_name'   => $data['personal']['middle_name'],
         'last_name'    => $data['personal']['last_name'],
         'user_url'     => $data['personal']['user_url'],
         'display_name' => $data['personal']['first_name'] . ' ' . $data['personal']['middle_name'] . ' ' . $data['personal']['last_name'],
@@ -174,9 +176,13 @@ function wphr_hr_employee_create( $args = array() ) {
         'date_of_birth' => isset( $data['work']['date_of_birth'] ) ? convert_to_data_format( $data['work']['date_of_birth'] ) : '',
         'employee_id'   => $data['personal']['employee_id'],
         'location'      => $data['work']['location'],
-		'reporting_to'	=> $data['work']['reporting_to'],
-		'manage_leave_by_reporter' => isset( $data['work']['manage_leave_by_reporter'] ) ? $data['work']['manage_leave_by_reporter'] : '',
-		'send_mail_to_reporter' => isset( $data['work']['send_mail_to_reporter'] ) ? $data['work']['send_mail_to_reporter'] : '',
+        'reporting_to'  => $data['work']['reporting_to'],
+        'manage_leave_by_reporter' => isset( $data['work']['manage_leave_by_reporter'] ) ? $data['work']['manage_leave_by_reporter'] : '',
+        'anniversary_permission' => isset( $data['work']['anniversary_permission'] ) ? $data['work']['anniversary_permission'] : '',
+        'work_permission' => isset( $data['work']['work_permission'] ) ? $data['work']['work_permission'] : '',
+        'inout_office' => isset( $data['work']['inout_office'] ) ? $data['work']['inout_office'] : '',
+
+        'send_mail_to_reporter' => isset( $data['work']['send_mail_to_reporter'] ) ? $data['work']['send_mail_to_reporter'] : '',
     );
 
     // employees should not be able to change hiring date, unset when their profile
@@ -189,14 +195,26 @@ function wphr_hr_employee_create( $args = array() ) {
     }
 
     // update the wphr table
-  	$employee_row_id = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix . 'wphr_hr_employees WHERE user_id = '.$user_id );
-	if( $employee_row_id ){
-		$wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $user_id ) );
-	}else{
-		$employee_table_data['user_id'] = $user_id;
-		$wpdb->insert( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data );
-	}
+    $employee_row_id = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix . 'wphr_hr_employees WHERE user_id = '.$user_id );
+    if( $employee_row_id ){
+        $wpdb->update( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data, array( 'user_id' => $user_id ) );
+    }else{
+        $employee_table_data['user_id'] = $user_id;
+        $wpdb->insert( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data );
+    }
+    // update the wphr leave table
+        $employee_leave_data=array('user_id'=>isset( $data['work']['inout_office'] ) ? $data['work']['inout_office'] : '');
+        isset( $data['work']['inout_office'] ) ? $data['work']['inout_office'] : '';
 
+    $employee_row_id1 = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix .'wphr_hr_leave_requests WHERE user_id = '.$user_id );
+    if( $employee_row_id1){
+        $wpdb->update( $wpdb->prefix . 'wphr_hr_leave_requests', $employee_table_data, array( 'user_id' => $user_id ) );
+    }
+    else
+    {
+        $employee_table_data['user_id'] = $user_id;
+        $wpdb->insert( $wpdb->prefix . 'wphr_hr_leave_requests', $employee_table_data );
+    }
     foreach ( $data['personal'] as $key => $value ) {
 
         if ( in_array( $key, [ 'employee_id', 'user_url' ] ) ) {
@@ -214,6 +232,7 @@ function wphr_hr_employee_create( $args = array() ) {
 
     return $user_id;
 }
+
 
 /**
  * Get all employees from a company
@@ -258,7 +277,7 @@ function wphr_hr_get_employees( $args = array() ) {
     if ( isset( $args['type'] ) && $args['type'] != '-1' ) {
         $employees = $employees->where( 'type', $args['type'] );
     }
-	
+    
     if ( isset( $args['reporting_to'] ) ){
         $employees = $employees->where( 'reporting_to', '>', 0 );
     }
@@ -508,6 +527,52 @@ function wphr_employee_delete( $employee_ids, $hard = false ) {
 
 }
 
+
+/**
+ * Get Todays Anniversary
+ *
+ * @since 0.1
+ * @since 1.1.14 Add where condition to remove terminated employees
+ *
+ * @return object collection of user_id
+ */
+function wphr_hr_get_todays_anniversary() {
+
+    $db = new \WPHR\ORM\Eloquent\Database();
+
+     return wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Employee::select('user_id')
+            ->where( $db->raw("DATE_FORMAT( `hiring_date`, '%m %d' )" ), \Carbon\Carbon::today()->format('m d') )
+            ->where( 'termination_date', '0000-00-00' )
+             ->where('anniversary_permission','on')
+            ->get()
+            ->toArray() );
+}
+
+/**
+ * Get next seven days Anniversary
+ *
+ * @since 0.1
+ * @since 1.1.14 Add where condition to remove terminated employees
+ *
+ * @return object user_id, date_of_birth
+ */
+function wphr_hr_get_next_seven_days_anniversary() {
+
+    $db = new \WPHR\ORM\Eloquent\Database();
+
+    return wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Employee::select( array( 'user_id', 'date_of_birth' ) )
+            ->where( $db->raw("DATE_FORMAT( `hiring_date`, '%m %d' )" ), '>', \Carbon\Carbon::today()->format('m d') )
+            ->where( $db->raw("DATE_FORMAT( `hiring_date`, '%m %d' )" ), '<=', \Carbon\Carbon::tomorrow()->addWeek()->format('m d') )
+            ->where( 'termination_date', '0000-00-00' )
+             ->where('anniversary_permission','on')
+            ->get()
+            ->toArray() );
+}
+
+
+
+
+
 /**
  * Get Todays Birthday
  *
@@ -523,6 +588,7 @@ function wphr_hr_get_todays_birthday() {
     return wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Employee::select('user_id')
             ->where( $db->raw("DATE_FORMAT( `date_of_birth`, '%m %d' )" ), \Carbon\Carbon::today()->format('m d') )
             ->where( 'termination_date', '0000-00-00' )
+             ->where('anniversary_permission','on')
             ->get()
             ->toArray() );
 }
@@ -543,6 +609,7 @@ function wphr_hr_get_next_seven_days_birthday() {
             ->where( $db->raw("DATE_FORMAT( `date_of_birth`, '%m %d' )" ), '>', \Carbon\Carbon::today()->format('m d') )
             ->where( $db->raw("DATE_FORMAT( `date_of_birth`, '%m %d' )" ), '<=', \Carbon\Carbon::tomorrow()->addWeek()->format('m d') )
             ->where( 'termination_date', '0000-00-00' )
+             ->where('anniversary_permission','on')
             ->get()
             ->toArray() );
 }
@@ -563,13 +630,13 @@ function wphr_hr_get_employees_dropdown_raw( $exclude = null, $include = array()
             if ( $exclude && $employee->user_id == $exclude ) {
                 continue;
             }
-			if( is_array( $include ) && count( $include ) ){
-				if( in_array( $employee->user_id, $include ) ){
-					$dropdown[$employee->user_id] = $employee->display_name;	
-				}	
-			}else{
-				$dropdown[$employee->user_id] = $employee->display_name;	
-			}
+            if( is_array( $include ) && count( $include ) ){
+                if( in_array( $employee->user_id, $include ) ){
+                    $dropdown[$employee->user_id] = $employee->display_name;    
+                }   
+            }else{
+                $dropdown[$employee->user_id] = $employee->display_name;    
+            }
         }
     }
 
@@ -887,12 +954,17 @@ function wphr_hr_employee_add_history( $args = array() ) {
         'type'     => '',
         'comment'  => '',
         'data'     => '',
-        'date'     => current_time( 'mysql' )
+        'date'     => current_time( 'mysql' ),
+        'additional'     => '',
     );
 
-    $data = wp_parse_args( $args, $defaults );
+     $data = wp_parse_args( $args, $defaults );
+   //  print_r($data);
+      //die();
+    
     $format = array(
         '%d',
+        '%s',
         '%s',
         '%s',
         '%s',
@@ -1030,6 +1102,15 @@ function wphr_hr_employee_single_tab_performance( $employee ) {
 function wphr_hr_employee_single_tab_permission( $employee ) {
     include WPHR_HRM_VIEWS . '/employee/tab-permission.php';
 }
+/**
+ * [wphr_hr_employee_single_tab_permission description]
+ *
+ * @return void
+ */
+function wphr_hr_employee_single_tab_documents( $employee ) {
+    include WPHR_HRM_VIEWS . '/employee/tab-documents.php';
+}
+
 
 /**
  * restrict and extend user capabities
@@ -1037,33 +1118,33 @@ function wphr_hr_employee_single_tab_permission( $employee ) {
  * @return array
  */
 function wphr_user_get_caps_for_role( $caps = array(), $cap = '', $args = array(), $obj ){
-	$employee_details = wp_get_current_user();
-	if( $employee_details->ID ){
-		$employee_id = $employee_details->ID;
-		if( in_array( wphr_hr_get_manager_role(), $employee_details->roles ) ){
-			$is_manage_leave_of_employees = get_user_meta( $employee_id, 'manage_leave_of_employees', true );
-			$is_receive_mail_for_leaves = get_user_meta( $employee_id, 'receive_mail_for_leaves', true );
-			if( $is_manage_leave_of_employees != '' && $is_manage_leave_of_employees == 0 ){
-				unset( $caps['wphr_leave_create_request'] );
-				unset( $caps['wphr_leave_manage'] );
-			}
-			if( $is_receive_mail_for_leaves != '' && $is_receive_mail_for_leaves == 0 ){
-				unset( $caps['wphr_leave_mails'] );
-			}
-			if( $is_manage_leave_of_employees == 1 ){
-				$caps['wphr_leave_create_request'] = true;
-				$caps['wphr_leave_manage'] = true;
-			}
-			if( $is_receive_mail_for_leaves == 1 ){
-				$caps['wphr_leave_mails'] = true;
-			}
-		}elseif( in_array( wphr_hr_get_employee_role(), $employee_details->roles ) ){
-			if( get_users_under_line_manager( $employee_id, true ) ){
-				$caps['wphr_leave_manage'] = true;
-			}
-		}
-	}
-	return $caps;
+    $employee_details = wp_get_current_user();
+    if( $employee_details->ID ){
+        $employee_id = $employee_details->ID;
+        if( in_array( wphr_hr_get_manager_role(), $employee_details->roles ) ){
+            $is_manage_leave_of_employees = get_user_meta( $employee_id, 'manage_leave_of_employees', true );
+            $is_receive_mail_for_leaves = get_user_meta( $employee_id, 'receive_mail_for_leaves', true );
+            if( $is_manage_leave_of_employees != '' && $is_manage_leave_of_employees == 0 ){
+                unset( $caps['wphr_leave_create_request'] );
+                unset( $caps['wphr_leave_manage'] );
+            }
+            if( $is_receive_mail_for_leaves != '' && $is_receive_mail_for_leaves == 0 ){
+                unset( $caps['wphr_leave_mails'] );
+            }
+            if( $is_manage_leave_of_employees == 1 ){
+                $caps['wphr_leave_create_request'] = true;
+                $caps['wphr_leave_manage'] = true;
+            }
+            if( $is_receive_mail_for_leaves == 1 ){
+                $caps['wphr_leave_mails'] = true;
+            }
+        }elseif( in_array( wphr_hr_get_employee_role(), $employee_details->roles ) ){
+            if( get_users_under_line_manager( $employee_id, true ) ){
+                $caps['wphr_leave_manage'] = true;
+            }
+        }
+    }
+    return $caps;
 }
 
 
@@ -1076,26 +1157,26 @@ function wphr_user_get_caps_for_role( $caps = array(), $cap = '', $args = array(
  * @return boolean
  */
 function get_users_under_line_manager( $user_id = 0, $count = false ){
-	if( $user_id ){
-		$user_id = get_current_user_id();
-	}
+    if( $user_id ){
+        $user_id = get_current_user_id();
+    }
     $employees = \WPHR\HR_MANAGER\HRM\Models\Employee::select( 'user_id' );
     $employees = $employees->where( 'reporting_to', $user_id );
-    $employees = $employees->where( 'manage_leave_by_reporter', 'on' );	
-	if( $count ){
-		return $employees->count();
-	}
+    $employees = $employees->where( 'manage_leave_by_reporter', 'on' ); 
+    if( $count ){
+        return $employees->count();
+    }
 
     $results = $employees
                 ->get()
                 ->toArray();
 
     $results = wphr_array_to_object( $results );
-	$users = array();
+    $users = array();
     if ( $results ) {
         foreach ($results as $key => $row) {
-			$users[] = $row->user_id;
+            $users[] = $row->user_id;
         }
     }
-	return $users;
+    return $users;
 }

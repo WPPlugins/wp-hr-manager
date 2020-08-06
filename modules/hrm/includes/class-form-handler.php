@@ -937,7 +937,7 @@ class Form_Handler {
         exit();
     }
 
-    /**
+     /**
      * Employee Permission Management
      *
      * @since 0.1
@@ -945,6 +945,8 @@ class Form_Handler {
      * @return void
      */
     public function employee_permission() {
+       
+       
 
         if (!wp_verify_nonce($_POST['_wpnonce'], 'wp-wphr-hr-employee-permission-nonce')) {
             return;
@@ -957,13 +959,26 @@ class Form_Handler {
         }
 
         $employee_id = isset($_POST['employee_id']) ? absint($_POST['employee_id']) : 0;
+        ?>
+        
+
+        <?php
         $enable_manager = isset($_POST['enable_manager']) ? filter_var($_POST['enable_manager'], FILTER_VALIDATE_BOOLEAN) : false;
         $receive_mail_for_leaves = isset($_POST['receive_mail_for_leaves']) ? filter_var($_POST['receive_mail_for_leaves'], FILTER_VALIDATE_BOOLEAN) : 0;
         $manage_leave_of_employees = isset($_POST['manage_leave_of_employees']) ? filter_var($_POST['manage_leave_of_employees'], FILTER_VALIDATE_BOOLEAN) : 0;
         $enable_profile_redirect = isset($_POST['enable_profile_redirect']) ? filter_var($_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN) : 0;
         $enable_profile_redirect = isset($_POST['enable_profile_redirect']) ? filter_var($_POST['enable_profile_redirect'], FILTER_VALIDATE_BOOLEAN) : 0;
+        $additional = serialize($_POST['additional']);
 
+    
+        if(isset($_POST['additional']))
+        {
+     update_user_meta($employee_id, 'additional', $additional);
+        }
+
+        $additional = serialize($_POST['additional']);
         update_user_meta($employee_id, 'enable_profile_redirect', $enable_profile_redirect);
+
 
         $user = get_user_by('id', $employee_id);
 

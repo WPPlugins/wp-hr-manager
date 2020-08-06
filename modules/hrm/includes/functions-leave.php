@@ -1615,7 +1615,9 @@ function wphr_hr_leave_count_entitlements( $args = array() )
  */
 function wphr_hr_delete_entitlement( $id, $user_id, $policy_id )
 {
-    $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )->where( 'policy_id', '=', $policy_id )->get()->toArray();
+    global  $wpdb ;
+    $financial_year = wphr_get_financial_year_dates_by_user( $user_id );
+    $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )->where( 'policy_id', '=', $policy_id )->where( 'start_date', '>=', $financial_year['start'] )->where( 'end_date', '<=', $financial_year['end'] )->get()->toArray();
     $leave_recored = wp_list_pluck( $leave_recored, 'status' );
     if ( in_array( '1', $leave_recored ) ) {
         return;

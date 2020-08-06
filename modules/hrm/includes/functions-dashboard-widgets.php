@@ -1,11 +1,52 @@
 <?php
 
-/** Callbacks *****************************/
-
-function wphr_hr_dashboard_widget_birthday_callback() {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' );
+/** Callbacks *****************************/          
+function wphr_hr_dashboard_widget_birthday_callback() 
+{
+    $wed_birthday_option = wphr_get_option('birthday_id', 'wphr_settings_widget', 1 );
+    $wed_work_option = wphr_get_option('work_id', 'wphr_settings_widget', 1 );
+    $wed_inout_option = wphr_get_option('office_id', 'wphr_settings_widget', 1 );
+    
+if($wed_birthday_option=="yes" && $wed_work_option=="yes" && $wed_inout_option=="yes")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
+     wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+}
+elseif($wed_birthday_option=="yes" && $wed_work_option=="yes" && $wed_inout_option=="no")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary'); 
+}
+elseif($wed_birthday_option=="yes" && $wed_work_option=="no" && $wed_inout_option=="yes")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
     wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
 }
+elseif($wed_birthday_option=="no" && $wed_work_option=="yes" && $wed_inout_option=="yes")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
+    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+}
+elseif($wed_birthday_option=="yes")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
+ 
+}
+
+elseif($wed_work_option=="yes")
+{
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
+ 
+}
+elseif ($wed_inout_option=="yes") 
+    {
+
+    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+   }
+          
+}
+
 
 function wphr_hr_dashboard_widget_announcement_callback() {
     wphr_admin_dash_metabox( __( '<i class="fa fa-microphone"></i> Latest Announcement', 'wphr' ), 'wphr_hr_dashboard_widget_latest_announcement' );
@@ -73,6 +114,52 @@ function wphr_hr_dashboard_widget_birthday() {
 
     if ( ! $todays_birthday && ! $upcoming_birtday ) {
         _e( 'No one has birthdays this week!', 'wphr' );
+    }
+}
+function wphr_hr_dashboard_widget_anniversary() {
+    $todays_anniversary  = wphr_hr_get_todays_anniversary();
+    $upcoming_anniversary = wphr_hr_get_next_seven_days_anniversary();
+    ?>
+    <?php if ( $todays_anniversary ) { ?>
+
+        <h4><?php _e( 'Today\'s Work Anniversary', 'wphr' ); ?></h4>
+
+        <ul class="wphr-list list-inline">
+            <?php
+            foreach ( $todays_anniversary as $key => $user ) {
+                $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) );
+                ?>
+                <li><a href="<?php echo $employee->get_details_url(); ?>" class="wphr-tips" title="<?php echo $employee->get_full_name(); ?>"><?php echo $employee->get_avatar( 32 ); ?></a></li>
+            <?php } ?>
+        </ul>
+
+        <?php
+    }
+    ?>
+
+    <?php if ( $upcoming_anniversary ) { ?>
+
+        <h4><?php _e( 'Upcoming Work Anniversary', 'wphr' ); ?></h4>
+
+        <ul class="wphr-list list-two-side list-sep">
+
+            <?php foreach ( $upcoming_anniversary as $key => $user ): ?>
+
+                <?php $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) ); ?>
+
+                <li>
+                    <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
+                    <span><?php echo wphr_format_date( $user->date_of_birth, 'M, d' ); ?></span>
+                </li>
+
+            <?php endforeach; ?>
+
+        </ul>
+        <?php
+    }
+
+    if ( ! $todays_anniversary && ! $upcoming_anniversary ) {
+        _e( 'No one has work anniversary this week!', 'wphr' );
     }
 }
 
@@ -220,26 +307,26 @@ function wphr_hr_dashboard_widget_leave_calendar() {
 
     $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where( 'user_id' , $user_id )->get()->toArray();
     
-	if( count( $location_id ) ){
-    	$location_id = $location_id[0]['location'];
-	}else{
-		$location_id = 0;
-	}
+    if( count( $location_id ) ){
+        $location_id = $location_id[0]['location'];
+    }else{
+        $location_id = 0;
+    }
     $display_leave_publicaly = wphr_get_option( 'employee_leave_public', 'wphr_settings_general', 0 );
     $show_leaves_to_manager = wphr_get_option( 'line_manager_show_leaves', 'wphr_settings_general', 1 );
 
-	/*
+    /*
     $country_val = WPHR\HR_MANAGER\Admin\Models\Company_Locations::select('country')->from('wp_wphr_company_locations')->where('id',$location_id)->get()->toArray();
     if( count( $country_val ) ){
         $country_val = $country_val[0]['country'];
     }else{
-    	$country_val = '';
+        $country_val = '';
     }*/
     if( $display_leave_publicaly ):
         $leave_requests = wphr_hr_get_calendar_leave_events( false, false, true );
     else:
         if( $show_leaves_to_manager ):
-			$users = get_users_under_line_manager( $user_id );
+            $users = get_users_under_line_manager( $user_id );
             if( is_array( $users ) && count( $users ) ):
                 $user_leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );;
                 foreach ($users as $user_value):
@@ -247,8 +334,8 @@ function wphr_hr_dashboard_widget_leave_calendar() {
                     $user_leave_requests = array_merge( $user_leave_requests, (array) $leave_requests ); 
                 endforeach;
                 $leave_requests = (object) $user_leave_requests; 
-			else:
-				$leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
+            else:
+                $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
             endif;
         else:
             $leave_requests = wphr_hr_get_calendar_leave_events( false, $user_id, false );
@@ -256,8 +343,8 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     endif;
     
     if( $location_id ){
-	    $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
-	}
+        $holidays_byLocation       = wphr_array_to_object( \WPHR\HR_MANAGER\HRM\Models\Leave_Holiday::select('*')->where( 'location_id' , $location_id )->get()->toArray() );
+    }
     $events         = [];
     $holiday_events = [];
     $event_data     = [];
@@ -329,7 +416,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
         ];
     }
     $event_data = array_merge( $events, $holiday_events );
-	?>
+    ?>
     <style>
         .fc-time {
             display:none;

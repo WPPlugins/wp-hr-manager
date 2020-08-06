@@ -24,6 +24,7 @@ class WPHR_Admin_Settings {
 
             $settings[] = include __DIR__ . '/settings/general.php';
             $settings[] = include __DIR__ . '/settings/email.php';
+            $settings[] = include __DIR__ . '/settings/Dashboardwidgets.php';
 
             $settings   = apply_filters( 'wphr_settings_pages', $settings );
 

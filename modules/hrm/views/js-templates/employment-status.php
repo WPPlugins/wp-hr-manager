@@ -1,4 +1,5 @@
 <div class="status-form-wrap">
+     <?php //do_action( 'wphr-hr-employee-form-basic' ); ?>
     <div class="row">
         <?php wphr_html_form_input( array(
             'label'    => __( 'Date', 'wphr' ),
@@ -28,7 +29,9 @@
             'type'        => 'textarea',
             'custom_attr' => array( 'rows' => 4, 'cols' => 25 )
         ) ); ?>
+
     </div>
+  <div class="row"> <ul><?php do_action( 'wphr-hr-employee-job-staus'); ?></ul></div>
 
     <?php wp_nonce_field( 'employee_update_employment' ); ?>
     <input type="hidden" name="action" id="status-action" value="wphr-hr-emp-update-status">

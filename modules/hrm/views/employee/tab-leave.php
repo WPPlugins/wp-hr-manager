@@ -1,6 +1,21 @@
 <h3><?php _e('Balances', 'wphr') ?></h3>
-
 <?php
+//$leave=get_option('wphr-emp');
+$fields = get_option( 'wphr-employee-fields');
+$leavesarray = array();
+
+if(!empty($fields))
+{
+
+foreach ($fields as $key => $field)
+ {
+   if($field['tab']=='Leave' && $field['section']=='lbalance')
+    {
+   array_push($leavesarray, $field);
+   }
+}}
+
+
 global $wpdb;
 $policies = wphr_hr_leave_get_policies( array( 'number' => 999 ) );
 $entitlements = wphr_hr_leave_get_entitlements(array('employee_id' => $employee->id));
@@ -100,9 +115,7 @@ if ($policies) {
                             _e('No Policy', 'wphr');
                         }
                         ?>
-                    </td>
-                </tr>
-
+                   
             <?php } ?>
         <?php } ?>
         <?php if( !$hasPolicy ): ?>
@@ -110,8 +123,19 @@ if ($policies) {
                 <td colspan="5"><?php _e('No Policy', 'wphr'); ?></td>
             </tr>
         <?php endif; ?>
-        </tbody>
 
+        </tbody>
+        <tbody>
+           <tr">
+                    <td colspan="5">
+                      <ul> <?php do_action( 'wphr-hr-employee-single-leave-balance', $employee ); ?></ul></td>
+                            
+                    </td>
+            </tr>
+                </tbody>
+
+                
+   
     </table>
 
 <?php } ?>
@@ -130,7 +154,7 @@ $requests = wphr_hr_get_leave_requests(array(
 $leave_years = get_user_leave_years($employee->id);
 $working_hours = get_employee_working_hours($employee->id);
 for ($i = $cur_year; $i > $cur_year - 5; $i--) {
-	$leave_years[] = $i;
+    $leave_years[] = $i;
 }
 $leave_years = array_unique( $leave_years );
 arsort( $leave_years );
@@ -147,10 +171,10 @@ arsort( $leave_years );
 
     <select name="year" id="year">
         <?php
-			$selected = '';
-			foreach ($leave_years as $year ) { 
-				$selected = ( $year == $cur_year ? 'selected' : '' );
-			?>
+            $selected = '';
+            foreach ($leave_years as $year ) { 
+                $selected = ( $year == $cur_year ? 'selected' : '' );
+            ?>
             <option <?php echo $selected; ?> value="<?php echo $year; ?>"><?php echo $year; ?></option>
         <?php } ?>
     </select>
@@ -168,11 +192,21 @@ arsort( $leave_years );
                 <th><?php _e('Policy', 'wphr') ?></th>
                 <th><?php _e('Description', 'wphr') ?></th>
                 <th><?php _e('Days', 'wphr') ?></th>
+
             </tr>
         </thead>
 
         <tbody>
             <?php include dirname(__FILE__) . '/tab-leave-history.php'; ?>
+        </tbody>
+        <tbody>
+            
+             </td>
+                    <td class="row">
+                        <ul>
+                      <label> <?php do_action( 'wphr-hr-employee-single-leave-history', $employee ); ?></label>
+                     </ul>
+             </td>     
         </tbody>
     </table>
 </div>

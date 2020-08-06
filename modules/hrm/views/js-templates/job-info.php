@@ -50,7 +50,9 @@
             'options' => wphr_hr_get_employees_dropdown_raw( $employee_id )
         ) ); ?>
     </div>
-
+    <div class="row">
+<ul><?php do_action('wphr-hr-employee-job-information');?></ul>
+</div>
     <?php wp_nonce_field( 'employee_update_jobinfo' ); ?>
     <input type="hidden" name="action" id="status-action" value="wphr-hr-emp-update-jobinfo">
     <input type="hidden" name="employee_id" id="emp-id" value="{{ data.id }}">

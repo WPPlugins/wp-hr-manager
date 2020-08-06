@@ -82,6 +82,9 @@
             'options' => array( 0 => __( '- Select -', 'wphr' ) ) + wphr_performance_rating()
         ) ); ?>
     </div>
+    <div class="row">
+   <ul> <?php do_action('wphr-hr-employee-performance-review');?></ul>
+</div>
 
     <?php wp_nonce_field( 'employee_update_performance' ); ?>
     <input type="hidden" name="type" value="reviews">

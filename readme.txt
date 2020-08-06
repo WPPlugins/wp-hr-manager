@@ -1,10 +1,10 @@
 ﻿=== WP-HR Manager: The Human Resources Plugin for WordPress ===
 Plugin Name: WP-HR Manager
 Plugin URI: http://www.wphrmanager.com/
-Contributors: wphrmanager, blackandwhitedigital, freemius
+Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.3
+Tested up to: 5.4.2
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -49,6 +49,9 @@ This plugin includes -
 * Front end view for employees (discourages logged in employees from viewing WordPress backend screens)
 * Employee Assessments and Appraisals - track performance and set goals
 * WordPress admin dashboard customizing features
+* DashBoard Tab added in the setting page
+* Admin can hid/show the dashboard widgets as well as in the employee profile
+*Emoloyee have option to show/hide Annual Work Anniversary,Birthday Anniversary and InOutopts from profile edit window
 * Audit log - track changes to records
 * 44 currencies supported
 * Announcements feature - send to specific employees or all employees 
@@ -68,7 +71,7 @@ This plugin includes -
 * __WP-HR GDPR Pro__ (a set of useful tools to: Create your Privacy Policy; Record Consent to Manage Data from employees and job applicants; track employee GDPR training; log and manage Subject Access Requests; and more.) We also offer a stand alone lite version for free [here](https://wordpress.org/plugins/wp-hr-gdpr/) 
 * __WP-HR SMS Messages__(Send SMS messages to employees)
 * __WP-HR Documents__ (Upload documents to a company library or to employee profiles)
-* __WP-HR Add Fields__(Add extra fields to collect and display information in the employee profile)
+* __WP-HR Add Fields__(Add extra fields to collect and display information in the employee profile and all other tabs)
 * More planned - watch this space!
 
 These extensions can be added from with the WPHR Settings menu on your WordPress dashboard.
@@ -163,6 +166,18 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
+= v2.7 -> 29 July 2020 =
+Update - Freemius SDK updated to Version 2.4.0
+
+= v2.6 -> 8 April 2020 =
+ * Fix - Fix leave entitlement issue
+ * Feature - Add dishboardwidget Tab to hid/show widgets on Dashboard and employee profile
+ *Fix-Fix company location issue
+ *Feature -change the province/state dropdown with text Field in the employee profile
+
+= v2.5 -> 20 March 2020 =
+Update - Freemius SDK updated to Version 2.3.2 
+
 
 = v2.4 -> 25 November 2019 =
  * Fix - Fix minor issues
@@ -305,6 +320,15 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+
+= v2.6 -> 8 April 2020 =
+Fix - Fix leave entitlement issue
+Feature - Add dishboardwidget Tab to hid/show widgets on Dashboard and employee profile
+Fix-Fix company location issue
+Feature -change the province/state dropdown with text Field in the employee profile
+
+= v2.5 -> 20 March 2020 =
+Update - Freemius SDK updated to Version 2.3.2 
 
 = v2.4 -> 25 November 2019 =
 Fix - Fix minor issues
