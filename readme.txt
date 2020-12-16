@@ -4,7 +4,7 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.4.2
+Tested up to: 5.6
 Stable tag: trunk
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -166,6 +166,13 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
+= v2.9 -> 16 December 2020 =
+*Fix Popup Model issue
+*Update - Freemius SDK updated to Version 2.4.1
+
+= v2.8 -> 04 September 2020 =
+*Fix-Leave Entitlement deletion issue
+
 = v2.7 -> 29 July 2020 =
 Update - Freemius SDK updated to Version 2.4.0
 
@@ -320,6 +327,12 @@ Update - Freemius SDK updated to Version 2.3.2
 
 
 == Upgrade Notice ==
+= v2.9 -> 16 December 2020 =
+Fix - Popup Model issue
+Update - Freemius SDK updated to Version 2.4.1
+
+= v2.8 -> 04 September 2020 =
+Fix-Leave Entitlement deletion issue
 
 = v2.6 -> 8 April 2020 =
 Fix - Fix leave entitlement issue

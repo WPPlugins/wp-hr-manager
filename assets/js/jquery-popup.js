@@ -117,7 +117,7 @@
 
             $("#"+this.id).css('z-index', zindexContent );
             $("#"+this.id).after( '<div style="z-index: '+zindexback+'" class="wphr-modal-backdrop '+this.id+'"></div>');
-            $('.'+this.id).show();
+            $('#'+this.id).show();
 
             // $( '.wphr-modal-backdrop' ).show();
             // $modal.find('h2').text( this.settings.title );

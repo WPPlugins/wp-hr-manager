@@ -1617,11 +1617,15 @@ function wphr_hr_delete_entitlement( $id, $user_id, $policy_id )
 {
     global  $wpdb ;
     $financial_year = wphr_get_financial_year_dates_by_user( $user_id );
-    $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )->where( 'policy_id', '=', $policy_id )->where( 'start_date', '>=', $financial_year['start'] )->where( 'end_date', '<=', $financial_year['end'] )->get()->toArray();
-    $leave_recored = wp_list_pluck( $leave_recored, 'status' );
-    if ( in_array( '1', $leave_recored ) ) {
-        return;
+    
+    if ( is_array( $financial_year ) ) {
+        $leave_recored = \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )->where( 'policy_id', '=', $policy_id )->where( 'start_date', '>=', $financial_year['start'] )->where( 'end_date', '<=', $financial_year['end'] )->get()->toArray();
+        $leave_recored = wp_list_pluck( $leave_recored, 'status' );
+        if ( in_array( '1', $leave_recored ) ) {
+            return;
+        }
     }
+    
     if ( \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement::find( $id )->delete() ) {
         return \WPHR\HR_MANAGER\HRM\Models\Leave_request::where( 'user_id', '=', $user_id )->where( 'policy_id', '=', $policy_id )->delete();
     }

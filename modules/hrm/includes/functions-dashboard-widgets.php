@@ -444,7 +444,35 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     <?php endif ?>
 
     <div id="wphr-hr-calendar"></div>
+	<?php
+	global $wphr_calendar_event_data;
+	$wphr_calendar_event_data = $event_data;
+	add_action( 'wp_footer', 'wphr_hr_footer_calendar_script', 99 );
+	add_action( 'admin_footer', 'wphr_hr_footer_calendar_script', 99 );
+}
 
+/**
+ * Employee list url
+ *
+ * @since  1.1.10
+ *
+ * @return  string
+ */
+function wphr_hr_employee_list_url() {
+    $args = [
+        'page' => 'wphr-hr-employee'
+    ];
+
+    $url = add_query_arg( $args, admin_url( 'admin.php' ) );
+    $url = apply_filters( 'wphr_hr_employee_list_url', $url, $args );
+
+    return $url;
+}
+
+function wphr_hr_footer_calendar_script(){
+	global $wphr_calendar_event_data;
+	$event_data = $wphr_calendar_event_data;
+	?>
     <script>
     ;jQuery(document).ready(function($) {
         var current_month_leave_list = [];
@@ -494,26 +522,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
     });
 
     </script>
-    <?php
+    <?php	
 }
-
-/**
- * Employee list url
- *
- * @since  1.1.10
- *
- * @return  string
- */
-function wphr_hr_employee_list_url() {
-    $args = [
-        'page' => 'wphr-hr-employee'
-    ];
-
-    $url = add_query_arg( $args, admin_url( 'admin.php' ) );
-    $url = apply_filters( 'wphr_hr_employee_list_url', $url, $args );
-
-    return $url;
-}
-
 
 

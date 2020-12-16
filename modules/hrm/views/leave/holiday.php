@@ -92,9 +92,17 @@ class Leave_Holiday_List_Table extends WP_List_Table
             case 'start':
                 return wphr_format_date( $holiday->start );
             case 'end':
+                $end_date = date( 'Y-m-d', strtotime( $holiday->end . '-1day' ) );
+                if ( $end_date == '01-01-1970' ) {
+                    return wphr_format_date( $holiday->start );
+                }
                 return wphr_format_date( date( 'Y-m-d', strtotime( $holiday->end . '-1day' ) ) );
             case 'duration':
-                $days = wphr_date_duration( $holiday->start, $holiday->end );
+                $end_date = date( 'Y-m-d', strtotime( $holiday->end . '-1day' ) );
+                if ( $end_date == '01-01-1970' ) {
+                    $end_date = $holiday->start;
+                }
+                $days = wphr_date_duration( $holiday->start, $end_date );
                 return $days . ' ' . _n( __( 'day', 'wphr' ), __( 'days', 'wphr' ), $days );
             case 'description':
                 return ( !empty($holiday->description) ? $holiday->description : '--' );
