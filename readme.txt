@@ -1,6 +1,12 @@
 ﻿=== WP-HR Manager: The Human Resources Plugin for WordPress ===
 Plugin Name: WP-HR Manager
 Plugin URI: http://www.wphrmanager.com/
+
+==  Credits  ==
+
+This plugin uses [WP ERP]  BY Tareq Hasan,Nizam Uddin,weDevs.
+
+
 Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
@@ -56,6 +62,9 @@ This plugin includes -
 * 44 currencies supported
 * Announcements feature - send to specific employees or all employees 
 * Notification emails with custom templates and shortcode support
+
+This plugin is forked from https://wordpress.org/plugins/erp/ by Tareq Hasan,Nizam Uddin,weDevs
+in order to keep up with changes to the core WordPress.
 
 = Upgrade to WP-HR Manager Pro for additional features =
 * Reports
@@ -166,6 +175,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
+= v2.9.1 -> 05 January 2021 =
+*Fix Security Issues
+
+*Update - Freemius SDK updated to Version 2.4.1
 = v2.9 -> 16 December 2020 =
 *Fix Popup Model issue
 *Update - Freemius SDK updated to Version 2.4.1
