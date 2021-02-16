@@ -10,8 +10,6 @@ if ( ! class_exists( 'wphr_Insights' ) ) :
  * and admin email.
  *
  * @version 1.0
- *
- * @author Tareq Hasan <tareq@wphr.com>
  */
 class wphr_Insights {
 

@@ -219,30 +219,30 @@ class Leave_HolidayByLocation_List_Table extends WP_List_Table {
 
 
         if ( ! empty( $_GET['s'] ) ) {
-            $args['s'] = $_GET['s'];
+            $args['s'] = sanitize_text_field($_GET['s']);
         }
 
-        if ( isset( $_GET['from'] ) && $_GET['from'] != '' ) {
+        if ( isset( $_GET['from'] ) && sanitize_text_field($_GET['from']) != '' ) {
             $args['from'] = date( 'Y-m-d', strtotime( $_GET['from'] ) );
         } else {
             $args['from'] = date( 'Y-01-01' );
         }
 
-        if ( isset( $_GET['to'] ) && $_GET['to'] != '' ) {
+        if ( isset( $_GET['to'] ) && sanitize_text_field($_GET['to']) != '' ) {
             $args['to'] = date( 'Y-m-d', strtotime( $_GET['to'] . '+1day' ) );
         } else {
             $args['to'] = date( 'Y-12-31' );
         }
 
-        if ( isset( $_GET['country'] ) && $_GET['country'] != '' ) {
+        if ( isset( $_GET['country'] ) && sanitize_text_field($_GET['country']) != '' ) {
             $args['country'] = trim( $_GET['country'] ) ;
         } else {
             $args['country'] = '';
         }
 
         if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
-            $args['orderby'] = $_REQUEST['orderby'];
-            $args['order'] = $_REQUEST['order'] ;
+            $args['orderby'] = sanitize_text_field($_REQUEST['orderby']);
+            $args['order'] = sanitize_text_field($_REQUEST['order']) ;
         }
 
         $this->items  = wphr_hr_get_holidaysByLocation( $args );

@@ -5,7 +5,7 @@
         <div class="updated">
             <p><?php _e( 'Company information has been updated!', 'wphr' ); ?></p>
         </div>
-    <?php } else if ( isset( $_GET['msg'] ) && $_GET['msg'] == 'error' ) { ?>
+    <?php } else if ( isset( $_GET['msg'] ) && sanitize_text_field($_GET['msg']) == 'error' ) { ?>
         <?php
             if ( ! empty( $_GET['error-company'] ) ) {
                 $errors[] = __( 'Company name is required', 'wphr' );

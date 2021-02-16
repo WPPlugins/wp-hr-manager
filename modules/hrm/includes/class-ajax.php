@@ -120,7 +120,7 @@ class Ajax_Handler {
         }
 
         $request_id = isset($_POST['leave_request_id']) ? intval($_POST['leave_request_id']) : 0;
-        $comments = isset($_POST['reason']) ? $_POST['reason'] : '';
+        $comments = isset($_POST['reason']) ? sanitize_text_field($_POST['reason']) : '';
 
         global $wpdb;
         $update = $wpdb->update($wpdb->prefix . 'wphr_hr_leave_requests', array('comments' => $comments), array('id' => $request_id)
@@ -213,8 +213,8 @@ class Ajax_Handler {
     function import_ical() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        if (isset($_POST['location_id']) && $_POST['location_id'] != 0 && !empty($_POST['location_id'])) {
-            $location_id = $_POST['location_id'];
+        if (isset($_POST['location_id']) && sanitize_text_field($_POST['location_id']) != 0 && !empty($_POST['location_id'])) {
+            $location_id = sanitize_text_field($_POST['location_id']);
         } else {
             $location_id = 0;
         }
@@ -653,7 +653,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $date = ( empty($_POST['date']) ) ? current_time('mysql') : $_POST['date'];
+        $date = ( empty($_POST['date']) ) ? current_time('mysql') : sanitize_text_field($_POST['date']);
         $comment = strip_tags($_POST['comment']);
         $status = strip_tags($_POST['status']);
         $types = wphr_hr_get_employee_types();
@@ -687,7 +687,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $date = ( empty($_POST['date']) ) ? current_time('mysql') : $_POST['date'];
+        $date = ( empty($_POST['date']) ) ? current_time('mysql') : sanitize_text_field($_POST['date']);
         $comment = strip_tags($_POST['comment']);
         $pay_rate = number_format($_POST['pay_rate'], 2);
         $pay_type = strip_tags($_POST['pay_type']);
@@ -896,10 +896,10 @@ class Ajax_Handler {
         $this->verify_nonce('employee_update_terminate');
 
         $employee_id = isset($_POST['employee_id']) ? intval($_POST['employee_id']) : 0;
-        $terminate_date = ( empty($_POST['terminate_date']) ) ? current_time('mysql') : $_POST['terminate_date'];
-        $termination_type = isset($_POST['termination_type']) ? $_POST['termination_type'] : '';
-        $termination_reason = isset($_POST['termination_reason']) ? $_POST['termination_reason'] : '';
-        $eligible_for_rehire = isset($_POST['eligible_for_rehire']) ? $_POST['eligible_for_rehire'] : '';
+        $terminate_date = ( empty($_POST['terminate_date']) ) ? current_time('mysql') : sanitize_text_field($_POST['terminate_date']);
+        $termination_type = isset($_POST['termination_type']) ? sanitize_text_field($_POST['termination_type']) : '';
+        $termination_reason = isset($_POST['termination_reason']) ? sanitize_text_field($_POST['termination_reason']) : '';
+        $eligible_for_rehire = isset($_POST['eligible_for_rehire']) ? sanitize_text_field($_POST['eligible_for_rehire']) : '';
 
         $fields = [
             'employee_id' => $employee_id,
@@ -1075,11 +1075,11 @@ class Ajax_Handler {
     public function employee_update_performance() {
 
         // check permission for adding performance
-        if (isset($_POST['employee_id']) && $_POST['employee_id'] && !current_user_can('wphr_edit_employee', $_POST['employee_id'])) {
+        if (isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) && !current_user_can('wphr_edit_employee', $_POST['employee_id'])) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $type = isset($_POST['type']) ? $_POST['type'] : '';
+        $type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
 
         if ($type && $type == 'reviews') {
             $employee_id = isset($_POST['employee_id']) ? intval($_POST['employee_id']) : 0;
@@ -1150,7 +1150,7 @@ class Ajax_Handler {
             $employee_assessment = isset($_POST['employee_assessment']) ? esc_textarea($_POST['employee_assessment']) : '';
             $supervisor = isset($_POST['supervisor']) ? intval($_POST['supervisor']) : 0;
             $supervisor_assessment = isset($_POST['supervisor_assessment']) ? esc_textarea($_POST['supervisor_assessment']) : '';
-            $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : $_POST['performance_date'];
+            $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : sanitize_text_field($_POST['performance_date']);
             $additional=serialize($_POST['additional']);
 
             // some basic validations
@@ -1472,14 +1472,14 @@ class Ajax_Handler {
         $color = isset($_POST['color']) ? sanitize_text_field($_POST['color']) : '';
         $department = isset($_POST['department']) ? intval($_POST['department']) : 0;
         $designation = isset($_POST['designation']) ? intval($_POST['designation']) : 0;
-        $gender = isset($_POST['gender']) ? $_POST['gender'] : 0;
-        $marital_status = isset($_POST['maritial']) ? $_POST['maritial'] : 0;
+        $gender = isset($_POST['gender']) ? sanitize_text_field($_POST['gender']) : 0;
+        $marital_status = isset($_POST['maritial']) ? sanitize_text_field($_POST['maritial']) : 0;
         $activate = isset($_POST['rateTransitions']) ? intval($_POST['rateTransitions']) : 1;
-        $description = isset($_POST['description']) ? $_POST['description'] : '';
+        $description = isset($_POST['description']) ? sanitize_text_field($_POST['description']) : '';
         $after_x_day = isset($_POST['no_of_days']) ? intval($_POST['no_of_days']) : '';
         $effective_date = isset($_POST['effective_date']) ? convert_to_data_format( $_POST['effective_date'] ) : '';
-        $location = isset($_POST['location']) ? $_POST['location'] : '';
-        $instant_apply = isset($_POST['apply']) ? $_POST['apply'] : '';
+        $location = isset($_POST['location']) ? sanitize_text_field($_POST['location']) : '';
+        $instant_apply = isset($_POST['apply']) ? sanitize_text_field($_POST['apply']) : '';
 
         $policy_id = wphr_hr_leave_insert_policy(array(
             'id' => $policy_id,
@@ -1526,9 +1526,9 @@ class Ajax_Handler {
         $start_date = isset($_POST['start_date']) ? convert_to_data_format( $_POST['start_date'] ): '';
         $end_date = isset($_POST['end_date']) && !empty($_POST['end_date']) ? convert_to_data_format( $_POST['end_date'] ) : $start_date;
         $end_date = date('Y-m-d H:i:s', strtotime($end_date . ' +1 day'));
-        $description = isset($_POST['description']) ? $_POST['description'] : '';
-        $range_status = isset($_POST['range']) ? $_POST['range'] : 'off';
-        $location_id = isset($_POST['location_id']) ? $_POST['location_id'] : 0;
+        $description = isset($_POST['description']) ? sanitize_text_field($_POST['description']) : '';
+        $range_status = isset($_POST['range']) ? sanitize_text_field($_POST['range']) : 'off';
+        $location_id = isset($_POST['location_id']) ? sanitize_text_field($_POST['location_id']) : 0;
         $error = true;
 
 
@@ -1640,7 +1640,7 @@ class Ajax_Handler {
             $now_str = strtotime($interval, $now_str);
         }
 
-        $policy_id = isset($_POST['type']) && $_POST['type'] ? $_POST['type'] : false;
+        $policy_id = isset($_POST['type']) && sanitize_text_field($_POST['type']) ? sanitize_text_field($_POST['type']) : false;
 
         if (!$policy_id) {
             $this->send_error(__('Please select a policy', 'wphr'));
@@ -1760,7 +1760,7 @@ class Ajax_Handler {
             $this->send_error(__('Please select an employee', 'wphr'));
         }
 
-        $policy_id = isset($_POST['type']) && $_POST['type'] ? $_POST['type'] : false;
+        $policy_id = isset($_POST['type']) && sanitize_text_field($_POST['type']) ? sanitize_text_field($_POST['type']) : false;
 
         if (!$policy_id) {
             $flag = false;
@@ -1787,8 +1787,8 @@ class Ajax_Handler {
             //$this->send_error( sprintf( __( 'Leave Duration Should Be maximum 8 Hours', 'wphr' ) ) );
         }
 
-        $start_date = $_POST['start_date'];
-        $end_date = $_POST['end_date'];
+        $start_date = sanitize_text_field($_POST['start_date']);
+        $end_date = sanitize_text_field($_POST['end_date']);
 
         $start = $start_date . ' ' . date('H:i:s', $start_time);
         $end = $end_date . ' ' . date('H:i:s', $end_time);
@@ -1814,7 +1814,7 @@ class Ajax_Handler {
      */
     public function leave_assign_employee_policy() {
         $this->verify_nonce('wp-wphr-hr-nonce');
-        $employee_id = isset($_POST['employee_id']) && $_POST['employee_id'] ? intval($_POST['employee_id']) : false;
+        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? intval($_POST['employee_id']) : false;
 
         if (!$employee_id) {
             $this->send_error(__('Please select an employee', 'wphr'));
@@ -1890,8 +1890,8 @@ class Ajax_Handler {
 
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $employee_id = isset($_POST['employee_id']) && $_POST['employee_id'] ? intval($_POST['employee_id']) : false;
-        $policy_id = isset($_POST['policy_id']) && $_POST['policy_id'] ? intval($_POST['policy_id']) : false;
+        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? intval($_POST['employee_id']) : false;
+        $policy_id = isset($_POST['policy_id']) && sanitize_text_field($_POST['policy_id']) ? intval($_POST['policy_id']) : false;
         $available = 0;
 
         if (!$employee_id) {
@@ -1967,7 +1967,7 @@ class Ajax_Handler {
         $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ). ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
         $date_array = array();
-        if ($_POST['leave_from'] != $_POST['leave_to']) {
+        if ( sanitize_text_field($_POST['leave_from']) != sanitize_text_field($_POST['leave_to'])) {
             $day_wise_from_times = $_POST['day_wise_from_times'];
             $day_wise_to_times = $_POST['day_wise_to_times'];
 

@@ -36,8 +36,8 @@ class Leave_Holiday_List_Table extends WP_List_Table
         if ( $which != 'top' ) {
             return;
         }
-        $from = ( isset( $_GET['from'] ) ? $_GET['from'] : wphr_format_date( date( 'Y-01-01' ) ) );
-        $to = ( isset( $_GET['to'] ) ? $_GET['to'] : wphr_format_date( date( 'Y-12-31' ) ) );
+        $from = ( isset( $_GET['from'] ) ? sanitize_text_field($_GET['from']) : wphr_format_date( date( 'Y-01-01' ) ) );
+        $to = ( isset( $_GET['to'] ) ? sanitize_text_field($_GET['to']) : wphr_format_date( date( 'Y-12-31' ) ) );
         ?>
 
         <label class="screen-reader-text" for="new_role"><?php 
@@ -270,10 +270,10 @@ class Leave_Holiday_List_Table extends WP_List_Table
             'order'   => 'ASC',
         );
         if ( !empty($_GET['s']) ) {
-            $args['s'] = $_GET['s'];
+            $args['s'] = sanitize_text_field($_GET['s']);
         }
         
-        if ( isset( $_GET['from'] ) && $_GET['from'] != '' ) {
+        if ( isset( $_GET['from'] ) && sanitize_text_field($_GET['from']) != '' ) {
             $args['from'] = date( 'Y-m-d', strtotime( convert_to_data_format( $_GET['from'] ) ) );
         } else {
             $args['from'] = date( 'Y-01-01' );
@@ -288,8 +288,8 @@ class Leave_Holiday_List_Table extends WP_List_Table
         
         
         if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
-            $args['orderby'] = $_REQUEST['orderby'];
-            $args['order'] = $_REQUEST['order'];
+            $args['orderby'] = sanitize_text_field($_REQUEST['orderby']);
+            $args['order'] = sanitize_text_field($_REQUEST['order']);
         }
         
         $this->items = wphr_hr_get_holidays( $args );

@@ -2,7 +2,6 @@
 /**
  * Installation related functions and actions.
  *
- * @author Tareq Hasan
  * @package wphr
  */
 

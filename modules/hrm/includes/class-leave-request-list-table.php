@@ -211,7 +211,7 @@ class Leave_Requests_List_Table extends \WP_List_Table
             'status'    => __( 'Status', 'wphr' ),
             'reason'    => __( 'Leave Reason', 'wphr' ),
         );
-        if ( isset( $_GET['status'] ) && $_GET['status'] == 3 ) {
+        if ( isset( $_GET['status'] ) && sanitize_text_field($_GET['status']) == 3 ) {
             $columns['comment'] = __( 'Reject Reason', 'wphr' );
         }
         return $columns;
@@ -354,8 +354,8 @@ class Leave_Requests_List_Table extends \WP_List_Table
             'status'      => ( $this->page_status == 4 ? 1 : $this->page_status ),
             'is_archived' => $is_archived,
             'year'        => '',
-            'orderby'     => ( isset( $_GET['orderby'] ) ? $_GET['orderby'] : 'created_on' ),
-            'order'       => ( isset( $_GET['order'] ) ? $_GET['order'] : 'DESC' ),
+            'orderby'     => ( isset( $_GET['orderby'] ) ? sanitize_text_field($_GET['orderby']) : 'created_on' ),
+            'order'       => ( isset( $_GET['order'] ) ? sanitize_text_field($_GET['order']) : 'DESC' ),
         );
         $employee_details = wp_get_current_user();
         $employee_id = $employee_details->ID;

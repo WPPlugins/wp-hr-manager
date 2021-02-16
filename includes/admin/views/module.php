@@ -1,6 +1,6 @@
 <?php
 
-$tab                = isset( $_GET['tab'] ) && ! empty( $_GET['tab'] ) ? $_GET['tab'] : false;
+$tab                = isset( $_GET['tab'] ) && ! empty( $_GET['tab'] ) ? sanitize_text_field($_GET['tab']) : false;
 $modules            = wphr()->modules->get_query_modules( $tab );
 $all_active_modules = wphr()->modules->get_active_modules();
 $count_all          = count( wphr()->modules->get_modules() );
@@ -11,7 +11,7 @@ $all_url            = admin_url( 'admin.php/?page=wphr-modules' );
 $active_url         = admin_url( 'admin.php/?page=wphr-modules&tab=active' );
 $inactive_url       = admin_url( 'admin.php/?page=wphr-modules&tab=inactive' );
 
-$current_tab        = isset( $_GET['tab'] ) ? $_GET['tab'] : ''
+$current_tab        = isset( $_GET['tab'] ) ? sanitize_text_field($_GET['tab']) : ''
 ?>
 <div class="wrap wphr-settings">
 	<h2><?php _e( 'Modules', 'wphr' ); ?></h2>

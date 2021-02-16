@@ -194,7 +194,7 @@ class HR_Manager_List_Table extends \WP_List_Table {
         $this->page_status     = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'] ) : 'active';
 
         // only ncessary because we have sample data
-		$search_term = isset( $_REQUEST['s'] ) ? $_REQUEST['s'] : '';
+		$search_term = isset( $_REQUEST['s'] ) ? sanitize_text_field($_REQUEST['s']) : '';
         $args = array(
 		    'search'     => '*' . esc_attr( $search_term ) . '*',
             'paged' => $current_page,

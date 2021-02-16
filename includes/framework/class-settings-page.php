@@ -32,7 +32,7 @@ class WPHR_Settings_Page {
         if ( $sections = $this->get_sections() ) {
 
             if ( isset( $_REQUEST['section'] ) && array_key_exists( $_REQUEST['section'], $sections ) ) {
-                $current_section = $_REQUEST['section'];
+                $current_section = sanitize_text_field($_REQUEST['section']);
                 $option_id = 'wphr_settings_' . $this->id . '_' . $current_section;
             } else {
                 $option_id = 'wphr_settings_' . $this->id . '_' . strtolower( reset( $sections ) ); // section's first element

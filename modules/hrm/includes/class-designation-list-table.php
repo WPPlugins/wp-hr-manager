@@ -166,7 +166,7 @@ class Designation_List_Table extends \WP_List_Table {
 
         if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
             $args['orderby'] = 'title';
-            $args['order'] = $_REQUEST['order'] ;
+            $args['order'] = sanitize_text_field($_REQUEST['order']) ;
         }
 
         $this->items  = wphr_hr_get_designations( $args );

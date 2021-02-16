@@ -34,9 +34,9 @@ class Employee_List_Table extends \WP_List_Table {
             return;
         }
 
-        $selected_desingnation = ( isset( $_GET['filter_designation'] ) ) ? $_GET['filter_designation'] : 0;
-        $selected_department   = ( isset( $_GET['filter_department'] ) ) ? $_GET['filter_department'] : 0;
-        $selected_type   = ( isset( $_GET['filter_employment_type'] ) ) ? $_GET['filter_employment_type'] : '';
+        $selected_desingnation = ( isset( $_GET['filter_designation'] ) ) ? sanitize_text_field($_GET['filter_designation']) : 0;
+        $selected_department   = ( isset( $_GET['filter_department'] ) ) ? sanitize_text_field($_GET['filter_department']) : 0;
+        $selected_type   = ( isset( $_GET['filter_employment_type'] ) ) ? sanitize_text_field($_GET['filter_employment_type']) : '';
         ?>
         <div class="alignleft actions">
 
@@ -310,31 +310,31 @@ class Employee_List_Table extends \WP_List_Table {
         );
 
         if ( isset( $_REQUEST['s'] ) && !empty( $_REQUEST['s'] ) ) {
-            $args['s'] = $_REQUEST['s'];
+            $args['s'] = sanitize_text_field($_REQUEST['s']);
         }
 
         if ( isset( $_REQUEST['orderby'] ) && !empty( $_REQUEST['orderby'] ) ) {
-            $args['orderby'] = $_REQUEST['orderby'];
+            $args['orderby'] = sanitize_text_field($_REQUEST['orderby']);
         }
 
         if ( isset( $_REQUEST['status'] ) && !empty( $_REQUEST['status'] ) && current_user_can( wphr_hr_get_manager_role() ) ) {
-            $args['status'] = $_REQUEST['status'];
+            $args['status'] = sanitize_text_field($_REQUEST['status']);
         }
 
         if ( isset( $_REQUEST['order'] ) && !empty( $_REQUEST['order'] ) ) {
-            $args['order'] = $_REQUEST['order'];
+            $args['order'] = sanitize_text_field($_REQUEST['order']);
         }
 
         if ( isset( $_REQUEST['filter_designation'] ) && $_REQUEST['filter_designation'] ) {
-            $args['designation'] = $_REQUEST['filter_designation'];
+            $args['designation'] = sanitize_text_field($_REQUEST['filter_designation']);
         }
 
         if ( isset( $_REQUEST['filter_department'] ) && $_REQUEST['filter_department'] ) {
-            $args['department'] = $_REQUEST['filter_department'];
+            $args['department'] = sanitize_text_field($_REQUEST['filter_department']);
         }
 
         if ( isset( $_REQUEST['filter_employment_type'] ) && $_REQUEST['filter_employment_type'] ) {
-            $args['type'] = $_REQUEST['filter_employment_type'];
+            $args['type'] = sanitize_text_field($_REQUEST['filter_employment_type']);
         }
 
         $this->counts = wphr_hr_employee_get_status_count();

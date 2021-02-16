@@ -129,7 +129,7 @@ class Admin_Menu {
      * @return void
      */
     public function company_page() {
-        $action = isset( $_GET['action'] ) ? $_GET['action'] : 'list';
+        $action = isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list';
 
         switch ($action) {
             case 'edit':

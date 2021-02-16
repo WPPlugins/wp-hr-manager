@@ -4,14 +4,13 @@ Plugin URI: http://www.wphrmanager.com/
 
 ==  Credits  ==
 
-This plugin uses [WP ERP]  BY Tareq Hasan,Nizam Uddin,weDevs.
-
+This plugin uses [WP ERP] BY Tareq Hasan,Nizam Uddin,weDevs.
 
 Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems
 Tags: HR, Human Resources, HRM, Attendance, Recruitment, Absence, Appraisal, Assessment, Leave, Clock In, Employee Self Service, ESS, HRIS, Human Resource, Personnel, People Management, WP-HR Manager, WPHR, job, jobs, job listing, vacancies, small business, SME, employee, leave management, holiday, check in, checkin, check out, checkout, clock in, GDPR
 Requires at least: 4.4
-Tested up to: 5.6
-Stable tag: trunk
+Tested up to: 5.6.1
+Stable tag: 2.9.2
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -57,7 +56,7 @@ This plugin includes -
 * WordPress admin dashboard customizing features
 * DashBoard Tab added in the setting page
 * Admin can hid/show the dashboard widgets as well as in the employee profile
-*Emoloyee have option to show/hide Annual Work Anniversary,Birthday Anniversary and InOutopts from profile edit window
+* Emoloyee have option to show/hide Annual Work Anniversary,Birthday Anniversary and InOutopts from profile edit window
 * Audit log - track changes to records
 * 44 currencies supported
 * Announcements feature - send to specific employees or all employees 
@@ -65,6 +64,23 @@ This plugin includes -
 
 This plugin is forked from https://wordpress.org/plugins/erp/ by Tareq Hasan,Nizam Uddin,weDevs
 in order to keep up with changes to the core WordPress.
+
+This plugin includes additional features than the original plugin:
+
+ * Enhancements to leave management, fixes, and licensing SDK.
+ * Plugin supports in multiple languages.
+ * Added feature to book leave from the front end view.
+ * Added feature to resend the welcome email.
+ * Added feature to allow more than one leave per day.
+ * Enable employees to apply for leave for a half-day or a few hours based on their needs.
+ * Calculate leave from the start date (by months left in the year).
+ * Enable leave for future and past years.
+ * Added feature to be able to sync "Who is out" widget with the calendar.
+ * Display all employees on the calendar of who is going to be off throughout the year.
+ * Added feature to only display assigned leave policies to the employee.
+ * Added feature to display employee leave to the line managers.
+ * Added feature to change the employee profile title based on the department.
+ * Added feature to archive old leave requests  (PRO VERSION ONLY).
 
 = Upgrade to WP-HR Manager Pro for additional features =
 * Reports
@@ -175,29 +191,32 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
-= v2.9.1 -> 05 January 2021 =
-*Fix Security Issues
 
-*Update - Freemius SDK updated to Version 2.4.1
+= v2.9.2 -> 16 February 2021 =
+* Fix Security Issues
+
+= v2.9.1 -> 05 January 2021 =
+* Fix Security Issues
+* Update - Freemius SDK updated to Version 2.4.1
+
 = v2.9 -> 16 December 2020 =
-*Fix Popup Model issue
-*Update - Freemius SDK updated to Version 2.4.1
+* Fix Popup Model issue
+* Update - Freemius SDK updated to Version 2.4.1
 
 = v2.8 -> 04 September 2020 =
-*Fix-Leave Entitlement deletion issue
+* Fix-Leave Entitlement deletion issue
 
 = v2.7 -> 29 July 2020 =
-Update - Freemius SDK updated to Version 2.4.0
+* Update - Freemius SDK updated to Version 2.4.0
 
 = v2.6 -> 8 April 2020 =
  * Fix - Fix leave entitlement issue
  * Feature - Add dishboardwidget Tab to hid/show widgets on Dashboard and employee profile
- *Fix-Fix company location issue
- *Feature -change the province/state dropdown with text Field in the employee profile
+ * Fix-Fix company location issue
+ * Feature - change the province/state dropdown with text Field in the employee profile
 
 = v2.5 -> 20 March 2020 =
-Update - Freemius SDK updated to Version 2.3.2 
-
+* Update - Freemius SDK updated to Version 2.3.2 
 
 = v2.4 -> 25 November 2019 =
  * Fix - Fix minor issues
@@ -279,7 +298,6 @@ Update - Freemius SDK updated to Version 2.3.2
  * Tweak - Added Pagination on Holiday page
  * Updated - Freemius SDK 
 
-
 = v0.1.8.1 -> 19 July 2018 =
  * Fix - Leave totals not displaying correctly
 
@@ -321,20 +339,16 @@ Update - Freemius SDK updated to Version 2.3.2
 
 = v0.1.3 -> 03 October 2017 =
  * Fixes compatibility issues with mobiles
-
  * Improves responsive displays on front and back end
  * Added UK English, Polish and Lithuanian (part) translation files
 
 = v0.1.2 -> 27 September 2017 =
-
  * Updated more code with WordPress slug
 
 = v0.1.1 -> 24 September 2017 =
-
  * Updated Freemius code with WordPress slug
 
 = v0.1 -> 24 September 2017 =
-
  * Beta Release
 
 
@@ -435,7 +449,6 @@ Fixed Available Leave showing as a hyphen
 Fixed Common holidays not taken into account on leave requests
 Tweak - Added Pagination on Holiday page
 Updated Freemius SDK 
-
 
 = v0.1.8.1 -> 19 July 2018 =
 Fix - Leave total not displaying correctly

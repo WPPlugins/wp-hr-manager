@@ -6,7 +6,7 @@
         ?>
     </h2>
 	<?php
-	if( isset( $_GET['status'] ) && $_GET['status'] ){
+	if( isset( $_GET['status'] ) && sanitize_text_field($_GET['status']) ){
 		echo sprintf( '<div class="notice notice-success"><p>%s</p></div>', __('Updated user capabilities successfully.', 'wphr') );
 	}
 	?>

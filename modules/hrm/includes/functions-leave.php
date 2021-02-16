@@ -916,7 +916,7 @@ function wphr_hr_holiday_filter_param( $holiday, $args )
         }
         //$holiday = $holiday->where( 'title', 'LIKE',  "%$args_s%" );
         $holiday = $holiday->Where( function ( $q ) {
-            $q->where( 'description', 'LIKE', '%' . $_GET['s'] . '%' )->orwhere( 'title', 'LIKE', '%' . $_GET['s'] . '%' );
+            $q->where( 'description', 'LIKE', '%' . sanitize_text_field($_GET['s']) . '%' )->orwhere( 'title', 'LIKE', '%' . sanitize_text_field($_GET['s']) . '%' );
         } );
     }
     

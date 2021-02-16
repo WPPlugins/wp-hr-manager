@@ -6,7 +6,6 @@ use WPHR\HR_MANAGER\Framework\Traits\Hooker;
 /**
  * Installation related functions and actions.
  *
- * @author Tareq Hasan
  * @package wphr
  */
 
@@ -123,7 +122,7 @@ class Updates {
      * @return void
      */
     public function do_updates() {
-        if ( isset( $_GET['wpwphr_do_update'] ) && $_GET['wpwphr_do_update'] ) {
+        if ( isset( $_GET['wpwphr_do_update'] ) && sanitize_text_field($_GET['wpwphr_do_update']) ) {
             $this->perform_updates();
         }
     }

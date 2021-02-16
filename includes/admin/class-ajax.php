@@ -88,10 +88,10 @@ class Ajax {
         $location_id   = isset( $_POST['location_id'] ) ? intval( sanitize_text_field($_POST['location_id']) ) : 0;
         $office_start_time      = isset( $_POST['office_start_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_start_time'] ) ) : '';
         $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_end_time'] ) ) : '';
-		$office_working_hours = isset( $_POST['office_working_hours'] ) ? $_POST['office_working_hours'] : 9; 
+		$office_working_hours = isset( $_POST['office_working_hours'] ) ? sanitize_text_field($_POST['office_working_hours']) : 9; 
 		$office_timezone	  = isset( $_POST['office_timezone'] ) ? sanitize_text_field( $_POST['office_timezone'] ) : '';	
-        $office_financial_year_start = isset( $_POST['office_financial_year_start'] ) ? $_POST['office_financial_year_start'] : '';
-        $office_financial_day_start = isset( $_POST['office_financial_day_start'] ) ? $_POST['office_financial_day_start'] : '';
+        $office_financial_year_start = isset( $_POST['office_financial_year_start'] ) ? sanitize_text_field($_POST['office_financial_year_start']) : '';
+        $office_financial_day_start = isset( $_POST['office_financial_day_start'] ) ? sanitize_text_field($_POST['office_financial_day_start']) : '';
         $args = [
             'id'         => $location_id,
             'name'       => $location_name,

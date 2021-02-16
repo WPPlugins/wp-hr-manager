@@ -202,8 +202,8 @@ class Leave_Policies_List_Table extends WP_List_Table {
         );
 
         if ( isset( $_REQUEST['orderby'] ) && isset( $_REQUEST['order'] ) ) {
-            $args['orderby'] = $_REQUEST['orderby'];
-            $args['order'] = $_REQUEST['order'] ;
+            $args['orderby'] = sanitize_text_field($_REQUEST['orderby']);
+            $args['order'] = sanitize_text_field($_REQUEST['order']) ;
         }
 
         $this->items  = wphr_hr_leave_get_policies( $args );

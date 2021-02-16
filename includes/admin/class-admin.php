@@ -33,7 +33,7 @@ class Admin_Page {
         // Setup/welcome
         if ( ! empty( $_GET['page'] ) ) {
 
-            if ( 'wphr-setup' == $_GET['page'] ) {
+            if ( 'wphr-setup' == sanitize_text_field($_GET['page']) ) {
                 include_once dirname( __FILE__ ) . '/class-setup-wizard.php';
             }
         }

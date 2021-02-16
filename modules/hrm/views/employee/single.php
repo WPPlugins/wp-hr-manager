@@ -84,7 +84,7 @@
                                     <a class="button" href="#" id="wphr-employee-terminate" data-id="<?php echo $employee->id; ?>" data-template="wphr-employment-terminate" data-title="<?php _e( 'Terminate Employee', 'wphr' ); ?>"><?php _e( 'Terminate', 'wphr' ); ?></a>
                                 <?php endif; ?>
 
-                                <?php if ( ( isset( $_GET['tab'] ) && $_GET['tab'] == 'general' ) || !isset( $_GET['tab'] )  ): ?>
+                                <?php if ( ( isset( $_GET['tab'] ) && sanitize_text_field($_GET['tab']) == 'general' ) || !isset( $_GET['tab'] )  ): ?>
                                     <a class="button" id="wphr-employee-print" href="#"><?php _e( 'Print', 'wphr' ); ?></a>
                                 <?php endif ?>
                             </div>

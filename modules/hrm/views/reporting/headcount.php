@@ -13,8 +13,8 @@
         $start_year      = $company_starts ? date( 'Y', strtotime( $company_starts ) ) : current_time( 'Y' );
         $current_year    = current_time( 'Y' );
         $dept_raw        = wphr_hr_get_departments_dropdown_raw();
-        $query_dept      = isset( $_REQUEST['department'] ) && '-1' != $_REQUEST['department'] ? intval( $_REQUEST['department'] ) : '';
-        $query_year      = isset( $_REQUEST['year'] ) && '-1' != $_REQUEST['year'] ? intval( $_REQUEST['year'] ) : '';
+        $query_dept      = isset( $_REQUEST['department'] ) && '-1' != sanitize_text_field($_REQUEST['department']) ? intval( $_REQUEST['department'] ) : '';
+        $query_year      = isset( $_REQUEST['year'] ) && '-1' != sanitize_text_field($_REQUEST['year']) ? intval( $_REQUEST['year'] ) : '';
         $query           = "SELECT user_id, department, hiring_date, termination_date FROM {$wpdb->prefix}wphr_hr_employees";
         $user_all        = $wpdb->get_results( $query );
         $user_filtered   = [];

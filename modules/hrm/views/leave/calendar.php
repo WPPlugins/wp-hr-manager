@@ -43,7 +43,7 @@ foreach ( $leave_requests as $key => $leave_request ) {
              <?php
                 wphr_html_form_input( array(
                     'name'        => 'department',
-                    'value'       =>  isset( $_GET['department'] ) ? $_GET['department'] : '',
+                    'value'       =>  isset( $_GET['department'] ) ? sanitize_text_field($_GET['department']) : '',
                     'class'       => 'wphr-hrm-select2-add-more wphr-hr-dept-drop-down',
                     'custom_attr' => array( 'data-id' => 'wphr-new-dept' ),
                     'type'        => 'select',
@@ -52,7 +52,7 @@ foreach ( $leave_requests as $key => $leave_request ) {
 
                 wphr_html_form_input( array(
                     'name'        => 'designation',
-                    'value'       => isset( $_GET['designation'] ) ? $_GET['designation'] : '',
+                    'value'       => isset( $_GET['designation'] ) ? sanitize_text_field($_GET['designation']) : '',
                     'class'       => 'wphr-hrm-select2-add-more wphr-hr-desi-drop-down',
                     'custom_attr' => array( 'data-id' => 'wphr-new-designation' ),
                     'type'        => 'select',

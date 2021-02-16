@@ -52,8 +52,8 @@ class Form_Handler {
         if (!isset($_POST['wphr_leave_calendar_filter'])) {
             return;
         }
-        $designation = isset($_POST['designation']) ? $_POST['designation'] : '';
-        $department = isset($_POST['department']) ? $_POST['department'] : '';
+        $designation = isset($_POST['designation']) ? sanitize_text_field($_POST['designation']) : '';
+        $department = isset($_POST['department']) ? sanitize_text_field($_POST['department']) : '';
         $url = admin_url("admin.php?page=wphr-leave-calendar&designation=$designation&department=$department");
         wp_redirect($url);
         exit();
@@ -77,7 +77,7 @@ class Form_Handler {
             return false;
         }
 
-        if ($_GET['page'] != $page_id) {
+        if ( sanitize_text_field($_GET['page']) != $page_id) {
             return false;
         }
 
@@ -106,7 +106,7 @@ class Form_Handler {
             wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        if (isset($_POST['action']) && $_POST['action'] == 'trash') {
+        if (isset($_POST['action']) && sanitize_text_field($_POST['action']) == 'trash') {
 
             if (isset($_POST['policy_id'])) {
                 wphr_hr_leave_policy_delete($_POST['policy_id']);
@@ -446,9 +446,9 @@ class Form_Handler {
             wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $this->remove_holiday($_GET);
+        $this->remove_holiday(sanitize_text_field($_GET));
 
-        $query_arg = add_query_arg(array('s' => $_GET['s'], 'from' => $_GET['from'], 'to' => $_GET['to']), $_GET['_wp_http_referer']);
+        $query_arg = add_query_arg(array('s' => sanitize_text_field($_GET['s']), 'from' => sanitize_text_field($_GET['from']), 'to' => sanitize_text_field($_GET['to'])), sanitize_text_field($_GET['_wp_http_referer']));
         wp_redirect($query_arg);
         exit();
     }
@@ -511,7 +511,7 @@ class Form_Handler {
 
         $is_single = !isset($_POST['assignment_to']);
         $leave_policy = isset($_POST['leave_policy']) ? intval($_POST['leave_policy']) : '-1';
-        $leave_period = isset($_POST['leave_period']) ? $_POST['leave_period'] : '-1';
+        $leave_period = isset($_POST['leave_period']) ? sanitize_text_field($_POST['leave_period']) : '-1';
         $single_employee = isset($_POST['single_employee']) ? intval($_POST['single_employee']) : '-1';
         $location = isset($_POST['location']) ? intval($_POST['location']) : '-1';
         $department = isset($_POST['department']) ? intval($_POST['department']) : '-1';
@@ -617,7 +617,7 @@ class Form_Handler {
         $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ) . ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
 
         $date_array = array();
-        if ($_POST['leave_from'] != $_POST['leave_to']) {
+        if (sanitize_text_field($_POST['leave_from']) != sanitize_text_field($_POST['leave_to'])) {
             $day_wise_from_times = $_POST['day_wise_from_times'];
             $day_wise_to_times = $_POST['day_wise_to_times'];
 
@@ -842,7 +842,7 @@ class Form_Handler {
             wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $action = $_GET['leave_action'];
+        $action = sanitize_text_field($_GET['leave_action']);
         $stauses = array(
             'delete',
             'reject',
@@ -882,12 +882,12 @@ class Form_Handler {
                 break;
 
             case 'archive':
-                $status = $_GET['alllist'] ? 'all' : 1;
+                $status = sanitize_text_field($_GET['alllist']) ? 'all' : 1;
                 wphr_hr_archive_unarchive_approved_leaves($request_id);
                 break;
 
             case 'unarchive':
-                $status = $_GET['alllist'] ? 'all' : 4;
+                $status = sanitize_text_field($_GET['alllist']) ? 'all' : 4;
                 wphr_hr_archive_unarchive_approved_leaves($request_id, 0);
                 break;
         }
@@ -1000,7 +1000,7 @@ class Form_Handler {
         $apply_leave_year =  isset($_POST['emp_apply_leave_year']) ? 'on' : '';
         $current_apply_leave_year =  isset($_POST['current_emp_apply_leave_year']) ? 'on' : '';
         $employee_table_data = [
-            'leave_year' => $_POST['emp_leave_year'],
+            'leave_year' => sanitize_text_field($_POST['emp_leave_year']),
             'apply_leave_year' =>  isset($_POST['emp_apply_leave_year']) ? 'on' : '',
         ];
         $employee_row_id = $wpdb->get_var( 'SELECT id FROM '.$wpdb->prefix . 'wphr_hr_employees WHERE user_id = '.$employee_id );
@@ -1010,7 +1010,7 @@ class Form_Handler {
             $employee_table_data['user_id'] = $employee_id;
             $wpdb->insert( $wpdb->prefix . 'wphr_hr_employees', $employee_table_data );
         }
-        if( $apply_leave_year != $current_apply_leave_year || $_POST['current_emp_leave_year'] != $_POST['emp_leave_year'] ){
+        if( $apply_leave_year != $current_apply_leave_year || sanitize_text_field($_POST['current_emp_leave_year']) != sanitize_text_field($_POST['emp_leave_year']) ){
             wphr_hr_update_leave_entities( $employee_id );
         }
 

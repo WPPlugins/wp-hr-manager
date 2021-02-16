@@ -1686,7 +1686,7 @@ function wphr_process_import_export() {
         define( 'WPHR_IS_IMPORTING' , true );
 
         $fields = ! empty( $_POST['fields'] ) ? $_POST['fields'] : [];
-        $type   = isset( $_POST['type'] ) ? $_POST['type'] : '';
+        $type   = isset( $_POST['type'] ) ? sanitize_text_field($_POST['type']) : '';
 
         if ( empty( $type ) ) {
             return;
@@ -1962,7 +1962,7 @@ function wphr_process_import_export() {
  * @return void
  */
 function wphr_importer_notices() {
-    if ( ! isset( $_REQUEST['page'] ) || $_REQUEST['page'] != 'wphr-tools' || ! isset( $_REQUEST['tab'] ) || $_REQUEST['tab'] != 'import' ) {
+    if ( ! isset( $_REQUEST['page'] ) || sanitize_text_field($_REQUEST['page']) != 'wphr-tools' || ! isset( $_REQUEST['tab'] ) || sanitize_text_field($_REQUEST['tab']) != 'import' ) {
         return;
     }
 
@@ -2283,7 +2283,7 @@ function wphr_make_csv_file( $items, $file_name, $field_data = true ) {
  * @param void
  */
 function wphr_import_export_download_sample_action() {
-    if ( ! isset( $_GET['action'] ) || $_GET['action'] != 'download_sample' ) {
+    if ( ! isset( $_GET['action'] ) || sanitize_text_field($_GET['action']) != 'download_sample' ) {
         return;
     }
 
@@ -2774,7 +2774,7 @@ function wphr_user_profile_label( $title ){
     }
     global $post;
     if ( has_shortcode( $post->post_content, 'wp-hr-employee-profile' ) ){
-        $user_id = isset( $_GET['id'] ) && $_GET['id'] ? $_GET['id'] : 0;
+        $user_id = isset( $_GET['id'] ) && sanitize_text_field($_GET['id']) ? $_GET['id'] : 0;
         if( !$user_id ){
             $user_id = get_current_user_id();
         }

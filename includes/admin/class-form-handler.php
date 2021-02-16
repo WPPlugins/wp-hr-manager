@@ -59,7 +59,7 @@ class Form_Handler {
 				}
 			}
 		}
-		$url = add_query_arg( 'status', 'success', $_POST['_wp_http_referer'] );
+		$url = add_query_arg( 'status', 'success', sanitize_text_field($_POST['_wp_http_referer']) );
         wp_redirect( $url );
         exit();
 	}
@@ -100,7 +100,7 @@ class Form_Handler {
 			}
 		}
 	    
-		$url = add_query_arg( 'status', 'success', $_POST['_wp_http_referer'] );
+		$url = add_query_arg( 'status', 'success', sanitize_text_field($_POST['_wp_http_referer']) );
         wp_redirect( $url );
         exit();
 	}
@@ -121,7 +121,7 @@ class Form_Handler {
             return;
         }
 
-        $inactive    =  ( isset( $_GET['tab'] ) && $_GET['tab'] == 'inactive' ) ? true : false;
+        $inactive    =  ( isset( $_GET['tab'] ) && sanitize_text_field($_GET['tab']) == 'inactive' ) ? true : false;
         $modules     = isset( $_POST['modules'] ) ? $_POST['modules'] : array();
         $all_modules = wphr()->modules->get_modules();
 

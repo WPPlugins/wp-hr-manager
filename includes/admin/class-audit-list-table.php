@@ -52,10 +52,10 @@ class Auditlog_List_Table extends \WP_List_Table {
 
         $modules          = wphr_get_audit_log_modules();
         $sections         = wphr_get_audit_log_sub_component();
-        $selected_module  = ( isset( $_GET['filter_module'] ) ) ? $_GET['filter_module'] : '';
-        $selected_section = ( isset( $_GET['filter_section'] ) ) ? $_GET['filter_section'] : '';
+        $selected_module  = ( isset( $_GET['filter_module'] ) ) ? sanitize_text_field($_GET['filter_module']) : '';
+        $selected_section = ( isset( $_GET['filter_section'] ) ) ? sanitize_text_field($_GET['filter_section']) : '';
 
-        $selected_duration = ( isset( $_GET['filter_duration'] ) ) ? $_GET['filter_duration'] : '';
+        $selected_duration = ( isset( $_GET['filter_duration'] ) ) ? sanitize_text_field($_GET['filter_duration']) : '';
 
         ?>
         <div class="alignleft actions">
@@ -234,22 +234,22 @@ class Auditlog_List_Table extends \WP_List_Table {
         );
 
         if ( isset( $_REQUEST['filter_module'] ) && !empty( $_REQUEST['filter_module'] ) ) {
-            $args['component'] = $_REQUEST['filter_module'];
+            $args['component'] = sanitize_text_field($_REQUEST['filter_module']);
         }
 
         if ( isset( $_REQUEST['filter_section'] ) && !empty( $_REQUEST['filter_section'] ) ) {
-            $args['sub_component'] = $_REQUEST['filter_section'];
+            $args['sub_component'] = sanitize_text_field($_REQUEST['filter_section']);
         }
 
         if ( isset( $_REQUEST['filter_duration'] ) && !empty( $_REQUEST['filter_duration'] ) ) {
-            $args['filter_duration'] = $_REQUEST['filter_duration'];
+            $args['filter_duration'] = sanitize_text_field($_REQUEST['filter_duration']);
 
 
             if ( '-1' != $args['filter_duration'] ) {
 
                 if ( $args['filter_duration'] == 'custom' ) {
-                    $args['start'] = isset( $_REQUEST['start'] ) ? $_REQUEST['start'] : '';
-                    $args['end']   = isset( $_REQUEST['end'] ) ? $_REQUEST['end'] : '';
+                    $args['start'] = isset( $_REQUEST['start'] ) ? sanitize_text_field($_REQUEST['start']) : '';
+                    $args['end']   = isset( $_REQUEST['end'] ) ? sanitize_text_field($_REQUEST['end']) : '';
                 } else {
                     $duration      = $this->wphr_log_get_start_end_date( $args['filter_duration'] );
                     $args['start'] = $duration['start'];

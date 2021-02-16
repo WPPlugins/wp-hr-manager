@@ -425,7 +425,7 @@ class Announcement {
             return $post_id;
         }
 
-        $type         = ( isset( $_POST['hr_announcement_assign_type'] ) ) ? $_POST['hr_announcement_assign_type']: '';
+        $type         = ( isset( $_POST['hr_announcement_assign_type'] ) ) ? sanitize_text_field($_POST['hr_announcement_assign_type']) : '';
         $employees    = ( isset( $_POST['hr_announcement_assign_employee'] ) ) ? $_POST['hr_announcement_assign_employee']: array();
         $departments  = ( isset( $_POST['hr_announcement_assign_department'] ) ) ? $_POST['hr_announcement_assign_department']: array();
         $designations = ( isset( $_POST['hr_announcement_assign_designation'] ) ) ? $_POST['hr_announcement_assign_designation']: array();

@@ -7,7 +7,6 @@ namespace WPHR\HR_MANAGER\HRM;
  * Walks down the parent-child relationships and renders the departments
  * table.
  *
- * @author Tareq Hasan
  */
 class Department_Walker extends \Walker {
 

@@ -15,12 +15,12 @@ if( $employee_details->ID ){
         <div class="inside">
             <?php if ( isset( $_GET['msg'] ) ) {
 
-                if ( $_GET['msg'] == 'submitted' ) {
+                if ( sanitize_text_field($_GET['msg']) == 'submitted' ) {
                     wphr_html_show_notice( __( 'Leave request has been submitted successfully.', 'wphr' ) );
-                } elseif ( $_GET['msg'] == 'error' ) {
+                } elseif ( sanitize_text_field($_GET['msg']) == 'error' ) {
                     wphr_html_show_notice( __( 'Something went wrong.', 'wphr' ), 'error' );
                 }
-                elseif ( $_GET['msg'] == 'leave_exist' ) {
+                elseif ( sanitize_text_field($_GET['msg']) == 'leave_exist' ) {
                     wphr_html_show_notice( __( 'Existing Leave Record found within selected range!', 'wphr' ), 'error' );
                 }
 

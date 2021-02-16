@@ -1,7 +1,7 @@
 <div class="wrap">
 
     <?php
-        $current_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'general';
+        $current_tab = isset( $_GET['tab'] ) ? sanitize_text_field($_GET['tab']) : 'general';
 
         $is_crm_activated = wphr_is_module_active( 'crm' );
         $is_hrm_activated = wphr_is_module_active( 'hrm' );

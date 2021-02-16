@@ -6,7 +6,7 @@ $vendorDir = dirname(dirname(__FILE__));
 $baseDir = dirname($vendorDir);
 
 return array(
-    'WPHR\\ORM\\' => array($vendorDir . '/tareq1988/wp-eloquent/src'),
+    'WPHR\\ORM\\' => array($vendorDir . '/eloquent/wp-eloquent/src'),
     'WPHR\\HR_MANAGER\\HRM\\' => array($baseDir . '/modules/hrm/includes'),
 
     'WPHR\\HR_MANAGER\\' => array($baseDir . '/includes'),

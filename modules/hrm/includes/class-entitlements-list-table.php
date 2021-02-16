@@ -49,7 +49,7 @@ class Entitlement_List_Table extends \WP_List_Table {
         }
 
         if (!empty($_GET['financial_year'])) {
-            $selected = $_GET['financial_year'];
+            $selected = sanitize_text_field($_GET['financial_year']);
         } else {
             $financial_year = wphr_get_financial_year_dates();
 
@@ -259,7 +259,7 @@ class Entitlement_List_Table extends \WP_List_Table {
 
         if (isset($_REQUEST['orderby']) && isset($_REQUEST['order'])) {
             $args['orderby'] = 'u.display_name';
-            $args['order'] = $_REQUEST['order'];
+            $args['order'] = sanitize_text_field($_REQUEST['order']);
         }
 
         // calculate start and end dates
@@ -269,7 +269,7 @@ class Entitlement_List_Table extends \WP_List_Table {
         $to_date = $financial_year_dates['end'];
 
         if (!empty($_GET['financial_year'])) {
-            preg_match_all('/^(\d{4})-(\d{4})|(\d{4})$/', $_GET['financial_year'], $matches);
+            preg_match_all('/^(\d{4})-(\d{4})|(\d{4})$/', sanitize_text_field($_GET['financial_year']), $matches);
 
             if (!empty($matches[3][0])) {
                 $from_date = $matches[3][0] . '-01-01 00:00:00';

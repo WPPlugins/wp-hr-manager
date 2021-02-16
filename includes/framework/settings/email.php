@@ -460,7 +460,7 @@ class WPHR_Email_Settings extends WPHR_Settings_Page {
             return;
         }
 
-        $recurrence = isset( $_POST['schedule'] ) ? $_POST['schedule'] : 'hourly';
+        $recurrence = isset( $_POST['schedule'] ) ? sanitize_text_field($_POST['schedule']) : 'hourly';
         wp_clear_scheduled_hook( 'wphr_crm_inbound_email_scheduled_events' );
         wp_schedule_event( time(), $recurrence, 'wphr_crm_inbound_email_scheduled_events' );
     }

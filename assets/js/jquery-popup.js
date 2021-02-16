@@ -2,8 +2,6 @@
 
 /**
  * A simple jQuery modal plugin for our own needs
- *
- * @author Tareq Hasan
  */
 ;(function($, window, document, undefined) {
 

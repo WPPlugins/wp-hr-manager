@@ -78,7 +78,7 @@ function wphr_hr_get_departments( $args = [] ) {
 
     if ( isset( $args['s'] ) ) {
         $results = $department
-                ->where( 'title', 'LIKE', '%'.$_GET['s'].'%' )
+                ->where( 'title', 'LIKE', '%'.sanitize_text_field($_GET['s']).'%' )
                 ->get()
                 ->toArray();
         $results = wphr_array_to_object( $results );

@@ -298,7 +298,7 @@ class Human_Resource
                 break;
             case 'wphr-leave_page_wphr-holiday-assign':
                 
-                if ( isset( $_GET['subpage'] ) && $_GET['subpage'] == 'location' ) {
+                if ( isset( $_GET['subpage'] ) && sanitize_text_field($_GET['subpage']) == 'location' ) {
                 } else {
                     wphr_get_js_template( WPHR_HRM_JS_TMPL . '/holiday.php', 'wphr-hr-holiday-js-tmp' );
                 }
