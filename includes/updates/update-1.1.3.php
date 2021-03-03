@@ -33,7 +33,7 @@ function wphr_ac_update_1_1_3_payment() {
 	$table        = $wpdb->prefix . 'wphr_ac_transactions';
 	$payment      = wphr_get_option( 'wphr_ac_payment', false, 'SPN-{id}' );
 	$pattern      = str_replace( '{id}', '[0-9]+', $payment );
-	$get_payments = $wpdb->get_results("SELECT id, invoice_format FROM $table WHERE form_type = 'payment' AND invoice_format REGEXP '^{$pattern}$'");
+	$get_payments = $wpdb->get_results( $wpdb->prepare( "SELECT id, invoice_format FROM $table WHERE form_type = 'payment' AND invoice_format REGEXP '^{%s}$'", $pattern) );
 
 	foreach ( $get_payments as $key => $value ) {
 		$invoice_number = wphr_ac_updater_get_invoice_num_fromat_from_submit_invoice( $value->invoice_format, $payment );
@@ -53,7 +53,7 @@ function wphr_ac_update_1_1_3_invoice() {
 	$table        = $wpdb->prefix . 'wphr_ac_transactions';
 	$invoice      = wphr_get_option( 'wphr_ac_invoice', false, 'INV-{id}' );
 	$pattern      = str_replace( '{id}', '[0-9]+', $invoice );
-	$get_invoices = $wpdb->get_results("SELECT id, invoice_format FROM $table WHERE form_type = 'invoice' AND invoice_format REGEXP '^{$pattern}$'");
+	$get_invoices = $wpdb->get_results( $wpdb->prepare( "SELECT id, invoice_format FROM $table WHERE form_type = 'invoice' AND invoice_format REGEXP '^{%s}$'", $pattern));
 
 	foreach ( $get_invoices as $key => $value ) {
 		$invoice_number = wphr_ac_updater_get_invoice_num_fromat_from_submit_invoice( $value->invoice_format, $invoice );

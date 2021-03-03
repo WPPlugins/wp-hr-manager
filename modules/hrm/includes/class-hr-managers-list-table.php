@@ -78,8 +78,8 @@ class HR_Manager_List_Table extends \WP_List_Table {
 		$employee = new \WPHR\HR_MANAGER\HRM\Employee( $user->ID );
         $actions     = array();
         $delete_url  = '';
-        $data_hard   = ( isset( $_REQUEST['status'] ) && $_REQUEST['status'] == 'trash' ) ? 1 : 0;
-        $delete_text = ( isset( $_REQUEST['status'] ) && $_REQUEST['status'] == 'trash' ) ? __( 'Permanent Delete', 'wphr' ) : __( 'Delete', 'wphr' );
+        $data_hard   = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] == 'trash' ) ) ? 1 : 0;
+        $delete_text = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] == 'trash' ) ) ? __( 'Permanent Delete', 'wphr' ) : __( 'Delete', 'wphr' );
 
         if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) {
             $actions['edit']   =  sprintf( '<a href="%s" data-id="%d"  title="%s">%s</a>', $delete_url, $employee->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );

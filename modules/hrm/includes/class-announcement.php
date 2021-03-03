@@ -426,9 +426,9 @@ class Announcement {
         }
 
         $type         = ( isset( $_POST['hr_announcement_assign_type'] ) ) ? sanitize_text_field($_POST['hr_announcement_assign_type']) : '';
-        $employees    = ( isset( $_POST['hr_announcement_assign_employee'] ) ) ? $_POST['hr_announcement_assign_employee']: array();
-        $departments  = ( isset( $_POST['hr_announcement_assign_department'] ) ) ? $_POST['hr_announcement_assign_department']: array();
-        $designations = ( isset( $_POST['hr_announcement_assign_designation'] ) ) ? $_POST['hr_announcement_assign_designation']: array();
+        $employees    = ( isset( $_POST['hr_announcement_assign_employee'] ) ) ? custom_sanitize_array( $_POST['hr_announcement_assign_employee'] ) : array();
+        $departments  = ( isset( $_POST['hr_announcement_assign_department'] ) ) ? custom_sanitize_array ( $_POST['hr_announcement_assign_department'] ) : array();
+        $designations = ( isset( $_POST['hr_announcement_assign_designation'] ) ) ? custom_sanitize_array( $_POST['hr_announcement_assign_designation'] ) : array();
 
         if ( $type == 'by_department' ) {
             $selected = $departments;

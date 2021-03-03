@@ -86,8 +86,8 @@ class Ajax {
         $zip           = isset( $_POST['zip'] ) ? sanitize_text_field( $_POST['zip'] )  : '';
         $country       = isset( $_POST['country'] ) ? sanitize_text_field( $_POST['country'] ) : '';
         $location_id   = isset( $_POST['location_id'] ) ? intval( sanitize_text_field($_POST['location_id']) ) : 0;
-        $office_start_time      = isset( $_POST['office_start_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_start_time'] ) ) : '';
-        $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( $_POST['office_end_time'] ) ) : '';
+        $office_start_time      = isset( $_POST['office_start_time'] ) ? date( 'H:i:s', strtotime( sanitize_text_field( $_POST['office_start_time'] ) ) ) : '';
+        $office_end_time      = isset( $_POST['office_end_time'] ) ? date( 'H:i:s', strtotime( sanitize_text_field( $_POST['office_end_time'] ) ) ) : '';
 		$office_working_hours = isset( $_POST['office_working_hours'] ) ? sanitize_text_field($_POST['office_working_hours']) : 9; 
 		$office_timezone	  = isset( $_POST['office_timezone'] ) ? sanitize_text_field( $_POST['office_timezone'] ) : '';	
         $office_financial_year_start = isset( $_POST['office_financial_year_start'] ) ? sanitize_text_field($_POST['office_financial_year_start']) : '';
@@ -111,7 +111,7 @@ class Ajax {
 
         $company = new Company();
         $location_id = $company->create_location( $args );
-        if( $office_financial_day_start != $_POST['current_office_financial_day_start'] || $office_financial_year_start != $_POST['current_office_financial_year_start'] ){
+        if( $office_financial_day_start != sanitize_text_field( $_POST['current_office_financial_day_start'] ) || $office_financial_year_start != sanitize_text_field( $_POST['current_office_financial_year_start'] ) ){
             wphr_hr_update_leave_entities();    
         }
         if ( is_wp_error( $location_id ) ) {
@@ -142,7 +142,7 @@ class Ajax {
 
         $this->verify_nonce( 'wp-wphr-hr-nonce' );
 
-        $log_id = intval( $_POST['id'] );
+        $log_id = sanitize_text_field( intval( $_POST['id'] ) );
 
         if ( ! $log_id ) {
             $this->send_error();
@@ -247,7 +247,7 @@ class Ajax {
             $this->send_error( __( 'No port address provided', 'wphr' ) );
         }
 
-        if ( $_REQUEST['authentication'] !== '' ) {
+        if ( sanitize_text_field( $_REQUEST['authentication'] ) !== '' ) {
             if ( empty( $_REQUEST['username'] ) ) {
                 $this->send_error( __( 'No email address provided', 'wphr' ) );
             }
@@ -308,7 +308,7 @@ class Ajax {
         $phpmailer->SMTPSecure = $authentication;
         $phpmailer->Port       = $port;
 
-        if ( $_REQUEST['authentication'] !== '' ) {
+        if ( sanitize_text_field( $_REQUEST['authentication'] ) !== '' ) {
             $phpmailer->SMTPAuth   = true;
             $phpmailer->Username   = $username;
             $phpmailer->Password   = $password;
@@ -386,7 +386,7 @@ class Ajax {
         update_option( 'wphr_users_to_contacts_import_attempt', $attempt + 1 );
         $offset = ( $attempt - 1 ) * $limit;
 
-        $user_role     = $_REQUEST['user_role'];
+        $user_role     = sanitize_text_field( $_REQUEST['user_role'] );
         $contact_owner = sanitize_text_field( $_REQUEST['contact_owner'] );
         $life_stage    = sanitize_text_field( $_REQUEST['life_stage'] );
         $contact_group = sanitize_text_field( $_REQUEST['contact_group'] );
@@ -490,14 +490,14 @@ class Ajax {
     public function new_api_key() {
         $this->verify_nonce( 'wphr-api-key' );
 
-        $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
+        $id = isset( $_POST['id'] ) ? sanitize_text_field( intval( $_POST['id'] ) ) : 0;
 
         if ( $id ) {
             $api_key = \WPHR\HR_MANAGER\Framework\Models\APIKey::find( $id );
 
             $api_key->update( [
                 'name'    => sanitize_text_field( $_POST['name'] ),
-                'user_id' => intval( $_POST['user_id'] ),
+                'user_id' => sanitize_text_field( intval( $_POST['user_id'] ) ),
             ] );
 
             $this->send_success( $api_key );
@@ -507,7 +507,7 @@ class Ajax {
             'name'       => sanitize_text_field( $_POST['name'] ),
             'api_key'    => 'ck_' . wphr_generate_key(),
             'api_secret' => 'cs_' . wphr_generate_key(),
-            'user_id'    => intval( $_POST['user_id'] ),
+            'user_id'    => sanitize_text_field( intval( $_POST['user_id'] ) ),
             'created_at' => current_time( 'mysql' ),
         ];
 
@@ -524,7 +524,7 @@ class Ajax {
     public function delete_api_key() {
         $this->verify_nonce( 'wphr-nonce' );
 
-        $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : 0;
+        $id = isset( $_POST['id'] ) ? sanitize_text_field( intval( $_POST['id'] ) ) : 0;
 
         if ( $id ) {
             APIKey::find( $id )->delete();

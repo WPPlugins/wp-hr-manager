@@ -31,7 +31,7 @@ class WPHR_Settings_Page {
 
         if ( $sections = $this->get_sections() ) {
 
-            if ( isset( $_REQUEST['section'] ) && array_key_exists( $_REQUEST['section'], $sections ) ) {
+            if ( isset( $_REQUEST['section'] ) && array_key_exists( sanitize_text_field( $_REQUEST['section'] ), $sections ) ) {
                 $current_section = sanitize_text_field($_REQUEST['section']);
                 $option_id = 'wphr_settings_' . $this->id . '_' . $current_section;
             } else {
@@ -64,7 +64,7 @@ class WPHR_Settings_Page {
     public function save( $section = false ) {
         global $current_class;
 
-        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( $_POST['_wpnonce'], 'wphr-settings-nonce' ) ) {
+        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-settings-nonce' ) ) {
 
             $from_sections = false;
 
@@ -161,7 +161,7 @@ class WPHR_Settings_Page {
             case "wysiwyg" :
 
                 if ( isset( $_POST[$value['id']] ) ) {
-                    $option_value = wp_kses_post( trim( stripslashes( $_POST[ $value['id'] ] ) ) );
+                    $option_value = wp_kses_post( sanitize_text_field( $_POST[ $value['id'] ] ) );
                 } else {
                     $option_value = '';
                 }

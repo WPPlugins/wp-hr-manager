@@ -274,13 +274,13 @@ class Leave_Holiday_List_Table extends WP_List_Table
         }
         
         if ( isset( $_GET['from'] ) && sanitize_text_field($_GET['from']) != '' ) {
-            $args['from'] = date( 'Y-m-d', strtotime( convert_to_data_format( $_GET['from'] ) ) );
+            $args['from'] = date( 'Y-m-d', strtotime( convert_to_data_format( sanitize_text_field( $_GET['from'] ) ) ) );
         } else {
             $args['from'] = date( 'Y-01-01' );
         }
         
         
-        if ( isset( $_GET['to'] ) && $_GET['to'] != '' ) {
+        if ( isset( $_GET['to'] ) && sanitize_text_field( $_GET['to'] ) != '' ) {
             $args['to'] = date( 'Y-m-d', strtotime( convert_to_data_format( $_GET['to'] ) . '+1day' ) );
         } else {
             $args['to'] = date( 'Y-12-31' );

@@ -281,11 +281,11 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
             $args['order'] = sanitize_text_field($_REQUEST['order']);
         }
 
-        if ( isset( $_REQUEST['filter_designation'] ) && $_REQUEST['filter_designation'] ) {
+        if ( isset( $_REQUEST['filter_designation'] ) && sanitize_text_field( $_REQUEST['filter_designation'] ) ) {
             $args['designation'] = sanitize_text_field($_REQUEST['filter_designation']);
         }
 
-        if ( isset( $_REQUEST['filter_department'] ) && $_REQUEST['filter_department'] ) {
+        if ( isset( $_REQUEST['filter_department'] ) && sanitize_text_field( $_REQUEST['filter_department'] ) ) {
             $args['department'] = sanitize_text_field($_REQUEST['filter_department']);
         }
 

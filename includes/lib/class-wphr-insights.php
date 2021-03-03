@@ -403,7 +403,7 @@ class wphr_Insights {
     protected function get_post_count( $post_type ) {
         global $wpdb;
 
-        return (int) $wpdb->get_var( "SELECT count(ID) FROM $wpdb->posts WHERE post_type = '$post_type' and post_status = 'publish'");
+        return (int) $wpdb->get_var( $wpdb->prepare("SELECT count(ID) FROM $wpdb->posts WHERE post_type = '%s' and post_status = 'publish'", $post_type) );
     }
 
     /**
@@ -633,7 +633,7 @@ class wphr_Insights {
             'url'           => home_url(),
             'user_email'    => $current_user->user_email,
             'user_name'     => $current_user->display_name,
-            'reason_info'   => isset( $_REQUEST['reason_info'] ) ? trim( stripslashes( $_REQUEST['reason_info'] ) ) : '',
+            'reason_info'   => isset( $_REQUEST['reason_info'] ) ? sanitize_text_field( $_REQUEST['reason_info'] ) : '',
             'software'      => $_SERVER['SERVER_SOFTWARE'],
             'php_version'   => phpversion(),
             'mysql_version' => $wpdb->db_version(),

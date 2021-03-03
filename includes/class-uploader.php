@@ -13,11 +13,11 @@ class Uploader {
         }
 
         $upload = array(
-            'name'     => $_FILES['file']['name'],
-            'type'     => $_FILES['file']['type'],
-            'tmp_name' => $_FILES['file']['tmp_name'],
-            'error'    => $_FILES['file']['error'],
-            'size'     => $_FILES['file']['size']
+            'name'     => sanitize_text_field( $_FILES['file']['name'] ),
+            'type'     => sanitize_text_field( $_FILES['file']['type'] ),
+            'tmp_name' => sanitize_text_field( $_FILES['file']['tmp_name'] ),
+            'error'    => sanitize_text_field( $_FILES['file']['error'] ),
+            'size'     => sanitize_text_field( $_FILES['file']['size'] )
         );
 
         header('Content-Type: text/html; charset=' . get_option('blog_charset'));

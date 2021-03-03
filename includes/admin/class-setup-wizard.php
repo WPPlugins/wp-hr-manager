@@ -46,7 +46,7 @@ class Setup_Wizard {
      * Show the setup wizard
      */
     public function setup_wizard() {
-        if ( empty( $_GET['page'] ) || 'wphr-setup' !== $_GET['page'] ) {
+        if ( empty( $_GET['page'] ) || 'wphr-setup' !== sanitize_text_field( $_GET['page'] ) ) {
             return;
         }
 
@@ -470,7 +470,8 @@ class Setup_Wizard {
         check_admin_referer( 'wphr-setup' );
 
         if ( 7 === count( $_POST['day'] ) ) {
-            foreach ( $_POST['day'] as $day => $hour_limit ) {
+            $days = custom_sanitize_array( $_POST['day'] );
+            foreach ( $days as $day => $hour_limit ) {
                 update_option( $day, $hour_limit );
             }
         }

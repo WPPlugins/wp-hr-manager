@@ -1,5 +1,5 @@
 <?php
-$filter_active = ( isset( $_GET['department'] ) && $_GET['department'] != '-1' ) || ( isset( $_GET['designation'] ) && $_GET['designation'] != '-1' ) ? $_GET : false;
+$filter_active = ( isset( $_GET['department'] ) && sanitize_text_field( $_GET['department'] ) != '-1' ) || ( isset( $_GET['designation'] ) && $_GET['designation'] != '-1' ) ? $_GET : false;
 
 $leave_requests = wphr_hr_get_calendar_leave_events( $filter_active, false, true );
 $events = [];

@@ -96,7 +96,7 @@
                 </div><!-- .wphr-profile-top -->
 
                 <?php
-                $active_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'general';
+                $active_tab = isset( $_GET['tab'] ) ? sanitize_text_field( $_GET['tab'] ) : 'general';
                 $tabs       = apply_filters( 'wphr_hr_employee_single_tabs', array(
                     'general' => array(
                         'title'    => __( 'General Info', 'wphr' ),

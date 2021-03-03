@@ -1,7 +1,7 @@
 <div class="wrap wphr wphr-company-single">
     <h2><?php _e( 'Company', 'wphr' ); ?></h2>
 
-    <?php if ( isset( $_GET['msg'] ) && $_GET['msg'] == 'updated' ) { ?>
+    <?php if ( isset( $_GET['msg'] ) && sanitize_text_field( $_GET['msg'] ) == 'updated' ) { ?>
         <div class="updated">
             <p><?php _e( 'Company information has been updated!', 'wphr' ); ?></p>
         </div>

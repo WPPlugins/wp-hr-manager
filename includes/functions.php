@@ -8,7 +8,7 @@
  */
 function wphr_process_actions() {
     if ( isset( $_REQUEST['wphr-action'] ) ) {
-        do_action( 'wphr_action_' . $_REQUEST['wphr-action'], $_REQUEST );
+        do_action( 'wphr_action_' . sanitize_text_field( $_REQUEST['wphr-action'] ), $_REQUEST );
     }  
 }
 
@@ -1387,7 +1387,7 @@ function wphr_import_export_javascript() {
         return;
     }
 
-    if ( ! isset( $_GET['tab'] ) || ! in_array( $_GET['tab'], ['import', 'export'] ) ) {
+    if ( ! isset( $_GET['tab'] ) || ! in_array( sanitize_text_field( $_GET['tab'] ), ['import', 'export'] ) ) {
         return;
     }
 
@@ -1655,7 +1655,7 @@ function wphr_import_export_javascript() {
  * @return void
  */
 function wphr_process_import_export() {
-    if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'wphr-import-export-nonce' ) ) {
+    if ( ! isset( $_REQUEST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-import-export-nonce' ) ) {
         return;
     }
 
@@ -1685,14 +1685,14 @@ function wphr_process_import_export() {
     if ( isset( $_POST['wphr_import_csv'] ) ) {
         define( 'WPHR_IS_IMPORTING' , true );
 
-        $fields = ! empty( $_POST['fields'] ) ? $_POST['fields'] : [];
+        $fields = ! empty( $_POST['fields'] ) ? custom_sanitize_array($_POST['fields']) : [];
         $type   = isset( $_POST['type'] ) ? sanitize_text_field($_POST['type']) : '';
 
         if ( empty( $type ) ) {
             return;
         }
 
-        $data = ['type' => $type, 'fields' => $fields, 'file' => $_FILES['csv_file'] ];
+        $data = ['type' => $type, 'fields' => $fields, 'file' => sanitize_text_field( $_FILES['csv_file'] ) ];
 
         do_action( 'wphr_tool_import_csv_action', $data );
 
@@ -1743,7 +1743,7 @@ function wphr_process_import_export() {
 
         require_once WPHR_INCLUDES . '/lib/parsecsv.lib.php';
 
-        $csv = new parseCSV( $_FILES['csv_file']['tmp_name'] );
+        $csv = new parseCSV( sanitize_text_field( $_FILES['csv_file']['tmp_name'] ) );
 
         if ( empty( $csv->data ) ) {
             wp_redirect( admin_url( "admin.php?page=wphr-tools&tab=import" ) );
@@ -1813,7 +1813,7 @@ function wphr_process_import_export() {
                         continue;
                     } else {
                         $contact       = new \WPHR\HR_MANAGER\CRM\Contact( absint( $people->id ), 'contact' );
-                        $contact_owner = isset( $_POST['contact_owner'] ) ? absint( $_POST['contact_owner'] ) : wphr_crm_get_default_contact_owner();
+                        $contact_owner = isset( $_POST['contact_owner'] ) ? sanitize_text_field( absint( $_POST['contact_owner'] ) ) : wphr_crm_get_default_contact_owner();
                         $life_stage    = isset( $_POST['life_stage'] ) ? sanitize_key( $_POST['life_stage'] ) : '';
 
                         if ( ! $people->existing ) {
@@ -1831,7 +1831,7 @@ function wphr_process_import_export() {
                         }
 
                         if ( ! empty( $_POST['contact_group'] ) ) {
-                            $contact_group = absint( $_POST['contact_group'] );
+                            $contact_group = sanitize_text_field( absint( $_POST['contact_group'] ) );
 
                             $existing_data = \WPHR\HR_MANAGER\CRM\Models\ContactSubscriber::where( [ 'group_id' => $contact_group, 'user_id' => $people->id ] )->first();
 
@@ -1871,8 +1871,8 @@ function wphr_process_import_export() {
 
     if ( isset( $_POST['wphr_export_csv'] ) ) {
         if ( ! empty( $_POST['type'] ) && ! empty( $_POST['fields'] ) ) {
-            $type   = $_POST['type'];
-            $fields = $_POST['fields'];
+            $type   = sanitize_text_field( $_POST['type'] );
+            $fields = custom_sanitize_array( $_POST['fields'] );
 
             if ( $type == 'employee' && $is_hrm_activated ) {
                 $args = [
@@ -1967,11 +1967,11 @@ function wphr_importer_notices() {
     }
 
     if ( isset( $_REQUEST['imported'] ) ) {
-        if ( intval( $_REQUEST['imported'] ) == 0 ) {
+        if ( sanitize_text_field( intval( $_REQUEST['imported'] ) ) == 0 ) {
             $message = __( 'Nothing to import or items are already exists.', 'wphr' );
             echo "<div class='notice error'><p>{$message}</p></div>";
         } else {
-            $message = sprintf( __( '%s items successfully imported.', 'wphr' ), number_format_i18n( $_REQUEST['imported'] ) );
+            $message = sprintf( __( '%s items successfully imported.', 'wphr' ), number_format_i18n( sanitize_text_field( $_REQUEST['imported'] ) ) );
             echo "<div class='notice updated'><p>{$message}</p></div>";
         }
     }
@@ -2295,7 +2295,7 @@ function wphr_import_export_download_sample_action() {
         return;
     }
 
-    $type   = strtolower( $_GET['type'] );
+    $type   = strtolower( sanitize_text_field( $_GET['type'] ) );
     $fields = wphr_get_import_export_fields();
 
     if ( isset( $fields[ $type ] ) ) {
@@ -2596,7 +2596,7 @@ function get_employee_working_hours( $employee_id ){
 	
         $working_hours = $wpdb->get_var( $wpdb->prepare( $query, $employee_id ) );
         $working_hours = $working_hours ? $working_hours : 9;
-	//return 9;
+	
 	return $working_hours;
 }
 
@@ -2647,10 +2647,10 @@ function wphr_get_financial_year_dates_by_user( $user_id, $leave_date = false ){
 		if( !$user_location ){
 			return false;
 		}
-        $office_financial_year_start = $wpdb->get_var( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+        $office_financial_year_start = $wpdb->get_var( $wpdb->prepare( "SELECT office_financial_year_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = %d", $user_location ));
 	}
     if( $user_location ){
-        $start_day = $wpdb->get_var( "SELECT office_financial_day_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = $user_location" );
+        $start_day = $wpdb->get_var( $wpdb->prepare("SELECT office_financial_day_start FROM `{$wpdb->prefix}wphr_company_locations` WHERE id = %d", $user_location ));
         if( $start_day ){
             $office_financial_day_start = $start_day;
         }
@@ -2750,9 +2750,9 @@ function check_table_column_exists($table_name, $column_name) {
 
 function get_user_leave_years( $user_id ){
 	global $wpdb;
-	$sql = "SELECT DISTINCT YEAR(start_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests`  WHERE user_id = $user_id AND status = 1";
+	$sql = $wpdb->prepare( "SELECT DISTINCT YEAR(start_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests`  WHERE user_id = %d  AND status = 1", $user_id);
 	$start_date_list = $wpdb->get_col( $sql );
-	$sql = "SELECT DISTINCT YEAR(end_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests`  WHERE user_id = $user_id AND status = 1";
+	$sql = $wpdb->prepare( "SELECT DISTINCT YEAR(end_date) AS date FROM `{$wpdb->prefix}wphr_hr_leave_requests` WHERE user_id = %d AND status = 1", $user_id);
 	$end_date_list = $wpdb->get_col( $sql );
 	//print_r($end_date_list);
 	return array_unique( array_merge( (array)$start_date_list, (array)$end_date_list ) );
@@ -2774,7 +2774,7 @@ function wphr_user_profile_label( $title ){
     }
     global $post;
     if ( has_shortcode( $post->post_content, 'wp-hr-employee-profile' ) ){
-        $user_id = isset( $_GET['id'] ) && sanitize_text_field($_GET['id']) ? $_GET['id'] : 0;
+        $user_id = isset( $_GET['id'] ) && sanitize_text_field($_GET['id']) ? sanitize_text_field( $_GET['id'] ) : 0;
         if( !$user_id ){
             $user_id = get_current_user_id();
         }
@@ -2821,3 +2821,24 @@ function wphr_add_title_filter( $nav_menu ){
     add_filter( 'the_title', 'wphr_user_profile_label' );
     return $nav_menu;
 }
+
+/**
+* Custom sanitization function for array
+* 
+* @since 2.9.2
+*
+* @param array $array
+*
+* @return array
+*
+*/
+function custom_sanitize_array( &$array ) {
+    foreach ($array as &$value) {   
+        if( !is_array($value) ) {
+            $value = sanitize_text_field( $value );
+        } else {
+            custom_sanitize_array($value);
+        }
+    }
+    return $array;
+} 

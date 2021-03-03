@@ -146,7 +146,7 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
      * @return void
      */
     function save( $section = false ) {
-        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( $_POST['_wpnonce'], 'wphr-settings-nonce' ) ) {
+        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-settings-nonce' ) ) {
             $current_section = isset( $_GET['section'] ) ? sanitize_key( $_GET['section'] ) : false;
 
             // saving individual integration settings

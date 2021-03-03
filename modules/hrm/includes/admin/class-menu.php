@@ -209,7 +209,7 @@ class Admin_Menu
     public function employee_page()
     {
         $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list' );
-        $id = ( isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0 );
+        $id = ( isset( $_GET['id'] ) ? sanitize_text_field( intval( $_GET['id'] ) ) : 0 );
         switch ( $action ) {
             case 'view':
                 $employee = new Employee( $id );
@@ -243,7 +243,7 @@ class Admin_Menu
     public function employee_my_profile_page()
     {
         $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'view' );
-        $id = ( isset( $_GET['id'] ) ? intval( $_GET['id'] ) : intval( get_current_user_id() ) );
+        $id = ( isset( $_GET['id'] ) ? sanitize_text_field( intval( $_GET['id'] ) ) : intval( get_current_user_id() ) );
         switch ( $action ) {
             case 'view':
                 $employee = new Employee( $id );
@@ -280,7 +280,7 @@ class Admin_Menu
     public function department_page()
     {
         $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list' );
-        $id = ( isset( $_GET['id'] ) ? intval( $_GET['id'] ) : 0 );
+        $id = ( isset( $_GET['id'] ) ? sanitize_text_field( intval( $_GET['id'] ) ) : 0 );
         switch ( $action ) {
             case 'view':
                 $template = WPHR_HRM_VIEWS . '/departments/single.php';

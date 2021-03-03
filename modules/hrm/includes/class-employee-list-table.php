@@ -167,8 +167,8 @@ class Employee_List_Table extends \WP_List_Table {
     function column_name( $employee ) {
         $actions     = array();
         $delete_url  = '';
-        $data_hard   = ( isset( $_REQUEST['status'] ) && $_REQUEST['status'] == 'trash' ) ? 1 : 0;
-        $delete_text = ( isset( $_REQUEST['status'] ) && $_REQUEST['status'] == 'trash' ) ? __( 'Permanent Delete', 'wphr' ) : __( 'Delete', 'wphr' );
+        $data_hard   = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] ) == 'trash' ) ? 1 : 0;
+        $delete_text = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] ) == 'trash' ) ? __( 'Permanent Delete', 'wphr' ) : __( 'Delete', 'wphr' );
 
         if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) {
             $actions['edit']   =  sprintf( '<a href="%s" data-id="%d"  title="%s">%s</a>', $delete_url, $employee->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );
@@ -201,7 +201,7 @@ class Employee_List_Table extends \WP_List_Table {
             'delete'  => __( 'Move to Trash', 'wphr' ),
         ];
 
-        if ( isset( $_REQUEST['status'] ) && $_REQUEST['status'] == 'trash' ) {
+        if ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] ) == 'trash' ) {
             unset( $actions['delete'] );
 
             $actions['permanent_delete'] = __( 'Permanent Delete', 'wphr' );
@@ -325,15 +325,15 @@ class Employee_List_Table extends \WP_List_Table {
             $args['order'] = sanitize_text_field($_REQUEST['order']);
         }
 
-        if ( isset( $_REQUEST['filter_designation'] ) && $_REQUEST['filter_designation'] ) {
+        if ( isset( $_REQUEST['filter_designation'] ) && sanitize_text_field( $_REQUEST['filter_designation'] ) ) {
             $args['designation'] = sanitize_text_field($_REQUEST['filter_designation']);
         }
 
-        if ( isset( $_REQUEST['filter_department'] ) && $_REQUEST['filter_department'] ) {
+        if ( isset( $_REQUEST['filter_department'] ) && sanitize_text_field( $_REQUEST['filter_department'] ) ) {
             $args['department'] = sanitize_text_field($_REQUEST['filter_department']);
         }
 
-        if ( isset( $_REQUEST['filter_employment_type'] ) && $_REQUEST['filter_employment_type'] ) {
+        if ( isset( $_REQUEST['filter_employment_type'] ) && sanitize_text_field( $_REQUEST['filter_employment_type'] ) ) {
             $args['type'] = sanitize_text_field($_REQUEST['filter_employment_type']);
         }
 

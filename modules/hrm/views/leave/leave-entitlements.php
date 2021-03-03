@@ -30,7 +30,7 @@ $active_tab = isset( $_GET['tab'] ) ? sanitize_text_field($_GET['tab']) : '';
             wphr_html_show_notice( sprintf( __( '%d Employee(s) has been entitled to this leave policy.', 'wphr' ), $_GET['affected'] ) );
         }
 
-        if ( isset( $_GET['error'] ) && array_key_exists( $_GET['error'], $errors ) ) {
+        if ( isset( $_GET['error'] ) && array_key_exists( sanitize_text_field( $_GET['error'] ), $errors ) ) {
             wphr_html_show_notice( $errors[ $_GET['error'] ], 'error' );
         }
         ?>

@@ -452,7 +452,7 @@ class WPHR_Email_Settings extends WPHR_Settings_Page {
      * @return void
      */
     public function cron_schedule( $value ) {
-        if ( ! isset( $_GET['section'] ) || ( $_GET['section'] != 'imap' ) ) {
+        if ( ! isset( $_GET['section'] ) || ( sanitize_text_field( $_GET['section'] ) != 'imap' ) ) {
             return;
         }
 
@@ -493,7 +493,7 @@ class WPHR_Email_Settings extends WPHR_Settings_Page {
     }
 
     function save( $section = false ) {
-        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( $_POST['_wpnonce'], 'wphr-settings-nonce' ) ) {
+        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-settings-nonce' ) ) {
 
             if ( ! isset( $_GET['sub_section'] ) ) {
                 parent::save( $section );

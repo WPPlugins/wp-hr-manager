@@ -395,7 +395,7 @@ function wphr_crm_update_column_data() {
         return;
     }
     $user_id = $user_info->ID;
-    $wpdb->query( "UPDATE {$wpdb->prefix}wphr_peoples SET `created_by`='$user_id'" );
+    $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}wphr_peoples SET `created_by`='%d'",$user_id ));
 }
 
 /**

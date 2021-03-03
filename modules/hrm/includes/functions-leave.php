@@ -570,7 +570,7 @@ function wphr_hr_leave_insert_entitlement( $args = array() )
     $diff = $diff1 = $diff2 = 0;
     $joined_date = \WPHR\HR_MANAGER\HRM\Models\Employee::select( 'hiring_date' )->where( 'user_id', $user_id )->get()->toArray();
     $joined_date = date( 'Y-m-d H:i:s', strtotime( $joined_date[0]['hiring_date'] ) );
-    $policy = $wpdb->get_row( "SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
+    $policy = $wpdb->get_row( $wpdb->prepare("SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = %d", $policy_id ));
     $from_date = ( !empty($policy->effective_date) ? $policy->effective_date : $financial_start_date );
     $from_date_timestamp = strtotime( $from_date );
     $financial_year_start_timestamp = strtotime( $financial_start_date );
@@ -2140,7 +2140,7 @@ function wphr_hr_add_custom_leave_entitlements(
 )
 {
     global  $wpdb ;
-    $policy = $wpdb->get_row( "SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = {$policy_id}" );
+    $policy = $wpdb->get_row( $wpdb->prepare("SELECT * FROM `{$wpdb->prefix}wphr_hr_leave_policies` WHERE `id` = %d", $policy_id ));
     $finacial_year = wphr_get_financial_year_dates_by_user( $user_id, $leave_start_date );
     if ( !is_array( $finacial_year ) ) {
         $finacial_year = wphr_get_financial_year_dates();

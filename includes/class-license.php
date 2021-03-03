@@ -29,20 +29,8 @@ class License {
         $this->short_name = preg_replace( '/[^a-zA-Z0-9_\s]/', '', str_replace( ' ', '_', strtolower( $this->item_name ) ) );
 
         // include and hooks
-        $this->includes_files();
         $this->init_hooks();
-    }
-
-    /**
-     * Include the EDD updater class
-     *
-     * @return void
-     */
-    private function includes_files() {
-        if ( ! class_exists( 'EDD_SL_Plugin_Updater' ) )  {
-            require_once __DIR__ . '/lib/EDD_SL_Plugin_Updater.php';
-        }
-    }
+    }  
 
     /**
      * Check if the current server is localhost
@@ -143,13 +131,7 @@ class License {
             'item_name' => $this->item_name,
             'url'       => home_url()
         ];
-
-        // Setup the updater
-        $edd_updater = new \EDD_SL_Plugin_Updater(
-            $this->api_url,
-            $this->file,
-            $args
-        );
+       
     }
 
     public function api_request( $action = 'check_license' ) {

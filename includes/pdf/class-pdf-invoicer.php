@@ -1,7 +1,7 @@
 <?php
 namespace WPHR\HR_MANAGER;
 
-class PDF_Invoicer extends tFPDF {
+class PDF_Invoicer extends FPDF {
 
 	public $font;
 	public $columnOpacity   = 0.06;

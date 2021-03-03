@@ -200,7 +200,7 @@ class HRM_Reports_Controller extends REST_Controller {
 
         global $wpdb;
 
-        $user_ids    = $wpdb->get_col( "SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees LIMIT {$args['number']} OFFSET {$args['offset']}" );
+        $user_ids    = $wpdb->get_col( $wpdb->prepare("SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees LIMIT %d OFFSET %d", $args['number'], $args['offset'] ));
 
         $total_items = (int) $wpdb->get_var( "SELECT count(*) FROM {$wpdb->prefix}wphr_hr_employees" );
 
@@ -249,7 +249,7 @@ class HRM_Reports_Controller extends REST_Controller {
 
         global $wpdb;
 
-        $user_ids = $wpdb->get_col( "SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees WHERE status = 'active' LIMIT {$args['number']} OFFSET {$args['offset']}" );
+        $user_ids = $wpdb->get_col( $wpdb->prepare("SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees WHERE status = 'active' LIMIT %d OFFSET %d", $args['number'], $args['offset'] ));
 
         $total_items = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}wphr_hr_employees WHERE status = 'active'" );
 

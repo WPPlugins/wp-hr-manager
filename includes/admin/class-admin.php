@@ -61,7 +61,7 @@ class Admin_Page {
 
         delete_transient( '_wphr_activation_redirect' );
 
-        if ( ( ! empty( $_GET['page'] ) && in_array( $_GET['page'], array( 'wphr-setup', 'wphr-welcome' ) ) ) || is_network_admin() || isset( $_GET['activate-multi'] ) || ! current_user_can( 'manage_options' ) ) {
+        if ( ( ! empty( $_GET['page'] ) && in_array( sanitize_text_field( $_GET['page'] ), array( 'wphr-setup', 'wphr-welcome' ) ) ) || is_network_admin() || isset( $_GET['activate-multi'] ) || ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
@@ -105,7 +105,7 @@ class Admin_Page {
                     <tbody>
                         <tr>
                             <td class="image-container">
-                                <img src="https://ps.w.org/wphr/assets/icon-256x256.png" alt="">
+                                <img src="<?php echo WPHR_ASSETS . '/images/Barbara-Happy-600px-Trans.png';?>" alt="">
                             </td>
                             <td class="message-container">
                                 <?php echo $offer_msg; ?>

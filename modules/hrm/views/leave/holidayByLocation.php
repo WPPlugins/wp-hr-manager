@@ -27,8 +27,8 @@ class Leave_HolidayByLocation_List_Table extends WP_List_Table {
     function extra_tablenav( $which ) {
         if ( $which != 'top' ) return;
 
-        $from         = isset( $_GET['from'] ) ? $_GET['from'] : date( 'Y-01-01' );
-        $to           = isset( $_GET['to'] ) ? $_GET['to'] : date( 'Y-12-31' );
+        $from         = isset( $_GET['from'] ) ? sanitize_text_field( $_GET['from'] ) : date( 'Y-01-01' );
+        $to           = isset( $_GET['to'] ) ? sanitize_text_field( $_GET['to'] ) : date( 'Y-12-31' );
         ?>
 
         <label class="screen-reader-text" for="new_role"><?php _e( 'From', 'wphr' ) ?></label>
@@ -223,19 +223,19 @@ class Leave_HolidayByLocation_List_Table extends WP_List_Table {
         }
 
         if ( isset( $_GET['from'] ) && sanitize_text_field($_GET['from']) != '' ) {
-            $args['from'] = date( 'Y-m-d', strtotime( $_GET['from'] ) );
+            $args['from'] = date( 'Y-m-d', strtotime( sanitize_text_field( $_GET['from'] ) ) );
         } else {
             $args['from'] = date( 'Y-01-01' );
         }
 
         if ( isset( $_GET['to'] ) && sanitize_text_field($_GET['to']) != '' ) {
-            $args['to'] = date( 'Y-m-d', strtotime( $_GET['to'] . '+1day' ) );
+            $args['to'] = date( 'Y-m-d', strtotime( sanitize_text_field( $_GET['to'] ). '+1day' ) );
         } else {
             $args['to'] = date( 'Y-12-31' );
         }
 
         if ( isset( $_GET['country'] ) && sanitize_text_field($_GET['country']) != '' ) {
-            $args['country'] = trim( $_GET['country'] ) ;
+            $args['country'] = sanitize_text_field( $_GET['country'] ) ;
         } else {
             $args['country'] = '';
         }

@@ -45,7 +45,8 @@ class Form_Handler {
         }
 		
 		if( is_array( $_POST['users'] ) ){
-			foreach( $_POST['users'] as $user ){
+            $users = custom_sanitize_array( $_POST['users'] );
+			foreach( $users as $user ){
 				if( isset( $_POST['receive_mail_for_leaves'][ $user ] ) ){
 					update_user_meta( $user, 'receive_mail_for_leaves', 1 );
 				}else{
@@ -82,7 +83,8 @@ class Form_Handler {
         }
 		global $wpdb;
 		if( is_array( $_POST['users'] ) ){
-			foreach( $_POST['users'] as $user_id ){
+            $users = custom_sanitize_array( $_POST['users'] );
+			foreach( $users as $user_id ){
 				$manage_leave_of_employees = $receive_mail_for_leaves = null;
 				if( isset( $_POST['receive_mail_for_leaves'][ $user_id ] ) ){
 					$receive_mail_for_leaves = 'on';
@@ -122,7 +124,7 @@ class Form_Handler {
         }
 
         $inactive    =  ( isset( $_GET['tab'] ) && sanitize_text_field($_GET['tab']) == 'inactive' ) ? true : false;
-        $modules     = isset( $_POST['modules'] ) ? $_POST['modules'] : array();
+        $modules     = isset( $_POST['modules'] ) ? custom_sanitize_array( $_POST['modules'] ) : array();
         $all_modules = wphr()->modules->get_modules();
 
         foreach ( $all_modules as $key => $module ) {
@@ -168,8 +170,8 @@ class Form_Handler {
             wp_die( __( 'Cheating?', 'wphr' ) );
         }
 
-        $posted   = array_map( 'strip_tags_deep', $_POST );
-        $posted   = array_map( 'trim_deep', $posted );
+        $posted   = array_map( 'sanitize_text_field', $_POST );
+        //$posted   = array_map( 'trim_deep', $posted );
 
         $errors   = [];
         $required = [
@@ -232,11 +234,11 @@ class Form_Handler {
             return;
         }
 
-        if ( $_GET['page'] != 'wphr-audit-log' ) {
+        if ( sanitize_text_field( $_GET['page'] ) != 'wphr-audit-log' ) {
             return;
         }
 
-        if ( ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'bulk-audit_logs' ) ) {
+        if ( ! wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'bulk-audit_logs' ) ) {
             return;
         }
 
@@ -253,10 +255,10 @@ class Form_Handler {
     public function tools_general() {
 
         // admin menu form
-        if ( isset( $_POST['wphr_admin_menu'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'wphr-remove-menu-nonce' ) ) {
+        if ( isset( $_POST['wphr_admin_menu'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-remove-menu-nonce' ) ) {
 
-            $menu     = isset( $_POST['menu'] ) ? array_map( 'strip_tags', $_POST['menu'] ) : [];
-            $bar_menu = isset( $_POST['admin_menu'] ) ? array_map( 'strip_tags', $_POST['admin_menu'] ) : [];
+            $menu     = isset( $_POST['menu'] ) ? array_map( 'sanitize_text_field', $_POST['menu'] ) : [];
+            $bar_menu = isset( $_POST['admin_menu'] ) ? array_map( 'sanitize_text_field', $_POST['admin_menu'] ) : [];
 
             update_option( '_wphr_admin_menu', $menu );
             update_option( '_wphr_adminbar_menu', $bar_menu );
@@ -271,11 +273,11 @@ class Form_Handler {
      * @return void
      */
     public function tools_test_mail() {
-        if ( isset( $_POST['wphr_send_test_email'] ) && wp_verify_nonce( $_REQUEST['_wpnonce'], 'wphr-test-email-nonce' ) ) {
+        if ( isset( $_POST['wphr_send_test_email'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-test-email-nonce' ) ) {
 
             $to      = isset( $_POST['to'] ) ? sanitize_text_field( $_POST['to'] ) : '';
             $subject = sprintf( __( 'Test email from %s', 'wphr' ), get_bloginfo( 'name' ) );
-            $body    = isset( $_POST['body'] ) ? $_POST['body'] : '';
+            $body    = isset( $_POST['body'] ) ? sanitize_text_field( $_POST['body'] ) : '';
 
             if ( empty( $body ) ) {
                 $body = sprintf( __( 'This test email proves that your WordPress installation at %1$s can send emails.\n\nSent: %2$s', 'wphr' ), get_bloginfo( 'url' ), date( 'r' ) );

@@ -426,7 +426,7 @@ return array(
     'WPHR\\HR_MANAGER\\Tracker' => $baseDir . '/includes/class-tracker.php',
     'WPHR\\HR_MANAGER\\Updates' => $baseDir . '/includes/class-updates.php',
     'WPHR\\HR_MANAGER\\Uploader' => $baseDir . '/includes/class-uploader.php',
-    'WPHR\\HR_MANAGER\\tFPDF' => $baseDir . '/includes/pdf/tfpdf.php',
+    'WPHR\\HR_MANAGER\\FPDF' => $baseDir . '/includes/pdf/fpdf.php',
     'WPHR\\ORM\\Eloquent\\Database' => $vendorDir . '/eloquent/wp-eloquent/src/Eloquent/Database.php',
     'WPHR\\ORM\\Eloquent\\Facades\\DB' => $vendorDir . '/eloquent/wp-eloquent/src/Eloquent/Facades/DB.php',
     'WPHR\\ORM\\Eloquent\\Model' => $vendorDir . '/eloquent/wp-eloquent/src/Eloquent/Model.php',

@@ -126,7 +126,7 @@ function wphr_hr_get_gender_count( $department = null ) {
         $all_user_id = $wpdb->get_col( "SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees" );
 
     } else {
-        $all_user_id = $wpdb->get_col( "SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees WHERE department = $department" );
+        $all_user_id = $wpdb->get_col( $wpdb->prepare("SELECT user_id FROM {$wpdb->prefix}wphr_hr_employees WHERE department = %d", $department ));
     }
 
     if ( $all_user_id ) {
