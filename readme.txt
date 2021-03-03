@@ -5,7 +5,7 @@ Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems
 Tags: HR, Human Resources, Attendance Management, Recruitment, Leave, Employee Self Service, ESS, People Management
 Requires at least: 5.0
 Tested up to: 5.6.2
-Stable tag: 2.9.3
+Stable tag: 2.9.4
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
 
@@ -190,8 +190,8 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
-= v2.9.3 -> 03 March 2021 
-* Fix Security Issues
+= v2.9.4 -> 03 March 2021 
+* Fixed All Security Issues
 
 = v2.9.2 -> 16 February 2021 =
 * Fix Security Issues
