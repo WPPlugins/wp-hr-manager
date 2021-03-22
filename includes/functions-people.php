@@ -67,7 +67,7 @@ function wphr_get_peoples( $args = [] ) {
 
         $sql['select'][] = "GROUP_CONCAT( DISTINCT t.name SEPARATOR ',') AS types";
         $sql['join'][]   = "LEFT JOIN $type_rel_tb AS r ON people.id = r.people_id LEFT JOIN $types_tb AS t ON r.people_types_id = t.id";
-        $sql_from_tb     = "FROM $pep_tb AS people";
+        $sql_from_tb     = "FROM %s AS people";
         $sql_people_type = "where ( select count(*) from $types_tb
             inner join  $type_rel_tb
                 on $types_tb.`id` = $type_rel_tb.`people_types_id`
@@ -138,10 +138,10 @@ function wphr_get_peoples( $args = [] ) {
 
         if ( $count ) {
             // Only filtered total count of people
-            $items = $wpdb->get_var( apply_filters( 'wphr_get_people_total_count_query', $final_query, $args ) );
+            $items = $wpdb->get_var( $wpdb->prepare( apply_filters( 'wphr_get_people_total_count_query', $final_query, $args ), $pep_tb ) );
         } else {
             // Fetch results from people table
-            $results = $wpdb->get_results( apply_filters( 'wphr_get_people_total_query', $final_query, $args ), ARRAY_A );
+            $results = $wpdb->get_results( $wpdb->prepare( apply_filters( 'wphr_get_people_total_query', $final_query, $args ), $pep_tb), ARRAY_A );
             array_walk( $results, function( &$results ) {
                 $results['types'] = explode(',', $results['types'] );
             });

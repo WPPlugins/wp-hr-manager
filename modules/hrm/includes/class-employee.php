@@ -216,13 +216,13 @@ class Employee {
             $row       = wp_cache_get( $cache_key, 'wphr', $force );
 
             if ( false === $row ) {
-                $query = "SELECT e.*, d.title as designation_title, dpt.title as department_title, dpt.employee_label as department_profile_label, loc.name as location_name
+                $query = $wpdb->prepare("SELECT e.*, d.title as designation_title, dpt.title as department_title, dpt.employee_label as department_profile_label, loc.name as location_name
                     FROM {$wpdb->prefix}wphr_hr_employees AS e
                     LEFT JOIN {$wpdb->prefix}wphr_hr_designations AS d ON d.id = e.designation
                     LEFT JOIN {$wpdb->prefix}wphr_hr_depts AS dpt ON dpt.id = e.department
                     LEFT JOIN {$wpdb->prefix}wphr_company_locations AS loc ON loc.id = e.location
-                    WHERE user_id = %d";
-                $row   = $wpdb->get_row( $wpdb->prepare( $query, $this->id ) );
+                    WHERE user_id = %d", $this->id);
+                $row   = $wpdb->get_row( $query );
                 wp_cache_set( $cache_key, $row, 'wphr' );
             }
 
@@ -785,13 +785,13 @@ class Employee {
     public function get_history( $module = '' ) {
         global $wpdb;
 
-        $sql = "SELECT *
+        $sql = $wpdb->prepare("SELECT *
                 FROM {$wpdb->prefix}wphr_hr_employee_history
                 WHERE user_id = %d
-                ORDER BY id DESC";
+                ORDER BY id DESC", $this->id);
 
         $history = array( 'job' => array(), 'compensation' => array(), 'employment' => array() );
-        $results = $wpdb->get_results( $wpdb->prepare( $sql , $this->id ) );
+        $results = $wpdb->get_results( $sql );
 
         if ( $results ) {
             foreach ($results as $key => $value) {

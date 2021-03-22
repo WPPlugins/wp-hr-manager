@@ -145,7 +145,7 @@ function wphr_hrm_is_leave_recored_exist_between_dateTime( $start_dateTime, $end
         $condition->where( 'end_date', '>=', $end_dateTime );
     } );
     $results = $leave_requests->get()->toArray();
-    $query = "select * from `{$wpdb->prefix}wphr_hr_leave_requests` where `status` in (1, 2) and `user_id` = {$user_id} and ( `start_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' OR  `end_date` BETWEEN '{$start_dateTime}' AND '{$end_dateTime}' )";
+    $query = $wpdb->prepare("select * from `{$wpdb->prefix}wphr_hr_leave_requests` where `status` in (1, 2) and `user_id` = %1$d and ( `start_date` BETWEEN %2$s AND %3$s OR  `end_date` BETWEEN %4$s AND %5$s )", $user_id, $start_dateTime, $end_dateTime, $start_dateTime, $end_dateTime );
     $results2 = $wpdb->get_results( $query );
     $exist = array();
     if ( $results2 ) {
@@ -1299,14 +1299,15 @@ function wphr_hr_get_leave_requests( $args = array() )
     $cache_key = 'wphr_hr_leave_requests_' . md5( serialize( $args ) );
     $requests = wp_cache_get( $cache_key, 'wphr' );
     $limit = ( $args['number'] == '-1' ? '' : 'LIMIT %d, %d' );
-    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date\r\n        FROM {$wpdb->prefix}wphr_hr_leave_requests AS req\r\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id\r\n        LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID\r\n        {$where}\r\n        ORDER BY {$args['orderby']} {$args['order']}\r\n        {$limit}";
+    $table_name = $wpdb->prefix.'wphr_hr_leave_requests';
+    $sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date FROM %1$s LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID %2$s ORDER BY %3$s %4$s {$limit}";
     
     if ( $requests === false ) {
         
         if ( $args['number'] == '-1' ) {
-            $requests = $wpdb->get_results( $sql );
+            $requests = $wpdb->get_results( $wpdb->prepare( $sql, $table_name, $where, $args['orderby'], $args['order'] ) );
         } else {
-            $requests = $wpdb->get_results( $wpdb->prepare( $sql, absint( $args['offset'] ), absint( $args['number'] ) ) );
+            $requests = $wpdb->get_results( $wpdb->prepare( $sql, $table_name, $where, $args['orderby'], $args['order'], absint( $args['offset'] ), absint( $args['number'] ) ) );
         }
         
         wp_cache_set(
@@ -1345,8 +1346,8 @@ function wphr_hr_leave_get_requests_count( $args = array() )
         );
         
         if ( $status == 4 ) {
-            $sql2 = "SELECT COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status = 1 AND is_archived = 1 {$user_id_in} GROUP BY status;";
-            $archived_cnt = $wpdb->get_row( $sql2 );
+            $sql2 = "SELECT COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status = 1 AND is_archived = 1 %s GROUP BY status;";
+            $archived_cnt = $wpdb->get_row( $wpdb->prepare( $sql2, $user_id_in ) );
             if ( $archived_cnt ) {
                 $counts[$status] = array(
                     'count' => $archived_cnt->num,
@@ -1354,8 +1355,8 @@ function wphr_hr_leave_get_requests_count( $args = array() )
                 );
             }
         } elseif ( $status == 1 ) {
-            $sql3 = "SELECT COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status = 1 AND is_archived = 0 {$user_id_in} GROUP BY status;";
-            $approved_cnt = $wpdb->get_row( $sql3 );
+            $sql3 = "SELECT COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status = 1 AND is_archived = 0 %s GROUP BY status;";
+            $approved_cnt = $wpdb->get_row( $wpdb->prepare( $sql3, $user_id_in ) );
             if ( $approved_cnt ) {
                 $counts[$status] = array(
                     'count' => $approved_cnt->num,
@@ -1367,8 +1368,8 @@ function wphr_hr_leave_get_requests_count( $args = array() )
     }
     
     if ( false === $results ) {
-        $sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 {$user_id_in} GROUP BY status;";
-        $results = $wpdb->get_results( $sql );
+        $sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != 0 %s GROUP BY status;";
+        $results = $wpdb->get_results( $wpdb->prepare( $sql, $user_id_in ) );
         wp_cache_set( $cache_key, $results, 'wphr' );
     }
     
@@ -1571,8 +1572,8 @@ function wphr_hr_leave_get_entitlements( $args = array() )
     if ( $args['policy_id'] ) {
         $where .= " AND en.policy_id = " . intval( $args['policy_id'] );
     }
-    $query = "SELECT en.*, u.display_name as employee_name, pol.name as policy_name\r\n        FROM `{$wpdb->prefix}wphr_hr_leave_entitlements` AS en\r\n        LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id\r\n        LEFT JOIN {$wpdb->users} AS u ON en.user_id = u.ID\r\n        {$where}\r\n        ORDER BY {$args['orderby']} {$args['order']}\r\n        LIMIT %d,%d;";
-    $sql = $wpdb->prepare( $query, absint( $args['offset'] ), absint( $args['number'] ) );
+    $query = "SELECT en.*, u.display_name as employee_name, pol.name as policy_name FROM {$wpdb->prefix}wphr_hr_leave_entitlements AS en LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = en.policy_id LEFT JOIN {$wpdb->users} AS u ON en.user_id = u.ID %1$s ORDER BY %2$s %3$s LIMIT %4$d,%5$d";
+    $sql = $wpdb->prepare( $query, $where, $args['orderby'], $args['order'], absint( $args['offset'] ), absint( $args['number'] ) );
     $results = $wpdb->get_results( $sql );
     return $results;
 }
@@ -1757,9 +1758,9 @@ function wphr_hr_leave_get_balance( $user_id, $leave_date = false )
     //wphr_financial_end_date();
     $query = "SELECT req.id, req.days, req.policy_id, req.start_date, req.end_date, en.days as entitlement";
     $query .= " FROM {$wpdb->prefix}wphr_hr_leave_requests AS req";
-    $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_entitlements as en on (req.user_id = en.user_id and req.policy_id = en.policy_id and en.from_date >= '{$financial_start_date}' )";
-    $query .= " WHERE req.status = 1 and req.user_id = %d AND ( req.start_date >= '{$financial_start_date}' AND req.end_date <= '{$financial_end_date}' )";
-    $sql = $wpdb->prepare( $query, $user_id );
+    $query .= " LEFT JOIN {$wpdb->prefix}wphr_hr_leave_entitlements as en on (req.user_id = en.user_id and req.policy_id = en.policy_id and en.from_date >= %1$s )";
+    $query .= " WHERE req.status = 1 and req.user_id = %2$d AND ( req.start_date >= %3$s AND req.end_date <= %4$s )";
+    $sql = $wpdb->prepare( $query, $financial_start_date, $user_id, $financial_start_date, $financial_end_date );
     $results = $wpdb->get_results( $sql );
     $temp = [];
     $current_time = current_time( 'timestamp' );

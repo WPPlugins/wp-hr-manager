@@ -116,43 +116,6 @@ function wpwphr_update_1_0_schedules() {
 }
 
 /**
- * Populate the contact relations table with people type data
- *
- * @since 1.0
- *
- * @return void
- */
-function wpwphr_update_1_0_populate_types_table() {
-    global $wpdb;
-
-    $query = "SELECT * FROM {$wpdb->prefix}wphr_peoples";
-    $peoples = $wpdb->get_results( $query );
-
-    if ( ! $peoples ) {
-        return;
-    }
-
-    // as we know the id's, don't create extra queries for the first migration
-    $type_id_mapping = [
-        'contact'  => 1,
-        'company'  => 2,
-        'customer' => 3,
-        'vendor'   => 4
-    ];
-
-    $table_name     = 'INSERT INTO ' . $wpdb->prefix . 'wphr_people_type_relations (people_id, people_types_id, deleted_at ) VALUES';
-    $insert_queries = [];
-
-    foreach ($peoples as $people) {
-        $insert_queries[] = sprintf( "(%d, '%s', '%s')", $people->id, $type_id_mapping[ $people->type ], $people->deleted_at );
-    }
-
-    $insert_query = $table_name . ' ' . implode( ', ', $insert_queries );
-
-    $wpdb->query( $insert_query );
-}
-
-/**
  * Drop the type column in people table
  *
  * @since 1.0
@@ -169,5 +132,4 @@ wpwphr_update_1_0_schedules();
 
 wpwphr_update_1_0_create_table();
 wpwphr_update_1_0_create_people_types_table();
-wpwphr_update_1_0_populate_types_table();
 wpwphr_update_1_0_drop_types_column();

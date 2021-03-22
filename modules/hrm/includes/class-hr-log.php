@@ -376,10 +376,10 @@ class Hr_Log {
         }
 
         global $wpdb;
-        $query = "SELECT user_id
+        $query = $wpdb->prepare("SELECT user_id
                     FROM {$wpdb->prefix}wphr_hr_employee_history
-                    WHERE id = %d";
-        $user_id = $wpdb->get_var( $wpdb->prepare($query, $history_id) );
+                    WHERE id = %d", $history_id);
+        $user_id = $wpdb->get_var( $query );
 
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
 
@@ -427,10 +427,10 @@ class Hr_Log {
         }
 
         global $wpdb;
-        $query = "SELECT user_id
+        $query = $wpdb->prepare("SELECT user_id
                     FROM {$wpdb->prefix}wphr_hr_employee_history
-                    WHERE id = %d";
-        $user_id = $wpdb->get_var( $wpdb->prepare($query, $history_id) );
+                    WHERE id = %d", $history_id);
+        $user_id = $wpdb->get_var( $query );
 
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
 
@@ -478,10 +478,10 @@ class Hr_Log {
         }
 
         global $wpdb;
-        $query = "SELECT user_id
+        $query = $wpdb->prepare("SELECT user_id
                     FROM {$wpdb->prefix}wphr_hr_employee_history
-                    WHERE id = %d";
-        $user_id = $wpdb->get_var( $wpdb->prepare($query, $history_id) );
+                    WHERE id = %d", $history_id);
+        $user_id = $wpdb->get_var( $query );
 
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
 
