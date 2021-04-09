@@ -119,7 +119,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $request_id = isset($_POST['leave_request_id']) ? sanitize_text_field( intval($_POST['leave_request_id']) ) : 0;
+        $request_id = isset($_POST['leave_request_id']) ? intval(sanitize_text_field( $_POST['leave_request_id']) ) : 0;
         $comments = isset($_POST['reason']) ? sanitize_text_field($_POST['reason']) : '';
 
         global $wpdb;
@@ -147,7 +147,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $holiday = wphr_hr_delete_holidays(array('id' => sanitize_text_field( intval($_POST['id']))));
+        $holiday = wphr_hr_delete_holidays(array('id' => intval( sanitize_text_field($_POST['id']))));
         $this->send_success();
     }
 
@@ -289,9 +289,9 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
-        $user_id = isset($_POST['user_id']) ? sanitize_text_field( intval($_POST['user_id'] ) ) : 0;
-        $policy_id = isset($_POST['policy_id']) ? sanitize_text_field( intval($_POST['policy_id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
+        $user_id = isset($_POST['user_id']) ? intval(sanitize_text_field($_POST['user_id'] ) ) : 0;
+        $policy_id = isset($_POST['policy_id']) ? intval(sanitize_text_field($_POST['policy_id']) ) : 0;
 
         if ($id && $user_id && $policy_id) {
             wphr_hr_delete_entitlement($id, $user_id, $policy_id);
@@ -337,7 +337,7 @@ class Ajax_Handler {
     public function department_get() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
         if ($id) {
             $department = new Department($id);
@@ -365,9 +365,9 @@ class Ajax_Handler {
         $title = isset($_POST['title']) ? sanitize_text_field( $_POST['title'] ) : '';
         $emp_profile_label = isset($_POST['emp_profile_label']) ? sanitize_text_field( $_POST['emp_profile_label'] ) : '';
         $desc = isset($_POST['dept-desc']) ? sanitize_text_field( $_POST['dept-desc'] ) : '';
-        $dept_id = isset($_POST['dept_id']) ? sanitize_text_field( intval($_POST['dept_id']) ) : 0;
-        $lead = isset($_POST['lead']) ? sanitize_text_field( intval($_POST['lead']) ) : 0;
-        $parent = isset($_POST['parent']) ? sanitize_text_field( intval($_POST['parent']) ): 0;
+        $dept_id = isset($_POST['dept_id']) ? intval( sanitize_text_field( $_POST['dept_id']) ) : 0;
+        $lead = isset($_POST['lead']) ? intval( sanitize_text_field($_POST['lead']) ) : 0;
+        $parent = isset($_POST['parent']) ? intval( sanitize_text_field ($_POST['parent']) ): 0;
 
         // on update, ensure $parent != $dept_id
         if ($dept_id == $parent) {
@@ -409,7 +409,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval( sanitize_text_field( $_POST['id']) ) : 0;
         if ($id) {
             $deleted = wphr_hr_delete_department($id);
 
@@ -438,7 +438,7 @@ class Ajax_Handler {
 
         $title = isset($_POST['title']) ? sanitize_text_field( $_POST['title'] ) : '';
         $desc = isset($_POST['desig-desc']) ? sanitize_text_field( $_POST['desig-desc'] ) : '';
-        $desig_id = isset($_POST['desig_id']) ? sanitize_text_field( intval($_POST['desig_id']) ) : 0;
+        $desig_id = isset($_POST['desig_id']) ? intval(sanitize_text_field($_POST['desig_id']) ) : 0;
 
         $desig_id = wphr_hr_create_designation(array(
             'id' => $desig_id,
@@ -465,7 +465,7 @@ class Ajax_Handler {
     public function designation_get() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if ($id) {
             $designation = new Designation($id);
@@ -488,7 +488,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
         if ($id) {
             // @TODO: check permission
             $deleted = wphr_hr_delete_designation($id);
@@ -516,7 +516,8 @@ class Ajax_Handler {
         unset($_POST['_wpnonce']);
         unset($_POST['action']);
 
-        $posted = array_map('sanitize_text_field', $_POST);
+        //$posted = array_map('sanitize_text_field', $_POST);
+        $posted = custom_sanitize_array($_POST);
 
         $posted['type'] = 'customer';
 
@@ -532,8 +533,7 @@ class Ajax_Handler {
         }
 
         $employee_id = wphr_hr_employee_create($posted);
-  // print_r($employee_id);
-    //    die();
+
         if (is_wp_error($employee_id)) {
             $this->send_error($employee_id->get_error_message());
         }
@@ -543,8 +543,7 @@ class Ajax_Handler {
 
         $employee = new Employee($employee_id);
         $data = $employee->to_array();
-       // print_r($employee);
-       // die();
+
         $data['work']['joined'] = $employee->get_joined_date();
         $data['work']['type'] = $employee->get_type();
         $data['url'] = $employee->get_details_url();
@@ -570,7 +569,7 @@ class Ajax_Handler {
     public function employee_get() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $employee_id = isset($_REQUEST['id']) ? sanitize_text_field( intval($_REQUEST['id']) ) : 0;
+        $employee_id = isset($_REQUEST['id']) ? intval(sanitize_text_field($_REQUEST['id']) ) : 0;
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
@@ -596,8 +595,8 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $employee_id = isset($_REQUEST['id']) ? sanitize_text_field( intval($_REQUEST['id']) ) : 0;
-        $hard = isset($_REQUEST['hard']) ? sanitize_text_field( intval($_REQUEST['hard']) ) : 0;
+        $employee_id = isset($_REQUEST['id']) ?  intval(sanitize_text_field($_REQUEST['id']) ) : 0;
+        $hard = isset($_REQUEST['hard']) ?  intval(sanitize_text_field($_REQUEST['hard']) ) : 0;
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
@@ -624,7 +623,7 @@ class Ajax_Handler {
 
         global $wpdb;
 
-        $employee_id = isset($_REQUEST['id']) ? sanitize_text_field( intval($_REQUEST['id']) ) : 0;
+        $employee_id = isset($_REQUEST['id']) ?  intval(sanitize_text_field($_REQUEST['id']) ) : 0;
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
@@ -646,7 +645,7 @@ class Ajax_Handler {
     public function employee_update_employment() {
         $this->verify_nonce('employee_update_employment');
 
-        $employee_id = isset($_REQUEST['employee_id']) ? sanitize_text_field( intval($_REQUEST['employee_id']) ) : 0;
+        $employee_id = isset($_REQUEST['employee_id']) ? intval(sanitize_text_field( $_REQUEST['employee_id']) ) : 0;
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
@@ -680,7 +679,7 @@ class Ajax_Handler {
     public function employee_update_compensation() {
         $this->verify_nonce('employee_update_compensation');
 
-        $employee_id = isset($_REQUEST['employee_id']) ? sanitize_text_field( intval($_REQUEST['employee_id']) ) : 0;
+        $employee_id = isset($_REQUEST['employee_id']) ? intval(sanitize_text_field( $_REQUEST['employee_id']) ) : 0;
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
@@ -729,7 +728,7 @@ class Ajax_Handler {
 
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
         $query = $wpdb->prepare( "SELECT module, user_id FROM {$wpdb->prefix}wphr_hr_employee_history WHERE id = %d", $id);
         $get_module = $wpdb->get_row($query);
 
@@ -759,12 +758,12 @@ class Ajax_Handler {
     public function employee_update_job_info() {
         $this->verify_nonce('employee_update_jobinfo');
 
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field( $_POST['employee_id']) ) : 0;
 
-        $location = isset($_POST['location']) ? sanitize_text_field( intval($_POST['location']) ) : 0;
-        $department = isset($_POST['department']) ? sanitize_text_field( intval($_POST['department']) ) : 0;
-        $designation = isset($_POST['designation']) ? sanitize_text_field( intval($_POST['designation']) ) : 0;
-        $reporting_to = isset($_POST['reporting_to']) ? sanitize_text_field(intval($_POST['reporting_to']) ) : 0;
+        $location = isset($_POST['location']) ? intval(sanitize_text_field($_POST['location']) ) : 0;
+        $department = isset($_POST['department']) ?  intval(sanitize_text_field($_POST['department']) ) : 0;
+        $designation = isset($_POST['designation']) ?  intval(sanitize_text_field($_POST['designation']) ) : 0;
+        $reporting_to = isset($_POST['reporting_to']) ?  intval(sanitize_text_field($_POST['reporting_to']) ) : 0;
         $date = ( empty($_POST['date']) ) ? current_time('mysql') : sanitize_text_field( $_POST['date'] );
         $additional=serialize($_POST['additional']);
         $employee = new Employee($employee_id);
@@ -790,7 +789,7 @@ class Ajax_Handler {
      */
     public function employee_update_notes() {
         $this->verify_nonce('wp-wphr-hr-employee-nonce');
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
         // $note = isset($_POST['note']) ? sanitize_text_field( $_POST['note'] ) : 0;
         // $note_by = get_current_user_id();
         // $additional=isset($_POST['additional']) ? sanitize_text_field( $_POST['additional'] ) :0;
@@ -825,7 +824,7 @@ class Ajax_Handler {
          
         $this->verify_nonce('wp-wphr-hr-employee-nonce');
 
-        $employee_id = isset($_POST['user_id']) ? sanitize_text_field( intval($_POST['user_id']) ) : 0;
+        $employee_id = isset($_POST['user_id']) ? intval(sanitize_text_field($_POST['user_id']) ) : 0;
 
         $note = isset($_POST['note']) ? sanitize_text_field($_POST['note']) : 0;
         $note_by = get_current_user_id();
@@ -847,9 +846,9 @@ class Ajax_Handler {
      * @return json
      */
     public function employee_load_note() {
-        $employee_id = isset($_POST['user_id']) ? sanitize_text_field( intval($_POST['user_id']) ) : 0;
-        $total_no = isset($_POST['total_no']) ? sanitize_text_field( intval($_POST['total_no']) ) : 0;
-        $offset_no = isset($_POST['offset_no']) ? sanitize_text_field( intval($_POST['offset_no']) ) : 0;
+        $employee_id = isset($_POST['user_id']) ? intval(sanitize_text_field($_POST['user_id']) ) : 0;
+        $total_no = isset($_POST['total_no']) ? intval(sanitize_text_field($_POST['total_no']) ) : 0;
+        $offset_no = isset($_POST['offset_no']) ? intval(sanitize_text_field($_POST['offset_no']) ) : 0;
 
         $employee = new Employee($employee_id);
 
@@ -870,7 +869,7 @@ class Ajax_Handler {
     public function employee_delete_note() {
         check_admin_referer('wp-wphr-hr-nonce');
 
-        $note_id = isset($_POST['note_id']) ? sanitize_text_field( intval($_POST['note_id']) ) : 0;
+        $note_id = isset($_POST['note_id']) ? intval(sanitize_text_field($_POST['note_id']) ) : 0;
         $employee = new Employee();
 
         // Check permission
@@ -895,7 +894,7 @@ class Ajax_Handler {
     public function employee_terminate() {
         $this->verify_nonce('employee_update_terminate');
 
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
         $terminate_date = ( empty($_POST['terminate_date']) ) ? current_time('mysql') : sanitize_text_field($_POST['terminate_date']);
         $termination_type = isset($_POST['termination_type']) ? sanitize_text_field($_POST['termination_type']) : '';
         $termination_reason = isset($_POST['termination_reason']) ? sanitize_text_field($_POST['termination_reason']) : '';
@@ -933,7 +932,7 @@ class Ajax_Handler {
     public function employee_termination_reactive() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if (!$id) {
             $this->send_error(__('Something wrong', 'wphr'));
@@ -1027,7 +1026,7 @@ class Ajax_Handler {
      */
     public function mark_read_announcement() {
         $this->verify_nonce('wp-wphr-hr-nonce');
-        $row_id = sanitize_text_field( intval($_POST['id']) );
+        $row_id = intval(sanitize_text_field($_POST['id']) );
 
         \WPHR\HR_MANAGER\HRM\Models\Announcement::find($row_id)->update(['status' => 'read']);
 
@@ -1045,7 +1044,7 @@ class Ajax_Handler {
         global $post;
 
         $this->verify_nonce('wp-wphr-hr-nonce');
-        $post_id = sanitize_text_field( intval($_POST['id']) );
+        $post_id = intval(sanitize_text_field($_POST['id']) );
         if (!$post_id) {
             $this->send_error();
         }
@@ -1082,14 +1081,14 @@ class Ajax_Handler {
         $type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
 
         if ($type && $type == 'reviews') {
-            $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
-            $review_id = isset($_POST['review_id']) ? sanitize_text_field( intval($_POST['review_id']) ) : 0;
-            $reporting_to = isset($_POST['reporting_to']) ? sanitize_text_field( intval($_POST['reporting_to']) ) : 0;
-            $job_knowledge = isset($_POST['job_knowledge']) ? sanitize_text_field( intval($_POST['job_knowledge']) ) : 0;
-            $work_quality = isset($_POST['work_quality']) ? sanitize_text_field( intval($_POST['work_quality']) ) : 0;
-            $attendance = isset($_POST['attendance']) ? sanitize_text_field( intval($_POST['attendance']) ) : 0;
-            $communication = isset($_POST['communication']) ? sanitize_text_field( intval($_POST['communication']) ) : 0;
-            $dependablity = isset($_POST['dependablity']) ? sanitize_text_field( intval($_POST['dependablity']) ) : 0;
+            $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+            $review_id = isset($_POST['review_id']) ? intval(sanitize_text_field($_POST['review_id']) ) : 0;
+            $reporting_to = isset($_POST['reporting_to']) ? intval(sanitize_text_field($_POST['reporting_to']) ) : 0;
+            $job_knowledge = isset($_POST['job_knowledge']) ? intval(sanitize_text_field($_POST['job_knowledge']) ) : 0;
+            $work_quality = isset($_POST['work_quality']) ? intval(sanitize_text_field($_POST['work_quality']) ) : 0;
+            $attendance = isset($_POST['attendance']) ? intval(sanitize_text_field($_POST['attendance']) ) : 0;
+            $communication = isset($_POST['communication']) ? intval(sanitize_text_field($_POST['communication']) ) : 0;
+            $dependablity = isset($_POST['dependablity']) ? intval(sanitize_text_field($_POST['dependablity']) ) : 0;
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : sanitize_text_field( $_POST['performance_date'] );
            $additional=serialize($_POST['additional']);
 
@@ -1118,9 +1117,9 @@ class Ajax_Handler {
 
         if ($type && $type == 'comments') {
 
-            $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
-            $review_id = isset($_POST['review_id']) ? sanitize_text_field( intval($_POST['review_id']) ) : 0;
-            $reviewer = isset($_POST['reviewer']) ? sanitize_text_field( intval($_POST['reviewer']) ) : 0;
+            $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+            $review_id = isset($_POST['review_id']) ? intval(sanitize_text_field($_POST['review_id']) ) : 0;
+            $reviewer = isset($_POST['reviewer']) ? intval(sanitize_text_field($_POST['reviewer']) ) : 0;
             $comments = isset($_POST['comments']) ? esc_textarea($_POST['comments']) : '';
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : sanitize_text_field( $_POST['performance_date'] );
             $additional=serialize($_POST['additional']);
@@ -1143,12 +1142,12 @@ class Ajax_Handler {
 
         if ($type && $type == 'goals') {
 
-            $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
-            $review_id = isset($_POST['review_id']) ? sanitize_text_field( intval($_POST['review_id']) ) : 0;
+            $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+            $review_id = isset($_POST['review_id']) ? intval(sanitize_text_field($_POST['review_id']) ) : 0;
             $completion_date = ( empty($_POST['completion_date']) ) ? current_time('mysql') : sanitize_text_field( $_POST['completion_date'] );
             $goal_description = isset($_POST['goal_description']) ? esc_textarea($_POST['goal_description']) : '';
             $employee_assessment = isset($_POST['employee_assessment']) ? esc_textarea($_POST['employee_assessment']) : '';
-            $supervisor = isset($_POST['supervisor']) ? sanitize_text_field( intval($_POST['supervisor']) ) : 0;
+            $supervisor = isset($_POST['supervisor']) ? intval(sanitize_text_field($_POST['supervisor']) ) : 0;
             $supervisor_assessment = isset($_POST['supervisor_assessment']) ? esc_textarea($_POST['supervisor_assessment']) : '';
             $performance_date = ( empty($_POST['performance_date']) ) ? current_time('mysql') : sanitize_text_field($_POST['performance_date']);
             $additional=serialize($_POST['additional']);
@@ -1197,7 +1196,7 @@ class Ajax_Handler {
     public function employee_delete_performance() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if (!current_user_can('wphr_delete_review')) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
@@ -1216,14 +1215,14 @@ class Ajax_Handler {
     public function employee_work_experience_create() {
         $this->verify_nonce('wphr-work-exp-form');
 
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $exp_id = isset($_POST['exp_id']) ? sanitize_text_field( intval($_POST['exp_id']) ): 0;
+        $exp_id = isset($_POST['exp_id']) ? intval(sanitize_text_field($_POST['exp_id']) ): 0;
         $company_name = isset($_POST['company_name']) ? sanitize_text_field($_POST['company_name']) : '';
         $job_title = isset($_POST['job_title']) ? sanitize_text_field($_POST['job_title']) : '';
         $from = isset($_POST['from']) ? convert_to_data_format( sanitize_text_field($_POST['from']) ) : '';
@@ -1271,8 +1270,8 @@ class Ajax_Handler {
     public function employee_work_experience_delete() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
             $this->send_error(__('No employee found', 'wphr'));
@@ -1299,18 +1298,18 @@ class Ajax_Handler {
     public function employee_education_create() {
         $this->verify_nonce('wphr-hr-education-form');
 
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $edu_id = isset($_POST['edu_id']) ? sanitize_text_field( intval($_POST['edu_id']) ) : 0;
+        $edu_id = isset($_POST['edu_id']) ? intval(sanitize_text_field($_POST['edu_id']) ) : 0;
         $school = isset($_POST['school']) ? sanitize_text_field($_POST['school']) : '';
         $degree = isset($_POST['degree']) ? sanitize_text_field($_POST['degree']) : '';
         $field = isset($_POST['field']) ? sanitize_text_field($_POST['field']) : '';
-        $finished = isset($_POST['finished']) ? sanitize_text_field( intval($_POST['finished']) ) : '';
+        $finished = isset($_POST['finished']) ? intval(sanitize_text_field($_POST['finished']) ) : '';
         $notes = isset($_POST['notes']) ? sanitize_text_field($_POST['notes']) : '';
         $interest = isset($_POST['interest']) ? sanitize_text_field($_POST['interest']) : '';
 
@@ -1356,8 +1355,8 @@ class Ajax_Handler {
     public function employee_education_delete() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field( $_POST['id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
             $this->send_error(__('No employee found', 'wphr'));
@@ -1383,14 +1382,14 @@ class Ajax_Handler {
      */
     public function employee_dependent_create() {
         $this->verify_nonce('wphr-hr-dependent-form');
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $dep_id = isset($_POST['dep_id']) ? sanitize_text_field( intval($_POST['dep_id']) ): 0;
+        $dep_id = isset($_POST['dep_id']) ? intval(sanitize_text_field($_POST['dep_id']) ): 0;
         $name = isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '';
         $relation = isset($_POST['relation']) ? sanitize_text_field($_POST['relation']) : '';
         $dob = isset($_POST['dob']) ? convert_to_data_format( sanitize_text_field($_POST['dob']) ): '';
@@ -1432,8 +1431,8 @@ class Ajax_Handler {
     public function employee_dependent_delete() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
             $this->send_error(__('No employee found', 'wphr'));
@@ -1466,17 +1465,17 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $policy_id = isset($_POST['policy-id']) ? sanitize_text_field( intval($_POST['policy-id']) ) : 0;
+        $policy_id = isset($_POST['policy-id']) ? intval(sanitize_text_field($_POST['policy-id']) ) : 0;
         $name = isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '';
-        $days = isset($_POST['days']) ? sanitize_text_field( intval($_POST['days']) ) : '';
+        $days = isset($_POST['days']) ? intval(sanitize_text_field($_POST['days']) ) : '';
         $color = isset($_POST['color']) ? sanitize_text_field($_POST['color']) : '';
-        $department = isset($_POST['department']) ? sanitize_text_field( intval($_POST['department']) ) : 0;
-        $designation = isset($_POST['designation']) ? sanitize_text_field( intval($_POST['designation']) ) : 0;
+        $department = isset($_POST['department']) ? intval(sanitize_text_field($_POST['department']) ) : 0;
+        $designation = isset($_POST['designation']) ? intval(sanitize_text_field($_POST['designation']) ) : 0;
         $gender = isset($_POST['gender']) ? sanitize_text_field($_POST['gender']) : 0;
         $marital_status = isset($_POST['maritial']) ? sanitize_text_field($_POST['maritial']) : 0;
-        $activate = isset($_POST['rateTransitions']) ? sanitize_text_field( intval($_POST['rateTransitions']) ) : 1;
+        $activate = isset($_POST['rateTransitions']) ? intval(sanitize_text_field($_POST['rateTransitions']) ) : 1;
         $description = isset($_POST['description']) ? sanitize_text_field($_POST['description']) : '';
-        $after_x_day = isset($_POST['no_of_days']) ? sanitize_text_field( intval($_POST['no_of_days']) ) : '';
+        $after_x_day = isset($_POST['no_of_days']) ? intval(sanitize_text_field($_POST['no_of_days']) ) : '';
         $effective_date = isset($_POST['effective_date']) ? convert_to_data_format( sanitize_text_field($_POST['effective_date']) ) : '';
         $location = isset($_POST['location']) ? sanitize_text_field($_POST['location']) : '';
         $instant_apply = isset($_POST['apply']) ? sanitize_text_field($_POST['apply']) : '';
@@ -1521,7 +1520,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $holiday_id = isset($_POST['holiday_id']) ? sanitize_text_field( intval($_POST['holiday_id']) ) : 0;
+        $holiday_id = isset($_POST['holiday_id']) ? intval(sanitize_text_field( $_POST['holiday_id']) ) : 0;
         $title = isset($_POST['title']) ? sanitize_text_field($_POST['title']) : '';
         $start_date = isset($_POST['start_date']) ? convert_to_data_format( sanitize_text_field($_POST['start_date']) ): '';
         $end_date = isset($_POST['end_date']) && !empty($_POST['end_date']) ? convert_to_data_format( sanitize_text_field($_POST['end_date']) ) : $start_date;
@@ -1572,7 +1571,7 @@ class Ajax_Handler {
             $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
 
-        $id = isset($_POST['id']) ? sanitize_text_field( intval($_POST['id']) ) : 0;
+        $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
         if ($id) {
             wphr_hr_leave_policy_delete($id);
 
@@ -1596,7 +1595,7 @@ class Ajax_Handler {
 
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $id = isset($_POST['employee_id']) && $_POST['employee_id'] ? sanitize_text_field( intval($_POST['employee_id']) ) : false;
+        $id = isset($_POST['employee_id']) && $_POST['employee_id'] ? intval(sanitize_text_field( $_POST['employee_id']) ) : false;
 
         if (!$id) {
             $this->send_error(__('Please select an employee', 'wphr'));
@@ -1653,7 +1652,7 @@ class Ajax_Handler {
         $financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
         $financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
 
-        $employee_id = isset($_POST['employee_id']) && sanitize_text_field( $_POST['employee_id'] ) > 0 ? sanitize_text_field( intval($_POST['employee_id']) ) : false;
+        $employee_id = isset($_POST['employee_id']) && sanitize_text_field( $_POST['employee_id'] ) > 0 ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
 
         if ($start_date > $end_date) {
             $this->send_error(__('Invalid date range', 'wphr'));
@@ -1753,7 +1752,7 @@ class Ajax_Handler {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
         $flag = true;
-        $id = isset($_POST['employee_id']) && sanitize_text_field( $_POST['employee_id'] ) ? sanitize_text_field( intval($_POST['employee_id']) ) : false;
+        $id = isset($_POST['employee_id']) && sanitize_text_field( $_POST['employee_id'] ) ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
 
         if (!$id) {
             $flag = false;
@@ -1814,7 +1813,7 @@ class Ajax_Handler {
      */
     public function leave_assign_employee_policy() {
         $this->verify_nonce('wp-wphr-hr-nonce');
-        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : false;
+        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
 
         if (!$employee_id) {
             $this->send_error(__('Please select an employee', 'wphr'));
@@ -1890,8 +1889,8 @@ class Ajax_Handler {
 
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : false;
-        $policy_id = isset($_POST['policy_id']) && sanitize_text_field($_POST['policy_id']) ? sanitize_text_field( intval($_POST['policy_id']) ) : false;
+        $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
+        $policy_id = isset($_POST['policy_id']) && sanitize_text_field($_POST['policy_id']) ? intval(sanitize_text_field($_POST['policy_id']) ) : false;
         $available = 0;
 
         if (!$employee_id) {
@@ -1960,8 +1959,8 @@ class Ajax_Handler {
         $from_time = !empty($_POST['from_time']) ? strtotime( sanitize_text_field( $_POST['from_time'] ) ) : 0;
         $to_time = !empty($_POST['to_time']) ? strtotime( sanitize_text_field( $_POST['to_time']) ) : 0;
 
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
-        $leave_policy = isset($_POST['leave_policy']) ? sanitize_text_field( intval($_POST['leave_policy']) ) : 0;
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+        $leave_policy = isset($_POST['leave_policy']) ? intval(sanitize_text_field($_POST['leave_policy']) ) : 0;
         // @todo: date format may need to be changed when partial leave introduced
         $start_date = isset($_POST['leave_from']) ? sanitize_text_field( convert_to_data_format( $_POST['leave_from'] ) . ' 00:00:00') : date_i18n('Y-m-d 00:00:00');
         $end_date = isset($_POST['leave_to']) ? sanitize_text_field(convert_to_data_format( $_POST['leave_to'] ). ' 23:59:59') : date_i18n('Y-m-d 23:59:59');
@@ -2197,9 +2196,9 @@ class Ajax_Handler {
         global $wpdb;
         $this->verify_nonce('wphr-hr-empl-leave-history');
 
-        $year = isset($_POST['year']) ? sanitize_text_field( intval($_POST['year']) ) : date('Y');
-        $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( intval($_POST['employee_id']) ) : 0;
-        $policy = isset($_POST['leave_policy']) ? sanitize_text_field( intval($_POST['leave_policy']) ) : 'all';
+        $year = isset($_POST['year']) ? intval(sanitize_text_field($_POST['year']) ) : date('Y');
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+        $policy = isset($_POST['leave_policy']) ? intval(sanitize_text_field($_POST['leave_policy']) ) : 'all';
 
         $args = array(
             'year' => $year,

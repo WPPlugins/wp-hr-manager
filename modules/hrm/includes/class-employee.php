@@ -52,7 +52,7 @@ class Employee {
         $this->wphr  = new \stdClass();
 
         if ( is_int( $employee ) ) {
-
+            
             $user = get_user_by( 'id', $employee );
 
             if ( $user ) {

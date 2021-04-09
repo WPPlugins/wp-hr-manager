@@ -207,14 +207,14 @@ function wphr_hr_employee_create( $args = array() ) {
         isset( $data['work']['inout_office'] ) ? $data['work']['inout_office'] : '';
 
     $employee_row_id1 = $wpdb->get_var( $wpdb->prepare('SELECT id FROM '.$wpdb->prefix .'wphr_hr_leave_requests WHERE user_id = %d', $user_id ));
-    if( $employee_row_id1){
+    /*if( $employee_row_id1){
         $wpdb->update( $wpdb->prefix . 'wphr_hr_leave_requests', $employee_table_data, array( 'user_id' => $user_id ) );
     }
     else
     {
         $employee_table_data['user_id'] = $user_id;
         $wpdb->insert( $wpdb->prefix . 'wphr_hr_leave_requests', $employee_table_data );
-    }
+    }*/
     foreach ( $data['personal'] as $key => $value ) {
 
         if ( in_array( $key, [ 'employee_id', 'user_url' ] ) ) {

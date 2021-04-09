@@ -203,7 +203,7 @@
                     </thead>
                     <tbody>
                         <?php foreach ($dependents as $key => $dependent) { ?>
-                            <?php $dependent->dob = wphr_format_date( $dependent->dob ); ?>
+                            <?php //$dependent->dob = wphr_format_date( $dependent->dob ); ?>
                             <tr class="<?php echo $key % 2 == 0 ? 'alternate' : 'odd'; ?>">
                                 <td><?php echo esc_html( $dependent->name ); ?></td>
                                 <td><?php echo esc_html( $dependent->relation ); ?></td>

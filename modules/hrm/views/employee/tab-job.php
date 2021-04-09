@@ -72,6 +72,7 @@ foreach ($fields as $key => $field)
                 <th><?php _e( 'Employment Status', 'wphr' ) ?></th>
                 <th><?php _e( 'Comment', 'wphr' ) ?></th>
 <?php 
+
 foreach ($jobes as $key => $value) {
     # code...
     ?>
@@ -88,7 +89,7 @@ foreach ($jobes as $key => $value) {
             <?php
             if ( $history['employment'] ) {
                 $types = wphr_hr_get_employee_types() + ['terminated' => __( 'Terminated', 'wphr' ) ];
-
+                
                 foreach ($history['employment'] as $num => $row) {
                     ?>
                     <tr class="<?php echo $num % 2 == 0 ? 'alternate' : 'odd'; ?>">

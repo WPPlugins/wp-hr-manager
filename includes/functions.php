@@ -682,7 +682,7 @@ function wphr_format_date( $date, $format = false ) {
     if ( ! $format ) {
         $format = wphr_get_option( 'date_format', 'wphr_settings_general', 'd-m-Y' );
     }
-
+    
     $time = strtotime( $date );
     if( $time < 0 ){
         return '';
@@ -1967,7 +1967,7 @@ function wphr_importer_notices() {
     }
 
     if ( isset( $_REQUEST['imported'] ) ) {
-        if ( sanitize_text_field( intval( $_REQUEST['imported'] ) ) == 0 ) {
+        if ( intval( sanitize_text_field ($_REQUEST['imported'] ) ) == 0 ) {
             $message = __( 'Nothing to import or items are already exists.', 'wphr' );
             echo "<div class='notice error'><p>{$message}</p></div>";
         } else {

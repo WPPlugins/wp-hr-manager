@@ -517,11 +517,11 @@ class Form_Handler {
         $page_url = admin_url('admin.php?page=wphr-leave-assign&tab=assignment');
 
         $is_single = !isset($_POST['assignment_to']);
-        $leave_policy = isset($_POST['leave_policy']) ? sanitize_text_field( intval($_POST['leave_policy']) ) : '-1';
+        $leave_policy = isset($_POST['leave_policy']) ? intval(sanitize_text_field($_POST['leave_policy']) ) : '-1';
         $leave_period = isset($_POST['leave_period']) ? sanitize_text_field($_POST['leave_period']) : '-1';
-        $single_employee = isset($_POST['single_employee']) ? sanitize_text_field( intval($_POST['single_employee']) ) : '-1';
-        $location = isset($_POST['location']) ? sanitize_text_field( intval($_POST['location']) ) : '-1';
-        $department = isset($_POST['department']) ? sanitize_text_field( intval($_POST['department']) ) : '-1';
+        $single_employee = isset($_POST['single_employee']) ? intval(sanitize_text_field($_POST['single_employee']) ) : '-1';
+        $location = isset($_POST['location']) ? intval(sanitize_text_field($_POST['location']) ) : '-1';
+        $department = isset($_POST['department']) ? intval(sanitize_text_field($_POST['department']) ) : '-1';
         $comment = isset($_POST['comment']) ? wp_kses_post($_POST['comment']) : '-1';
 
         if (!$leave_policy) {

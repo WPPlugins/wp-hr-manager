@@ -49,7 +49,7 @@
         ) ); ?>
     </div>
     <div class="row">
-    <ul> <?php do_action( 'wphr-hr-employee-job-compensation', $employee ); ?>     
+    <ul> <?php //do_action( 'wphr-hr-employee-job-compensation', $employee ); ?>     
     </ul>
     </div>
 

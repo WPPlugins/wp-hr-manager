@@ -1,4 +1,4 @@
-<?php $employee_id = isset( $_GET['id'] ) ? sanitize_text_field( intval( $_GET['id'] ) ) : null; ?>
+<?php $employee_id = isset( $_GET['id'] ) ? intval(sanitize_text_field( $_GET['id'] ) ) : null; ?>
 
 <div class="info-form-wrap">
     <div class="row">

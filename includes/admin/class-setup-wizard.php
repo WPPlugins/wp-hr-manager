@@ -346,7 +346,7 @@ class Setup_Wizard {
     public function setup_step_departments_save() {
         check_admin_referer( 'wphr-setup' );
 
-        $departments = array_map( 'sanitize_text_field', $_POST['departments'] );
+        $departments = custom_sanitize_array( $_POST['departments'] );
 
         if ( $departments ) {
             foreach ($departments as $department) {

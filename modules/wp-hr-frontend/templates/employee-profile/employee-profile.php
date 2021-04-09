@@ -1,6 +1,6 @@
 <?php
 $action = isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list';
-$id     = isset( $_GET['id'] ) ? sanitize_text_field( intval( $_GET['id'] ) ) : 0;
+$id     = isset( $_GET['id'] ) ? intval(sanitize_text_field( $_GET['id'] ) ) : 0;
 
 switch ($action) {
     case 'view':

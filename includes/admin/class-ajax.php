@@ -142,7 +142,7 @@ class Ajax {
 
         $this->verify_nonce( 'wp-wphr-hr-nonce' );
 
-        $log_id = sanitize_text_field( intval( $_POST['id'] ) );
+        $log_id = intval( sanitize_text_field( $_POST['id'] ) );
 
         if ( ! $log_id ) {
             $this->send_error();
@@ -490,14 +490,14 @@ class Ajax {
     public function new_api_key() {
         $this->verify_nonce( 'wphr-api-key' );
 
-        $id = isset( $_POST['id'] ) ? sanitize_text_field( intval( $_POST['id'] ) ) : 0;
+        $id = isset( $_POST['id'] ) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
         if ( $id ) {
             $api_key = \WPHR\HR_MANAGER\Framework\Models\APIKey::find( $id );
 
             $api_key->update( [
                 'name'    => sanitize_text_field( $_POST['name'] ),
-                'user_id' => sanitize_text_field( intval( $_POST['user_id'] ) ),
+                'user_id' => intval( sanitize_text_field( $_POST['user_id'] ) ),
             ] );
 
             $this->send_success( $api_key );
@@ -507,7 +507,7 @@ class Ajax {
             'name'       => sanitize_text_field( $_POST['name'] ),
             'api_key'    => 'ck_' . wphr_generate_key(),
             'api_secret' => 'cs_' . wphr_generate_key(),
-            'user_id'    => sanitize_text_field( intval( $_POST['user_id'] ) ),
+            'user_id'    => intval( sanitize_text_field( $_POST['user_id'] ) ),
             'created_at' => current_time( 'mysql' ),
         ];
 
@@ -524,7 +524,7 @@ class Ajax {
     public function delete_api_key() {
         $this->verify_nonce( 'wphr-nonce' );
 
-        $id = isset( $_POST['id'] ) ? sanitize_text_field( intval( $_POST['id'] ) ) : 0;
+        $id = isset( $_POST['id'] ) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
         if ( $id ) {
             APIKey::find( $id )->delete();

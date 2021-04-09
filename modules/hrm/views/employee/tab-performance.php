@@ -153,7 +153,7 @@ foreach ($jobes as $key => $value) {
         </tbody>
         <tbody>
             <tr><td><ul>
-                 <?php// do_action( 'wphr-hr-employee-single-performace-review', $employee ); ?></ul>
+                <?php //do_action( 'wphr-hr-employee-single-performace-review', $employee ); ?></ul>
             </td></tr>
         </tbody>   
          </table>
