@@ -170,7 +170,9 @@ class Form_Handler {
             wp_die( __( 'Cheating?', 'wphr' ) );
         }
 
-        $posted   = array_map( 'sanitize_text_field', $_POST );
+       // $posted   = array_map( 'sanitize_text_field', $_POST );
+        $posted = custom_sanitize_array($_POST);
+
         //$posted   = array_map( 'trim_deep', $posted );
 
         $errors   = [];
