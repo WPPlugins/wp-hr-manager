@@ -209,8 +209,12 @@ class WPHR_HR_Frontend {
 
         $emp_profile_page_id = wphr_hr_get_settings_options('emp_profile');
         $my_profile_page_id = wphr_hr_get_settings_options('my_profile');
-
-        if ( $post->ID ===  absint( $emp_profile_page_id ) || $post->ID ===  absint( $my_profile_page_id ) ) {
+        $has_shortcode = false;
+        if( has_shortcode( $post->post_content, 'wp-hr-employee-profile' ) 
+            || has_shortcode( $post->post_content, 'wp-hr-employee-list' )  ){
+            $has_shortcode = true;
+        }
+        if ( $has_shortcode || $post->ID ===  absint( $emp_profile_page_id ) || $post->ID ===  absint( $my_profile_page_id ) ) {
 			include WPHR_INCLUDES . '/admin/views/wphr-modal.php';
             wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-employee.php', 'wphr-new-employee' );
             wphr_get_js_template( WPHR_HRM_JS_TMPL . '/work-experience.php', 'wphr-employment-work-experience' );

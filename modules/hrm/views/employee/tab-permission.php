@@ -27,14 +27,14 @@ $is_manager = ( user_can( $employee->id, wphr_hr_get_manager_role() ) ? 'on' : '
 $is_receive_mail_for_leaves = $is_manage_leave_of_employees = 'on';
 $class = 'manager_services ';
 
+$is_enable_profile_redirect = get_user_meta( $employee->id, 'enable_profile_redirect', true );
+$is_enable_profile_redirect = $is_enable_profile_redirect ? 'on' : 'off';
+
 if ( $is_manager == 'on' ) {
     $is_receive_mail_for_leaves = get_user_meta( $employee->id, 'receive_mail_for_leaves', true );
     $is_manage_leave_of_employees = get_user_meta( $employee->id, 'manage_leave_of_employees', true );
     $is_receive_mail_for_leaves = ( $is_receive_mail_for_leaves ? 'on' : 'off' );
     $is_manage_leave_of_employees = ( $is_manage_leave_of_employees ? 'on' : 'off' );
-
-
-
 } else {
     $class .= 'hide';
 }
@@ -46,6 +46,15 @@ wphr_html_form_input( array(
     'tag'   => 'div',
     'value' => $is_manager,
     'help'  => __( 'This Employee is HR Manager', 'wphr' ),
+) );
+wphr_html_form_input( array(
+    'label'         => __( 'Redirect to user profile page', 'wphr' ),
+    'name'          => 'enable_profile_redirect',
+    'type'          => 'checkbox',
+    'tag'           => 'div',
+    'wrapper_class' => $class,
+    'value'         => $is_enable_profile_redirect,
+    'help'          => __( 'If it is checked then this will redirect to profile page on login.', 'wphr' ),
 ) );
 wphr_html_form_input( array(
     'label'         => __( 'Receive E-mail Notification', 'wphr' ),
