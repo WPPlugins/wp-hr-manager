@@ -2,25 +2,31 @@
 # This file is distributed under the same license as the Plugins - WP-HR Manager: The Human Resources Plugin for WordPress - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2019-06-13 16:11+0100\n"
+"PO-Revision-Date: 2021-10-19 18:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 2.2.3\n"
-"Language: es\n"
-"Project-Id-Version: Plugins - WP-HR Manager: The Human Resources Plugin for WordPress - Stable (latest release)\n"
-"POT-Creation-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"X-Generator: Loco https://localise.biz/\n"
+"Language: es_ES\n"
+"Project-Id-Version: Plugins - WP-HR Manager: The Human Resources Plugin for "
+"WordPress - Stable (latest release)\n"
+"POT-Creation-Date: 2021-10-19 17:53+0000\n"
+"Last-Translator: Jose Gallo\n"
+"Language-Team: Español\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Loco-Version: 2.5.5; wp-5.8.1"
 
 #. Author of the plugin/theme
 msgid "Black and White Digital Ltd"
 msgstr "Black and White Digital Ltd"
 
 #. Description of the plugin/theme
-msgid "Manage your HR / Human Resource processes and information within WordPress"
-msgstr "Gestiona tus procesos e información de RRHH / Recursos Humanos desde WordPress"
+msgid ""
+"Manage your HR / Human Resource processes and information within WordPress"
+msgstr ""
+"Gestiona tus procesos e información de RRHH / Recursos Humanos desde "
+"WordPress"
 
 #. Plugin URI of the plugin/theme
 #. Author URI of the plugin/theme
@@ -40,8 +46,12 @@ msgid "Plugin Activation Error"
 msgstr "Error de activación del plugin"
 
 #: wp-hr-manager.php:232
-msgid "You should update your PHP software or contact your host regarding this matter.</p>"
-msgstr "Debes actualizar tu versión de PHP o contactar con tu alojamiento sobre este asunto.</p>"
+msgid ""
+"You should update your PHP software or contact your host regarding this "
+"matter.</p>"
+msgstr ""
+"Debes actualizar tu versión de PHP o contactar con tu alojamiento sobre este "
+"asunto.</p>"
 
 #: wp-hr-manager.php:231
 msgid "unsupported and old"
@@ -56,8 +66,10 @@ msgid "</strong> or greater"
 msgstr "</strong> o mayor"
 
 #: wp-hr-manager.php:230
-msgid "<p>The <strong>WPHR Manager</strong> plugin requires PHP version <strong>"
-msgstr "<p>El plugin <strong>WPHR Manager</strong> requiere una versión PHP <strong>"
+msgid ""
+"<p>The <strong>WPHR Manager</strong> plugin requires PHP version <strong>"
+msgstr ""
+"<p>El plugin <strong>WPHR Manager</strong> requiere una versión PHP <strong>"
 
 #: wp-hr-manager.php:229
 msgid "<h2>Your installed PHP Version is: "
@@ -228,12 +240,14 @@ msgid "Under 18 year"
 msgstr "Menores de 18 años"
 
 #: modules/hrm/views/reporting/age-profile.php:40
-msgid "<i class=\"fa fa-bar-chart-o\"></i> Employee Age Breakdown by Department"
+msgid ""
+"<i class=\"fa fa-bar-chart-o\"></i> Employee Age Breakdown by Department"
 msgstr ""
 
 #: modules/hrm/views/reporting/age-profile.php:34
 msgid "<i class=\"fa fa-bar-chart\"></i> Employee Age Breakdown Chart"
-msgstr "<i class=\"fa fa-bar-chart\"></i> Gráfico de desglose por edad de empleados"
+msgstr ""
+"<i class=\"fa fa-bar-chart\"></i> Gráfico de desglose por edad de empleados"
 
 #: modules/hrm/views/leave/requests.php:2
 msgid "New Request"
@@ -241,7 +255,7 @@ msgstr "Nueva solicitud"
 
 #: modules/hrm/views/leave/requests.php:2
 msgid "Leave Requests"
-msgstr "Solicitudes de permiso"
+msgstr "Solicitudes de Vacaciones"
 
 #: modules/hrm/views/leave/new-request.php:108
 msgid "Submit Request"
@@ -257,7 +271,7 @@ msgstr ""
 
 #: modules/hrm/views/leave/leave-policies.php:222
 msgid "Leave Policies"
-msgstr "Politicas de Permisos"
+msgstr "Políticas de Vacaciones"
 
 #: modules/hrm/views/leave/leave-policies.php:47
 msgid "No policies found."
@@ -281,7 +295,7 @@ msgstr "Todas las Sedes"
 
 #: modules/hrm/views/leave/leave-entitlements.php:61
 msgid "Leave Period"
-msgstr "Período de permiso"
+msgstr "Período de Vacaciones"
 
 #: modules/hrm/views/leave/leave-entitlements.php:46
 msgid "Assign to multiple employees"
@@ -297,15 +311,15 @@ msgstr ""
 
 #: modules/hrm/views/leave/leave-entitlements.php:26
 msgid "Error: Please select an employee."
-msgstr ""
+msgstr "Error, por favor seleccione un Empleado."
 
 #: modules/hrm/views/leave/leave-entitlements.php:25
 msgid "Error: Please select a valid period."
-msgstr ""
+msgstr "Error, por favor seleccione un periodo Valido."
 
 #: modules/hrm/views/leave/leave-entitlements.php:24
 msgid "Error: Please select a leave policy."
-msgstr ""
+msgstr "Error, por favor seleccione un periodo."
 
 #: modules/hrm/views/leave/leave-entitlements.php:19
 msgid "Assign a leave policy to employees."
@@ -562,7 +576,7 @@ msgstr "Buscar Empleado"
 
 #: modules/hrm/views/employee/tab-permission.php:36
 msgid "Update Permission"
-msgstr "Actualizar permisos"
+msgstr "Actualizar Vacaciones"
 
 #: modules/hrm/views/employee/tab-permission.php:17
 msgid "This Employee is HR Manager"
@@ -570,7 +584,7 @@ msgstr "Este empleado es responsable de RRHH"
 
 #: modules/hrm/views/employee/tab-permission.php:3
 msgid "Permission Management"
-msgstr "Gestión de Permisos"
+msgstr "Gestión de Vacaciones"
 
 #: modules/hrm/views/employee/tab-performance.php:180
 msgid "No performance goals found!"
@@ -1021,7 +1035,7 @@ msgstr "Haz clic para activar"
 
 #: modules/hrm/views/employee/single.php:122
 msgid "Permission"
-msgstr "Permiso"
+msgstr "RRHH"
 
 #: modules/hrm/views/employee/single.php:114
 #: modules/hrm/views/employee/tab-notes.php:2
@@ -1032,7 +1046,7 @@ msgstr "Notas"
 #: modules/hrm/views/employee/single.php:110
 #: modules/hrm/views/employee/tab-leave.php:16
 msgid "Leave"
-msgstr "Permiso"
+msgstr "Vacaciones"
 
 #: modules/hrm/views/employee/single.php:106
 msgid "Job"
@@ -1052,12 +1066,18 @@ msgid "Terminate Employee"
 msgstr "Rescindir empleado"
 
 #: modules/hrm/views/designation.php:7
-msgid "Some designation doesn't delete because those designation assign some employees."
+msgid ""
+"Some designation doesn't delete because those designation assign some "
+"employees."
 msgstr "Algun cargo no se eliminó porque asigna algunos empleados."
 
 #: modules/hrm/views/departments.php:7
-msgid "Some department doesn't delete because some employees work under those department"
-msgstr "Algunos departamentos no se eliminaron porque hay algunos empleados trabajando en ese departamento"
+msgid ""
+"Some department doesn't delete because some employees work under those "
+"department"
+msgstr ""
+"Algunos departamentos no se eliminaron porque hay algunos empleados "
+"trabajando en ese departamento"
 
 #: modules/hrm/views/dashboard.php:54
 msgid "View Role"
@@ -1073,7 +1093,9 @@ msgstr "Ver empleados"
 
 #: modules/hrm/includes/functions-reporting.php:28
 msgid "Shows longevity and experience report of the employees of your company."
-msgstr "Muestra la longevidad y el informe de experiencia de los empleados de tu empresa."
+msgstr ""
+"Muestra la longevidad y el informe de experiencia de los empleados de tu "
+"empresa."
 
 #: modules/hrm/includes/functions-reporting.php:27
 #: modules/hrm/views/reporting/years-of-service.php:2
@@ -1090,8 +1112,12 @@ msgid "Salary History"
 msgstr "Historia salarial"
 
 #: modules/hrm/includes/functions-reporting.php:20
-msgid "Displays actual number of individuals in your company in different departments."
-msgstr "Muestra el número actual de personas en tu empresa en diferentes departamentos."
+msgid ""
+"Displays actual number of individuals in your company in different "
+"departments."
+msgstr ""
+"Muestra el número actual de personas en tu empresa en diferentes "
+"departamentos."
 
 #: modules/hrm/includes/functions-reporting.php:19
 msgid "Head Count"
@@ -1108,7 +1134,9 @@ msgstr "Perfil de género"
 
 #: modules/hrm/includes/functions-reporting.php:12
 msgid "Shows age breakdown data in your company in different departments."
-msgstr "Muestra los datos de desglose por edad en tu empresa en diferentes departamentos."
+msgstr ""
+"Muestra los datos de desglose por edad en tu empresa en diferentes "
+"departamentos."
 
 #: modules/hrm/includes/functions-reporting.php:11
 #: modules/hrm/views/reporting/age-profile.php:2
@@ -1125,11 +1153,11 @@ msgstr "Aprobado"
 
 #: modules/hrm/includes/functions-leave.php:1285
 msgid "Invalid leave request"
-msgstr "Petición de permiso no válida"
+msgstr "Petición de Vacaciones no válida"
 
 #: modules/hrm/includes/functions-leave.php:1046
 msgid "No leave policy provided."
-msgstr "No se ha proporcionado política de permisos."
+msgstr "No se ha proporcionado política de Vacaciones."
 
 #: modules/hrm/includes/functions-leave.php:1042
 msgid "No employee ID provided."
@@ -1427,7 +1455,7 @@ msgstr "No se proporcionó el nombre del departamento."
 #: modules/hrm/includes/functions-dashboard-widgets.php:273
 #: modules/hrm/views/employee/single.php:72
 msgid "Take a Leave"
-msgstr "Pedir un permiso"
+msgstr "Pedir Vacaciones"
 
 #: modules/hrm/includes/functions-dashboard-widgets.php:227
 #: modules/hrm/includes/functions-leave.php:1331
@@ -1468,7 +1496,7 @@ msgstr "Cumpleaños de hoy"
 
 #: modules/hrm/includes/functions-dashboard-widgets.php:12
 msgid "<i class=\"fa fa-calendar-o\"></i> My Leave Calendar"
-msgstr "<i class=\"fa fa-calendar-o\"></i> Mi calendario de permisos"
+msgstr "<i class=\"fa fa-calendar-o\"></i> Mi calendario de Vacaciones"
 
 #: modules/hrm/includes/functions-dashboard-widgets.php:11
 msgid "<i class=\"fa fa-microphone\"></i> Latest Announcement"
@@ -1492,11 +1520,11 @@ msgstr "Empleado"
 
 #: modules/hrm/includes/emails/class-email-rejected-leave-request.php:20
 msgid "Leave Request Rejected"
-msgstr "Solicitud de permiso rechazada"
+msgstr "Solicitud de Vacaciones rechazada"
 
 #: modules/hrm/includes/emails/class-email-rejected-leave-request.php:19
 msgid "Your leave request has been rejected"
-msgstr "Se ha rechazado tu solicitud de permiso"
+msgstr "Se ha rechazado tu solicitud de Vacaciones"
 
 #: modules/hrm/includes/emails/class-email-rejected-leave-request.php:17
 msgid "Rejected leave request notification to employee."
@@ -1504,7 +1532,7 @@ msgstr "Notificación de solicitud de permiso rechazada al empleado."
 
 #: modules/hrm/includes/emails/class-email-rejected-leave-request.php:16
 msgid "Rejected Leave Request"
-msgstr "Petición de permiso rechazada"
+msgstr "Petición de Vacaciones rechazada"
 
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:74
 msgid "View Request"
@@ -1512,17 +1540,18 @@ msgstr "Ver petición"
 
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:19
 msgid "New leave request received"
-msgstr "Nueva solicitud de permiso recibida"
+msgstr "Nueva solicitud de Vacaciones recibida"
 
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:17
 msgid "New leave request notification to HR Manager."
-msgstr "Nueva notificación de petición de permiso al encargado de Recursos Humanos."
+msgstr ""
+"Nueva notificación de petición de permiso al encargado de Recursos Humanos."
 
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:16
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:20
 #: modules/hrm/views/leave/new-request.php:6
 msgid "New Leave Request"
-msgstr "Nueva petición de permiso"
+msgstr "Nueva petición de Vacaciones"
 
 #: modules/hrm/includes/emails/class-email-new-employee-welcome.php:95
 msgid "Password: %s"
@@ -1558,19 +1587,19 @@ msgstr "Bienvenida de los empleados"
 
 #: modules/hrm/includes/emails/class-email-approved-leave-request.php:20
 msgid "Leave Request Approved"
-msgstr "Solicitud de permiso aprobada"
+msgstr "Solicitud de vacaciones aprobada"
 
 #: modules/hrm/includes/emails/class-email-approved-leave-request.php:19
 msgid "Your leave request has been approved"
-msgstr "Tu solicitud de permiso ha sido aprobada"
+msgstr "Tu solicitud de vacaciones ha sido aprobada"
 
 #: modules/hrm/includes/emails/class-email-approved-leave-request.php:17
 msgid "Approved leave request notification to employee."
-msgstr "Notificación de solicitud de permiso aprobada al empleado."
+msgstr "Notificación de solicitud de vacaciones aprobada al empleado."
 
 #: modules/hrm/includes/emails/class-email-approved-leave-request.php:16
 msgid "Approved Leave Request"
-msgstr "Petición de permiso aprobada"
+msgstr "Petición de vacaciones aprobada"
 
 #: modules/hrm/includes/class-settings.php:61
 msgid "Week day settings for this company."
@@ -1608,7 +1637,7 @@ msgstr "Rechazar"
 
 #: modules/hrm/includes/class-leave-request-list-table.php:182
 msgid "Leave Reason"
-msgstr "Motivo del permiso"
+msgstr "Motivo del Vacaciones"
 
 #: modules/hrm/includes/class-leave-request-list-table.php:179
 #: modules/hrm/views/employee/tab-leave.php:152
@@ -1683,11 +1712,15 @@ msgstr "Un nuevo festivo <strong>%s</strong> ha sido creado"
 
 #: modules/hrm/includes/class-hr-log.php:887
 msgid "A new entitlement has been created for"
-msgstr ""
+msgstr "Se ha creado vacaciones para: "
 
 #: modules/hrm/includes/class-hr-log.php:855
-msgid "<strong>%s</strong> took leave from <strong>%s</strong> to <strong>%s</strong> for <strong>%d</strong> days"
-msgstr "<strong>%s</strong> se tomó un permiso del <strong>%s</strong> hasta el <strong>%s</strong> por <strong>%d</strong> dias"
+msgid ""
+"<strong>%s</strong> took leave from <strong>%s</strong> to <strong>"
+"%s</strong> for <strong>%d</strong> days"
+msgstr ""
+"<strong>%s</strong> se tomó vacaciones del <strong>%s</strong> hasta el "
+"<strong>%s</strong> por <strong>%d</strong> dias"
 
 #: modules/hrm/includes/class-hr-log.php:821
 msgid "<strong>%s</strong> policy has been edited"
@@ -1725,7 +1758,7 @@ msgstr "Todas las ubicaciones"
 #: modules/hrm/includes/class-hr-log.php:775
 #: modules/hrm/views/js-templates/leave-policy.php:63
 msgid "All Roles"
-msgstr ""
+msgstr "Todos los Cargos"
 
 #: modules/hrm/includes/class-hr-log.php:766
 #: modules/hrm/views/js-templates/leave-policy.php:51
@@ -1738,7 +1771,7 @@ msgstr ""
 
 #: modules/hrm/includes/class-hr-log.php:697
 msgid "<strong>%s</strong> policy has been created"
-msgstr ""
+msgstr "Política a sido creada"
 
 #: modules/hrm/includes/class-hr-log.php:664
 msgid "<strong>%s</strong> designation has been edited"
@@ -1774,11 +1807,13 @@ msgstr "<strong>%s</strong> departamento ha sido creado"
 
 #: modules/hrm/includes/class-hr-log.php:490
 msgid "<strong>%s</strong> employee job info has been deleted"
-msgstr "<strong>%s</strong> información del trabajo del empleado ha sido eliminada"
+msgstr ""
+"<strong>%s</strong> información del trabajo del empleado ha sido eliminada"
 
 #: modules/hrm/includes/class-hr-log.php:460
 msgid "<strong>%s</strong> employee job info has been created"
-msgstr "<strong>%s</strong> información del trabajo del empleado ha sido creado"
+msgstr ""
+"<strong>%s</strong> información del trabajo del empleado ha sido creado"
 
 #: modules/hrm/includes/class-hr-log.php:439
 msgid "<strong>%s</strong> employee compensation has been deleted"
@@ -1850,7 +1885,7 @@ msgstr "Programado"
 #: modules/hrm/includes/class-leave-request-list-table.php:180
 #: modules/hrm/views/leave/leave-policies.php:83
 msgid "Leave Entitlement"
-msgstr ""
+msgstr "Vacaciones"
 
 #: modules/hrm/includes/class-entitlements-list-table.php:174
 msgid "Valid To"
@@ -2137,20 +2172,24 @@ msgstr "Algo salió mal, inténtalo de nuevo por favor."
 #: modules/hrm/includes/class-ajax.php:1989
 #: modules/hrm/includes/class-ajax.php:2014
 msgid "Leave request has been submitted successfully!"
-msgstr "¡La solicitud de permiso ha sido enviada con éxito!"
+msgstr "¡La solicitud de vacaciones ha sido enviada con éxito!"
 
 #: modules/hrm/includes/class-ajax.php:1833
 msgid "days are available"
 msgstr "días están disponibles"
 
 #: modules/hrm/includes/class-ajax.php:1781
-msgid "Selected user is not entitled to any leave policy. Set leave entitlement to apply for leave"
-msgstr "El usuario seleccionado no tiene derecho a ninguna politica de permisos. Establece el derecho de permisos para pedir un permiso"
+msgid ""
+"Selected user is not entitled to any leave policy. Set leave entitlement to "
+"apply for leave"
+msgstr ""
+"El usuario seleccionado no tiene derecho a ninguna Vacaciones de permisos. "
+"Establece el derecho de permisos para pedir un permiso"
 
 #: modules/hrm/includes/class-ajax.php:1768
 #: modules/hrm/views/js-templates/new-leave-request.php:11
 msgid "Leave Type"
-msgstr "Tipo de permiso"
+msgstr "Tipo de Vacaciones"
 
 #: modules/hrm/includes/class-ajax.php:1701
 msgid "Existing Leave Record found within selected Time range!"
@@ -2179,7 +2218,9 @@ msgstr ""
 
 #: modules/hrm/includes/class-ajax.php:1621
 msgid "Existing Leave Record found within selected range!"
-msgstr "¡El registro de ausencias existente se encuentra dentro del rango seleccionado!"
+msgstr ""
+"¡El registro de ausencias existente se encuentra dentro del rango "
+"seleccionado!"
 
 #: modules/hrm/includes/class-ajax.php:1615
 msgid "Date range must be within %s to %s"
@@ -2187,7 +2228,7 @@ msgstr "Debe estar dentro del rango de fecha %s a %s"
 
 #: modules/hrm/includes/class-ajax.php:1611
 msgid "Invalid date range"
-msgstr ""
+msgstr "Rango de fechas invalido"
 
 #: modules/hrm/includes/class-ajax.php:1599
 #: modules/hrm/includes/class-ajax.php:1669
@@ -2451,7 +2492,7 @@ msgstr "Festivos"
 #: modules/hrm/includes/admin/class-menu.php:106
 #: modules/hrm/views/leave/leave-entitlements.php:8
 msgid "Leave Entitlements"
-msgstr "Autorizaciones de permisos"
+msgstr "Registro de Vacaciones"
 
 #: modules/hrm/includes/admin/class-menu.php:97
 #: modules/hrm/includes/admin/class-menu.php:98
@@ -2460,7 +2501,7 @@ msgstr "Peticiones"
 
 #: modules/hrm/includes/admin/class-menu.php:87
 msgid "Leave Management"
-msgstr "Gestión de permisos"
+msgstr "Gestión de Vacaciones"
 
 #: modules/hrm/includes/admin/class-menu.php:80
 #: modules/hrm/includes/admin/class-menu.php:81
@@ -2488,11 +2529,11 @@ msgstr ""
 
 #: modules/hrm/hrm.php:217 modules/hrm/hrm.php:218
 msgid "Create Entitlement"
-msgstr ""
+msgstr "Asignar Política de Vacaciones "
 
 #: modules/hrm/hrm.php:212
 msgid "Please create entitlement first"
-msgstr ""
+msgstr "Este empleado no posee vacaciones disponibles, Porfavor asignar nuevas"
 
 #: modules/hrm/hrm.php:209
 msgid "Click to create employee"
@@ -2511,8 +2552,13 @@ msgid "This user already exists, Do you want to make this user as a employee?"
 msgstr "Este usuario ya existe, ¿quieres convertir a este usuario en empleado?"
 
 #: modules/hrm/hrm.php:205
-msgid "Are you sure to delete this Entitlement? If yes, then all leave request under this entitlement also permanently deleted"
-msgstr "¿Estás seguro de eliminar esta autorización? En caso afirmativo, todas las solicitudes de permiso bajo esta autorización también se eliminan permanentemente"
+msgid ""
+"Are you sure to delete this Entitlement? If yes, then all leave request "
+"under this entitlement also permanently deleted"
+msgstr ""
+"¿Estás seguro de eliminar esta autorización? En caso afirmativo, todas las "
+"solicitudes de permiso bajo esta autorización también se eliminan "
+"permanentemente"
 
 #: modules/hrm/hrm.php:204
 msgid "Are you sure to delete this employee note?"
@@ -2531,8 +2577,12 @@ msgid "Are you sure to delete this Holiday?"
 msgstr "¿Estás seguro de eliminar este festivo?"
 
 #: modules/hrm/hrm.php:200
-msgid "If you delete this policy, the leave entitlements and requests related to it will also be deleted. Are you sure to delete this policy?"
-msgstr "Si eliminas esta política, también se eliminarán los derechos y las solicitudes relacionadas con ella. ¿Estás seguro de eliminar esta política?"
+msgid ""
+"If you delete this policy, the leave entitlements and requests related to it "
+"will also be deleted. Are you sure to delete this policy?"
+msgstr ""
+"Si eliminas esta política, también se eliminarán los derechos y las "
+"solicitudes relacionadas con ella. ¿Estás seguro de eliminar esta política?"
 
 #: modules/hrm/hrm.php:199
 msgid "Are you sure to delete this department?"
@@ -2544,7 +2594,7 @@ msgstr "Establecer foto"
 
 #: modules/hrm/hrm.php:196 modules/hrm/views/js-templates/new-employee.php:17
 msgid "Upload Employee Photo"
-msgstr ""
+msgstr "Subir Foto"
 
 #: modules/hrm/hrm.php:194
 msgid "Sorry, this employee is already active"
@@ -2565,11 +2615,11 @@ msgstr "Rescindir"
 
 #: modules/hrm/hrm.php:190
 msgid "Send Leave Request"
-msgstr "Enviar petición de permiso"
+msgstr "Enviar petición de Vacaciones"
 
 #: modules/hrm/hrm.php:189
 msgid "Leave Request"
-msgstr "Solicitud de permiso"
+msgstr "Solicitud de Vacaciones"
 
 #: modules/hrm/hrm.php:188
 msgid "Update Holiday"
@@ -2592,7 +2642,7 @@ msgstr "Crear políticas"
 #: modules/hrm/includes/class-leave-request-list-table.php:176
 #: modules/hrm/views/leave/leave-entitlements.php:51
 msgid "Leave Policy"
-msgstr "Política de permisos"
+msgstr "Política de Vacaciones"
 
 #: modules/hrm/hrm.php:182 modules/hrm/views/employee/tab-job.php:32
 #: modules/hrm/views/employee/tab-job.php:34
@@ -2615,15 +2665,15 @@ msgstr "Nuevo empleado"
 
 #: modules/hrm/hrm.php:178
 msgid "Update Role"
-msgstr ""
+msgstr "Actualizar Cargo"
 
 #: modules/hrm/hrm.php:177
 msgid "Create Role"
-msgstr ""
+msgstr "Crear Cargo"
 
 #: modules/hrm/hrm.php:176
 msgid "New Role"
-msgstr ""
+msgstr "Nuevo Cargo"
 
 #: modules/hrm/hrm.php:175
 msgid "Update Department"
@@ -2659,7 +2709,9 @@ msgstr "Prefiero no decirlo"
 
 #: includes/lib/class-wphr-insights.php:670
 msgid "If you have a moment, please let us know why you are deactivating:"
-msgstr "Si tienes un momento, por favor, háganoslo saber por qué se está desactivando:\""
+msgstr ""
+"Si tienes un momento, por favor, háganoslo saber por qué se está "
+"desactivando:\""
 
 #: includes/lib/class-wphr-insights.php:357
 msgid "No thanks"
@@ -2674,7 +2726,9 @@ msgid "what we collect"
 msgstr "Qué recogemos"
 
 #: includes/lib/class-wphr-insights.php:345
-msgid "Want to help make <strong>%s</strong> even more awesome? Allow WPHR to collect non-sensitive diagnostic data and usage information."
+msgid ""
+"Want to help make <strong>%s</strong> even more awesome? Allow WPHR to "
+"collect non-sensitive diagnostic data and usage information."
 msgstr ""
 
 #: includes/lib/EDD_SL_Plugin_Updater.php:334
@@ -2686,12 +2740,22 @@ msgid "You do not have permission to install plugin updates"
 msgstr "No tienes permiso para instalar actualizaciones del plugin "
 
 #: includes/lib/EDD_SL_Plugin_Updater.php:193
-msgid "There is a new version of %1$s available. <a target=\"_blank\" class=\"thickbox\" href=\"%2$s\">View version %3$s details</a> or <a href=\"%4$s\">update now</a>."
-msgstr "Hay una nueva versión de %1$s disponible. <a target=\"_blank\" class=\"thickbox\" href=\"%2$s\">Ver detalles de la versión %3$s </a> o <a href=\"%4$s\">actualiza ahora</a>."
+msgid ""
+"There is a new version of %1$s available. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\">View version %3$s details</a> or <a "
+"href=\"%4$s\">update now</a>."
+msgstr ""
+"Hay una nueva versión de %1$s disponible. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\">Ver detalles de la versión %3$s </a> o <a "
+"href=\"%4$s\">actualiza ahora</a>."
 
 #: includes/lib/EDD_SL_Plugin_Updater.php:186
-msgid "There is a new version of %1$s available. <a target=\"_blank\" class=\"thickbox\" href=\"%2$s\">View version %3$s details</a>."
-msgstr "Hay una nueva versión de %1$s disponible. <a target=\"_blank\" class=\"thickbox\" href=\"%2$s\"> Ver los detalles de la versión %3$s</a>."
+msgid ""
+"There is a new version of %1$s available. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\">View version %3$s details</a>."
+msgstr ""
+"Hay una nueva versión de %1$s disponible. <a target=\"_blank\" "
+"class=\"thickbox\" href=\"%2$s\"> Ver los detalles de la versión %3$s</a>."
 
 #: includes/functions.php:1939
 msgid "%s items successfully imported."
@@ -2706,32 +2770,57 @@ msgid "Your license key expires on %s."
 msgstr "Tu clave de licencia caduca el %s."
 
 #: includes/functions.php:1209
-msgid "Your license key expires soon! It expires on %s. <a href=\"%s\" target=\"_blank\" title=\"Renew license\">Renew your license key</a>."
-msgstr "¡Tu clave de licencia caduca pronto! Caducará el %s. <a href=\"%s\" target=\"_blank\" title=\"Renovar licencia\">Renueva tu clave de licencia</a>."
+msgid ""
+"Your license key expires soon! It expires on %s. <a href=\"%s\" "
+"target=\"_blank\" title=\"Renew license\">Renew your license key</a>."
+msgstr ""
+"¡Tu clave de licencia caduca pronto! Caducará el %s. <a href=\"%s\" "
+"target=\"_blank\" title=\"Renovar licencia\">Renueva tu clave de licencia</a>"
+"."
 
 #: includes/functions.php:1204
 msgid "License key never expires."
 msgstr "La clave de licencia nunca caduca."
 
 #: includes/functions.php:1181
-msgid "Your license key has reached its activation limit. <a href=\"%s\">View possible upgrades</a> now."
-msgstr "Tu clave de licencia ha alcanzado su límite de activación. <a href=\"%s\">Ver actualizaciones posibles </a> ahora."
+msgid ""
+"Your license key has reached its activation limit. <a href=\"%s\">View "
+"possible upgrades</a> now."
+msgstr ""
+"Tu clave de licencia ha alcanzado su límite de activación. <a href=\"%s\">"
+"Ver actualizaciones posibles </a> ahora."
 
 #: includes/functions.php:1177
 msgid "This is not a %s."
 msgstr "Esto no es un %s."
 
 #: includes/functions.php:1169
-msgid "Your %s is not active for this URL. Please <a href=\"%s\" target=\"_blank\" title=\"Visit account page\">visit your account page</a> to manage your license key URLs."
-msgstr "Tu %s no está activo para esta URL. Por favor, <a href=\"%s\" target=\"_blank\" title=\"Visita la página de cuenta\"> visita la página de tu cuenta</a> para gestionar tus URLs de la clave de licencia."
+msgid ""
+"Your %s is not active for this URL. Please <a href=\"%s\" target=\"_blank\" "
+"title=\"Visit account page\">visit your account page</a> to manage your "
+"license key URLs."
+msgstr ""
+"Tu %s no está activo para esta URL. Por favor, <a href=\"%s\" "
+"target=\"_blank\" title=\"Visita la página de cuenta\"> visita la página de "
+"tu cuenta</a> para gestionar tus URLs de la clave de licencia."
 
 #: includes/functions.php:1160
-msgid "Invalid license. Please <a href=\"%s\" target=\"_blank\" title=\"Visit account page\">visit your account page</a> and verify it."
-msgstr "Licencia no válida. Por favor, <a href=\"%s\" target=\"_blank\" title=\"Visita la página de cuenta\">visita la página de tu cuenta </a> y verifícala."
+msgid ""
+"Invalid license. Please <a href=\"%s\" target=\"_blank\" title=\"Visit "
+"account page\">visit your account page</a> and verify it."
+msgstr ""
+"Licencia no válida. Por favor, <a href=\"%s\" target=\"_blank\" "
+"title=\"Visita la página de cuenta\">visita la página de tu cuenta </a> y "
+"verifícala."
 
 #: includes/functions.php:1151 includes/functions.php:1191
-msgid "Your license key expired on %s. Please <a href=\"%s\" target=\"_blank\" title=\"Renew your license key\">renew your license key</a>."
-msgstr "Tu clave de licencia ha caducado el %s. Por favor, <a href=\"%s\" target=\"_blank\" title=\"Renovar licencia\">renueva tu clave de licencia</a>."
+msgid ""
+"Your license key expired on %s. Please <a href=\"%s\" target=\"_blank\" "
+"title=\"Renew your license key\">renew your license key</a>."
+msgstr ""
+"Tu clave de licencia ha caducado el %s. Por favor, <a href=\"%s\" "
+"target=\"_blank\" title=\"Renovar licencia\">renueva tu clave de licencia</a>"
+"."
 
 #: includes/functions.php:1077 includes/lib/class-wphr-insights.php:534
 msgid "Once Weekly"
@@ -3618,8 +3707,13 @@ msgid "Extension"
 msgstr "Extensión"
 
 #: includes/framework/settings/license.php:28
-msgid "Enter your extension license keys here to receive updates for purchased extensions. Visit <a href=\"%s\" target=\"_blank\">your account</a> page."
-msgstr "Introduce tus claves de licencia de extensión aquí para recibir actualizaciones de las extensiones compradas. Visita la <a href=\"%s\" target=\"_blank\">página de tu cuenta</a>."
+msgid ""
+"Enter your extension license keys here to receive updates for purchased "
+"extensions. Visit <a href=\"%s\" target=\"_blank\">your account</a> page."
+msgstr ""
+"Introduce tus claves de licencia de extensión aquí para recibir "
+"actualizaciones de las extensiones compradas. Visita la <a href=\"%s\" "
+"target=\"_blank\">página de tu cuenta</a>."
 
 #: includes/framework/settings/license.php:27
 msgid "License Manager"
@@ -3634,7 +3728,9 @@ msgid "Integration"
 msgstr "Integración"
 
 #: includes/framework/settings/integration.php:28
-msgid "Various integrations to WPHR Manager. Click <strong>Configure</strong> to manage the settings."
+msgid ""
+"Various integrations to WPHR Manager. Click <strong>Configure</strong> to "
+"manage the settings."
 msgstr ""
 
 #: includes/framework/settings/integration.php:14
@@ -3703,7 +3799,9 @@ msgid "Email incoming settings for wphr."
 msgstr ""
 
 #: includes/framework/settings/email.php:336
-msgid "Your server does not have PHP IMAP extension loaded. To enable this feature, please contact your hosting provider and ask to enable PHP IMAP extension."
+msgid ""
+"Your server does not have PHP IMAP extension loaded. To enable this feature, "
+"please contact your hosting provider and ask to enable PHP IMAP extension."
 msgstr ""
 
 #: includes/framework/settings/email.php:333
@@ -3831,7 +3929,9 @@ msgid "SMTP Options"
 msgstr "Opciones SMTP"
 
 #: includes/framework/settings/email.php:96
-msgid "Email notifications sent from WPHR Manager are listed below. Click on an email to configure it."
+msgid ""
+"Email notifications sent from WPHR Manager are listed below. Click on an "
+"email to configure it."
 msgstr ""
 
 #: includes/framework/settings/email.php:95
@@ -3856,7 +3956,9 @@ msgstr "Imagen de cabecera"
 
 #: includes/framework/settings/email.php:66
 msgid "The senders email appears on the outgoing emails"
-msgstr "El correo electrónico del remitente aparece en los correos electrónicos salientes"
+msgstr ""
+"El correo electrónico del remitente aparece en los correos electrónicos "
+"salientes"
 
 #: includes/framework/settings/email.php:61
 msgid "\"From\" Address"
@@ -3871,7 +3973,9 @@ msgid "\"From\" Name"
 msgstr "Nombre \"De\""
 
 #: includes/framework/settings/email.php:48
-msgid "Email notification settings for wphr. Customize the look and feel of outgoing emails."
+msgid ""
+"Email notification settings for wphr. Customize the look and feel of "
+"outgoing emails."
 msgstr ""
 
 #: includes/framework/settings/email.php:46
@@ -3927,19 +4031,28 @@ msgstr[0] "Módulo %s activado"
 msgstr[1] "Módulos %s activados"
 
 #: includes/class-updates.php:109
-msgid "It is strongly recommended that you backup your database before proceeding. Are you sure you wish to run the updater now?"
-msgstr "Se recomienda encarecidamente que realices una copia de seguridad de tu base de datos antes de continuar. ¿Estás seguro de que deseas ejecutar el actualizador ahora?"
+msgid ""
+"It is strongly recommended that you backup your database before proceeding. "
+"Are you sure you wish to run the updater now?"
+msgstr ""
+"Se recomienda encarecidamente que realices una copia de seguridad de tu base "
+"de datos antes de continuar. ¿Estás seguro de que deseas ejecutar el "
+"actualizador ahora?"
 
 #: includes/class-updates.php:104
 msgid "Run the updater"
 msgstr "Ejecutar el actualizador"
 
 #: includes/class-updates.php:103
-msgid "<strong>WPHR Manager Data Update Required</strong> &#8211; We need to update your install to the latest version"
+msgid ""
+"<strong>WPHR Manager Data Update Required</strong> &#8211; We need to update "
+"your install to the latest version"
 msgstr ""
 
 #: includes/class-tracker.php:11
-msgid "Want to help make <strong>WPHR Manager</strong> even more awesome? Allow WPHR to collect non-sensitive diagnostic data and usage information."
+msgid ""
+"Want to help make <strong>WPHR Manager</strong> even more awesome? Allow "
+"WPHR to collect non-sensitive diagnostic data and usage information."
 msgstr ""
 
 #: includes/class-scripts.php:163
@@ -3976,15 +4089,26 @@ msgstr "WPHR Manager"
 
 #: includes/class-license.php:289
 msgid "Enter valid license key for automatic updates."
-msgstr "Introduce una clave de licencia válida para las actualizaciones automáticas."
+msgstr ""
+"Introduce una clave de licencia válida para las actualizaciones automáticas."
 
 #: includes/class-license.php:257
-msgid "You have invalid or expired license keys for %s. Please go to the <a href=\"%s\" title=\"Go to Licenses page\">Licenses page</a> to correct this issue."
-msgstr "Tiene claves de licencia no válidas o caducadas para %s. Por favor, ve a la página <a href=\"%s\" title=\"Ve a la página de licencias\">Licencias </a> para corregir este problema."
+msgid ""
+"You have invalid or expired license keys for %s. Please go to the <a "
+"href=\"%s\" title=\"Go to Licenses page\">Licenses page</a> to correct this "
+"issue."
+msgstr ""
+"Tiene claves de licencia no válidas o caducadas para %s. Por favor, ve a la "
+"página <a href=\"%s\" title=\"Ve a la página de licencias\">Licencias </a> "
+"para corregir este problema."
 
 #: includes/class-license.php:249
-msgid "Please <a href=\"%s\">enter</a> <strong>%s</strong> license key to get automatic updates and support"
-msgstr "Por favor, <a href=\"%s\">introduce</a> <strong>%s</strong> clave de licencia para actualizaciones automáticas y soporte"
+msgid ""
+"Please <a href=\"%s\">enter</a> <strong>%s</strong> license key to get "
+"automatic updates and support"
+msgstr ""
+"Por favor, <a href=\"%s\">introduce</a> <strong>%s</strong> clave de "
+"licencia para actualizaciones automáticas y soporte"
 
 #: includes/class-install.php:810 includes/framework/modules.php:47
 msgid "Human Resource Frontend"
@@ -4013,7 +4137,8 @@ msgstr "Ya estás dado de baja"
 
 #: includes/class-install.php:777 includes/updates/update-1.1.17.php:40
 msgid "We've added you to our email list. You'll hear from us shortly."
-msgstr "Te hemos añadido a nuestra lista de correo. Tendrás noticias nuestras pronto."
+msgstr ""
+"Te hemos añadido a nuestra lista de correo. Tendrás noticias nuestras pronto."
 
 #: includes/class-install.php:776 includes/updates/update-1.1.17.php:39
 msgid "You are now subscribed!"
@@ -4024,7 +4149,8 @@ msgid ""
 "Hello!\n"
 "\n"
 "Thanks so much for signing up for our newsletter.\n"
-"We need you to activate your subscription to the list(s): [contact_groups_to_confirm] by clicking the link below: \n"
+"We need you to activate your subscription to the list(s): "
+"[contact_groups_to_confirm] by clicking the link below: \n"
 "\n"
 "[activation_link]Click here to confirm your subscription.[/activation_link]\n"
 "\n"
@@ -4043,8 +4169,12 @@ msgstr ""
 
 #: includes/class-email.php:495
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:174
-msgid "You may use these template tags inside subject, heading, body and those will be replaced by original values"
-msgstr "Puedes usar estas etiquetas de plantilla dentro del asunto, título, cuerpo y estos serán reemplazados por valores originales"
+msgid ""
+"You may use these template tags inside subject, heading, body and those will "
+"be replaced by original values"
+msgstr ""
+"Puedes usar estas etiquetas de plantilla dentro del asunto, título, cuerpo y "
+"estos serán reemplazados por valores originales"
 
 #: includes/class-email.php:493
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:172
@@ -4059,8 +4189,13 @@ msgstr "Cuerpo del correo electrónico"
 #: includes/class-email.php:461 includes/class-email.php:470
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:140
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:149
-msgid "This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>."
-msgstr "Esto controla el encabezado principal contenido en la notificación por correo electrónico. Déjalo en blanco para usar el encabezado por defecto: <code>%s</code>."
+msgid ""
+"This controls the main heading contained within the email notification. "
+"Leave blank to use the default heading: <code>%s</code>."
+msgstr ""
+"Esto controla el encabezado principal contenido en la notificación por "
+"correo electrónico. Déjalo en blanco para usar el encabezado por defecto: "
+"<code>%s</code>."
 
 #: includes/class-email.php:458
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:137
@@ -4069,8 +4204,12 @@ msgstr "Cabecera del correo electrónico"
 
 #: includes/class-email.php:452
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:131
-msgid "This controls the email subject line. Leave blank to use the default subject: <code>%s</code>."
-msgstr "Esto controla la línea de asunto del correo electrónico. Déjalo en blanco para usar el asunto predeterminado <code>%s</code>."
+msgid ""
+"This controls the email subject line. Leave blank to use the default subject:"
+" <code>%s</code>."
+msgstr ""
+"Esto controla la línea de asunto del correo electrónico. Déjalo en blanco "
+"para usar el asunto predeterminado <code>%s</code>."
 
 #: includes/class-email.php:449
 #: modules/hrm/includes/emails/class-email-new-leave-request.php:128
@@ -4123,8 +4262,11 @@ msgid "Required customer."
 msgstr ""
 
 #: includes/api/class-rest-controller.php:128
-msgid "Scope under which the request is made; determines fields present in response."
-msgstr "Ámbito bajo el que se hace la petición; determina los campos presentes en la respuesta."
+msgid ""
+"Scope under which the request is made; determines fields present in response."
+msgstr ""
+"Ámbito bajo el que se hace la petición; determina los campos presentes en la "
+"respuesta."
 
 #: includes/api/class-rest-controller.php:110
 msgid "Limit results to those matching a string."
@@ -4686,7 +4828,9 @@ msgid "To"
 msgstr "A"
 
 #: includes/admin/views/tools/misc.php:9
-msgid "The test email has been sent by WordPress. Please note this does NOT mean it has been delivered."
+msgid ""
+"The test email has been sent by WordPress. Please note this does NOT mean it "
+"has been delivered."
 msgstr ""
 
 #: includes/admin/views/tools/misc.php:3
@@ -4700,7 +4844,7 @@ msgstr ""
 
 #: includes/admin/views/tools/import.php:135
 msgid "User Role"
-msgstr ""
+msgstr "Cargo"
 
 #: includes/admin/views/tools/import.php:119
 msgid "Import Users into CRM"
@@ -5108,7 +5252,7 @@ msgstr "Nombre de ubicación"
 #: modules/hrm/views/reporting/headcount.php:159
 #: modules/wp-hr-frontend/includes/class-frontend-employee-list-table.php:147
 msgid "Role"
-msgstr "Rol"
+msgstr "Cargo"
 
 #: includes/admin/class-user-profile.php:56
 msgid "WPHR Manager Role"
@@ -5183,14 +5327,16 @@ msgstr "Día completo"
 #: includes/admin/class-setup-wizard.php:379
 #: includes/admin/class-setup-wizard.php:382
 msgid "Role name"
-msgstr ""
+msgstr "Nombre de Cargo"
 
 #: includes/admin/class-setup-wizard.php:373
 msgid "If you do not wish to create roles at this time, Leave empty."
 msgstr ""
 
 #: includes/admin/class-setup-wizard.php:372
-msgid "Create some roles for your organisation. e.g. Manager, Senior Developer, Marketing Manager, Support Executive, etc. "
+msgid ""
+"Create some roles for your organisation. e.g. Manager, Senior Developer, "
+"Marketing Manager, Support Executive, etc. "
 msgstr ""
 
 #: includes/admin/class-setup-wizard.php:367
@@ -5218,8 +5364,12 @@ msgid "Leave empty for not to create any departments."
 msgstr "Dejar en blanco para no crear departamentos."
 
 #: includes/admin/class-setup-wizard.php:305
-msgid "Create some departments for your company. e.g. HR, Engineering, Marketing, Support, etc. "
-msgstr "Crea algunos departamentos para tu empresa, por ejemplo Recursos Humanos, Ingeniería, Marketing, Soporte, etc."
+msgid ""
+"Create some departments for your company. e.g. HR, Engineering, Marketing, "
+"Support, etc. "
+msgstr ""
+"Crea algunos departamentos para tu empresa, por ejemplo Recursos Humanos, "
+"Ingeniería, Marketing, Soporte, etc."
 
 #: includes/admin/class-setup-wizard.php:300
 msgid "Departments Setup"
@@ -5254,7 +5404,8 @@ msgstr "Fecha de creación de la empresa"
 #: includes/admin/class-setup-wizard.php:221
 #: includes/framework/settings/general.php:42
 msgid "Financial and tax calculation starts from this month of every year."
-msgstr "El cálculo financiero y de impuestos comienza desde este mes de cada año."
+msgstr ""
+"El cálculo financiero y de impuestos comienza desde este mes de cada año."
 
 #: includes/admin/class-setup-wizard.php:213
 #: includes/framework/settings/general.php:38
@@ -5270,11 +5421,21 @@ msgid "Let's Go!"
 msgstr "¡Adelante!"
 
 #: includes/admin/class-setup-wizard.php:192
-msgid "No time right now? If you don’t want to go through the wizard, you can skip and return to the WordPress dashboard. Come back anytime if you change your mind!"
-msgstr "¿No tienes tiempo justo ahora? Si no quieres pasar por el asistente, puedes omitirlo y volver al escritorio de WordPress. ¡Vuelve en cualquier momento si cambias de idea!"
+msgid ""
+"No time right now? If you don’t want to go through the wizard, you can skip "
+"and return to the WordPress dashboard. Come back anytime if you change your "
+"mind!"
+msgstr ""
+"¿No tienes tiempo justo ahora? Si no quieres pasar por el asistente, puedes "
+"omitirlo y volver al escritorio de WordPress. ¡Vuelve en cualquier momento "
+"si cambias de idea!"
 
 #: includes/admin/class-setup-wizard.php:191
-msgid "Thank you for choosing WPHR Manager. An easier way to manage your company! This quick setup wizard will help you configure the basic settings. <strong>It’s completely optional and shouldn’t take longer than three minutes.</strong>"
+msgid ""
+"Thank you for choosing WPHR Manager. An easier way to manage your company! "
+"This quick setup wizard will help you configure the basic settings. <strong>"
+"It’s completely optional and shouldn’t take longer than three minutes."
+"</strong>"
 msgstr ""
 
 #: includes/admin/class-setup-wizard.php:190
@@ -5311,7 +5472,7 @@ msgstr "Días laborables"
 #: modules/hrm/includes/admin/class-menu.php:72
 #: modules/hrm/includes/admin/class-menu.php:73
 msgid "Roles"
-msgstr "Perfiles"
+msgstr "Cargos"
 
 #: includes/admin/class-setup-wizard.php:65
 #: includes/admin/views/welcome-screen.php:14
@@ -5363,7 +5524,9 @@ msgid "wphr"
 msgstr "wphr"
 
 #: includes/admin/class-form-handler.php:202
-msgid "This test email proves that your WordPress installation at %1$s can send emails.\\n\\nSent: %2$s"
+msgid ""
+"This test email proves that your WordPress installation at %1$s can send "
+"emails.\\n\\nSent: %2$s"
 msgstr ""
 
 #: includes/admin/class-form-handler.php:198
@@ -5415,7 +5578,9 @@ msgid "View what elements are changes"
 msgstr "Ver qué elementos son cambios"
 
 #: includes/admin/class-audit-list-table.php:162
-msgid "%s. <a href=\"#\" class=\"wphr-audit-log-view-changes wphr-tips\" data-id=\"%d\" title=\"%s\"> (view changes)</a>"
+msgid ""
+"%s. <a href=\"#\" class=\"wphr-audit-log-view-changes wphr-tips\" data-"
+"id=\"%d\" title=\"%s\"> (view changes)</a>"
 msgstr ""
 
 #: includes/admin/class-audit-list-table.php:139
@@ -5549,11 +5714,17 @@ msgid "Field/Items"
 msgstr "Campo/Elementos"
 
 #: includes/admin/class-admin.php:101
-msgid "<p>Get <strong class=\"highlight-text\">44&#37; discount</strong> on all extensions also <a target=\"_blank\" href=\"%1$s\"><strong>WIN any product</strong></a> from our 4th year anniversary giveaway. Offer ending soon!</p>"
+msgid ""
+"<p>Get <strong class=\"highlight-text\">44&#37; discount</strong> on all "
+"extensions also <a target=\"_blank\" href=\"%1$s\"><strong>WIN any "
+"product</strong></a> from our 4th year anniversary giveaway. Offer ending "
+"soon!</p>"
 msgstr ""
 
 #: includes/admin/class-admin.php:100
-msgid "<h2><span class=\"dashicons dashicons-awards\"></span> WPHR 4th Year Anniversary Offer</h2>"
+msgid ""
+"<h2><span class=\"dashicons dashicons-awards\"></span> WPHR 4th Year "
+"Anniversary Offer</h2>"
 msgstr ""
 
 #: i18n/states/ZA.php:19
@@ -6162,20 +6333,28 @@ msgid "Yala (&#3618;&#3632;&#3621;&#3634;)"
 msgstr "Yala (&#3618;&#3632;&#3621;&#3634;)"
 
 #: i18n/states/TH.php:85
-msgid "Uttaradit (&#3629;&#3640;&#3605;&#3619;&#3604;&#3636;&#3605;&#3606;&#3660;)"
-msgstr "Uttaradit (&#3629;&#3640;&#3605;&#3619;&#3604;&#3636;&#3605;&#3606;&#3660;)"
+msgid ""
+"Uttaradit (&#3629;&#3640;&#3605;&#3619;&#3604;&#3636;&#3605;&#3606;&#3660;)"
+msgstr ""
+"Uttaradit (&#3629;&#3640;&#3605;&#3619;&#3604;&#3636;&#3605;&#3606;&#3660;)"
 
 #: i18n/states/TH.php:84
-msgid "Uthai Thani (&#3629;&#3640;&#3607;&#3633;&#3618;&#3608;&#3634;&#3609;&#3637;)"
-msgstr "Uthai Thani (&#3629;&#3640;&#3607;&#3633;&#3618;&#3608;&#3634;&#3609;&#3637;)"
+msgid ""
+"Uthai Thani (&#3629;&#3640;&#3607;&#3633;&#3618;&#3608;&#3634;&#3609;&#3637;)"
+msgstr ""
+"Uthai Thani (&#3629;&#3640;&#3607;&#3633;&#3618;&#3608;&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:83
 msgid "Udon Thani (&#3629;&#3640;&#3604;&#3619;&#3608;&#3634;&#3609;&#3637;)"
 msgstr "Udon Thani (&#3629;&#3640;&#3604;&#3619;&#3608;&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:82
-msgid "Ubon Ratchathani (&#3629;&#3640;&#3610;&#3621;&#3619;&#3634;&#3594;&#3608;&#3634;&#3609;&#3637;)"
-msgstr "Ubon Ratchathani (&#3629;&#3640;&#3610;&#3621;&#3619;&#3634;&#3594;&#3608;&#3634;&#3609;&#3637;)"
+msgid ""
+"Ubon Ratchathani (&#3629;&#3640;&#3610;&#3621;&#3619;&#3634;&#3594;&#3608;"
+"&#3634;&#3609;&#3637;)"
+msgstr ""
+"Ubon Ratchathani (&#3629;&#3640;&#3610;&#3621;&#3619;&#3634;&#3594;&#3608;"
+"&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:81
 msgid "Trat (&#3605;&#3619;&#3634;&#3604;)"
@@ -6194,12 +6373,20 @@ msgid "Surin (&#3626;&#3640;&#3619;&#3636;&#3609;&#3607;&#3619;&#3660;)"
 msgstr "Surin (&#3626;&#3640;&#3619;&#3636;&#3609;&#3607;&#3619;&#3660;)"
 
 #: i18n/states/TH.php:77
-msgid "Surat Thani (&#3626;&#3640;&#3619;&#3634;&#3625;&#3598;&#3619;&#3660;&#3608;&#3634;&#3609;&#3637;)"
-msgstr "Surat Thani (&#3626;&#3640;&#3619;&#3634;&#3625;&#3598;&#3619;&#3660;&#3608;&#3634;&#3609;&#3637;)"
+msgid ""
+"Surat Thani (&#3626;&#3640;&#3619;&#3634;&#3625;&#3598;&#3619;&#3660;&#3608;"
+"&#3634;&#3609;&#3637;)"
+msgstr ""
+"Surat Thani (&#3626;&#3640;&#3619;&#3634;&#3625;&#3598;&#3619;&#3660;&#3608;"
+"&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:76
-msgid "Suphan Buri (&#3626;&#3640;&#3614;&#3619;&#3619;&#3603;&#3610;&#3640;&#3619;&#3637;)"
-msgstr "Suphan Buri (&#3626;&#3640;&#3614;&#3619;&#3619;&#3603;&#3610;&#3640;&#3619;&#3637;)"
+msgid ""
+"Suphan Buri (&#3626;&#3640;&#3614;&#3619;&#3619;&#3603;&#3610;&#3640;&#3619;"
+"&#3637;)"
+msgstr ""
+"Suphan Buri (&#3626;&#3640;&#3614;&#3619;&#3619;&#3603;&#3610;&#3640;&#3619;"
+"&#3637;)"
 
 #: i18n/states/TH.php:75
 msgid "Sukhothai (&#3626;&#3640;&#3650;&#3586;&#3607;&#3633;&#3618;)"
@@ -6214,8 +6401,10 @@ msgid "Sisaket (&#3624;&#3619;&#3637;&#3626;&#3632;&#3648;&#3585;&#3625;)"
 msgstr "Sisaket (&#3624;&#3619;&#3637;&#3626;&#3632;&#3648;&#3585;&#3625;)"
 
 #: i18n/states/TH.php:72
-msgid "Sing Buri (&#3626;&#3636;&#3591;&#3627;&#3660;&#3610;&#3640;&#3619;&#3637;)"
-msgstr "Sing Buri (&#3626;&#3636;&#3591;&#3627;&#3660;&#3610;&#3640;&#3619;&#3637;)"
+msgid ""
+"Sing Buri (&#3626;&#3636;&#3591;&#3627;&#3660;&#3610;&#3640;&#3619;&#3637;)"
+msgstr ""
+"Sing Buri (&#3626;&#3636;&#3591;&#3627;&#3660;&#3610;&#3640;&#3619;&#3637;)"
 
 #: i18n/states/TH.php:71
 msgid "Satun (&#3626;&#3605;&#3641;&#3621;)"
@@ -6226,16 +6415,28 @@ msgid "Saraburi (&#3626;&#3619;&#3632;&#3610;&#3640;&#3619;&#3637;)"
 msgstr "Saraburi (&#3626;&#3619;&#3632;&#3610;&#3640;&#3619;&#3637;)"
 
 #: i18n/states/TH.php:69
-msgid "Samut Songkhram (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3591;&#3588;&#3619;&#3634;&#3617;)"
-msgstr "Samut Songkhram (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3591;&#3588;&#3619;&#3634;&#3617;)"
+msgid ""
+"Samut Songkhram (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3591;&#3588;"
+"&#3619;&#3634;&#3617;)"
+msgstr ""
+"Samut Songkhram (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3591;&#3588;"
+"&#3619;&#3634;&#3617;)"
 
 #: i18n/states/TH.php:68
-msgid "Samut Sakhon (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3634;&#3588;&#3619;)"
-msgstr "Samut Sakhon (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3634;&#3588;&#3619;)"
+msgid ""
+"Samut Sakhon (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3634;&#3588;&#3619;"
+")"
+msgstr ""
+"Samut Sakhon (&#3626;&#3617;&#3640;&#3607;&#3619;&#3626;&#3634;&#3588;&#3619;"
+")"
 
 #: i18n/states/TH.php:67
-msgid "Samut Prakan (&#3626;&#3617;&#3640;&#3607;&#3619;&#3611;&#3619;&#3634;&#3585;&#3634;&#3619;)"
-msgstr "Samut Prakan (&#3626;&#3617;&#3640;&#3607;&#3619;&#3611;&#3619;&#3634;&#3585;&#3634;&#3619;)"
+msgid ""
+"Samut Prakan (&#3626;&#3617;&#3640;&#3607;&#3619;&#3611;&#3619;&#3634;&#3585;"
+"&#3634;&#3619;)"
+msgstr ""
+"Samut Prakan (&#3626;&#3617;&#3640;&#3607;&#3619;&#3611;&#3619;&#3634;&#3585;"
+"&#3634;&#3619;)"
 
 #: i18n/states/TH.php:66
 msgid "Sakon Nakhon (&#3626;&#3585;&#3621;&#3609;&#3588;&#3619;)"
@@ -6262,12 +6463,20 @@ msgid "Ranong (&#3619;&#3632;&#3609;&#3629;&#3591;)"
 msgstr "Ranong (&#3619;&#3632;&#3609;&#3629;&#3591;)"
 
 #: i18n/states/TH.php:60
-msgid "Prachuap Khiri Khan (&#3611;&#3619;&#3632;&#3592;&#3623;&#3610;&#3588;&#3637;&#3619;&#3637;&#3586;&#3633;&#3609;&#3608;&#3660;)"
-msgstr "Prachuap Khiri Khan (&#3611;&#3619;&#3632;&#3592;&#3623;&#3610;&#3588;&#3637;&#3619;&#3637;&#3586;&#3633;&#3609;&#3608;&#3660;)"
+msgid ""
+"Prachuap Khiri Khan (&#3611;&#3619;&#3632;&#3592;&#3623;&#3610;&#3588;&#3637;"
+"&#3619;&#3637;&#3586;&#3633;&#3609;&#3608;&#3660;)"
+msgstr ""
+"Prachuap Khiri Khan (&#3611;&#3619;&#3632;&#3592;&#3623;&#3610;&#3588;&#3637;"
+"&#3619;&#3637;&#3586;&#3633;&#3609;&#3608;&#3660;)"
 
 #: i18n/states/TH.php:59
-msgid "Prachin Buri (&#3611;&#3619;&#3634;&#3592;&#3637;&#3609;&#3610;&#3640;&#3619;&#3637;)"
-msgstr "Prachin Buri (&#3611;&#3619;&#3634;&#3592;&#3637;&#3609;&#3610;&#3640;&#3619;&#3637;)"
+msgid ""
+"Prachin Buri (&#3611;&#3619;&#3634;&#3592;&#3637;&#3609;&#3610;&#3640;&#3619;"
+"&#3637;)"
+msgstr ""
+"Prachin Buri (&#3611;&#3619;&#3634;&#3592;&#3637;&#3609;&#3610;&#3640;&#3619;"
+"&#3637;)"
 
 #: i18n/states/TH.php:58
 msgid "Phuket (&#3616;&#3641;&#3648;&#3585;&#3655;&#3605;)"
@@ -6290,8 +6499,10 @@ msgid "Phetchaburi (&#3648;&#3614;&#3594;&#3619;&#3610;&#3640;&#3619;&#3637;)"
 msgstr "Phetchaburi (&#3648;&#3614;&#3594;&#3619;&#3610;&#3640;&#3619;&#3637;)"
 
 #: i18n/states/TH.php:53
-msgid "Phetchabun (&#3648;&#3614;&#3594;&#3619;&#3610;&#3641;&#3619;&#3603;&#3660;)"
-msgstr "Phetchabun (&#3648;&#3614;&#3594;&#3619;&#3610;&#3641;&#3619;&#3603;&#3660;)"
+msgid ""
+"Phetchabun (&#3648;&#3614;&#3594;&#3619;&#3610;&#3641;&#3619;&#3603;&#3660;)"
+msgstr ""
+"Phetchabun (&#3648;&#3614;&#3594;&#3619;&#3610;&#3641;&#3619;&#3603;&#3660;)"
 
 #: i18n/states/TH.php:52
 msgid "Phayao (&#3614;&#3632;&#3648;&#3618;&#3634;)"
@@ -6311,7 +6522,8 @@ msgstr "Pattani (&#3611;&#3633;&#3605;&#3605;&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:48
 msgid "Pathum Thani (&#3611;&#3607;&#3640;&#3617;&#3608;&#3634;&#3609;&#3637;)"
-msgstr "Pathum Thani (&#3611;&#3607;&#3640;&#3617;&#3608;&#3634;&#3609;&#3637;)"
+msgstr ""
+"Pathum Thani (&#3611;&#3607;&#3640;&#3617;&#3608;&#3634;&#3609;&#3637;)"
 
 #: i18n/states/TH.php:47
 msgid "Nonthaburi (&#3609;&#3609;&#3607;&#3610;&#3640;&#3619;&#3637;)"
@@ -6322,8 +6534,12 @@ msgid "Nong Khai (&#3627;&#3609;&#3629;&#3591;&#3588;&#3634;&#3618;)"
 msgstr "Nong Khai (&#3627;&#3609;&#3629;&#3591;&#3588;&#3634;&#3618;)"
 
 #: i18n/states/TH.php:45
-msgid "Nong Bua Lam Phu (&#3627;&#3609;&#3629;&#3591;&#3610;&#3633;&#3623;&#3621;&#3635;&#3616;&#3641;)"
-msgstr "Nong Bua Lam Phu (&#3627;&#3609;&#3629;&#3591;&#3610;&#3633;&#3623;&#3621;&#3635;&#3616;&#3641;)"
+msgid ""
+"Nong Bua Lam Phu (&#3627;&#3609;&#3629;&#3591;&#3610;&#3633;&#3623;&#3621;"
+"&#3635;&#3616;&#3641;)"
+msgstr ""
+"Nong Bua Lam Phu (&#3627;&#3609;&#3629;&#3591;&#3610;&#3633;&#3623;&#3621;"
+"&#3635;&#3616;&#3641;)"
 
 #: i18n/states/TH.php:44
 msgid "Narathiwat (&#3609;&#3619;&#3634;&#3608;&#3636;&#3623;&#3634;&#3626;)"
@@ -6334,16 +6550,28 @@ msgid "Nan (&#3609;&#3656;&#3634;&#3609;)"
 msgstr "Nan (&#3609;&#3656;&#3634;&#3609;)"
 
 #: i18n/states/TH.php:42
-msgid "Nakhon Si Thammarat (&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3608;&#3619;&#3619;&#3617;&#3619;&#3634;&#3594;)"
-msgstr "Nakhon Si Thammarat (&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3608;&#3619;&#3619;&#3617;&#3619;&#3634;&#3594;)"
+msgid ""
+"Nakhon Si Thammarat (&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3608;&#3619;"
+"&#3619;&#3617;&#3619;&#3634;&#3594;)"
+msgstr ""
+"Nakhon Si Thammarat (&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3608;&#3619;"
+"&#3619;&#3617;&#3619;&#3634;&#3594;)"
 
 #: i18n/states/TH.php:41
-msgid "Nakhon Sawan (&#3609;&#3588;&#3619;&#3626;&#3623;&#3619;&#3619;&#3588;&#3660;)"
-msgstr "Nakhon Sawan (&#3609;&#3588;&#3619;&#3626;&#3623;&#3619;&#3619;&#3588;&#3660;)"
+msgid ""
+"Nakhon Sawan (&#3609;&#3588;&#3619;&#3626;&#3623;&#3619;&#3619;&#3588;&#3660;"
+")"
+msgstr ""
+"Nakhon Sawan (&#3609;&#3588;&#3619;&#3626;&#3623;&#3619;&#3619;&#3588;&#3660;"
+")"
 
 #: i18n/states/TH.php:40
-msgid "Nakhon Ratchasima (&#3609;&#3588;&#3619;&#3619;&#3634;&#3594;&#3626;&#3637;&#3617;&#3634;)"
-msgstr "Nakhon Ratchasima (&#3609;&#3588;&#3619;&#3619;&#3634;&#3594;&#3626;&#3637;&#3617;&#3634;)"
+msgid ""
+"Nakhon Ratchasima (&#3609;&#3588;&#3619;&#3619;&#3634;&#3594;&#3626;&#3637;"
+"&#3617;&#3634;)"
+msgstr ""
+"Nakhon Ratchasima (&#3609;&#3588;&#3619;&#3619;&#3634;&#3594;&#3626;&#3637;"
+"&#3617;&#3634;)"
 
 #: i18n/states/TH.php:39
 msgid "Nakhon Phanom (&#3609;&#3588;&#3619;&#3614;&#3609;&#3617;)"
@@ -6362,12 +6590,20 @@ msgid "Mukdahan (&#3617;&#3640;&#3585;&#3604;&#3634;&#3627;&#3634;&#3619;)"
 msgstr "Mukdahan (&#3617;&#3640;&#3585;&#3604;&#3634;&#3627;&#3634;&#3619;)"
 
 #: i18n/states/TH.php:35
-msgid "Maha Sarakham (&#3617;&#3627;&#3634;&#3626;&#3634;&#3619;&#3588;&#3634;&#3617;)"
-msgstr "Maha Sarakham (&#3617;&#3627;&#3634;&#3626;&#3634;&#3619;&#3588;&#3634;&#3617;)"
+msgid ""
+"Maha Sarakham (&#3617;&#3627;&#3634;&#3626;&#3634;&#3619;&#3588;&#3634;"
+"&#3617;)"
+msgstr ""
+"Maha Sarakham (&#3617;&#3627;&#3634;&#3626;&#3634;&#3619;&#3588;&#3634;"
+"&#3617;)"
 
 #: i18n/states/TH.php:34
-msgid "Mae Hong Son (&#3649;&#3617;&#3656;&#3630;&#3656;&#3629;&#3591;&#3626;&#3629;&#3609;)"
-msgstr "Mae Hong Son (&#3649;&#3617;&#3656;&#3630;&#3656;&#3629;&#3591;&#3626;&#3629;&#3609;)"
+msgid ""
+"Mae Hong Son (&#3649;&#3617;&#3656;&#3630;&#3656;&#3629;&#3591;&#3626;&#3629;"
+"&#3609;)"
+msgstr ""
+"Mae Hong Son (&#3649;&#3617;&#3656;&#3630;&#3656;&#3629;&#3591;&#3626;&#3629;"
+"&#3609;)"
 
 #: i18n/states/TH.php:33
 msgid "Lopburi (&#3621;&#3614;&#3610;&#3640;&#3619;&#3637;)"
@@ -6394,16 +6630,26 @@ msgid "Khon Kaen (&#3586;&#3629;&#3609;&#3649;&#3585;&#3656;&#3609;)"
 msgstr "Khon Kaen (&#3586;&#3629;&#3609;&#3649;&#3585;&#3656;&#3609;)"
 
 #: i18n/states/TH.php:27
-msgid "Kanchanaburi (&#3585;&#3634;&#3597;&#3592;&#3609;&#3610;&#3640;&#3619;&#3637;)"
-msgstr "Kanchanaburi (&#3585;&#3634;&#3597;&#3592;&#3609;&#3610;&#3640;&#3619;&#3637;)"
+msgid ""
+"Kanchanaburi (&#3585;&#3634;&#3597;&#3592;&#3609;&#3610;&#3640;&#3619;&#3637;"
+")"
+msgstr ""
+"Kanchanaburi (&#3585;&#3634;&#3597;&#3592;&#3609;&#3610;&#3640;&#3619;&#3637;"
+")"
 
 #: i18n/states/TH.php:26
-msgid "Kamphaeng Phet (&#3585;&#3635;&#3649;&#3614;&#3591;&#3648;&#3614;&#3594;&#3619;)"
-msgstr "Kamphaeng Phet (&#3585;&#3635;&#3649;&#3614;&#3591;&#3648;&#3614;&#3594;&#3619;)"
+msgid ""
+"Kamphaeng Phet (&#3585;&#3635;&#3649;&#3614;&#3591;&#3648;&#3614;&#3594;"
+"&#3619;)"
+msgstr ""
+"Kamphaeng Phet (&#3585;&#3635;&#3649;&#3614;&#3591;&#3648;&#3614;&#3594;"
+"&#3619;)"
 
 #: i18n/states/TH.php:25
-msgid "Kalasin (&#3585;&#3634;&#3628;&#3626;&#3636;&#3609;&#3608;&#3640;&#3660;)"
-msgstr "Kalasin (&#3585;&#3634;&#3628;&#3626;&#3636;&#3609;&#3608;&#3640;&#3660;)"
+msgid ""
+"Kalasin (&#3585;&#3634;&#3628;&#3626;&#3636;&#3609;&#3608;&#3640;&#3660;)"
+msgstr ""
+"Kalasin (&#3585;&#3634;&#3628;&#3626;&#3636;&#3609;&#3608;&#3640;&#3660;)"
 
 #: i18n/states/TH.php:24
 msgid "Chumphon (&#3594;&#3640;&#3617;&#3614;&#3619;)"
@@ -6418,8 +6664,10 @@ msgid "Chiang Rai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3619;&#3634;&#3618;)"
 msgstr "Chiang Rai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3619;&#3634;&#3618;)"
 
 #: i18n/states/TH.php:21
-msgid "Chiang Mai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3651;&#3627;&#3617;&#3656;)"
-msgstr "Chiang Mai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3651;&#3627;&#3617;&#3656;)"
+msgid ""
+"Chiang Mai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3651;&#3627;&#3617;&#3656;)"
+msgstr ""
+"Chiang Mai (&#3648;&#3594;&#3637;&#3618;&#3591;&#3651;&#3627;&#3617;&#3656;)"
 
 #: i18n/states/TH.php:20
 msgid "Chanthaburi (&#3592;&#3633;&#3609;&#3607;&#3610;&#3640;&#3619;&#3637;)"
@@ -6434,32 +6682,50 @@ msgid "Chai Nat (&#3594;&#3633;&#3618;&#3609;&#3634;&#3607;)"
 msgstr "Chai Nat (&#3594;&#3633;&#3618;&#3609;&#3634;&#3607;)"
 
 #: i18n/states/TH.php:17
-msgid "Chachoengsao (&#3593;&#3632;&#3648;&#3594;&#3636;&#3591;&#3648;&#3607;&#3619;&#3634;)"
-msgstr "Chachoengsao (&#3593;&#3632;&#3648;&#3594;&#3636;&#3591;&#3648;&#3607;&#3619;&#3634;)"
+msgid ""
+"Chachoengsao (&#3593;&#3632;&#3648;&#3594;&#3636;&#3591;&#3648;&#3607;&#3619;"
+"&#3634;)"
+msgstr ""
+"Chachoengsao (&#3593;&#3632;&#3648;&#3594;&#3636;&#3591;&#3648;&#3607;&#3619;"
+"&#3634;)"
 
 #: i18n/states/TH.php:16
-msgid "Buri Ram (&#3610;&#3640;&#3619;&#3637;&#3619;&#3633;&#3617;&#3618;&#3660;)"
-msgstr "Buri Ram (&#3610;&#3640;&#3619;&#3637;&#3619;&#3633;&#3617;&#3618;&#3660;)"
+msgid ""
+"Buri Ram (&#3610;&#3640;&#3619;&#3637;&#3619;&#3633;&#3617;&#3618;&#3660;)"
+msgstr ""
+"Buri Ram (&#3610;&#3640;&#3619;&#3637;&#3619;&#3633;&#3617;&#3618;&#3660;)"
 
 #: i18n/states/TH.php:15
 msgid "Bueng Kan (&#3610;&#3638;&#3591;&#3585;&#3634;&#3628;)"
 msgstr "Bueng Kan (&#3610;&#3638;&#3591;&#3585;&#3634;&#3628;)"
 
 #: i18n/states/TH.php:14
-msgid "Bangkok (&#3585;&#3619;&#3640;&#3591;&#3648;&#3607;&#3614;&#3617;&#3627;&#3634;&#3609;&#3588;&#3619;)"
-msgstr "Bangkok (&#3585;&#3619;&#3640;&#3591;&#3648;&#3607;&#3614;&#3617;&#3627;&#3634;&#3609;&#3588;&#3619;)"
+msgid ""
+"Bangkok (&#3585;&#3619;&#3640;&#3591;&#3648;&#3607;&#3614;&#3617;&#3627;"
+"&#3634;&#3609;&#3588;&#3619;)"
+msgstr ""
+"Bangkok (&#3585;&#3619;&#3640;&#3591;&#3648;&#3607;&#3614;&#3617;&#3627;"
+"&#3634;&#3609;&#3588;&#3619;)"
 
 #: i18n/states/TH.php:13
-msgid "Ayutthaya (&#3614;&#3619;&#3632;&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3629;&#3618;&#3640;&#3608;&#3618;&#3634;)"
-msgstr "Ayutthaya (&#3614;&#3619;&#3632;&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;&#3629;&#3618;&#3640;&#3608;&#3618;&#3634;)"
+msgid ""
+"Ayutthaya (&#3614;&#3619;&#3632;&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;"
+"&#3629;&#3618;&#3640;&#3608;&#3618;&#3634;)"
+msgstr ""
+"Ayutthaya (&#3614;&#3619;&#3632;&#3609;&#3588;&#3619;&#3624;&#3619;&#3637;"
+"&#3629;&#3618;&#3640;&#3608;&#3618;&#3634;)"
 
 #: i18n/states/TH.php:12
 msgid "Ang Thong (&#3629;&#3656;&#3634;&#3591;&#3607;&#3629;&#3591;)"
 msgstr "Ang Thong (&#3629;&#3656;&#3634;&#3591;&#3607;&#3629;&#3591;)"
 
 #: i18n/states/TH.php:11
-msgid "Amnat Charoen (&#3629;&#3635;&#3609;&#3634;&#3592;&#3648;&#3592;&#3619;&#3636;&#3597;)"
-msgstr "Amnat Charoen (&#3629;&#3635;&#3609;&#3634;&#3592;&#3648;&#3592;&#3619;&#3636;&#3597;)"
+msgid ""
+"Amnat Charoen (&#3629;&#3635;&#3609;&#3634;&#3592;&#3648;&#3592;&#3619;"
+"&#3636;&#3597;)"
+msgstr ""
+"Amnat Charoen (&#3629;&#3635;&#3609;&#3634;&#3592;&#3648;&#3592;&#3619;"
+"&#3636;&#3597;)"
 
 #: i18n/states/PE.php:36
 msgid "Ucayali"

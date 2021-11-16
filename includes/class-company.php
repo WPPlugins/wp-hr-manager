@@ -211,9 +211,9 @@ class Company {
             return new \WP_Error( 'no-country', __( 'No country provided.', 'wphr' ) );
         }
 		
-        if ( $fields['office_end_time'] != '00:00:00' && $fields['office_start_time'] != '00:00:00' &&  strtotime( $fields['office_end_time'] ) <= strtotime( $fields['office_start_time'] ) ) {
+        /*if ( $fields['office_end_time'] != '00:00:00' && $fields['office_start_time'] != '00:00:00' &&  strtotime( $fields['office_end_time'] ) <= strtotime( $fields['office_start_time'] ) ) {
             return new \WP_Error( 'no-timing', __( 'Please check office time.', 'wphr' ) );
-        }
+        }*/
 
         $location = new Company_Locations();
 

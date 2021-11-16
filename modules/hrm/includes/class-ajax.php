@@ -8,7 +8,7 @@ use WPHR\HR_MANAGER\HRM\Models\Dependents;
 use WPHR\HR_MANAGER\HRM\Models\Education;
 use WPHR\HR_MANAGER\HRM\Models\Work_Experience;
 
-/**
+/**  
  * Ajax handler
  *
  * @package WP-wphr
@@ -59,7 +59,7 @@ class Ajax_Handler {
         $this->action('wp_ajax_wphr-hr-convert-wp-to-employee', 'employee_create_from_wp_user');
         $this->action('wp_ajax_wphr_hr_check_user_exist', 'check_user');
 
-        // Dashaboard
+        // Dashaboard 
         $this->action('wp_ajax_wphr_hr_announcement_mark_read', 'mark_read_announcement');
         $this->action('wp_ajax_wphr_hr_announcement_view', 'view_announcement');
 
@@ -1731,9 +1731,9 @@ class Ajax_Handler {
         }
 
         if ($available < 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description red\'>' . $available_arr['balance_string'] . ' are available ( '.$financial_start_date.' to '.$financial_end_date.' )</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description red\'>' . $available_arr['balance_string'] . ' Disponible </span>' : '-';
         } elseif ($available > 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description green\'>' . $available_arr['balance_string'] . ' are available ( '.$financial_start_date.' to '.$financial_end_date.' )</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class=\'description green\'>' . $available_arr['balance_string'] . ' Disponible </span>' : '-';
         } else {
             $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
             $content = sprintf('<span class=\'description\'>%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'), $financial_start_date, $financial_end_date );
@@ -1924,12 +1924,12 @@ class Ajax_Handler {
 		$start = wphr_format_date( $financial_year_dates['start'] );
 		$end = wphr_format_date( $financial_year_dates['end'] );
         if ($available < 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class="description red">' . $available_arr['balance_string'] . ' are available ( '.$start.' to '.$end.' )</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class="description red">' . $available_arr['balance_string'] . ' Disponible </span>' : '-';
         } elseif ($available > 0) {
-            $content = ( $available_arr['balance_string'] ) ? '<span class="description green">' . $available_arr['balance_string'] . ' are available ( '.$start.' to '.$end.' )</span>' : '-';
+            $content = ( $available_arr['balance_string'] ) ? '<span class="description green">' . $available_arr['balance_string'] . ' Disponible (  )</span>' : '-';
         } else {
             $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
-            $content = sprintf('<span class="description">%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'), $start, $end);
+            $content = sprintf('<span class="description">%d </span>', number_format_i18n($leave_policy_day), __('Dias Disponible', 'wphr'), $start, $end);
         }
         $this->send_success($content);
     }
