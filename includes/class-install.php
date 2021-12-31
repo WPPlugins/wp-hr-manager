@@ -437,7 +437,7 @@ Company',
                 `comment` text,
                 `data` longtext,
                 `date` datetime NOT NULL,
-                `additional` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+                `additional` varchar(500) COLLATE utf8mb4_unicode_520_ci NOT NULL,
                 PRIMARY KEY (`id`),
                 KEY `user_id` (`user_id`),
                 KEY `module` (`module`)
@@ -592,7 +592,7 @@ Company',
                 `supervisor_assessment` text,
                 `type` text,
                 `performance_date` datetime DEFAULT NULL,
-                `additional` varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL,
+                `additional` varchar(500) COLLATE utf8mb4_unicode_520_ci NOT NULL,
                 PRIMARY KEY (`id`),
                 KEY `employee_id` (`employee_id`)
             ) $collate;",
@@ -719,14 +719,14 @@ Company',
 		}
 
 		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_history', 'additional')) {
-			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_history` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_history` ADD additional varchar(500) COLLATE utf8mb4_unicode_520_ci NOT NULL");
 		}
 
 		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_notes', 'additional')) {
 			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_notes` ADD additional text COLLATE utf8mb4_unicode_520_ci");
 		}
 		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_performance', 'additional')) {
-			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_performance` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_performance` ADD additional varchar(500) COLLATE utf8mb4_unicode_520_ci NOT NULL");
 		}
 
 		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'leave_year')) {
