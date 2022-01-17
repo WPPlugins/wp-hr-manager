@@ -694,9 +694,9 @@
                             var time_slots_data = resp.time_slot;
                             console.log(time_slots_data);
                             if( from == to && resp.leave_count > 0 ) {
-                                //$('#wphr-hr-leave-houly-req').parents('div.row').show();
-                                //jQuery('.wphr-leave-time-slot').attr('required','required');
-                                //jQuery('.wphr-leave-time-slot').parents('div.row').css('display','block');
+                                $('#wphr-hr-leave-houly-req').parents('div.row').show();
+                                jQuery('.wphr-leave-time-slot').attr('required','required');
+                                jQuery('.wphr-leave-time-slot').parents('div.row').css('display','block');
                             }
                             else {
                                 $('#wphr-hr-leave-houly-req').parents('div.row').hide();

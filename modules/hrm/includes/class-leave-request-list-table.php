@@ -42,7 +42,9 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 		case 'policy':
 			return stripslashes($item->policy_name);
 		case 'department':
-			return Employee::get_wphr_department_name($item->user_id);
+			/*return Employee::get_wphr_department_name($item->user_id);*/
+			$employeeObj = new Employee();
+			return $employeeObj->get_wphr_department_name($item->user_id);
 
 		case 'from_date':
 			$from_date = wphr_format_date($item->start_date);

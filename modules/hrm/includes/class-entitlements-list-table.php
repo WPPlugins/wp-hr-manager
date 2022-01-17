@@ -118,7 +118,7 @@ class Entitlement_List_Table extends \WP_List_Table {
                 return sprintf('<strong><a href="%s">%s</a></strong>', wphr_hr_url_single_employee($entitlement->user_id), esc_html($entitlement->employee_name));
 
             case 'leave_policy':
-                return esc_html($entitlement->policy_name);
+                return esc_html($entitlement->policy_name1);
 
             case 'valid_from':
                 return wphr_format_date($entitlement->from_date);

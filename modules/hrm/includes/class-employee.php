@@ -239,7 +239,7 @@ class Employee {
 	 *
 	 * @return object the wpdb row object
 	 */
-	public function get_wphr_department_name($ids) {
+	public function get_wphr_department_name($ids, $force = false) {
 		global $wpdb;
 
 		if ($ids) {
