@@ -6,7 +6,7 @@
  * Plugin URI: http://www.wphrmanager.com
  * Author: Black and White Digital Ltd
  * Author URI: http://www.wphrmanager.com
- * Version: 3.0.2
+ * Version: 3.0.3
  * Requires at least: 5
  * License: GPLv2
  * Text Domain: wphr
