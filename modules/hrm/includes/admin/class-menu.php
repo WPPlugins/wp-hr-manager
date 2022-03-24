@@ -208,8 +208,8 @@ class Admin_Menu
      */
     public function employee_page()
     {
-        $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list' );
-        $id = ( isset( $_GET['id'] ) ? intval(sanitize_text_field( $_GET['id'] ) ) : 0 );
+        $action = ( isset( $_GET['action'] ) ? sanitize_text_field( $_GET['action'] ) : 'list' );
+        $id = ( isset( $_GET['id'] ) ? intval( sanitize_text_field( $_GET['id'] ) ) : 0 );
         switch ( $action ) {
             case 'view':
                 $employee = new Employee( intval( $id ) );
@@ -242,8 +242,8 @@ class Admin_Menu
      */
     public function employee_my_profile_page()
     {
-        $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'view' );
-        $id = ( isset( $_GET['id'] ) ? intval(sanitize_text_field( $_GET['id'] ) ) : intval( get_current_user_id() ) );
+        $action = ( isset( $_GET['action'] ) ? sanitize_text_field( $_GET['action'] ) : 'view' );
+        $id = ( isset( $_GET['id'] ) ? intval( sanitize_text_field( $_GET['id'] ) ) : intval( get_current_user_id() ) );
         switch ( $action ) {
             case 'view':
                 $employee = new Employee( $id );
@@ -279,8 +279,8 @@ class Admin_Menu
      */
     public function department_page()
     {
-        $action = ( isset( $_GET['action'] ) ? sanitize_text_field($_GET['action']) : 'list' );
-        $id = ( isset( $_GET['id'] ) ? intval(sanitize_text_field( $_GET['id'] ) ) : 0 );
+        $action = ( isset( $_GET['action'] ) ? sanitize_text_field( $_GET['action'] ) : 'list' );
+        $id = ( isset( $_GET['id'] ) ? intval( sanitize_text_field( $_GET['id'] ) ) : 0 );
         switch ( $action ) {
             case 'view':
                 $template = WPHR_HRM_VIEWS . '/departments/single.php';
@@ -338,7 +338,7 @@ class Admin_Menu
     public function holiday_page()
     {
         
-        if ( isset( $_GET['subpage'] ) && sanitize_text_field($_GET['subpage']) == 'location' ) {
+        if ( isset( $_GET['subpage'] ) && sanitize_text_field( $_GET['subpage'] ) == 'location' ) {
             include WPHR_HRM_VIEWS . '/leave/holidayByLocation.php';
         } else {
             include WPHR_HRM_VIEWS . '/leave/holiday.php';
@@ -373,7 +373,7 @@ class Admin_Menu
      */
     public function leave_requests()
     {
-        $view = ( isset( $_GET['view'] ) ? sanitize_text_field($_GET['view']) : 'list' );
+        $view = ( isset( $_GET['view'] ) ? sanitize_text_field( $_GET['view'] ) : 'list' );
         switch ( $view ) {
             case 'new':
                 include WPHR_HRM_VIEWS . '/leave/new-request.php';

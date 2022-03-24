@@ -612,6 +612,8 @@ class Form_Handler {
         if (!current_user_can('wphr_leave_create_request')) {
             wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
         }
+        $financial_end_date = '';
+        $financial_start_date = '';
         $length_hours = 8;
         $from_time = !empty($_POST['from_time']) ? sanitize_text_field( strtotime($_POST['from_time']) ) : 0;
         $to_time = !empty($_POST['to_time']) ? sanitize_text_field( strtotime($_POST['to_time']) ) : 0;
@@ -707,15 +709,27 @@ class Form_Handler {
         } else {
             $day_wise_from_times = custom_sanitize_array( $_POST['day_wise_from_times'] );
             $day_wise_to_times   = custom_sanitize_array( $_POST['day_wise_to_times'] );
+            /*$from_times_total       = explode(" ", $day_wise_from_times);  
+            $to_times_total         = explode(" ", $day_wise_to_times);
+            echo '<pre>';
+            print_r( $from_times_total);
+            print_r( $from_times_total);
+            print_r($day_wise_to_times);
+            print_r(count($day_wise_to_times));
 
+            die;*/
             if (is_array($day_wise_from_times) && count($day_wise_from_times)) {
                 foreach ($day_wise_from_times as $key => $value) {
-                    $from_time = strtotime($value);
+                    if($value != ''){
+                        $from_time = strtotime($value);
+                    }
                 }
             }
-            if (is_array($day_wise_from_times) && count($day_wise_from_times)) {
+            if (is_array($day_wise_from_times) && count($day_wise_to_times)) {
                 foreach ($day_wise_to_times as $key => $value) {
-                    $to_time = strtotime($value);
+                    if($value != ''){
+                        $to_time = strtotime($value);
+                    }
                 }
             }
         }
