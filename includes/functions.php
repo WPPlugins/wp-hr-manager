@@ -2021,7 +2021,9 @@ function wphr_parse_args_recursive( &$args, $defaults = [] ) {
  * @return boolean
  */
 function wphr_mail( $to, $subject, $message, $headers = '', $attachments = [], $custom_headers = [] ) {
-
+    if(is_array($to)){
+        return;
+    }
     if ( defined( 'WPHR_IS_IMPORTING' ) && WPHR_IS_IMPORTING ) {
         return true;
     }

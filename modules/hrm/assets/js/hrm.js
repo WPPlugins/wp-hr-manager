@@ -570,7 +570,7 @@
             * @return {void}
             */
 			extendUserCapabities: function(){
-				$('.manager_services').toggleClass('hide');
+				$('.manager_services').toggleClass('wphr-hide');
 			},
 			
             /**
