@@ -4,7 +4,7 @@ Plugin URI: http://www.wphrmanager.com/
 Contributors: wphrmanager, blackandwhitedigital, freemius, prismitsystems, Jose Gallo
 Tags: HR, Human Resources, Attendance Management, Recruitment, Leave, Employee Self Service, ESS, People Management
 Requires at least: 5.0
-Tested up to: 5.9.2
+Tested up to: 6.0
 Stable tag: 3.0.5
 License: GPLv2
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW
@@ -190,6 +190,9 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Changelog ==
+= v3.0.6-> 03 July 2022
+* Fixed Email Issue
+*Fixed other Minor issues
 
 = v3.0.5-> 19 April 2022
 * Fixed Minor Issues
@@ -398,6 +401,10 @@ If you are unable to use any of the methods due to internet connectivity and fil
 
 
 == Upgrade Notice ==
+= v3.0.6-> 03 July 2022
+* Fixed Email Issue
+*Fixed other Minor Issues
+
 = v3.0.5-> 19 April 2022
 * Fixed Minor Issues
 

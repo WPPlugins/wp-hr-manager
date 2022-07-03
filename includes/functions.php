@@ -2021,9 +2021,7 @@ function wphr_parse_args_recursive( &$args, $defaults = [] ) {
  * @return boolean
  */
 function wphr_mail( $to, $subject, $message, $headers = '', $attachments = [], $custom_headers = [] ) {
-    if(is_array($to)){
-        return;
-    }
+    
     if ( defined( 'WPHR_IS_IMPORTING' ) && WPHR_IS_IMPORTING ) {
         return true;
     }
@@ -2081,7 +2079,11 @@ function wphr_mail( $to, $subject, $message, $headers = '', $attachments = [], $
     add_action( 'phpmailer_init', $callback );
 
     ob_start();
-    $is_mail_sent = wp_mail( $to, $subject, $message, $headers, $attachments );
+     if(isset($to[0]) && !empty($to[0])){
+        $is_mail_sent = wp_mail( $to[0], $subject, $message, $headers, $attachments );
+    }else{
+        $is_mail_sent = wp_mail( $to, $subject, $message, $headers, $attachments );
+    } 
     $debug_log = ob_get_clean();
     if ( ! $is_mail_sent ) {
         error_log( $debug_log );

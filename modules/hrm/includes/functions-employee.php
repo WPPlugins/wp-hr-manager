@@ -507,8 +507,8 @@ function wphr_employee_delete( $employee_ids, $hard = false ) {
     foreach ( $employees as $employee_wp_user_id ) {
 
         do_action( 'wphr_hr_delete_employee', $employee_wp_user_id, $hard );
-
-        if ( $hard ) {
+        $ver = (float)phpversion();
+        if ( $hard || $ver >= 8.0 ) {
             \WPHR\HR_MANAGER\HRM\Models\Employee::where( 'user_id', $employee_wp_user_id )->withTrashed()->forceDelete();
             $wp_user = get_userdata( $employee_wp_user_id );
             $wp_user->remove_role( wphr_hr_get_manager_role() );

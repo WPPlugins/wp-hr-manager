@@ -528,7 +528,7 @@ class Form_Handler {
             $errors[] = 'invalid-policy';
         }
 
-        if (!in_array($leave_period, array($cur_year - 1, $cur_year, $cur_year + 1))) {
+        if (!in_array(date('Y',strtotime($leave_period)), array($cur_year - 1, $cur_year, $cur_year + 1))) {
             $errors[] = 'invalid-period';
         }
 
