@@ -78,3 +78,23 @@ function wphr_hr_send_announcement_email( $employee_ids, $post_id ) {
 
     $announcement_email->trigger( $employee_ids, $post_id );
 }
+
+
+/**
+ * Process ids and return a flat array of unique user id
+ *
+ * @param array $data [description]
+ *
+ * @return array unique user id
+ */
+function format_data_as_employee( $data ) {
+    $temp_users = [];
+
+    foreach ( $data as $employee ) {
+        foreach ( $employee as $employee_data ) {
+            $temp_users[] = $employee_data->user_id;
+        }
+    }
+
+    return array_unique( $temp_users );
+}

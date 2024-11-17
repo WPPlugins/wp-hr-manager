@@ -6,7 +6,9 @@
  */
 
 // don't call the file directly
-if ( !defined( 'ABSPATH' ) ) exit;
+if (!defined('ABSPATH')) {
+	exit;
+}
 
 /**
  * Installer Class
@@ -15,86 +17,87 @@ if ( !defined( 'ABSPATH' ) ) exit;
  */
 class clsWP_HR_Installer {
 
-    use \WPHR\HR_MANAGER\Framework\Traits\Hooker;
+	use \WPHR\HR_MANAGER\Framework\Traits\Hooker;
 
-    /**
-     * Binding all events
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    function __construct() {
-        $this->set_default_modules();
+	/**
+	 * Binding all events
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	function __construct() {
+		$this->set_default_modules();
 
-        register_activation_hook( WPHR_FILE, array( $this, 'activate' ) );
-        register_deactivation_hook( WPHR_FILE, array( $this, 'deactivate' ) );
+		register_activation_hook(WPHR_FILE, array($this, 'activate'));
+		register_deactivation_hook(WPHR_FILE, array($this, 'deactivate'));
+		//register_uninstall_hook(WPHR_FILE, array($this, 'on_uninstall'));
 
-        $this->action( 'admin_menu', 'welcome_screen_menu' );
-        $this->action( 'admin_head', 'welcome_screen_menu_remove' );
-        $this->action( 'admin_head', 'change_admin_menu_icon_hook' );
-    }
+		$this->action('admin_menu', 'welcome_screen_menu');
+		$this->action('admin_head', 'welcome_screen_menu_remove');
+		$this->action('admin_head', 'change_admin_menu_icon_hook');
+	}
 
-    /**
-     * Placeholder for activation function
-     * Nothing being called here yet.
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function activate() {
-        $current_wphr_version = get_option( 'wp_wphr_version', null );
-        $current_db_version  = get_option( 'wp_wphr_db_version', null );
+	/**
+	 * Placeholder for activation function
+	 * Nothing being called here yet.
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function activate() {
+		$current_wphr_version = get_option('wp_wphr_version', null);
+		$current_db_version = get_option('wp_wphr_db_version', null);
 
-        $this->create_tables();
-        $this->populate_data();
+		$this->create_tables();
+		$this->populate_data();
 
-        if ( is_null( $current_wphr_version ) ) {
-            $this->set_role();
-        }
+		if (is_null($current_wphr_version)) {
+			$this->set_role();
+		}
 
-        $this->create_roles(); // @TODO: Needs to change later :)
-        $this->create_cron_jobs();
-        $this->setup_default_emails();
+		$this->create_roles(); // @TODO: Needs to change later :)
+		$this->create_cron_jobs();
+		$this->setup_default_emails();
 
-        // does it needs any update?
-        $updater = new \WPHR\HR_MANAGER\Updates();
-        $updater->perform_updates();
+		// does it needs any update?
+		$updater = new \WPHR\HR_MANAGER\Updates();
+		$updater->perform_updates();
 
-        if ( is_null( $current_wphr_version ) && is_null( $current_db_version ) && apply_filters( 'wphr_enable_setup_wizard', true ) ) {
-            set_transient( '_wphr_activation_redirect', 1, 30 );
-        }
+		if (is_null($current_wphr_version) && is_null($current_db_version) && apply_filters('wphr_enable_setup_wizard', true)) {
+			set_transient('_wphr_activation_redirect', 1, 30);
+		}
 
-        // update to latest version
-        $latest_version = wphr_get_version();
-        update_option( 'wp_wphr_version', $latest_version );
-        update_option( 'wp_wphr_db_version', $latest_version );
-    }
+		// update to latest version
+		$latest_version = wphr_get_version();
+		update_option('wp_wphr_version', $latest_version);
+		update_option('wp_wphr_db_version', $latest_version);
+	}
 
-    /**
-     * Include required files to prevent fatal errors
-     *
-     * @return void
-     */
-    function includes_files() {
-        include_once WPHR_MODULES . '/hrm/includes/functions-capabilities.php';
-    }
+	/**
+	 * Include required files to prevent fatal errors
+	 *
+	 * @return void
+	 */
+	function includes_files() {
+		include_once WPHR_MODULES . '/hrm/includes/functions-capabilities.php';
+	}
 
-    /**
-     * Set default mail subject, heading and body
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    function setup_default_emails() {
+	/**
+	 * Set default mail subject, heading and body
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	function setup_default_emails() {
 
-        //Employee welcome
-        $welcome = [
-            'subject' => 'Welcome {full_name} to {company_name}',
-            'heading' => 'Welcome Onboard {first_name}!',
-            'body'    => 'Dear {full_name},
+		//Employee welcome
+		$welcome = [
+			'subject' => 'Welcome {full_name} to {company_name}',
+			'heading' => 'Welcome Onboard {first_name}!',
+			'body' => 'Dear {full_name},
 
 Welcome aboard as a <strong>{job_title}</strong> in our <strong>{dept_title}</strong> team at <strong>{company_name}</strong>! I am pleased to have you working with us. You were selected for employment due to the attributes that you displayed that appear to match the qualities I look for in an employee.
 
@@ -108,19 +111,19 @@ Sincerely,
 Manager Name
 CEO, Company Name
 
-{login_info}'
-        ];
-        $is_exist = true;
-        $is_exist = get_option( 'wphr_email_settings_employee-welcome', false );
-        if( !$is_exist ){
-            update_option( 'wphr_email_settings_employee-welcome', $welcome );
-        }
+{login_info}',
+		];
+		$is_exist = true;
+		$is_exist = get_option('wphr_email_settings_employee-welcome', false);
+		if (!$is_exist) {
+			update_option('wphr_email_settings_employee-welcome', $welcome);
+		}
 
-        //New Leave Request
-        $new_leave_request = [
-            'subject' => 'New leave request received from {employee_name}',
-            'heading' => 'New Leave Request',
-            'body'    => 'Hello,
+		//New Leave Request
+		$new_leave_request = [
+			'subject' => 'New leave request received from {employee_name}',
+			'heading' => 'New Leave Request',
+			'body' => 'Hello,
 
 A new leave request has been received from {employee_url}.
 
@@ -133,33 +136,33 @@ Please approve/reject this leave application by going following:
 
 {requests_url}
 
-Thanks.'
-        ];
-        if( !$is_exist ){
-            update_option( 'wphr_email_settings_new-leave-request', $new_leave_request );
-        }
+Thanks.',
+		];
+		if (!$is_exist) {
+			update_option('wphr_email_settings_new-leave-request', $new_leave_request);
+		}
 
-        //Approved Leave Request
-        $approved_request = [
-            'subject' => 'Your leave request has been approved',
-            'heading' => 'Leave Request Approved',
-            'body'    => 'Hello {employee_name},
+		//Approved Leave Request
+		$approved_request = [
+			'subject' => 'Your leave request has been approved',
+			'heading' => 'Leave Request Approved',
+			'body' => 'Hello {employee_name},
 
 Your <strong>{leave_type}</strong> type leave request for <strong>{no_days}</strong> from {date_from} to {date_to} has been approved.
 
 Regards
 Manager Name
-Company'
-        ];
-        if( !$is_exist ){
-            update_option( 'wphr_email_settings_approved-leave-request', $approved_request );
-        }
+Company',
+		];
+		if (!$is_exist) {
+			update_option('wphr_email_settings_approved-leave-request', $approved_request);
+		}
 
-        //Rejected Leave Request
-        $reject_request = [
-            'subject' => 'Your leave request has been rejected',
-            'heading' => 'Leave Request Rejected',
-            'body'    => 'Hello {employee_name},
+		//Rejected Leave Request
+		$reject_request = [
+			'subject' => 'Your leave request has been rejected',
+			'heading' => 'Leave Request Rejected',
+			'body' => 'Hello {employee_name},
 
 Your <strong>{leave_type}</strong> type leave request for <strong>{no_days}</strong> from {date_from} to {date_to} has been rejected.
 
@@ -167,80 +170,122 @@ The reason of rejection is: {reject_reason}
 
 Regards
 Manager Name
-Company'
-        ];
-        if( !$is_exist ){
-            update_option( 'wphr_email_settings_rejected-leave-request', $reject_request );
-        }
+Company',
+		];
+		if (!$is_exist) {
+			update_option('wphr_email_settings_rejected-leave-request', $reject_request);
+		}
 
-        // New Task Assigned
-        $new_task_assigned = [
-            'subject' => 'New task has been assigned to you',
-            'heading' => 'New Task Assigned',
-            'body'    => 'Hello {employee_name},
+		// New Task Assigned
+		$new_task_assigned = [
+			'subject' => 'New task has been assigned to you',
+			'heading' => 'New Task Assigned',
+			'body' => 'Hello {employee_name},
 
 A new task <strong>{task_title}</strong> has been assigned to you by {created_by}.
 Due Date: {due_date}
 
 Regards
 Manager Name
-Company'
-        ];
-        if( !$is_exist ){
-            update_option( 'wphr_email_settings_new-task-assigned', $new_task_assigned );
-        }
-    }
+Company',
+		];
+		if (!$is_exist) {
+			update_option('wphr_email_settings_new-task-assigned', $new_task_assigned);
+		}
+	}
 
-    /**
-     * Create cron jobs
-     *
-     * @return void
-     */
-    public function create_cron_jobs() {
-        wp_schedule_event( time(), 'per_minute', 'wphr_per_minute_scheduled_events' );
-        wp_schedule_event( time(), 'daily', 'wphr_daily_scheduled_events' );
-        wp_schedule_event( time(), 'weekly', 'wphr_weekly_scheduled_events' );
-    }
+	/**
+	 * Create cron jobs
+	 *
+	 * @return void
+	 */
+	public function create_cron_jobs() {
+		wp_schedule_event(time(), 'per_minute', 'wphr_per_minute_scheduled_events');
+		wp_schedule_event(time(), 'daily', 'wphr_daily_scheduled_events');
+		wp_schedule_event(time(), 'weekly', 'wphr_weekly_scheduled_events');
+	}
 
-    /**
-     * Placeholder for deactivation function
-     *
-     * Nothing being called here yet.
-     */
-    public function deactivate() {
-        wp_clear_scheduled_hook( 'wphr_per_minute_scheduled_events' );
-        wp_clear_scheduled_hook( 'wphr_daily_scheduled_events' );
-        wp_clear_scheduled_hook( 'wphr_weekly_scheduled_events' );
+	/**
+	 * Placeholder for deactivation function
+	 *
+	 * Nothing being called here yet.
+	 */
+	public function deactivate() {
 
+		//When plugin deactivate then first check option here
+		$plugin_deactivate_option = wphr_get_option('dactivatedata_id', 'wphr_settings_deactivation', 1);
+		if ($plugin_deactivate_option == 'yes') {
 
-    }
+			global $wpdb;
+			$tbl_array = [
+				$wpdb->prefix . "wphr_hr_employee_notes",
+				$wpdb->prefix . "wphr_hr_employee_performance ",
+				$wpdb->prefix . "wphr_company_locations",
+				$wpdb->prefix . "wphr_files_upload",
+				$wpdb->prefix . "wphr_hr_depts",
+				$wpdb->prefix . "wphr_hr_upload ",
+				$wpdb->prefix . "wphr_hr_designations",
+				$wpdb->prefix . "wphr_hr_employees",
+				$wpdb->prefix . "wphr_hr_employee_history",
 
-    /**
-     * Welcome screen menu page cb
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function welcome_screen_menu() {
-        add_dashboard_page( __( 'Welcome to WPHR Manager', 'wphr' ), 'WPHR Manager', 'manage_options', 'wphr-welcome', array( $this, 'welcome_screen_content' ) );
-    }
+				$wpdb->prefix . "wphr_hr_leave_policies",
+				$wpdb->prefix . "wphr_hr_holiday ",
+				$wpdb->prefix . "wphr_hr_leave_entitlements",
+				$wpdb->prefix . "wphr_hr_leaves",
+				$wpdb->prefix . "wphr_hr_leave_requests",
+				$wpdb->prefix . "wphr_hr_work_exp",
+				$wpdb->prefix . "wphr_hr_education ",
+				$wpdb->prefix . "wphr_hr_dependents",
+				$wpdb->prefix . "wphr_hr_employee_performance",
+				$wpdb->prefix . "wphr_hr_announcement",
 
-    /**
-     * Welcome screen menu remove
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function welcome_screen_menu_remove() {
-        remove_submenu_page( 'index.php', 'wphr-welcome' );
-        
-    }
-    
-    public function change_admin_menu_icon_hook()
-    {
-         echo '<style type="text/css" media="screen">
+				$wpdb->prefix . "wphr_peoples",
+				$wpdb->prefix . "wphr_peoplemeta",
+				$wpdb->prefix . "wphr_people_types",
+				$wpdb->prefix . "wphr_people_type_relations",
+				$wpdb->prefix . "wphr_audit_log",
+
+			];
+
+			foreach ($tbl_array as $tbl_name) {
+				$wpdb->query("DROP TABLE IF EXISTS $tbl_name");
+			}
+
+		} else {
+
+		}
+
+		wp_clear_scheduled_hook('wphr_per_minute_scheduled_events');
+		wp_clear_scheduled_hook('wphr_daily_scheduled_events');
+		wp_clear_scheduled_hook('wphr_weekly_scheduled_events');
+
+	}
+
+	/**
+	 * Welcome screen menu page cb
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function welcome_screen_menu() {
+		add_dashboard_page(__('Welcome to WPHR Manager', 'wphr'), 'WPHR Manager', 'manage_options', 'wphr-welcome', array($this, 'welcome_screen_content'));
+	}
+
+	/**
+	 * Welcome screen menu remove
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function welcome_screen_menu_remove() {
+		remove_submenu_page('index.php', 'wphr-welcome');
+
+	}
+
+	public function change_admin_menu_icon_hook() {
+		echo '<style type="text/css" media="screen">
             .dashicons-hr-icon:before {
                 font-family: Fontawesome !important;
                 content: "\f2bd";
@@ -261,45 +306,45 @@ Company'
                 font-family: Fontawesome !important;
                 content: "\f2b5";
             }
-            </style>';  
-    }
+            </style>';
+	}
 
-    /**
-     * Render welcome screen content
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function welcome_screen_content() {
-        include WPHR_VIEWS . '/welcome-screen.php';
-    }
+	/**
+	 * Render welcome screen content
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function welcome_screen_content() {
+		include WPHR_VIEWS . '/welcome-screen.php';
+	}
 
-    /**
-     * Create necessary table for wphr & HRM
-     *
-     * @since 1.0
-     *
-     * @return  void
-     */
-    public function create_tables() {
-        global $wpdb;
-        
-        $collate = '';
+	/**
+	 * Create necessary table for wphr & HRM
+	 *
+	 * @since 1.0
+	 *
+	 * @return  void
+	 */
+	public function create_tables() {
+		global $wpdb;
 
-        if ( $wpdb->has_cap( 'collation' ) ) {
-            if ( ! empty($wpdb->charset ) ) {
-                $collate .= "DEFAULT CHARACTER SET $wpdb->charset";
-            }
+		$collate = '';
 
-            if ( ! empty($wpdb->collate ) ) {
-                $collate .= " COLLATE $wpdb->collate";
-            }
-        }
+		if ($wpdb->has_cap('collation')) {
+			if (!empty($wpdb->charset)) {
+				$collate .= "DEFAULT CHARACTER SET $wpdb->charset";
+			}
 
-        $table_schema = [
+			if (!empty($wpdb->collate)) {
+				$collate .= " COLLATE $wpdb->collate";
+			}
+		}
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_company_locations` (
+		$table_schema = [
+
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_company_locations` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `company_id` int(11) unsigned DEFAULT NULL,
                 `name` varchar(255) DEFAULT NULL,
@@ -316,8 +361,8 @@ Company'
                 PRIMARY KEY (`id`),
                 KEY `company_id` (`company_id`)
             ) $collate;",
-            
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_files_upload` (
+
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_files_upload` (
              `id` int(19) NOT NULL AUTO_INCREMENT,
              `user_id` int(255) NOT NULL,
              `created_by` varchar(255) NOT NULL,
@@ -329,7 +374,7 @@ Company'
              PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_depts` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_depts` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `title` varchar(200) NOT NULL DEFAULT '',
                 `description` text,
@@ -341,8 +386,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_upload` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_upload` (
                  `id` int(11) NOT NULL AUTO_INCREMENT,
                  `file_name` varchar(255) COLLATE utf8_unicode_ci NOT NULL,
                  `uploaded_on` datetime NOT NULL,
@@ -352,7 +396,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_designations` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_designations` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `title` varchar(200) NOT NULL DEFAULT '',
                 `description` text,
@@ -362,7 +406,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employees` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employees` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL DEFAULT '0',
                 `employee_id` varchar(20) DEFAULT NULL,
@@ -383,8 +427,8 @@ Company'
                 PRIMARY KEY (`id`),
                 KEY `user_id` (`user_id`)
             ) $collate;",
-                        
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_history` (
+
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_history` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL DEFAULT '0',
                 `module` varchar(20) DEFAULT NULL,
@@ -399,7 +443,7 @@ Company'
                 KEY `module` (`module`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_notes` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_notes` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL DEFAULT '0',
                 `comment` text NOT NULL,
@@ -410,7 +454,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_policies` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_policies` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `name` varchar(20) DEFAULT NULL,
                 `value` mediumint(5) DEFAULT NULL,
@@ -429,7 +473,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_holiday` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_holiday` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `title` varchar(200) NOT NULL,
                 `start` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -441,7 +485,7 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_entitlements` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_entitlements` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL,
                 `policy_id` int(11) unsigned DEFAULT NULL,
@@ -456,7 +500,7 @@ Company'
                 KEY `user_id` (`user_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leaves` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leaves` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `request_id` bigint(20) unsigned NOT NULL,
                 `date` date NOT NULL,
@@ -469,7 +513,7 @@ Company'
                 KEY `request_id` (`request_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_requests` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_leave_requests` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL,
                 `policy_id` int(11) unsigned NOT NULL,
@@ -489,7 +533,7 @@ Company'
                 KEY `policy_id` (`policy_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_work_exp` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_work_exp` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `employee_id` int(11) DEFAULT NULL,
                 `company_name` varchar(100) DEFAULT NULL,
@@ -503,7 +547,7 @@ Company'
                 KEY `employee_id` (`employee_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_education` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_education` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `employee_id` int(11) unsigned DEFAULT NULL,
                 `school` varchar(100) DEFAULT NULL,
@@ -518,7 +562,7 @@ Company'
                 KEY `employee_id` (`employee_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_dependents` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_dependents` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `employee_id` int(11) DEFAULT NULL,
                 `name` varchar(100) DEFAULT NULL,
@@ -530,7 +574,7 @@ Company'
                 KEY `employee_id` (`employee_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_performance` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_employee_performance` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `employee_id` int(11) unsigned DEFAULT NULL,
                 `reporting_to` int(11) unsigned DEFAULT NULL,
@@ -553,7 +597,7 @@ Company'
                 KEY `employee_id` (`employee_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_announcement` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_hr_announcement` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL,
                 `post_id` bigint(11) NOT NULL,
@@ -562,7 +606,7 @@ Company'
                 PRIMARY KEY (id)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_peoples` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_peoples` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned DEFAULT '0',
                 `first_name` varchar(60) DEFAULT NULL,
@@ -588,7 +632,7 @@ Company'
                 KEY `user_id` (`user_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_peoplemeta` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_peoplemeta` (
                 `meta_id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `wphr_people_id` bigint(20) DEFAULT NULL,
                 `meta_key` varchar(255) DEFAULT NULL,
@@ -598,15 +642,14 @@ Company'
                 KEY `meta_key` (`meta_key`(191))
             ) $collate;",
 
-
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_people_types` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_people_types` (
                 `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
                 `name` varchar(20) DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 UNIQUE KEY `name` (`name`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_people_type_relations` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_people_type_relations` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `people_id` bigint(20) unsigned DEFAULT NULL,
                 `people_types_id` int(11) unsigned DEFAULT NULL,
@@ -616,7 +659,7 @@ Company'
                 KEY `people_types_id` (`people_types_id`)
             ) $collate;",
 
-            "CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_audit_log` (
+			"CREATE TABLE IF NOT EXISTS `{$wpdb->prefix}wphr_audit_log` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `component` varchar(50) NOT NULL DEFAULT '',
                 `sub_component` varchar(50) NOT NULL DEFAULT '',
@@ -631,134 +674,130 @@ Company'
                 PRIMARY KEY (`id`)
             ) $collate;",
 
-        ];
-        
-        require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
-        foreach ( $table_schema as $table ) {
-            
-            dbDelta( $table );
-        }
-        
+		];
 
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'job_title_detail'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `job_title_detail` varchar(255) after `designation`");
-        }
-        $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` modify `zip` varchar(255)");
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		foreach ($table_schema as $table) {
 
-        //Adding another field location for holiday by location
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_holiday' AND COLUMN_NAME = 'location_id'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_holiday` add `location_id` varchar(255) NULL DEFAULT 0");
-        }
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_end_time'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_start_time` TIME NULL DEFAULT NULL after `phone`");
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_end_time` TIME NULL DEFAULT NULL after `office_start_time`");
-        }
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_working_hours'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_working_hours` int(2) DEFAULT 9 after `office_end_time`");
-        }
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_timezone'");        
-        if(!$res){
-            $gmt_offset = get_option('gmt_offset');
-            $wpdb->query( $wpdb->prepare("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_timezone` varchar(10) DEFAULT %s after `phone`", $gmt_offset) );
-        }
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'send_mail_to_reporter'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `send_mail_to_reporter` varchar(2) after `reporting_to`");
-        }
-        $res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '".$wpdb->dbname."' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'manage_leave_by_reporter'");        
-        if(!$res){
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `manage_leave_by_reporter` varchar(2) after `send_mail_to_reporter`");
-    
-            $wpdb->query("UPDATE `{$wpdb->prefix}wphr_hr_employees` SET `send_mail_to_reporter` = 'on', `manage_leave_by_reporter` = 'on' WHERE `reporting_to` > 0");
-        }
+			dbDelta($table);
+		}
 
-         if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_history', 'additional')) 
-         {
-        $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_history` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
-        }
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'job_title_detail'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `job_title_detail` varchar(255) after `designation`");
+		}
+		$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` modify `zip` varchar(255)");
 
-         if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_notes', 'additional')) 
-         {
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_notes` ADD additional text COLLATE utf8mb4_unicode_520_ci");
-        }
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_performance', 'additional')) 
-         {
-        $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_performance` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
-        }
+		//Adding another field location for holiday by location
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_holiday' AND COLUMN_NAME = 'location_id'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_holiday` add `location_id` varchar(255) NULL DEFAULT 0");
+		}
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_end_time'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_start_time` TIME NULL DEFAULT NULL after `phone`");
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_end_time` TIME NULL DEFAULT NULL after `office_start_time`");
+		}
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_working_hours'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_working_hours` int(2) DEFAULT 9 after `office_end_time`");
+		}
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_company_locations' AND COLUMN_NAME = 'office_timezone'");
+		if (!$res) {
+			$gmt_offset = get_option('gmt_offset');
+			$wpdb->query($wpdb->prepare("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_timezone` varchar(10) DEFAULT %s after `phone`", $gmt_offset));
+		}
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'send_mail_to_reporter'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `send_mail_to_reporter` varchar(2) after `reporting_to`");
+		}
+		$res = $wpdb->query("SELECT * FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '" . $wpdb->dbname . "' AND TABLE_NAME = '{$wpdb->prefix}wphr_hr_employees' AND COLUMN_NAME = 'manage_leave_by_reporter'");
+		if (!$res) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_employees` add `manage_leave_by_reporter` varchar(2) after `send_mail_to_reporter`");
 
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'leave_year')) {
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD leave_year int(2) DEFAULT 1");
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD apply_leave_year varchar(2) DEFAULT NULL");
-        }
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'anniversary_permission')) {
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD anniversary_permission varchar(10) DEFAULT NULL");
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD work_permission varchar(10) DEFAULT NULL");
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD  inout_office varchar(10) DEFAULT NULL");
-        }
-        
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_leave_requests', 'is_archived')) {
-            $wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_leave_requests` ADD is_archived int NULL DEFAULT 0");
-        }
+			$wpdb->query("UPDATE `{$wpdb->prefix}wphr_hr_employees` SET `send_mail_to_reporter` = 'on', `manage_leave_by_reporter` = 'on' WHERE `reporting_to` > 0");
+		}
 
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_company_locations', 'office_financial_year_start')) {
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_financial_year_start` int(2) DEFAULT 1 after `office_working_hours`");
-        }
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_history', 'additional')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_history` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
+		}
 
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_company_locations', 'office_financial_day_start')) {
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_financial_day_start` int(2) DEFAULT 1 after `office_working_hours`");
-        }
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_notes', 'additional')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_notes` ADD additional text COLLATE utf8mb4_unicode_520_ci");
+		}
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employee_performance', 'additional')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employee_performance` ADD additional varchar(50) COLLATE utf8mb4_unicode_520_ci NOT NULL");
+		}
 
-        if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_depts', 'employee_label')) {
-            $wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_depts` add `employee_label` varchar(50) DEFAULT NULL after `title`");
-        }
-    }
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'leave_year')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD leave_year int(2) DEFAULT 1");
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD apply_leave_year varchar(2) DEFAULT NULL");
+		}
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_employees', 'anniversary_permission')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD anniversary_permission varchar(10) DEFAULT NULL");
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD work_permission varchar(10) DEFAULT NULL");
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_employees` ADD  inout_office varchar(10) DEFAULT NULL");
+		}
 
-    /**
-     * Populate tables with initial data
-     *
-     * @return void
-     */
-    public function populate_data() {
-        global $wpdb;
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_leave_requests', 'is_archived')) {
+			$wpdb->query("ALTER TABLE `" . $wpdb->prefix . "wphr_hr_leave_requests` ADD is_archived int NULL DEFAULT 0");
+		}
 
-        // check if people_types exists
-        if ( ! $wpdb->get_var( "SELECT id FROM `{$wpdb->prefix}wphr_people_types` LIMIT 0, 1" ) ) {
-            $sql = "INSERT INTO `{$wpdb->prefix}wphr_people_types` (`id`, `name`)
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_company_locations', 'office_financial_year_start')) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_financial_year_start` int(2) DEFAULT 1 after `office_working_hours`");
+		}
+
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_company_locations', 'office_financial_day_start')) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_company_locations` add `office_financial_day_start` int(2) DEFAULT 1 after `office_working_hours`");
+		}
+
+		if (!check_table_column_exists($wpdb->prefix . 'wphr_hr_depts', 'employee_label')) {
+			$wpdb->query("ALTER TABLE `{$wpdb->prefix}wphr_hr_depts` add `employee_label` varchar(50) DEFAULT NULL after `title`");
+		}
+	}
+
+	/**
+	 * Populate tables with initial data
+	 *
+	 * @return void
+	 */
+	public function populate_data() {
+		global $wpdb;
+
+		// check if people_types exists
+		if (!$wpdb->get_var("SELECT id FROM `{$wpdb->prefix}wphr_people_types` LIMIT 0, 1")) {
+			$sql = "INSERT INTO `{$wpdb->prefix}wphr_people_types` (`id`, `name`)
                     VALUES (1,'contact'), (2,'company'), (3,'customer'), (4,'vendor');";
 
-            $wpdb->query( $sql );
-        }
+			$wpdb->query($sql);
+		}
 
-        //Accounting
+		//Accounting
 
-        // check if classes exists
-        if ( ! $wpdb->get_var( "SELECT id FROM `{$wpdb->prefix}wphr_ac_chart_classes` LIMIT 0, 1" ) ) {
-            $sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_chart_classes` (`id`, `name`)
+		// check if classes exists
+		if (!$wpdb->get_var("SELECT id FROM `{$wpdb->prefix}wphr_ac_chart_classes` LIMIT 0, 1")) {
+			$sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_chart_classes` (`id`, `name`)
                     VALUES (1,'Assets'), (2,'Liabilities'), (3,'Expenses'), (4,'Income'), (5,'Equity');";
 
-            $wpdb->query( $sql );
-        }
+			$wpdb->query($sql);
+		}
 
-        // check if chart types exists
-        if ( ! $wpdb->get_var( "SELECT id FROM `{$wpdb->prefix}wphr_ac_chart_types` LIMIT 0, 1" ) ) {
-            $sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_chart_types` (`id`, `name`, `class_id`)
+		// check if chart types exists
+		if (!$wpdb->get_var("SELECT id FROM `{$wpdb->prefix}wphr_ac_chart_types` LIMIT 0, 1")) {
+			$sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_chart_types` (`id`, `name`, `class_id`)
                     VALUES (1,'Current Asset',1), (2,'Fixed Asset',1), (3,'Inventory',1),
                         (4,'Non-current Asset',1), (5,'Prepayment',1), (6,'Bank & Cash',1), (7,'Current Liability',2),
                         (8,'Liability',2), (9,'Non-current Liability',2), (10,'Depreciation',3),
                         (11,'Direct Costs',3), (12,'Expense',3), (13,'Revenue',4), (14,'Sales',4),
                         (15,'Other Income',4), (16,'Equity',5);";
 
-            $wpdb->query( $sql );
-        }
+			$wpdb->query($sql);
+		}
 
-        // check if ledger exists
-        if ( ! $wpdb->get_var( "SELECT id FROM `{$wpdb->prefix}wphr_ac_ledger` LIMIT 0, 1" ) ) {
+		// check if ledger exists
+		if (!$wpdb->get_var("SELECT id FROM `{$wpdb->prefix}wphr_ac_ledger` LIMIT 0, 1")) {
 
-            $sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_ledger` (`id`, `code`, `name`, `description`, `parent`, `type_id`, `currency`, `tax`, `cash_account`, `reconcile`, `system`, `active`)
+			$sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_ledger` (`id`, `code`, `name`, `description`, `parent`, `type_id`, `currency`, `tax`, `cash_account`, `reconcile`, `system`, `active`)
                         VALUES
                         (1,'120','Accounts Receivable',NULL,0,1,'',NULL,0,0,1,1),
                         (2,'140','Inventory',NULL,0,3,'',NULL,0,0,1,1),
@@ -823,145 +862,145 @@ Company'
                         (61,'330','Common Stock',NULL,0,16,'',NULL,0,0,0,1),
                         (62,'092','Savings Account',NULL,0,6,'',NULL,1,1,0,1);";
 
-            $wpdb->query( $sql );
-        }
+			$wpdb->query($sql);
+		}
 
-        // check if banks exists
-        if ( ! $wpdb->get_var( "SELECT id FROM `{$wpdb->prefix}wphr_ac_banks` LIMIT 0, 1" ) ) {
-            $sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_banks` (`id`, `ledger_id`, `account_number`, `bank_name`)
+		// check if banks exists
+		if (!$wpdb->get_var("SELECT id FROM `{$wpdb->prefix}wphr_ac_banks` LIMIT 0, 1")) {
+			$sql = "INSERT INTO `{$wpdb->prefix}wphr_ac_banks` (`id`, `ledger_id`, `account_number`, `bank_name`)
                     VALUES  (1,7,'',''), (2,62,'012345689','ABC Bank');";
 
-            $wpdb->query( $sql );
-        }
+			$wpdb->query($sql);
+		}
 
-        // Subscription pages
-        $subscription_settings = get_option( 'wphr_settings_wphr-crm_subscription', [] );
+		// Subscription pages
+		$subscription_settings = get_option('wphr_settings_wphr-crm_subscription', []);
 
-        if ( empty( $subscription_settings ) ) {
-            // insert default wphr subscription form settings
-            $args = [
-                'post_title' => __( 'wphr Subscription', 'wphr' ),
-                'post_content' => '',
-                'post_status' => 'publish',
-                'post_type' => 'page',
-                'comment_status' => 'closed',
-                'ping_status' => 'closed',
-            ];
+		if (empty($subscription_settings)) {
+			// insert default wphr subscription form settings
+			$args = [
+				'post_title' => __('wphr Subscription', 'wphr'),
+				'post_content' => '',
+				'post_status' => 'publish',
+				'post_type' => 'page',
+				'comment_status' => 'closed',
+				'ping_status' => 'closed',
+			];
 
-            $page_id = wp_insert_post( $args );
+			$page_id = wp_insert_post($args);
 
-            $settings = [
-                'is_enabled'            => 'yes',
-                'email_subject'         => sprintf( __( 'Confirm your subscription to %s', 'wphr' ), get_bloginfo( 'name' ) ),
-                'email_content'         => sprintf(
-                    __( "Hello!\n\nThanks so much for signing up for our newsletter.\nWe need you to activate your subscription to the list(s): [contact_groups_to_confirm] by clicking the link below: \n\n[activation_link]Click here to confirm your subscription.[/activation_link]\n\nThank you,\n\n%s", 'wphr' ),
-                    get_bloginfo( 'name' )
-                ),
-                'page_id'               => $page_id,
-                'confirm_page_title'    => __( 'You are now subscribed!', 'wphr' ),
-                'confirm_page_content'  => __( "We've added you to our email list. You'll hear from us shortly.", 'wphr' ),
-                'unsubs_page_title'     => __( 'You are now unsubscribed', 'wphr' ),
-                'unsubs_page_content'   => __( 'You are successfully unsubscribed from list(s):', 'wphr' ),
-            ];
+			$settings = [
+				'is_enabled' => 'yes',
+				'email_subject' => sprintf(__('Confirm your subscription to %s', 'wphr'), get_bloginfo('name')),
+				'email_content' => sprintf(
+					__("Hello!\n\nThanks so much for signing up for our newsletter.\nWe need you to activate your subscription to the list(s): [contact_groups_to_confirm] by clicking the link below: \n\n[activation_link]Click here to confirm your subscription.[/activation_link]\n\nThank you,\n\n%s", 'wphr'),
+					get_bloginfo('name')
+				),
+				'page_id' => $page_id,
+				'confirm_page_title' => __('You are now subscribed!', 'wphr'),
+				'confirm_page_content' => __("We've added you to our email list. You'll hear from us shortly.", 'wphr'),
+				'unsubs_page_title' => __('You are now unsubscribed', 'wphr'),
+				'unsubs_page_content' => __('You are successfully unsubscribed from list(s):', 'wphr'),
+			];
 
-            update_option( 'wphr_settings_wphr-crm_subscription', $settings );
-        }
-        /**
-        * 
-        * Add default data to HR manager
-        */
+			update_option('wphr_settings_wphr-crm_subscription', $settings);
+		}
+		/**
+		 *
+		 * Add default data to HR manager
+		 */
 
-        $args = array(
-            'role' => wphr_hr_get_manager_role()
-        );
+		$args = array(
+			'role' => wphr_hr_get_manager_role(),
+		);
 
-        $users = new \WP_User_Query( $args );
-        $user_list = $users->get_results();
-        if( $user_list ){
-            foreach( $user_list as $user ){
-                $employee_id = $user->ID;
-                if( get_user_meta( $employee_id, 'manage_leave_of_employees', true ) == '' ){
-                    update_user_meta( $employee_id, 'manage_leave_of_employees', 1 );   
-                }
-                if( get_user_meta( $employee_id, 'receive_mail_for_leaves', true ) == '' ){
-                    update_user_meta( $employee_id, 'receive_mail_for_leaves', 1 ); 
-                }
-            }
-        }
-    }
+		$users = new \WP_User_Query($args);
+		$user_list = $users->get_results();
+		if ($user_list) {
+			foreach ($user_list as $user) {
+				$employee_id = $user->ID;
+				if (get_user_meta($employee_id, 'manage_leave_of_employees', true) == '') {
+					update_user_meta($employee_id, 'manage_leave_of_employees', 1);
+				}
+				if (get_user_meta($employee_id, 'receive_mail_for_leaves', true) == '') {
+					update_user_meta($employee_id, 'receive_mail_for_leaves', 1);
+				}
+			}
+		}
+	}
 
-    /**
-     * Set default module for initial wphr setup
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function set_default_modules() {
+	/**
+	 * Set default module for initial wphr setup
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function set_default_modules() {
 
-        if ( get_option( 'wp_wphr_version' ) ) {
-            return ;
-        }
+		if (get_option('wp_wphr_version')) {
+			return;
+		}
 
-        $default = [
-            'hrm' => [
-                'title'       => __( 'HR Management', 'wphr' ),
-                'slug'        => 'wphr-hrm',
-                'description' => __( 'Human Resource Mnanagement', 'wphr' ),
-                'callback'    => '\WPHR\HR_MANAGER\HRM\Human_Resource',
-                'modules'     => apply_filters( 'wphr_hr_modules', [ ] )
-            ],
-            'wphr-hr-frontend' => [
-                'title'       => __( 'HR Frontend', 'wphr' ),
-                'slug'        => 'wphr-hr-frontend',
-                'description' => __( 'Human Resource Frontend', 'wphr' ),
-                'callback'    => '\WPHR\HR_MANAGER\WP_HR_FRONTEND\WPHR_HR_Frontend',
-                'modules'     => apply_filters( 'wphr_hr_modules', [ ] )
-            ],
-        ];
+		$default = [
+			'hrm' => [
+				'title' => __('HR Management', 'wphr'),
+				'slug' => 'wphr-hrm',
+				'description' => __('Human Resource Mnanagement', 'wphr'),
+				'callback' => '\WPHR\HR_MANAGER\HRM\Human_Resource',
+				'modules' => apply_filters('wphr_hr_modules', [])
+			],
+			'wphr-hr-frontend' => [
+				'title' => __('HR Frontend', 'wphr'),
+				'slug' => 'wphr-hr-frontend',
+				'description' => __('Human Resource Frontend', 'wphr'),
+				'callback' => '\WPHR\HR_MANAGER\WP_HR_FRONTEND\WPHR_HR_Frontend',
+				'modules' => apply_filters('wphr_hr_modules', [])
+			],
+		];
 
-        update_option( 'wphr_modules', $default );
-    }
+		update_option('wphr_modules', $default);
+	}
 
-    /**
-     * Create user roles and capabilities
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function create_roles() {
-        $this->includes_files();
+	/**
+	 * Create user roles and capabilities
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function create_roles() {
+		$this->includes_files();
 
-        $roles_hr = wphr_hr_get_roles();
+		$roles_hr = wphr_hr_get_roles();
 
-        if ( $roles_hr ) {
-            foreach ($roles_hr as $key => $role) {
-                add_role( $key, $role['name'], $role['capabilities'] );
-            }
-        }
-    }
+		if ($roles_hr) {
+			foreach ($roles_hr as $key => $role) {
+				add_role($key, $role['name'], $role['capabilities']);
+			}
+		}
+	}
 
-    /**
-     * Set wphr_hr_manager role for admin user
-     *
-     * @since 1.0
-     *
-     * @return void
-     */
-    public function set_role() {
-        $this->includes_files();
+	/**
+	 * Set wphr_hr_manager role for admin user
+	 *
+	 * @since 1.0
+	 *
+	 * @return void
+	 */
+	public function set_role() {
+		$this->includes_files();
 
-        $admins = get_users( array( 'role' => 'administrator' ) );
+		$admins = get_users(array('role' => 'administrator'));
 
-        if ( $admins ) {
-            foreach ($admins as $user) {
-                $user->add_role( wphr_hr_get_manager_role() );
-                /*$user->add_role( wphr_crm_get_manager_role() );
+		if ($admins) {
+			foreach ($admins as $user) {
+				$user->add_role(wphr_hr_get_manager_role());
+				/*$user->add_role( wphr_crm_get_manager_role() );
                 $user->add_role( wphr_ac_get_manager_role() );*/
-            }
-        }
-    }
+			}
+		}
+	}
 }
 
 new clsWP_HR_Installer();

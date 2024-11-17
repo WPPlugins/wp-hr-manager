@@ -277,6 +277,8 @@ window.wphr = window.wphr || {};
             $( '.wphr-hr-audit-log' ).on( 'click', 'a.wphr-audit-log-view-changes', this.viewLogChanges );
             $( 'body').on( 'change', '#filter_duration', this.customFilter );
 
+          //  $( 'body' ).on( 'click', '#dactivatedata_id', this.deactivationConfirmation );
+            
             this.initFields();
         },
 
@@ -535,6 +537,34 @@ window.wphr = window.wphr || {};
                         $('#company-locations').load( window.location.href + ' #company-locations-inside' );
                     }
                 });
+            }
+        },
+
+        deactivationConfirmation: function(){
+            if($('.wphr-settings').length > 0 ){
+                var el = $(this);
+                var checked = $(this).is(':checked');
+                if(checked == true){
+                    swal({   
+                        title: wpHr.confirmMsg_1,   
+                        text: "",   
+                        type: "warning",   
+                        showCancelButton: true,      
+                        confirmButtonColor: "#DD6B55",   
+                        confirmButtonText: "Yes",   
+                        cancelButtonText: "No",   
+                        closeOnConfirm: true,   
+                        closeOnCancel: true,
+                        customClass: "Custom_Cancel"
+                    }, 
+                    function(isConfirm){   
+                       if (isConfirm == true) {
+                            el.prop("checked", true);     
+                        }else {
+                            el.prop("checked", false);      
+                        } 
+                  });
+                }
             }
         }
     };
