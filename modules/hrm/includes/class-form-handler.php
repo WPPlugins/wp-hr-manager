@@ -27,13 +27,13 @@ class Form_Handler {
         add_action('admin_init', array($this, 'handle_employee_status_update'));
         add_action('admin_init', array($this, 'handle_leave_calendar_filter'));
 
-        $hr_management = sanitize_title(__('WPHR Manager', 'wphr'));
+        $hr_management = sanitize_title(esc_html__('WPHR Manager', 'wp-hr-manager' ));
         add_action("load-{$hr_management}_page_wphr-hr-employee", array($this, 'employee_bulk_action'));
         add_action("load-{$hr_management}_page_wphr-hr-designation", array($this, 'designation_bulk_action'));
         add_action("load-{$hr_management}_page_wphr-hr-depts", array($this, 'department_bulk_action'));
         add_action("load-{$hr_management}_page_wphr-hr-reporting", array($this, 'reporting_headcount_bulk_action'));
 
-        $leave = sanitize_title(__('WPHR Leave', 'wphr'));
+        $leave = sanitize_title(esc_html__('WPHR Leave', 'wp-hr-manager' ));
         add_action('load-toplevel_page_wphr-leave', array($this, 'leave_request_bulk_action'));
         add_action("load-{$leave}_page_wphr-leave-assign", array($this, 'entitlement_bulk_action'));
         add_action("load-{$leave}_page_wphr-holiday-assign", array($this, 'holiday_action'));
@@ -102,8 +102,8 @@ class Form_Handler {
         }
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if (isset($_POST['action']) && sanitize_text_field($_POST['action']) == 'trash') {
@@ -129,8 +129,8 @@ class Form_Handler {
         }
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Entitlement_List_Table();
@@ -174,7 +174,7 @@ class Form_Handler {
 
         // Check permission
         if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $leave_request_table = new \WPHR\HR_MANAGER\HRM\Leave_Requests_List_Table();
@@ -183,6 +183,11 @@ class Form_Handler {
         if ($action) {
 
             $redirect = remove_query_arg(array('_wp_http_referer', '_wpnonce'), wp_unslash($_SERVER['REQUEST_URI']));
+
+            // Line managers can only act on requests from their own reports.
+            if (!empty($_GET['request_id']) && is_array($_GET['request_id'])) {
+                $_GET['request_id'] = array_filter(array_map('absint', $_GET['request_id']), 'wphr_hr_can_manage_leave_request');
+            }
 
             switch ($action) {
 
@@ -294,7 +299,7 @@ class Form_Handler {
 
         // Check permission if not hr manager then go out from here
         if (!current_user_can(wphr_hr_get_manager_role())) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Employee_List_Table();
@@ -357,7 +362,7 @@ class Form_Handler {
 
         // Check permission if not hr manager then go out from here
         if (!current_user_can(wphr_hr_get_manager_role())) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $employee_table = new \WPHR\HR_MANAGER\HRM\Designation_List_Table();
@@ -400,7 +405,7 @@ class Form_Handler {
 
         // Check permission if not hr manager then go out from here
         if (!current_user_can(wphr_hr_get_manager_role())) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
 
@@ -449,8 +454,8 @@ class Form_Handler {
         }
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $this->remove_holiday(sanitize_text_field($_GET));
@@ -472,8 +477,8 @@ class Form_Handler {
     public function remove_holiday($get) {
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if (isset($get['action']) && $get['action'] == 'trash') {
@@ -503,11 +508,11 @@ class Form_Handler {
     public function leave_entitlement() {
 
         if (!wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-hr-leave-assign')) {
-            die(__('Something went wrong!', 'wphr'));
+            die(esc_html__('Something went wrong!', 'wp-hr-manager' ));
         }
 
-        if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $affected = 0;
@@ -606,12 +611,21 @@ class Form_Handler {
     public function leave_request() {
 
         if (!wp_verify_nonce($_POST['_wpnonce'], 'wphr-leave-req-new')) {
-            die(__('Something went wrong!', 'wphr'));
+            die(esc_html__('Something went wrong!', 'wp-hr-manager' ));
         }
 
         if (!current_user_can('wphr_leave_create_request')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
+
+        // Ownership check: an employee may only file leave for themselves, a line
+        // manager also for their reports, and an HR manager for anyone. The
+        // employee id equals the WP user id in this data model.
+        $posted_employee_id = isset( $_POST['employee_id'] ) ? intval( sanitize_text_field( $_POST['employee_id'] ) ) : 0;
+        if ( ! wphr_hr_can_request_leave_for( $posted_employee_id ) ) {
+            wp_die( esc_html__( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
+        }
+
         $financial_end_date = '';
         $financial_start_date = '';
         $length_hours = 8;
@@ -699,7 +713,6 @@ class Form_Handler {
                         } else {
                             $count--;
                             $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
-                            $date_array[$count]['length_hours'] += 8;
                         }
                         $count++;
                         $loop_count++;
@@ -743,29 +756,25 @@ class Form_Handler {
         if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
             $new_end_date = $financial_end_date;
             $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
-            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true);
-            if ($is_policy_valid) {
-                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
-				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
-            }else{
-            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
-            }
+            // Each part of the leave counts against its own year, so make sure both years have an allowance before checking them.
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $new_end_date );
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $new_start_date, $end_date );
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true)
+                && wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
         } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
             $new_start_date = $financial_start_date;
             $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
-            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
-            if ($is_policy_valid) {
-                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
-				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
-            }else{
-            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
-            }
+            // Each part of the leave counts against its own year, so make sure both years have an allowance before checking them.
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $new_end_date );
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $new_start_date, $end_date );
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true)
+                && wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
         } else {
 			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
         }
         if (!$is_policy_valid) {
-            wp_die(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
+            wp_die(esc_html__('Sorry! You do not have any leave left under this leave policy', 'wp-hr-manager' ));
         }
 
         if ($to_time != 0 && $from_time != 0) {
@@ -788,8 +797,8 @@ class Form_Handler {
                     'end_date' => $value['to_time'],
                     'reason' => $leave_reason,
                     'length_hours' => $value['length_hours'],
-                    'start_time' => date('H:i:s', $value['from_time']),
-                    'end_time' => date('H:i:s', $value['to_time'])
+                    'start_time' => date('H:i:s', strtotime($value['from_time'])),
+                    'end_time' => date('H:i:s', strtotime($value['to_time']))
                 ));
 
 
@@ -860,7 +869,7 @@ class Form_Handler {
 
         // Check permission if not have then bell out :)
         if (!current_user_can('wphr_leave_manage')) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $action = sanitize_text_field($_GET['leave_action']);
@@ -882,6 +891,11 @@ class Form_Handler {
         }
 
         $request_id = sanitize_text_field( absint($_GET['id']) );
+
+        if (!wphr_hr_can_manage_leave_request($request_id)) {
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
         $status = null;
         $is_archive = 0;
         
@@ -945,7 +959,7 @@ class Form_Handler {
 
         // Check permission
         if (!current_user_can(wphr_hr_get_manager_role())) {
-            wp_die(__('You do not have sufficient permissions to do this action', 'wphr'));
+            wp_die(esc_html__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ( sanitize_text_field( $_POST['employee_status'] ) == 'terminated') {
@@ -976,7 +990,7 @@ class Form_Handler {
         $hr_manager_role = wphr_hr_get_manager_role();
 
         if (!current_user_can($hr_manager_role)) {
-            wp_die(__('Permission Denied!', 'wphr'));
+            wp_die(esc_html__('Permission Denied!', 'wp-hr-manager' ));
         }
 
         $employee_id = isset($_POST['employee_id']) ? sanitize_text_field( absint($_POST['employee_id']) ) : 0;

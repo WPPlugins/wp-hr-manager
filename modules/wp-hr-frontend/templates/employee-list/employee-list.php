@@ -8,7 +8,7 @@
                 <?php
                 $employee_table = new \WPHR\HR_MANAGER\HR\Frontend\Frontend_Employee_List_Table();
                 $employee_table->prepare_items();
-                $employee_table->search_box( __( 'Search Employee', 'wphr' ), 'wphr-employee-search' );
+                $employee_table->search_box( __( 'Search Employee', 'wp-hr-manager' ), 'wphr-employee-search' );
 
                 $employee_table->display();
                 ?>

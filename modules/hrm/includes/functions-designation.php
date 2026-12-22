@@ -21,7 +21,7 @@ function wphr_hr_create_designation( $args = array() ) {
 
     // validation
     if ( empty( $fields['title'] ) ) {
-        return new WP_Error( 'no-name', __( 'No designation name provided.', 'wphr' ) );
+        return new WP_Error( 'no-name', __( 'No designation name provided.', 'wp-hr-manager' ) );
     }
 
     // unset the department id
@@ -72,7 +72,7 @@ function wphr_hr_get_designations( $args = array() ) {
     $args = wp_parse_args( $args, $defaults );
 
     $cache_key = 'wphr-designations';
-    $designations = wp_cache_get( $cache_key, 'wphr' );
+    $designations = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     $designation = new \WPHR\HR_MANAGER\HRM\Models\Designation();
 
@@ -90,7 +90,7 @@ function wphr_hr_get_designations( $args = array() ) {
 
         $designations = wphr_array_to_object( $results );
 
-        wp_cache_set( $cache_key, $designations, 'wphr' );
+        wp_cache_set( $cache_key, $designations, 'wp-hr-manager' );
     }
 
 
@@ -130,7 +130,7 @@ function wphr_hr_delete_designation( $designation_id ) {
     } else {
         $designation = new \WPHR\HR_MANAGER\HRM\Designation( $designation_id );
         if ( $designation->num_of_employees() ) {
-            return new WP_Error( 'not-empty', __( 'You can not delete this designation because it contains employees.', 'wphr' ) );
+            return new WP_Error( 'not-empty', __( 'You can not delete this designation because it contains employees.', 'wp-hr-manager' ) );
         }
 
         do_action( 'wphr_hr_desig_delete', $designation );
@@ -149,7 +149,7 @@ function wphr_hr_delete_designation( $designation_id ) {
  * @return array  the key-value paired designations
  */
 function wphr_hr_get_designation_dropdown_raw( $select_text = '' ) {
-    $select_text = empty( $select_text ) ? __( '- Select Role -', 'wphr' ) : $select_text;
+    $select_text = empty( $select_text ) ? __( '- Select Role -', 'wp-hr-manager' ) : $select_text;
     $designations = wphr_hr_get_designations( ['number' => -1 ] );
     $dropdown     = array( '-1' => $select_text );
 

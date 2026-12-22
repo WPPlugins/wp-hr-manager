@@ -10,6 +10,10 @@ use WPHR\HR_MANAGER\HRM\Models\Work_Experience;
  */
 class Employee {
 
+	public  $id = 0;
+    public  $user;
+    public  $wphr;
+
 	/**
 	 * array for lazy loading data from wphr table
 	 *
@@ -65,7 +69,7 @@ class Employee {
 			$this->id = $employee->ID;
 			$this->user = $employee;
 
-		} elseif (is_email($employee)) {
+		} elseif (  is_email( (string) $employee)) {
 
 			$user = get_user_by('email', $employee);
 
@@ -223,7 +227,7 @@ class Employee {
                     LEFT JOIN {$wpdb->prefix}wphr_company_locations AS loc ON loc.id = e.location
                     WHERE user_id = %d", $this->id);
 				$row = $wpdb->get_row($query);
-				wp_cache_set($cache_key, $row, 'wphr');
+				wp_cache_set($cache_key, $row, 'wp-hr-manager' );
 			}
 
 			return $row;
@@ -254,7 +258,7 @@ class Employee {
 		                  LEFT JOIN {$wpdb->prefix}wphr_company_locations AS loc ON loc.id = e.location
 		                  WHERE user_id = %d", $ids);
 				$row = $wpdb->get_row($query);
-				wp_cache_set($cache_key, $row, 'wphr');
+				wp_cache_set($cache_key, $row, 'wp-hr-manager' );
 			}
 
 			return $row->department_Title;

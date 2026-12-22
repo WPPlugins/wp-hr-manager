@@ -1,6 +1,6 @@
 <div class="wrap wphr wphr-hr-audit-log">
 
-    <h2><?php _e( 'Audit Log', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'Audit Log', 'wp-hr-manager' ); ?></h2>
 
     <div id="wphr-audit-log-table-wrap">
 

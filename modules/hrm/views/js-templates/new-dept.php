@@ -1,6 +1,6 @@
 <div class="dept-form-wrap">
     <div class="row">
-        <?php wphr_html_form_label( __( 'Department Title', 'wphr' ), 'dept-title', true ); ?>
+        <?php wphr_html_form_label( __( 'Department Title', 'wp-hr-manager' ), 'dept-title', true ); ?>
 
         <span class="field">
             <input type="text" id="dept-title" name="title" value="" required="required">
@@ -8,37 +8,37 @@
     </div>
 
     <div class="row">
-        <?php wphr_html_form_label( __( 'User Profile Label', 'wphr' ), 'emp_profile_label' ); ?>
+        <?php wphr_html_form_label( __( 'User Profile Label', 'wp-hr-manager' ), 'emp_profile_label' ); ?>
 
         <span class="field">
-            <input type="text" id="emp-profile-label" name="emp_profile_label" placeholder="<?php _e( 'Employee', 'wphr' ); ?>" value="">
+            <input type="text" id="emp-profile-label" name="emp_profile_label" placeholder="<?php echo esc_html__( 'Employee', 'wp-hr-manager' ); ?>" value="">
         </span>
     </div>
 
     <div class="row">
-        <?php wphr_html_form_label( __( 'Description', 'wphr' ), 'dept-desc' ); ?>
+        <?php wphr_html_form_label( __( 'Description', 'wp-hr-manager' ), 'dept-desc' ); ?>
 
         <span class="field">
-            <textarea name="dept-desc" id="dept-desc" rows="2" cols="20" placeholder="<?php _e( 'Optional', 'wphr' ); ?>"></textarea>
+            <textarea name="dept-desc" id="dept-desc" rows="2" cols="20" placeholder="<?php echo esc_html__( 'Optional', 'wp-hr-manager' ); ?>"></textarea>
         </span>
     </div>
 
     <div class="row">
-        <?php wphr_html_form_label( __( 'Department Lead', 'wphr' ), 'dept-lead' ); ?>
+        <?php wphr_html_form_label( __( 'Department Lead', 'wp-hr-manager' ), 'dept-lead' ); ?>
 
         <span class="field">
             <select name="lead" id="dept-lead">
-                <?php echo wphr_hr_get_employees_dropdown(); ?>
+                <?php echo wp_kses_post(wphr_hr_get_employees_dropdown()); ?>
             </select>
         </span>
     </div>
 
     <div class="row">
-        <?php wphr_html_form_label( __( 'Parent Department', 'wphr' ), 'parent-dept' ); ?>
+        <?php wphr_html_form_label( __( 'Parent Department', 'wp-hr-manager' ), 'parent-dept' ); ?>
 
         <span class="field">
             <select name="parent" id="dept-parent">
-                <?php echo wphr_hr_get_departments_dropdown(); ?>
+                <?php echo wp_kses_post(wphr_hr_get_departments_dropdown()); ?>
             </select>
         </span>
     </div>

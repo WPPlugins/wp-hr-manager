@@ -22,7 +22,7 @@ function wphr_hr_create_department( $args = array() ) {
 
     // validation
     if ( empty( $fields['title'] ) ) {
-        return new WP_Error( 'no-name', __( 'No department name provided.', 'wphr' ) );
+        return new WP_Error( 'no-name', __( 'No department name provided.', 'wp-hr-manager' ) );
     }
 
     // unset the department id
@@ -72,7 +72,7 @@ function wphr_hr_get_departments( $args = [] ) {
     $args  = wp_parse_args( $args, $defaults );
 
     $cache_key = 'wphr-get-departments';
-    $results   = wp_cache_get( $cache_key, 'wphr' );
+    $results   = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     $department = new \WPHR\HR_MANAGER\HRM\Models\Department();
 
@@ -90,7 +90,7 @@ function wphr_hr_get_departments( $args = [] ) {
                 ->toArray();
 
         $results = wphr_array_to_object( $results );
-        wp_cache_set( $cache_key, $results, 'wphr' );
+        wp_cache_set( $cache_key, $results, 'wp-hr-manager' );
     }
 
     $results = wphr_parent_sort( $results );
@@ -162,7 +162,7 @@ function wphr_hr_delete_department( $department_id ) {
  */
 function wphr_hr_get_departments_dropdown_raw( $select_label = null ) {
     $departments = wphr_hr_get_departments();
-    $dropdown    = array( '-1' => __( '- Select Department -', 'wphr' ) );
+    $dropdown    = array( '-1' => __( '- Select Department -', 'wp-hr-manager' ) );
 
     if ( $select_label ) {
         $dropdown    = array( '-1' => $select_label );

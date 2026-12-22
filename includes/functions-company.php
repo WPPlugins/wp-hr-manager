@@ -26,7 +26,7 @@ function wphr_company_get_locations() {
     global $wpdb;
 
     $cache_key = 'wphr_company-locations';
-    $locations = wp_cache_get( $cache_key, 'wphr' );
+    $locations = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     if ( ! $locations ) {
         $locations = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}wphr_company_locations" );
@@ -51,7 +51,7 @@ function wphr_company_get_locations() {
 
         array_unshift( $locations , $main_location );
 
-        wp_cache_set( $cache_key, $locations, 'wphr' );
+        wp_cache_set( $cache_key, $locations, 'wp-hr-manager' );
     }
 
     return $locations;
@@ -116,5 +116,5 @@ function wphr_company_get_working_days() {
  * @return string
  */
 function wphr_get_company_default_location_name() {
-    return apply_filters( 'wphr-company-default-name', __( 'Main Location', 'wphr' ) );
+    return apply_filters( 'wphr-company-default-name', __( 'Main Location', 'wp-hr-manager' ) );
 }

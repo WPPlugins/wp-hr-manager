@@ -112,7 +112,7 @@ class Writer extends AbstractCsv
         $this->fputcsv->invokeArgs($this->csv, $this->getFputcsvParameters($row));
         if ("\n" !== $this->newline) {
             $this->csv->fseek(-1, SEEK_CUR);
-            $this->csv->fwrite($this->newline, strlen($this->newline));
+            $this->csv->fwrite($this->newline, strlen( (string) $this->newline));
         }
     }
 

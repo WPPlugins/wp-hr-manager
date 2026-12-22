@@ -176,7 +176,7 @@ final class Mbstring
             static $ulenMask = array("\xC0" => 2, "\xD0" => 2, "\xE0" => 3, "\xF0" => 4);
 
             $i = 0;
-            $len = strlen($s);
+            $len = strlen( (string) $s);
 
             while ($i < $len) {
                 $ulen = $s[$i] < "\x80" ? 1 : $ulenMask[$s[$i] & "\xF0"];
@@ -185,7 +185,7 @@ final class Mbstring
 
                 if (isset($map[$uchr])) {
                     $uchr = $map[$uchr];
-                    $nlen = strlen($uchr);
+                    $nlen = strlen( (string) $uchr);
 
                     if ($nlen == $ulen) {
                         $nlen = $i;
@@ -334,15 +334,15 @@ final class Mbstring
         return true;
     }
 
-    public static function mb_strlen($s, $encoding = null)
+    public static function mb_strlen(  $s, $encoding = null)
     {
         switch ($encoding = self::getEncoding($encoding)) {
             case 'ASCII':
             case 'CP850':
-                return strlen($s);
+                return strlen( (string) $s);
         }
 
-        return @iconv_strlen($s, $encoding);
+        return @iconv_strlen( (string) $s, $encoding);
     }
 
     public static function mb_strpos($haystack, $needle, $offset = 0, $encoding = null)
@@ -402,7 +402,7 @@ final class Mbstring
         $encoding = self::getEncoding($encoding);
 
         if ($start < 0) {
-            $start = iconv_strlen($s, $encoding) + $start;
+            $start = iconv_strlen( (string) $s, $encoding) + $start;
             if ($start < 0) {
                 $start = 0;
             }
@@ -411,7 +411,7 @@ final class Mbstring
         if (null === $length) {
             $length = 2147483647;
         } elseif ($length < 0) {
-            $length = iconv_strlen($s, $encoding) + $length - $start;
+            $length = iconv_strlen( (string) $s, $encoding) + $length - $start;
             if ($length < 0) {
                 return '';
             }
@@ -522,7 +522,7 @@ final class Mbstring
 
         $s = preg_replace('/[\x{1100}-\x{115F}\x{2329}\x{232A}\x{2E80}-\x{303E}\x{3040}-\x{A4CF}\x{AC00}-\x{D7A3}\x{F900}-\x{FAFF}\x{FE10}-\x{FE19}\x{FE30}-\x{FE6F}\x{FF00}-\x{FF60}\x{FFE0}-\x{FFE6}\x{20000}-\x{2FFFD}\x{30000}-\x{3FFFD}]/u', '', $s, -1, $wide);
 
-        return ($wide << 1) + iconv_strlen($s, 'UTF-8');
+        return ($wide << 1) + iconv_strlen( (string) $s, 'UTF-8');
     }
 
     public static function mb_substr_count($haystack, $needle, $encoding = null)

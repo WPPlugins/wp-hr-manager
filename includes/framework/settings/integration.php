@@ -11,7 +11,7 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
      */
     function __construct() {
         $this->id    = 'wphr-integration';
-        $this->label = __( 'Integrations', 'wphr' );
+        $this->label = __( 'Integrations', 'wp-hr-manager' );
 
         add_action( 'wphr_admin_field_integrations', [ $this, 'integrations' ] );
     }
@@ -24,8 +24,8 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
     public function get_settings() {
         $fields = [
             [
-                'title' => __( 'Integrations', 'wphr' ),
-                'desc'  => __( 'Various integrations to WPHR Manager. Click <strong>Configure</strong> to manage the settings.', 'wphr' ),
+                'title' => __( 'Integrations', 'wp-hr-manager' ),
+                'desc'  => __( 'Various integrations to WPHR Manager. Click <strong>Configure</strong> to manage the settings.', 'wp-hr-manager' ),
                 'type'  => 'title',
                 'id'    => 'integration_settings'
             ],
@@ -53,8 +53,8 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
                         <tr>
                             <?php
                                 $columns = apply_filters( 'wphr_integration_setting_columns', array(
-                                    'name'        => __( 'Integration', 'wphr' ),
-                                    'description' => __( 'Description', 'wphr' ),
+                                    'name'        => __( 'Integration', 'wp-hr-manager' ),
+                                    'description' => __( 'Description', 'wp-hr-manager' ),
                                     'actions'     => ''
                                 ) );
 
@@ -73,7 +73,7 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
                                 switch ( $key ) {
                                     case 'name' :
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
-                                            <a href="' . admin_url( 'admin.php?page=wphr-settings&tab=wphr-integration&section=' . strtolower( $integration_key ) ) . '">' . $integration->get_title() . '</a>
+                                            <a href="' . esc_attr(admin_url( 'admin.php?page=wphr-settings&tab=wphr-integration&section=' . strtolower( $integration_key ) )) . '">' . esc_html($integration->get_title()) . '</a>
                                         </td>';
                                         break;
 
@@ -87,13 +87,13 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
 
                                     case 'description':
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
-                                            <span class="help">' . $integration->get_description() . '</span>
+                                            <span class="help">' . esc_html($integration->get_description()) . '</span>
                                         </td>';
                                         break;
 
                                     case 'actions' :
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
-                                            <a class="button alignright" href="' . admin_url( 'admin.php?page=wphr-settings&tab=wphr-integration&section=' . strtolower( $integration_key ) ) . '">' . __( 'Configure', 'wphr' ) . '</a>
+                                            <a class="button alignright" href="' . esc_attr(admin_url( 'admin.php?page=wphr-settings&tab=wphr-integration&section=' . strtolower( $integration_key ) ) ) . '">' . esc_html__(__( 'Configure', 'wp-hr-manager' )) . '</a>
                                         </td>';
                                         break;
 
@@ -146,7 +146,7 @@ class WPHR_Integration_Settings extends WPHR_Settings_Page {
      * @return void
      */
     function save( $section = false ) {
-        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-settings-nonce' ) ) {
+        if ( isset( $_POST['_wpnonce']) && wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-settings-nonce' ) && current_user_can( 'manage_options' ) ) {
             $current_section = isset( $_GET['section'] ) ? sanitize_key( $_GET['section'] ) : false;
 
             // saving individual integration settings

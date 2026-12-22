@@ -52,32 +52,32 @@ class Setup_Wizard {
 
         $this->steps = array(
             'introduction' => array(
-                'name'    =>  __( 'Introduction', 'wphr' ),
+                'name'    =>  __( 'Introduction', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_introduction' ),
                 'handler' => ''
             ),
             'basic' => array(
-                'name'    =>  __( 'Basic Settings', 'wphr' ),
+                'name'    =>  __( 'Basic Settings', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_basic' ),
                 'handler' => array( $this, 'setup_step_basic_save' )
             ),
             'department' => array(
-                'name'    =>  __( 'Departments', 'wphr' ),
+                'name'    =>  __( 'Departments', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_departments' ),
                 'handler' => array( $this, 'setup_step_departments_save' )
             ),
             'designation' => array(
-                'name'    =>  __( 'Roles', 'wphr' ),
+                'name'    =>  __( 'Roles', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_designation' ),
                 'handler' => array( $this, 'setup_step_designation_save' ),
             ),
             'workdays' => array(
-                'name'    =>  __( 'Work Days', 'wphr' ),
+                'name'    =>  __( 'Work Days', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_workdays' ),
                 'handler' => array( $this, 'setup_step_workdays_save' ),
             ),
             'next_steps' => array(
-                'name'    =>  __( 'Ready!', 'wphr' ),
+                'name'    =>  __( 'Ready!', 'wp-hr-manager' ),
                 'view'    => array( $this, 'setup_step_ready' ),
                 'handler' => ''
             )
@@ -119,7 +119,7 @@ class Setup_Wizard {
         <head>
             <meta name="viewport" content="width=device-width" />
             <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-            <title><?php _e( 'WPHR Manager &rsaquo; Setup Wizard', 'wphr' ); ?></title>
+            <title><?php echo esc_html__( 'WPHR Manager &rsaquo; Setup Wizard', 'wp-hr-manager' ); ?></title>
             <?php wp_print_scripts( 'wphr-setup' ); ?>
             <?php do_action( 'admin_print_styles' ); ?>
             <?php do_action( 'admin_head' ); ?>
@@ -135,7 +135,7 @@ class Setup_Wizard {
     public function setup_wizard_footer() {
         ?>
             <?php if ( 'next_steps' === $this->step ) : ?>
-                <a class="wphr-return-to-dashboard" href="<?php echo esc_url( admin_url() ); ?>"><?php _e( 'Return to the WordPress Dashboard', 'wphr' ); ?></a>
+                <a class="wphr-return-to-dashboard" href="<?php echo esc_url( admin_url() ); ?>"><?php echo esc_html__( 'Return to the WordPress Dashboard', 'wp-hr-manager' ); ?></a>
             <?php endif; ?>
             </body>
         </html>
@@ -175,8 +175,8 @@ class Setup_Wizard {
     public function next_step_buttons() {
         ?>
         <p class="wphr-setup-actions step">
-            <input type="submit" class="button-primary button button-large button-next" value="<?php esc_attr_e( 'Continue', 'wphr' ); ?>" name="save_step" />
-            <a href="<?php echo esc_url( $this->get_next_step_link() ); ?>" class="button button-large button-next"><?php _e( 'Skip this step', 'wphr' ); ?></a>
+            <input type="submit" class="button-primary button button-large button-next" value="<?php esc_attr_e( 'Continue', 'wp-hr-manager' ); ?>" name="save_step" />
+            <a href="<?php echo esc_url( $this->get_next_step_link() ); ?>" class="button button-large button-next"><?php echo esc_html__( 'Skip this step', 'wp-hr-manager' ); ?></a>
             <?php wp_nonce_field( 'wphr-setup' ); ?>
         </p>
         <?php
@@ -187,12 +187,12 @@ class Setup_Wizard {
      */
     public function setup_step_introduction() {
         ?>
-        <h1><?php _e( 'Welcome to WPHR Manager!', 'wphr' ); ?></h1>
-        <p><?php _e( 'Thank you for choosing WPHR Manager. An easier way to manage your company! This quick setup wizard will help you configure the basic settings. <strong>It’s completely optional and shouldn’t take longer than three minutes.</strong>', 'wphr' ); ?></p>
-        <p><?php _e( 'No time right now? If you don’t want to go through the wizard, you can skip and return to the WordPress dashboard. Come back anytime if you change your mind!', 'wphr' ); ?></p>
+        <h1><?php echo esc_html__( 'Welcome to WPHR Manager!', 'wp-hr-manager' ); ?></h1>
+        <p><?php echo esc_html__( 'Thank you for choosing WPHR Manager. An easier way to manage your company! This quick setup wizard will help you configure the basic settings. <strong>It’s completely optional and shouldn’t take longer than three minutes.</strong>', 'wp-hr-manager' ); ?></p>
+        <p><?php echo esc_html__( 'No time right now? If you don’t want to go through the wizard, you can skip and return to the WordPress dashboard. Come back anytime if you change your mind!', 'wp-hr-manager' ); ?></p>
         <p class="wphr-setup-actions step">
-            <a href="<?php echo esc_url( $this->get_next_step_link() ); ?>" class="button-primary button button-large button-next"><?php _e( 'Let\'s Go!', 'wphr' ); ?></a>
-            <a href="<?php echo esc_url( wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' ) ); ?>" class="button button-large"><?php _e( 'Not right now', 'wphr' ); ?></a>
+            <a href="<?php echo esc_url( $this->get_next_step_link() ); ?>" class="button-primary button button-large button-next"><?php echo esc_html__( 'Let\'s Go!', 'wp-hr-manager' ); ?></a>
+            <a href="<?php echo esc_url( wp_get_referer() ? wp_get_referer() : admin_url( 'plugins.php' ) ); ?>" class="button button-large"><?php echo esc_html__( 'Not right now', 'wp-hr-manager' ); ?></a>
         </p>
         <?php
     }
@@ -204,13 +204,13 @@ class Setup_Wizard {
         $financial_month = isset( $general['gen_financial_month'] ) ? $general['gen_financial_month'] : '1';
         $company_started = isset( $general['gen_com_start'] ) ? $general['gen_com_start'] : '';
         ?>
-        <h1><?php _e( 'Basic Settings', 'wphr' ); ?></h1>
+        <h1><?php echo esc_html__( 'Basic Settings', 'wp-hr-manager' ); ?></h1>
 
         <form method="post">
 
             <table class="form-table">
                 <tr>
-                    <th scope="row"><label for="gen_financial_month"><?php _e( 'Financial Year Starts', 'wphr' ); ?></label></th>
+                    <th scope="row"><label for="gen_financial_month"><?php echo esc_html__( 'Financial Year Starts', 'wp-hr-manager' ); ?></label></th>
                     <td>
                         <?php wphr_html_form_input([
                             'name'    => 'gen_financial_month',
@@ -218,37 +218,37 @@ class Setup_Wizard {
                             'type'    => 'select',
                             'value'   => $financial_month,
                             'options' => wphr_months_dropdown(),
-                            'help'    => __( 'Financial and tax calculation starts from this month of every year.', 'wphr' ),
+                            'help'    => __( 'Financial and tax calculation starts from this month of every year.', 'wp-hr-manager' ),
                         ]); ?>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="gen_com_start"><?php _e( 'Company Start Date', 'wphr' ); ?></label></th>
+                    <th scope="row"><label for="gen_com_start"><?php echo esc_html__( 'Company Start Date', 'wp-hr-manager' ); ?></label></th>
                     <td>
                         <?php wphr_html_form_input([
                             'name'        => 'gen_com_start',
                             'type'        => 'text',
                             'value'       => $company_started,
-                            'help'        => __( 'The date the company officially started.', 'wphr' ),
+                            'help'        => __( 'The date the company officially started.', 'wp-hr-manager' ),
                             'class'       => 'wphr-date-field',
                             'placeholder' => 'YYYY-MM-DD'
                         ]); ?>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="base_currency"><?php _e( 'Currency', 'wphr' ); ?></label></th>
+                    <th scope="row"><label for="base_currency"><?php echo esc_html__( 'Currency', 'wp-hr-manager' ); ?></label></th>
                     <td>
                         <?php wphr_html_form_input([
                             'name'    => 'base_currency',
                             'type'    => 'select',
                             'value'   => 'USD',
                             'options' => wphr_get_currencies(),
-                            'desc'    => __( 'Format of date to show accross the system.', 'wphr' ),
+                            'desc'    => __( 'Format of date to show accross the system.', 'wp-hr-manager' ),
                         ]); ?>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="date_format"><?php _e( 'Date Format', 'wphr' ); ?></label></th>
+                    <th scope="row"><label for="date_format"><?php echo esc_html__( 'Date Format', 'wp-hr-manager' ); ?></label></th>
                     <td>
                         <?php wphr_html_form_input([
                             'name'    => 'date_format',
@@ -261,7 +261,7 @@ class Setup_Wizard {
                                 'd/m/Y' => 'dd/mm/yyyy',
                                 'Y-m-d' => 'yyyy-mm-dd',
                             ],
-                            'help' => __( 'Format of date to show accross the system.', 'wphr' ),
+                            'help' => __( 'Format of date to show accross the system.', 'wp-hr-manager' ),
                         ]); ?>
                     </td>
                 </tr>
@@ -297,24 +297,24 @@ class Setup_Wizard {
 
     public function setup_step_departments() {
         ?>
-        <h1><?php _e( 'Departments Setup', 'wphr' ); ?></h1>
+        <h1><?php echo esc_html__( 'Departments Setup', 'wp-hr-manager' ); ?></h1>
         <form method="post" class="form-table">
 
             <div class="two-col">
                 <div class="col-first">
-                    <p><?php _e( 'Create some departments for your company. e.g. HR, Engineering, Marketing, Support, etc. ', 'wphr' ); ?></p>
-                    <p><?php _e( 'Leave empty for not to create any departments.', 'wphr' ); ?></p>
+                    <p><?php echo esc_html__( 'Create some departments for your company. e.g. HR, Engineering, Marketing, Support, etc. ', 'wp-hr-manager' ); ?></p>
+                    <p><?php echo esc_html__( 'Leave empty for not to create any departments.', 'wp-hr-manager' ); ?></p>
                 </div>
 
                 <div class="col-last">
                     <ul class="unstyled">
                         <li>
-                            <input type="text" name="departments[]" class="regular-text" placeholder="<?php esc_attr_e( 'Department name', 'wphr' ); ?>">
+                            <input type="text" name="departments[]" class="regular-text" placeholder="<?php esc_attr_e( 'Department name', 'wp-hr-manager' ); ?>">
                         </li>
                         <li>
-                            <input type="text" name="departments[]" class="regular-text" placeholder="<?php esc_attr_e( 'Department name', 'wphr' ); ?>">
+                            <input type="text" name="departments[]" class="regular-text" placeholder="<?php esc_attr_e( 'Department name', 'wp-hr-manager' ); ?>">
                         </li>
-                        <li class="add-new"><a href="#" class="button"><?php _e( 'Add New', 'wphr' ); ?></a></li>
+                        <li class="add-new"><a href="#" class="button"><?php echo esc_html__( 'Add New', 'wp-hr-manager' ); ?></a></li>
                     </ul>
                 </div>
             </div>
@@ -364,24 +364,24 @@ class Setup_Wizard {
 
     public function setup_step_designation() {
         ?>
-        <h1><?php _e( 'Role Setup', 'wphr' ); ?></h1>
+        <h1><?php echo esc_html__( 'Role Setup', 'wp-hr-manager' ); ?></h1>
         <form method="post" class="form-table">
 
             <div class="two-col">
                 <div class="col-first">
-                    <p><?php _e( 'Create some roles for your organisation. e.g. Manager, Senior Developer, Marketing Manager, Support Executive, etc. ', 'wphr' ); ?></p>
-                    <p><?php _e( 'If you do not wish to create roles at this time, Leave empty.', 'wphr' ); ?></p>
+                    <p><?php echo esc_html__( 'Create some roles for your organisation. e.g. Manager, Senior Developer, Marketing Manager, Support Executive, etc. ', 'wp-hr-manager' ); ?></p>
+                    <p><?php echo esc_html__( 'If you do not wish to create roles at this time, Leave empty.', 'wp-hr-manager' ); ?></p>
                 </div>
 
                 <div class="col-last">
                     <ul class="unstyled">
                         <li>
-                            <input type="text" name="designations[]" class="regular-text" placeholder="<?php esc_attr_e( 'Role name', 'wphr' ); ?>">
+                            <input type="text" name="designations[]" class="regular-text" placeholder="<?php esc_attr_e( 'Role name', 'wp-hr-manager' ); ?>">
                         </li>
                         <li>
-                            <input type="text" name="designations[]" class="regular-text" placeholder="<?php esc_attr_e( 'Role name', 'wphr' ); ?>">
+                            <input type="text" name="designations[]" class="regular-text" placeholder="<?php esc_attr_e( 'Role name', 'wp-hr-manager' ); ?>">
                         </li>
-                        <li class="add-new"><a href="#" class="button"><?php _e( 'Add New', 'wphr' ); ?></a></li>
+                        <li class="add-new"><a href="#" class="button"><?php echo esc_html__( 'Add New', 'wp-hr-manager' ); ?></a></li>
                     </ul>
                 </div>
             </div>
@@ -415,21 +415,21 @@ class Setup_Wizard {
     public function setup_step_workdays() {
         $working_days = wphr_company_get_working_days();
         $options = array(
-            '8' => __( 'Full Day', 'wphr' ),
-            '4' => __( 'Half Day', 'wphr' ),
-            '0' => __( 'Non-working Day', 'wphr' )
+            '8' => __( 'Full Day', 'wp-hr-manager' ),
+            '4' => __( 'Half Day', 'wp-hr-manager' ),
+            '0' => __( 'Non-working Day', 'wp-hr-manager' )
         );
         $days = array(
-            'mon' => __( 'Monday', 'wphr' ),
-            'tue' => __( 'Tuesday', 'wphr' ),
-            'wed' => __( 'Wednesday', 'wphr' ),
-            'thu' => __( 'Thursday', 'wphr' ),
-            'fri' => __( 'Friday', 'wphr' ),
-            'sat' => __( 'Saturday', 'wphr' ),
-            'sun' => __( 'Sunday', 'wphr' )
+            'mon' => __( 'Monday', 'wp-hr-manager' ),
+            'tue' => __( 'Tuesday', 'wp-hr-manager' ),
+            'wed' => __( 'Wednesday', 'wp-hr-manager' ),
+            'thu' => __( 'Thursday', 'wp-hr-manager' ),
+            'fri' => __( 'Friday', 'wp-hr-manager' ),
+            'sat' => __( 'Saturday', 'wp-hr-manager' ),
+            'sun' => __( 'Sunday', 'wp-hr-manager' )
         );
         ?>
-        <h1><?php _e( 'Workdays Setup', 'wphr' ); ?></h1>
+        <h1><?php echo esc_html__( 'Workdays Setup', 'wp-hr-manager' ); ?></h1>
         <form method="post">
 
             <table class="form-table">
@@ -438,7 +438,7 @@ class Setup_Wizard {
                 foreach( $days as $key => $day ) {
                     ?>
                     <tr>
-                        <th scope="row"><label for="gen_financial_month"><?php echo $day; ?></label></th>
+                        <th scope="row"><label for="gen_financial_month"><?php echo esc_html__($day); ?></label></th>
                         <td>
                             <?php wphr_html_form_input( array(
                                 'name'     => 'day[' . $key . ']',
@@ -484,13 +484,13 @@ class Setup_Wizard {
         ?>
 
         <div class="final-step">
-            <h1><?php _e( 'Your Site is Ready!', 'wphr' ); ?></h1>
+            <h1><?php echo esc_html__( 'Your Site is Ready!', 'wp-hr-manager' ); ?></h1>
 
             <div class="wphr-setup-next-steps">
                 <div class="wphr-setup-next-steps-first">
-                    <h2><?php _e( 'Next Steps &rarr;', 'wphr' ); ?></h2>
+                    <h2><?php echo esc_html__( 'Next Steps &rarr;', 'wp-hr-manager' ); ?></h2>
 
-                    <a class="button button-primary button-large" href="<?php echo esc_url( admin_url( 'admin.php?page=wphr-hr-employee' ) ); ?>"><?php _e( 'Add your employees!', 'wphr' ); ?></a>
+                    <a class="button button-primary button-large" href="<?php echo esc_url( admin_url( 'admin.php?page=wphr-hr-employee' ) ); ?>"><?php echo esc_html__( 'Add your employees!', 'wp-hr-manager' ); ?></a>
                 </div>
             </div>
         </div>

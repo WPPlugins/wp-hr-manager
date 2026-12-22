@@ -93,194 +93,194 @@ function wphr_map_meta_caps($caps = array(), $cap = '', $user_id = 0, $args = ar
  */
 function wphr_get_currencies() {
 	return apply_filters('wphr_currencies', [
-		'AFN' => __('Afghan Afghani', 'wphr'),
-		'ALL' => __('Albanian Lek', 'wphr'),
-		'DZD' => __('Algerian Dinar', 'wphr'),
-		'ADP' => __('Andorran Peseta', 'wphr'),
-		'AOA' => __('Angolan Kwanza', 'wphr'),
-		'ARA' => __('Argentine Austral', 'wphr'),
-		'ARS' => __('Argentine Peso', 'wphr'),
-		'AMD' => __('Armenian Dram', 'wphr'),
-		'AWG' => __('Aruban Florin', 'wphr'),
-		'AUD' => __('Australian Dollar', 'wphr'),
-		'ATS' => __('Austrian Schilling', 'wphr'),
-		'AZN' => __('Azerbaijani Manat', 'wphr'),
-		'BSD' => __('Bahamian Dollar', 'wphr'),
-		'BHD' => __('Bahraini Dinar', 'wphr'),
-		'BDT' => __('Bangladeshi Taka', 'wphr'),
-		'BBD' => __('Barbadian Dollar', 'wphr'),
-		'BYR' => __('Belarusian Ruble', 'wphr'),
-		'BEF' => __('Belgian Franc', 'wphr'),
-		'BZD' => __('Belize Dollar', 'wphr'),
-		'BMD' => __('Bermudan Dollar', 'wphr'),
-		'BTN' => __('Bhutanese Ngultrum', 'wphr'),
-		'BOB' => __('Bolivian Boliviano', 'wphr'),
-		'BOV' => __('Bolivian Mvdol', 'wphr'),
-		'BOP' => __('Bolivian Peso', 'wphr'),
-		'BAM' => __('Bosnia-Herzegovina Convertible Mark', 'wphr'),
-		'BWP' => __('Botswanan Pula', 'wphr'),
-		'BRL' => __('Brazilian Real', 'wphr'),
-		'GBP' => __('British Pound Sterling', 'wphr'),
-		'BND' => __('Brunei Dollar', 'wphr'),
-		'BGN' => __('Bulgarian Lev', 'wphr'),
-		'BUK' => __('Burmese Kyat', 'wphr'),
-		'BIF' => __('Burundian Franc', 'wphr'),
-		'KHR' => __('Cambodian Riel', 'wphr'),
-		'CAD' => __('Canadian Dollar', 'wphr'),
-		'CVE' => __('Cape Verdean Escudo', 'wphr'),
-		'KYD' => __('Cayman Islands Dollar', 'wphr'),
-		'XOF' => __('CFA Franc BCEAO', 'wphr'),
-		'XAF' => __('CFA Franc BEAC', 'wphr'),
-		'XPF' => __('CFP Franc', 'wphr'),
-		'CLP' => __('Chilean Peso', 'wphr'),
-		'CNY' => __('Chinese Yuan', 'wphr'),
-		'COP' => __('Colombian Peso', 'wphr'),
-		'KMF' => __('Comorian Franc', 'wphr'),
-		'CDF' => __('Congolese Franc', 'wphr'),
-		'CRC' => __('Costa Rican Colón', 'wphr'),
-		'HRK' => __('Croatian Kuna', 'wphr'),
-		'CUP' => __('Cuban Peso', 'wphr'),
-		'CYP' => __('Cypriot Pound', 'wphr'),
-		'CZK' => __('Czech Republic Koruna', 'wphr'),
-		'DKK' => __('Danish Krone', 'wphr'),
-		'DJF' => __('Djiboutian Franc', 'wphr'),
-		'DOP' => __('Dominican Peso', 'wphr'),
-		'NLG' => __('Dutch Guilder', 'wphr'),
-		'XCD' => __('East Caribbean Dollar', 'wphr'),
-		'ECS' => __('Ecuadorian Sucre', 'wphr'),
-		'EGP' => __('Egyptian Pound', 'wphr'),
-		'GQE' => __('Equatorial Guinean Ekwele', 'wphr'),
-		'ERN' => __('Eritrean Nakfa', 'wphr'),
-		'EEK' => __('Estonian Kroon', 'wphr'),
-		'ETB' => __('Ethiopian Birr', 'wphr'),
-		'EUR' => __('Euro', 'wphr'),
-		'FKP' => __('Falkland Islands Pound', 'wphr'),
-		'FJD' => __('Fijian Dollar', 'wphr'),
-		'FIM' => __('Finnish Markka', 'wphr'),
-		'FRF' => __('French Franc', 'wphr'),
-		'GMD' => __('Gambian Dalasi', 'wphr'),
-		'GEL' => __('Georgian Lari', 'wphr'),
-		'DEM' => __('German Mark', 'wphr'),
-		'GHS' => __('Ghanaian Cedi', 'wphr'),
-		'GIP' => __('Gibraltar Pound', 'wphr'),
-		'GRD' => __('Greek Drachma', 'wphr'),
-		'GTQ' => __('Guatemalan Quetzal', 'wphr'),
-		'GWP' => __('Guinea-Bissau Peso', 'wphr'),
-		'GNF' => __('Guinean Franc', 'wphr'),
-		'GYD' => __('Guyanaese Dollar', 'wphr'),
-		'HTG' => __('Haitian Gourde', 'wphr'),
-		'HNL' => __('Honduran Lempira', 'wphr'),
-		'HKD' => __('Hong Kong Dollar', 'wphr'),
-		'HUF' => __('Hungarian Forint', 'wphr'),
-		'ISK' => __('Icelandic Króna', 'wphr'),
-		'INR' => __('Indian Rupee', 'wphr'),
-		'IDR' => __('Indonesian Rupiah', 'wphr'),
-		'IRR' => __('Iranian Rial', 'wphr'),
-		'IQD' => __('Iraqi Dinar', 'wphr'),
-		'IEP' => __('Irish Pound', 'wphr'),
-		'ILS' => __('Israeli New Sheqel', 'wphr'),
-		'ITL' => __('Italian Lira', 'wphr'),
-		'JMD' => __('Jamaican Dollar', 'wphr'),
-		'JPY' => __('Japanese Yen', 'wphr'),
-		'JOD' => __('Jordanian Dinar', 'wphr'),
-		'KZT' => __('Kazakhstani Tenge', 'wphr'),
-		'KES' => __('Kenyan Shilling', 'wphr'),
-		'KWD' => __('Kuwaiti Dinar', 'wphr'),
-		'KGS' => __('Kyrgystani Som', 'wphr'),
-		'LAK' => __('Laotian Kip', 'wphr'),
-		'LVL' => __('Latvian Lats', 'wphr'),
-		'LBP' => __('Lebanese Pound', 'wphr'),
-		'LSL' => __('Lesotho Loti', 'wphr'),
-		'LRD' => __('Liberian Dollar', 'wphr'),
-		'LYD' => __('Libyan Dinar', 'wphr'),
-		'LTL' => __('Lithuanian Litas', 'wphr'),
-		'LTT' => __('Lithuanian Talonas', 'wphr'),
-		'LUF' => __('Luxembourgian Franc', 'wphr'),
-		'MOP' => __('Macanese Pataca', 'wphr'),
-		'MKD' => __('Macedonian Denar', 'wphr'),
-		'MGA' => __('Malagasy Ariary', 'wphr'),
-		'MWK' => __('Malawian Kwacha', 'wphr'),
-		'MYR' => __('Malaysian Ringgit', 'wphr'),
-		'MVR' => __('Maldivian Rufiyaa', 'wphr'),
-		'MLF' => __('Malian Franc', 'wphr'),
-		'MTL' => __('Maltese Lira', 'wphr'),
-		'MRO' => __('Mauritanian Ouguiya', 'wphr'),
-		'MUR' => __('Mauritian Rupee', 'wphr'),
-		'MXN' => __('Mexican Peso', 'wphr'),
-		'MDL' => __('Moldovan Leu', 'wphr'),
-		'MCF' => __('Monegasque Franc', 'wphr'),
-		'MNT' => __('Mongolian Tugrik', 'wphr'),
-		'MAD' => __('Moroccan Dirham', 'wphr'),
-		'MZN' => __('Mozambican Metical', 'wphr'),
-		'MMK' => __('Myanmar Kyat', 'wphr'),
-		'NAD' => __('Namibian Dollar', 'wphr'),
-		'NPR' => __('Nepalese Rupee', 'wphr'),
-		'ANG' => __('Netherlands Antillean Guilder', 'wphr'),
-		'TWD' => __('New Taiwan Dollar', 'wphr'),
-		'NZD' => __('New Zealand Dollar', 'wphr'),
-		'NIO' => __('Nicaraguan Córdoba', 'wphr'),
-		'NGN' => __('Nigerian Naira', 'wphr'),
-		'KPW' => __('North Korean Won', 'wphr'),
-		'NOK' => __('Norwegian Krone', 'wphr'),
-		'OMR' => __('Omani Rial', 'wphr'),
-		'PKR' => __('Pakistani Rupee', 'wphr'),
-		'PAB' => __('Panamanian Balboa', 'wphr'),
-		'PGK' => __('Papua New Guinean Kina', 'wphr'),
-		'PYG' => __('Paraguayan Guarani', 'wphr'),
-		'PEI' => __('Peruvian Inti', 'wphr'),
-		'PHP' => __('Philippine Peso', 'wphr'),
-		'PLN' => __('Polish Zloty', 'wphr'),
-		'PTE' => __('Portuguese Escudo', 'wphr'),
-		'QAR' => __('Qatari Rial', 'wphr'),
-		'RHD' => __('Rhodesian Dollar', 'wphr'),
-		'RON' => __('Romanian Leu', 'wphr'),
-		'RUB' => __('Russian Ruble', 'wphr'),
-		'RWF' => __('Rwandan Franc', 'wphr'),
-		'SVC' => __('Salvadoran Colón', 'wphr'),
-		'WST' => __('Samoan Tala', 'wphr'),
-		'STD' => __('São Tomé & Príncipe Dobra', 'wphr'),
-		'SAR' => __('Saudi Riyal', 'wphr'),
-		'RSD' => __('Serbian Dinar', 'wphr'),
-		'SCR' => __('Seychellois Rupee', 'wphr'),
-		'SLL' => __('Sierra Leonean Leone', 'wphr'),
-		'SGD' => __('Singapore Dollar', 'wphr'),
-		'SKK' => __('Slovak Koruna', 'wphr'),
-		'SIT' => __('Slovenian Tolar', 'wphr'),
-		'SBD' => __('Solomon Islands Dollar', 'wphr'),
-		'SOS' => __('Somali Shilling', 'wphr'),
-		'ZAR' => __('South African Rand', 'wphr'),
-		'KRW' => __('South Korean Won', 'wphr'),
-		'SSP' => __('South Sudanese Pound', 'wphr'),
-		'ESP' => __('Spanish Peseta', 'wphr'),
-		'LKR' => __('Sri Lankan Rupee', 'wphr'),
-		'SHP' => __('St. Helena Pound', 'wphr'),
-		'SDG' => __('Sudanese Pound', 'wphr'),
-		'SRD' => __('Surinamese Dollar', 'wphr'),
-		'SZL' => __('Swazi Lilangeni', 'wphr'),
-		'SEK' => __('Swedish Krona', 'wphr'),
-		'CHF' => __('Swiss Franc', 'wphr'),
-		'SYP' => __('Syrian Pound', 'wphr'),
-		'TJS' => __('Tajikistani Somoni', 'wphr'),
-		'TZS' => __('Tanzanian Shilling', 'wphr'),
-		'THB' => __('Thai Baht', 'wphr'),
-		'TPE' => __('Timorese Escudo', 'wphr'),
-		'TOP' => __('Tongan Paʻanga', 'wphr'),
-		'TTD' => __('Trinidad & Tobago Dollar', 'wphr'),
-		'TND' => __('Tunisian Dinar', 'wphr'),
-		'TRY' => __('Turkish Lira', 'wphr'),
-		'TMT' => __('Turkmenistani Manat', 'wphr'),
-		'UGX' => __('Ugandan Shilling', 'wphr'),
-		'UAH' => __('Ukrainian Hryvnia', 'wphr'),
-		'AED' => __('United Arab Emirates Dirham', 'wphr'),
-		'UYU' => __('Uruguayan Peso', 'wphr'),
-		'USD' => __('US Dollar', 'wphr'),
-		'UZS' => __('Uzbekistan Som', 'wphr'),
-		'VUV' => __('Vanuatu Vatu', 'wphr'),
-		'VEF' => __('Venezuelan Bolívar', 'wphr'),
-		'VND' => __('Vietnamese Dong', 'wphr'),
-		'YER' => __('Yemeni Rial', 'wphr'),
-		'ZMW' => __('Zambian Kwacha', 'wphr'),
-		'ZWL' => __('Zimbabwean Dollar', 'wphr'),
+		'AFN' => __('Afghan Afghani', 'wp-hr-manager' ),
+		'ALL' => __('Albanian Lek', 'wp-hr-manager' ),
+		'DZD' => __('Algerian Dinar', 'wp-hr-manager' ),
+		'ADP' => __('Andorran Peseta', 'wp-hr-manager' ),
+		'AOA' => __('Angolan Kwanza', 'wp-hr-manager' ),
+		'ARA' => __('Argentine Austral', 'wp-hr-manager' ),
+		'ARS' => __('Argentine Peso', 'wp-hr-manager' ),
+		'AMD' => __('Armenian Dram', 'wp-hr-manager' ),
+		'AWG' => __('Aruban Florin', 'wp-hr-manager' ),
+		'AUD' => __('Australian Dollar', 'wp-hr-manager' ),
+		'ATS' => __('Austrian Schilling', 'wp-hr-manager' ),
+		'AZN' => __('Azerbaijani Manat', 'wp-hr-manager' ),
+		'BSD' => __('Bahamian Dollar', 'wp-hr-manager' ),
+		'BHD' => __('Bahraini Dinar', 'wp-hr-manager' ),
+		'BDT' => __('Bangladeshi Taka', 'wp-hr-manager' ),
+		'BBD' => __('Barbadian Dollar', 'wp-hr-manager' ),
+		'BYR' => __('Belarusian Ruble', 'wp-hr-manager' ),
+		'BEF' => __('Belgian Franc', 'wp-hr-manager' ),
+		'BZD' => __('Belize Dollar', 'wp-hr-manager' ),
+		'BMD' => __('Bermudan Dollar', 'wp-hr-manager' ),
+		'BTN' => __('Bhutanese Ngultrum', 'wp-hr-manager' ),
+		'BOB' => __('Bolivian Boliviano', 'wp-hr-manager' ),
+		'BOV' => __('Bolivian Mvdol', 'wp-hr-manager' ),
+		'BOP' => __('Bolivian Peso', 'wp-hr-manager' ),
+		'BAM' => __('Bosnia-Herzegovina Convertible Mark', 'wp-hr-manager' ),
+		'BWP' => __('Botswanan Pula', 'wp-hr-manager' ),
+		'BRL' => __('Brazilian Real', 'wp-hr-manager' ),
+		'GBP' => __('British Pound Sterling', 'wp-hr-manager' ),
+		'BND' => __('Brunei Dollar', 'wp-hr-manager' ),
+		'BGN' => __('Bulgarian Lev', 'wp-hr-manager' ),
+		'BUK' => __('Burmese Kyat', 'wp-hr-manager' ),
+		'BIF' => __('Burundian Franc', 'wp-hr-manager' ),
+		'KHR' => __('Cambodian Riel', 'wp-hr-manager' ),
+		'CAD' => __('Canadian Dollar', 'wp-hr-manager' ),
+		'CVE' => __('Cape Verdean Escudo', 'wp-hr-manager' ),
+		'KYD' => __('Cayman Islands Dollar', 'wp-hr-manager' ),
+		'XOF' => __('CFA Franc BCEAO', 'wp-hr-manager' ),
+		'XAF' => __('CFA Franc BEAC', 'wp-hr-manager' ),
+		'XPF' => __('CFP Franc', 'wp-hr-manager' ),
+		'CLP' => __('Chilean Peso', 'wp-hr-manager' ),
+		'CNY' => __('Chinese Yuan', 'wp-hr-manager' ),
+		'COP' => __('Colombian Peso', 'wp-hr-manager' ),
+		'KMF' => __('Comorian Franc', 'wp-hr-manager' ),
+		'CDF' => __('Congolese Franc', 'wp-hr-manager' ),
+		'CRC' => __('Costa Rican Colón', 'wp-hr-manager' ),
+		'HRK' => __('Croatian Kuna', 'wp-hr-manager' ),
+		'CUP' => __('Cuban Peso', 'wp-hr-manager' ),
+		'CYP' => __('Cypriot Pound', 'wp-hr-manager' ),
+		'CZK' => __('Czech Republic Koruna', 'wp-hr-manager' ),
+		'DKK' => __('Danish Krone', 'wp-hr-manager' ),
+		'DJF' => __('Djiboutian Franc', 'wp-hr-manager' ),
+		'DOP' => __('Dominican Peso', 'wp-hr-manager' ),
+		'NLG' => __('Dutch Guilder', 'wp-hr-manager' ),
+		'XCD' => __('East Caribbean Dollar', 'wp-hr-manager' ),
+		'ECS' => __('Ecuadorian Sucre', 'wp-hr-manager' ),
+		'EGP' => __('Egyptian Pound', 'wp-hr-manager' ),
+		'GQE' => __('Equatorial Guinean Ekwele', 'wp-hr-manager' ),
+		'ERN' => __('Eritrean Nakfa', 'wp-hr-manager' ),
+		'EEK' => __('Estonian Kroon', 'wp-hr-manager' ),
+		'ETB' => __('Ethiopian Birr', 'wp-hr-manager' ),
+		'EUR' => __('Euro', 'wp-hr-manager' ),
+		'FKP' => __('Falkland Islands Pound', 'wp-hr-manager' ),
+		'FJD' => __('Fijian Dollar', 'wp-hr-manager' ),
+		'FIM' => __('Finnish Markka', 'wp-hr-manager' ),
+		'FRF' => __('French Franc', 'wp-hr-manager' ),
+		'GMD' => __('Gambian Dalasi', 'wp-hr-manager' ),
+		'GEL' => __('Georgian Lari', 'wp-hr-manager' ),
+		'DEM' => __('German Mark', 'wp-hr-manager' ),
+		'GHS' => __('Ghanaian Cedi', 'wp-hr-manager' ),
+		'GIP' => __('Gibraltar Pound', 'wp-hr-manager' ),
+		'GRD' => __('Greek Drachma', 'wp-hr-manager' ),
+		'GTQ' => __('Guatemalan Quetzal', 'wp-hr-manager' ),
+		'GWP' => __('Guinea-Bissau Peso', 'wp-hr-manager' ),
+		'GNF' => __('Guinean Franc', 'wp-hr-manager' ),
+		'GYD' => __('Guyanaese Dollar', 'wp-hr-manager' ),
+		'HTG' => __('Haitian Gourde', 'wp-hr-manager' ),
+		'HNL' => __('Honduran Lempira', 'wp-hr-manager' ),
+		'HKD' => __('Hong Kong Dollar', 'wp-hr-manager' ),
+		'HUF' => __('Hungarian Forint', 'wp-hr-manager' ),
+		'ISK' => __('Icelandic Króna', 'wp-hr-manager' ),
+		'INR' => __('Indian Rupee', 'wp-hr-manager' ),
+		'IDR' => __('Indonesian Rupiah', 'wp-hr-manager' ),
+		'IRR' => __('Iranian Rial', 'wp-hr-manager' ),
+		'IQD' => __('Iraqi Dinar', 'wp-hr-manager' ),
+		'IEP' => __('Irish Pound', 'wp-hr-manager' ),
+		'ILS' => __('Israeli New Sheqel', 'wp-hr-manager' ),
+		'ITL' => __('Italian Lira', 'wp-hr-manager' ),
+		'JMD' => __('Jamaican Dollar', 'wp-hr-manager' ),
+		'JPY' => __('Japanese Yen', 'wp-hr-manager' ),
+		'JOD' => __('Jordanian Dinar', 'wp-hr-manager' ),
+		'KZT' => __('Kazakhstani Tenge', 'wp-hr-manager' ),
+		'KES' => __('Kenyan Shilling', 'wp-hr-manager' ),
+		'KWD' => __('Kuwaiti Dinar', 'wp-hr-manager' ),
+		'KGS' => __('Kyrgystani Som', 'wp-hr-manager' ),
+		'LAK' => __('Laotian Kip', 'wp-hr-manager' ),
+		'LVL' => __('Latvian Lats', 'wp-hr-manager' ),
+		'LBP' => __('Lebanese Pound', 'wp-hr-manager' ),
+		'LSL' => __('Lesotho Loti', 'wp-hr-manager' ),
+		'LRD' => __('Liberian Dollar', 'wp-hr-manager' ),
+		'LYD' => __('Libyan Dinar', 'wp-hr-manager' ),
+		'LTL' => __('Lithuanian Litas', 'wp-hr-manager' ),
+		'LTT' => __('Lithuanian Talonas', 'wp-hr-manager' ),
+		'LUF' => __('Luxembourgian Franc', 'wp-hr-manager' ),
+		'MOP' => __('Macanese Pataca', 'wp-hr-manager' ),
+		'MKD' => __('Macedonian Denar', 'wp-hr-manager' ),
+		'MGA' => __('Malagasy Ariary', 'wp-hr-manager' ),
+		'MWK' => __('Malawian Kwacha', 'wp-hr-manager' ),
+		'MYR' => __('Malaysian Ringgit', 'wp-hr-manager' ),
+		'MVR' => __('Maldivian Rufiyaa', 'wp-hr-manager' ),
+		'MLF' => __('Malian Franc', 'wp-hr-manager' ),
+		'MTL' => __('Maltese Lira', 'wp-hr-manager' ),
+		'MRO' => __('Mauritanian Ouguiya', 'wp-hr-manager' ),
+		'MUR' => __('Mauritian Rupee', 'wp-hr-manager' ),
+		'MXN' => __('Mexican Peso', 'wp-hr-manager' ),
+		'MDL' => __('Moldovan Leu', 'wp-hr-manager' ),
+		'MCF' => __('Monegasque Franc', 'wp-hr-manager' ),
+		'MNT' => __('Mongolian Tugrik', 'wp-hr-manager' ),
+		'MAD' => __('Moroccan Dirham', 'wp-hr-manager' ),
+		'MZN' => __('Mozambican Metical', 'wp-hr-manager' ),
+		'MMK' => __('Myanmar Kyat', 'wp-hr-manager' ),
+		'NAD' => __('Namibian Dollar', 'wp-hr-manager' ),
+		'NPR' => __('Nepalese Rupee', 'wp-hr-manager' ),
+		'ANG' => __('Netherlands Antillean Guilder', 'wp-hr-manager' ),
+		'TWD' => __('New Taiwan Dollar', 'wp-hr-manager' ),
+		'NZD' => __('New Zealand Dollar', 'wp-hr-manager' ),
+		'NIO' => __('Nicaraguan Córdoba', 'wp-hr-manager' ),
+		'NGN' => __('Nigerian Naira', 'wp-hr-manager' ),
+		'KPW' => __('North Korean Won', 'wp-hr-manager' ),
+		'NOK' => __('Norwegian Krone', 'wp-hr-manager' ),
+		'OMR' => __('Omani Rial', 'wp-hr-manager' ),
+		'PKR' => __('Pakistani Rupee', 'wp-hr-manager' ),
+		'PAB' => __('Panamanian Balboa', 'wp-hr-manager' ),
+		'PGK' => __('Papua New Guinean Kina', 'wp-hr-manager' ),
+		'PYG' => __('Paraguayan Guarani', 'wp-hr-manager' ),
+		'PEI' => __('Peruvian Inti', 'wp-hr-manager' ),
+		'PHP' => __('Philippine Peso', 'wp-hr-manager' ),
+		'PLN' => __('Polish Zloty', 'wp-hr-manager' ),
+		'PTE' => __('Portuguese Escudo', 'wp-hr-manager' ),
+		'QAR' => __('Qatari Rial', 'wp-hr-manager' ),
+		'RHD' => __('Rhodesian Dollar', 'wp-hr-manager' ),
+		'RON' => __('Romanian Leu', 'wp-hr-manager' ),
+		'RUB' => __('Russian Ruble', 'wp-hr-manager' ),
+		'RWF' => __('Rwandan Franc', 'wp-hr-manager' ),
+		'SVC' => __('Salvadoran Colón', 'wp-hr-manager' ),
+		'WST' => __('Samoan Tala', 'wp-hr-manager' ),
+		'STD' => __('São Tomé & Príncipe Dobra', 'wp-hr-manager' ),
+		'SAR' => __('Saudi Riyal', 'wp-hr-manager' ),
+		'RSD' => __('Serbian Dinar', 'wp-hr-manager' ),
+		'SCR' => __('Seychellois Rupee', 'wp-hr-manager' ),
+		'SLL' => __('Sierra Leonean Leone', 'wp-hr-manager' ),
+		'SGD' => __('Singapore Dollar', 'wp-hr-manager' ),
+		'SKK' => __('Slovak Koruna', 'wp-hr-manager' ),
+		'SIT' => __('Slovenian Tolar', 'wp-hr-manager' ),
+		'SBD' => __('Solomon Islands Dollar', 'wp-hr-manager' ),
+		'SOS' => __('Somali Shilling', 'wp-hr-manager' ),
+		'ZAR' => __('South African Rand', 'wp-hr-manager' ),
+		'KRW' => __('South Korean Won', 'wp-hr-manager' ),
+		'SSP' => __('South Sudanese Pound', 'wp-hr-manager' ),
+		'ESP' => __('Spanish Peseta', 'wp-hr-manager' ),
+		'LKR' => __('Sri Lankan Rupee', 'wp-hr-manager' ),
+		'SHP' => __('St. Helena Pound', 'wp-hr-manager' ),
+		'SDG' => __('Sudanese Pound', 'wp-hr-manager' ),
+		'SRD' => __('Surinamese Dollar', 'wp-hr-manager' ),
+		'SZL' => __('Swazi Lilangeni', 'wp-hr-manager' ),
+		'SEK' => __('Swedish Krona', 'wp-hr-manager' ),
+		'CHF' => __('Swiss Franc', 'wp-hr-manager' ),
+		'SYP' => __('Syrian Pound', 'wp-hr-manager' ),
+		'TJS' => __('Tajikistani Somoni', 'wp-hr-manager' ),
+		'TZS' => __('Tanzanian Shilling', 'wp-hr-manager' ),
+		'THB' => __('Thai Baht', 'wp-hr-manager' ),
+		'TPE' => __('Timorese Escudo', 'wp-hr-manager' ),
+		'TOP' => __('Tongan Paʻanga', 'wp-hr-manager' ),
+		'TTD' => __('Trinidad & Tobago Dollar', 'wp-hr-manager' ),
+		'TND' => __('Tunisian Dinar', 'wp-hr-manager' ),
+		'TRY' => __('Turkish Lira', 'wp-hr-manager' ),
+		'TMT' => __('Turkmenistani Manat', 'wp-hr-manager' ),
+		'UGX' => __('Ugandan Shilling', 'wp-hr-manager' ),
+		'UAH' => __('Ukrainian Hryvnia', 'wp-hr-manager' ),
+		'AED' => __('United Arab Emirates Dirham', 'wp-hr-manager' ),
+		'UYU' => __('Uruguayan Peso', 'wp-hr-manager' ),
+		'USD' => __('US Dollar', 'wp-hr-manager' ),
+		'UZS' => __('Uzbekistan Som', 'wp-hr-manager' ),
+		'VUV' => __('Vanuatu Vatu', 'wp-hr-manager' ),
+		'VEF' => __('Venezuelan Bolívar', 'wp-hr-manager' ),
+		'VND' => __('Vietnamese Dong', 'wp-hr-manager' ),
+		'YER' => __('Yemeni Rial', 'wp-hr-manager' ),
+		'ZMW' => __('Zambian Kwacha', 'wp-hr-manager' ),
+		'ZWL' => __('Zimbabwean Dollar', 'wp-hr-manager' ),
 	]);
 }
 
@@ -539,7 +539,7 @@ function wphr_get_currency_symbol($currency = '') {
  */
 function wphr_get_js_template($file_path, $id) {
 	if (file_exists($file_path)) {
-		echo '<script type="text/html" id="tmpl-' . $id . '">' . "\n";
+		echo '<script type="text/html" id="tmpl-' . esc_attr($id)  . '">' . "\n";
 		include_once apply_filters('wphr_crm_js_template_file_path', $file_path, $id);
 		echo "\n" . '</script>' . "\n";
 	}
@@ -555,7 +555,7 @@ function wphr_get_js_template($file_path, $id) {
  */
 function wphr_get_vue_component_template($file_path, $id) {
 	if (file_exists($file_path)) {
-		echo '<script type="text/x-template" id="' . $id . '">' . "\n";
+		echo '<script type="text/x-template" id="' . esc_attr($id) . '">' . "\n";
 		include_once $file_path;
 		echo "\n" . '</script>' . "\n";
 	}
@@ -633,7 +633,13 @@ function wphr_print_key_value($label, $value, $sep = ' : ', $type = 'text') {
 		}
 	}
 
-	printf('<label>%s</label> <span class="sep">%s</span> <span class="value">%s</span>', $label, $sep, $value);
+	printf(
+		'<label>%s</label> <span class="sep">%s</span> <span class="value">%s</span>',
+		esc_html($label),
+		esc_html($sep),
+		wp_kses_post($value)
+	);
+
 }
 
 /**
@@ -645,14 +651,17 @@ function wphr_print_key_value($label, $value, $sep = ' : ', $type = 'text') {
  * @return string  the link
  */
 function wphr_get_clickable($type = 'email', $value = '') {
-	if ('email' == $type) {
-		return sprintf('<a href="mailto:%1$s">%1$s</a>', $value);
-	} elseif ('url' == $type) {
-		return sprintf('<a target="_blank" href="%1$s">%1$s</a>', $value);
-	} elseif ('phone' == $type) {
-		return sprintf('<a href="tel:%1$s">%1$s</a>', $value);
-	}
+    if ('email' === $type) {
+        return sprintf('<a href="mailto:%1$s">%1$s</a>', esc_attr($value));
+    } elseif ('url' === $type) {
+        return sprintf('<a target="_blank" href="%1$s">%1$s</a>', esc_url($value), esc_html($value));
+    } elseif ('phone' === $type) {
+        return sprintf('<a href="tel:%1$s">%1$s</a>', esc_attr($value));
+    }
+
+    return esc_html($value); // Return plain text if type is unknown
 }
+
 
 /**
  * Get a formatted date from WordPress format
@@ -666,7 +675,8 @@ function wphr_format_date($date, $format = false) {
 		$format = wphr_get_option('date_format', 'wphr_settings_general', 'd-m-Y');
 	}
 
-	$time = strtotime($date);
+	
+	$time = strtotime((string)$date);
 	if ($time < 0) {
 		return '';
 	}
@@ -698,7 +708,7 @@ function wphr_extract_dates($start_date, $end_date, $format = 'Y-m-d') {
 
 	// we got a negative date
 	if ($diff->invert) {
-		return new WP_Error('invalid-date', __('Invalid date provided', 'wphr'));
+		return new WP_Error('invalid-date', __('Invalid date provided', 'wp-hr-manager' ));
 	}
 
 	$interval = DateInterval::createFromDateString('1 day');
@@ -806,11 +816,11 @@ function wphr_date_duration($start_date, $end_date) {
 function wphr_performance_rating($selected = '') {
 
 	$rating = apply_filters('wphr_performance_rating', array(
-		'1' => __('Very Bad', 'wphr'),
-		'2' => __('Poor', 'wphr'),
-		'3' => __('Average', 'wphr'),
-		'4' => __('Good', 'wphr'),
-		'5' => __('Excellent', 'wphr'),
+		'1' => __('Very Bad', 'wp-hr-manager' ),
+		'2' => __('Poor', 'wp-hr-manager' ),
+		'3' => __('Average', 'wp-hr-manager' ),
+		'4' => __('Good', 'wp-hr-manager' ),
+		'5' => __('Excellent', 'wp-hr-manager' ),
 	));
 
 	if ($selected) {
@@ -1062,37 +1072,37 @@ function wphr_cron_intervals($schedules) {
 
 	$schedules['per_minute'] = array(
 		'interval' => MINUTE_IN_SECONDS,
-		'display' => __('Every Minute', 'wphr'),
+		'display' => __('Every Minute', 'wp-hr-manager' ),
 	);
 
 	$schedules['two_min'] = array(
 		'interval' => MINUTE_IN_SECONDS * 2,
-		'display' => __('Every 2 Minutes', 'wphr'),
+		'display' => __('Every 2 Minutes', 'wp-hr-manager' ),
 	);
 
 	$schedules['five_min'] = array(
 		'interval' => MINUTE_IN_SECONDS * 5,
-		'display' => __('Every 5 Minutes', 'wphr'),
+		'display' => __('Every 5 Minutes', 'wp-hr-manager' ),
 	);
 
 	$schedules['ten_min'] = array(
 		'interval' => MINUTE_IN_SECONDS * 10,
-		'display' => __('Every 10 Minutes', 'wphr'),
+		'display' => __('Every 10 Minutes', 'wp-hr-manager' ),
 	);
 
 	$schedules['fifteen_min'] = array(
 		'interval' => MINUTE_IN_SECONDS * 15,
-		'display' => __('Every 15 Minutes', 'wphr'),
+		'display' => __('Every 15 Minutes', 'wp-hr-manager' ),
 	);
 
 	$schedules['thirty_min'] = array(
 		'interval' => MINUTE_IN_SECONDS * 30,
-		'display' => __('Every 30 Minutes', 'wphr'),
+		'display' => __('Every 30 Minutes', 'wp-hr-manager' ),
 	);
 
 	$schedules['weekly'] = array(
 		'interval' => DAY_IN_SECONDS * 7,
-		'display' => __('Once Weekly', 'wphr'),
+		'display' => __('Once Weekly', 'wp-hr-manager' ),
 	);
 
 	return (array) $schedules;
@@ -1166,7 +1176,7 @@ function wphr_get_license_status($addon) {
 		case 'expired':
 
 			$messages[] = sprintf(
-				__('Your license key expired on %s. Please <a href="%s" target="_blank" title="Renew your license key">renew your license key</a>.', 'wphr'),
+				__('Your license key expired on %s. Please <a href="%s" target="_blank" title="Renew your license key">renew your license key</a>.', 'wp-hr-manager' ),
 				date_i18n(get_option('date_format'), strtotime($license->expires, current_time('timestamp'))),
 				'https://wphrmanager.com/checkout/?edd_license_key=' . $addon['license'] . '&utm_campaign=admin&utm_source=licenses&utm_medium=expired'
 			);
@@ -1175,7 +1185,7 @@ function wphr_get_license_status($addon) {
 		case 'missing':
 
 			$messages[] = sprintf(
-				__('Invalid license. Please <a href="%s" target="_blank" title="Visit account page">visit your account page</a> and verify it.', 'wphr'),
+				__('Invalid license. Please <a href="%s" target="_blank" title="Visit account page">visit your account page</a> and verify it.', 'wp-hr-manager' ),
 				'https://wphrmanager.com/my-account?utm_campaign=admin&utm_source=licenses&utm_medium=missing'
 			);
 			break;
@@ -1184,7 +1194,7 @@ function wphr_get_license_status($addon) {
 		case 'site_inactive':
 
 			$messages[] = sprintf(
-				__('Your %s is not active for this URL. Please <a href="%s" target="_blank" title="Visit account page">visit your account page</a> to manage your license key URLs.', 'wphr'),
+				__('Your %s is not active for this URL. Please <a href="%s" target="_blank" title="Visit account page">visit your account page</a> to manage your license key URLs.', 'wp-hr-manager' ),
 				$addon['name'],
 				'https://wphrmanager.com/my-account?utm_campaign=admin&utm_source=licenses&utm_medium=invalid'
 			);
@@ -1192,11 +1202,11 @@ function wphr_get_license_status($addon) {
 
 		case 'item_name_mismatch':
 
-			$messages[] = sprintf(__('This is not a %s.', 'wphr'), $addon['name']);
+			$messages[] = sprintf(__('This is not a %s.', 'wp-hr-manager' ), $addon['name']);
 			break;
 
 		case 'no_activations_left':
-			$messages[] = sprintf(__('Your license key has reached its activation limit. <a href="%s">View possible upgrades</a> now.', 'wphr'), 'https://wphrmanager.com/my-account/');
+			$messages[] = sprintf(__('Your license key has reached its activation limit. <a href="%s">View possible upgrades</a> now.', 'wp-hr-manager' ), 'https://wphrmanager.com/my-account/');
 			break;
 
 		}
@@ -1206,7 +1216,7 @@ function wphr_get_license_status($addon) {
 		case 'expired':
 
 			$messages[] = sprintf(
-				__('Your license key expired on %s. Please <a href="%s" target="_blank" title="Renew your license key">renew your license key</a>.', 'wphr'),
+				__('Your license key expired on %s. Please <a href="%s" target="_blank" title="Renew your license key">renew your license key</a>.', 'wp-hr-manager' ),
 				date_i18n(get_option('date_format'), strtotime($license->expires, current_time('timestamp'))),
 				'https://wphrmanager.com/checkout/?edd_license_key=' . $addon['license'] . '&utm_campaign=admin&utm_source=licenses&utm_medium=expired'
 			);
@@ -1219,12 +1229,12 @@ function wphr_get_license_status($addon) {
 
 			if ('lifetime' === $license->expires) {
 
-				$messages[] = __('License key never expires.', 'wphr');
+				$messages[] = __('License key never expires.', 'wp-hr-manager' );
 
 			} elseif ($expiration > $now && $expiration - $now < (DAY_IN_SECONDS * 30)) {
 
 				$messages[] = sprintf(
-					__('Your license key expires soon! It expires on %s. <a href="%s" target="_blank" title="Renew license">Renew your license key</a>.', 'wphr'),
+					__('Your license key expires soon! It expires on %s. <a href="%s" target="_blank" title="Renew license">Renew your license key</a>.', 'wp-hr-manager' ),
 					date_i18n(get_option('date_format'), strtotime($license->expires, current_time('timestamp'))),
 					'https://wphrmanager.com/checkout/?edd_license_key=' . $value . '&utm_campaign=admin&utm_source=licenses&utm_medium=renew'
 				);
@@ -1232,7 +1242,7 @@ function wphr_get_license_status($addon) {
 			} else {
 
 				$messages[] = sprintf(
-					__('Your license key expires on %s.', 'wphr'),
+					__('Your license key expires on %s.', 'wp-hr-manager' ),
 					date_i18n(get_option('date_format'), strtotime($license->expires, current_time('timestamp')))
 				);
 
@@ -1364,7 +1374,7 @@ function wphr_get_import_export_fields() {
  */
 function wphr_import_export_javascript() {
 	global $current_screen;
-	$hook = str_replace(sanitize_title(__('wphr Settings', 'wphr')), 'wphr-settings', $current_screen->base);
+	$hook = str_replace(sanitize_title(__('wphr Settings', 'wp-hr-manager' )), 'wphr-settings', $current_screen->base);
 
 	if ('wphr-settings_page_wphr-tools' !== $hook) {
 		return;
@@ -1639,6 +1649,11 @@ function wphr_import_export_javascript() {
  */
 function wphr_process_import_export() {
 	if (!isset($_REQUEST['_wpnonce']) || !wp_verify_nonce(sanitize_text_field($_REQUEST['_wpnonce']), 'wphr-import-export-nonce')) {
+		return;
+	}
+
+	// The Tools screen is for administrators only.
+	if (!current_user_can('manage_options')) {
 		return;
 	}
 
@@ -1949,14 +1964,19 @@ function wphr_importer_notices() {
 	}
 
 	if (isset($_REQUEST['imported'])) {
-		if (intval(sanitize_text_field($_REQUEST['imported'])) == 0) {
-			$message = __('Nothing to import or items are already exists.', 'wphr');
-			echo "<div class='notice error'><p>{$message}</p></div>";
+		$imported = absint($_REQUEST['imported']); // Ensuring a safe integer input
+	
+		if ($imported === 0) {
+			$message = esc_html__('Nothing to import or items already exist.', 'wp-hr-manager' );
+			echo '<div class="notice notice-error"><p>' . esc_html($message) . '</p></div>';
 		} else {
-			$message = sprintf(__('%s items successfully imported.', 'wphr'), number_format_i18n(sanitize_text_field($_REQUEST['imported'])));
-			echo "<div class='notice updated'><p>{$message}</p></div>";
+			$message = sprintf(
+				esc_html__('%s items successfully imported.', 'wp-hr-manager' ),
+				number_format_i18n($imported)
+			);
+			echo '<div class="notice notice-success"><p>' . esc_html($message) . '</p></div>';
 		}
-	}
+	}	
 }
 
 /**
@@ -2093,6 +2113,11 @@ function wphr_email_settings_javascript() {
 	wp_enqueue_style('wphr-timepicker');
 	wp_enqueue_script('wphr-timepicker');
 
+	// The connection test buttons are on the administrator settings screens.
+	if (!current_user_can('manage_options')) {
+		return;
+	}
+
 	?>
     <script type="text/javascript">
         jQuery( document ).ready( function($) {
@@ -2110,7 +2135,7 @@ function wphr_email_settings_javascript() {
                     'username': $('input[name=username]').val(),
                     'password': $('input[name=password]').val(),
                     'to' : $('#smtp_test_email_address').val(),
-                    '_wpnonce': '<?php echo wp_create_nonce("wphr-smtp-test-connection-nonce"); ?>'
+                    '_wpnonce': '<?php echo esc_attr(wp_create_nonce("wphr-smtp-test-connection-nonce")); ?>'
                 };
 
                 $.post( ajaxurl, data, function(response) {
@@ -2146,7 +2171,7 @@ function wphr_email_settings_javascript() {
                     'protocol': $('select[name=protocol]').val(),
                     'port': $('input[name=port]').val(),
                     'authentication': $('select[name=authentication]').val(),
-                    '_wpnonce': '<?php echo wp_create_nonce("wphr-imap-test-connection-nonce"); ?>'
+                    '_wpnonce': '<?php echo esc_attr(wp_create_nonce("wphr-imap-test-connection-nonce")); ?>'
                 };
 
                 $.post( ajaxurl, data, function(response) {
@@ -2646,6 +2671,9 @@ function wphr_get_financial_year_dates_by_user($user_id, $leave_date = false) {
 			$office_financial_day_start = $start_day;
 		}
 	}
+	// Two digits, because the dates below are compared as text. Without this, leave starting
+	// on days 1 to 9 of a leave year was counted in the year before.
+	$office_financial_day_start = sprintf('%02d', $office_financial_day_start);
 	/**
 	 * Check finacial year is set or not
 	 */
@@ -2773,7 +2801,7 @@ function wphr_user_profile_label($title) {
 		$employee = new WPHR\HR_MANAGER\HRM\Employee(intval($user_id));
 		$emp_label = $employee->get_department_emp_label();
 		if ($emp_label && strtolower($post->post_title) == strtolower($title)) {
-			return $emp_label . ' ' . __('Profile', 'wphr');
+			return $emp_label . ' ' . esc_html__('Profile', 'wp-hr-manager' );
 		}
 	}
 
@@ -2830,4 +2858,30 @@ function custom_sanitize_array(&$array) {
 		}
 	}
 	return $array;
+}
+
+/**
+ * Whether the current user uses any part of WPHR Manager.
+ *
+ * The plugin's scripts and the security tokens they carry are only loaded for
+ * these users. Every action also checks permissions itself.
+ *
+ * @since 3.2.1
+ *
+ * @return bool
+ */
+function wphr_current_user_uses_wphr() {
+	$user = wp_get_current_user();
+	$uses = current_user_can('manage_options') || current_user_can('wphr_list_employee');
+
+	if (!$uses) {
+		foreach ((array) $user->allcaps as $cap => $granted) {
+			if ($granted && (0 === strpos($cap, 'wphr') || 'employee' === $cap)) {
+				$uses = true;
+				break;
+			}
+		}
+	}
+
+	return (bool) apply_filters('wphr_current_user_uses_wphr', $uses, $user);
 }

@@ -57,7 +57,7 @@ function wphr_hr_frontend_create_page( $slug, $option = '', $page_title = '', $p
 		}
 	}
 	
-	if ( strlen( $page_content ) > 0 ) {
+	if ( strlen( (string) $page_content ) > 0 ) {
 		// Search for an existing page with the specified page content (typically a shortcode)
 		$valid_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status NOT IN ( 'pending', 'trash', 'future', 'auto-draft' ) AND post_content LIKE %s LIMIT 1;", "%{$page_content}%" ) );
 	
@@ -80,7 +80,7 @@ function wphr_hr_frontend_create_page( $slug, $option = '', $page_title = '', $p
 	}
 
 	// Search for a matching valid trashed page
-	if ( strlen( $page_content ) > 0 ) {
+	if ( strlen( (string) $page_content ) > 0 ) {
 		// Search for an existing page with the specified page content (typically a shortcode)
 		$trashed_page_found = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_type='page' AND post_status = 'trash' AND post_content LIKE %s LIMIT 1;", "%{$page_content}%" ) );
 	} else {
@@ -114,6 +114,9 @@ function wphr_hr_frontend_create_page( $slug, $option = '', $page_title = '', $p
 
 	if ( $option ) {
 		$page          = get_option( 'wphr_settings_hr-frontend-page' );
+		if ( ! is_array( $page ) ) {
+			$page = []; // Ensure $page is an array before assigning a value
+		}
 		$page[$option] = $page_id;
 		
 		update_option( 'wphr_settings_hr-frontend-page', $page );

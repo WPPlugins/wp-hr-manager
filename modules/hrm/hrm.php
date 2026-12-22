@@ -127,7 +127,11 @@ class Human_Resource {
 	 * @return void
 	 */
 	public function admin_scripts($hook) {
-		$hook = str_replace(sanitize_title(__('WPHR Manager', 'wphr')), 'wphr-manager', $hook);
+		if (!wphr_current_user_uses_wphr()) {
+			return;
+		}
+
+		$hook = str_replace(sanitize_title(__('WPHR Manager', 'wp-hr-manager' )), 'wphr-manager', $hook);
 		$suffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min');
 		wp_enqueue_media();
 		wp_enqueue_script('wphr-tiptip');
@@ -164,57 +168,57 @@ class Human_Resource {
 		$localize_script = apply_filters('wphr_hr_localize_script', array(
 			'nonce' => wp_create_nonce('wp-wphr-hr-nonce'),
 			'popup' => array(
-				'dept_title' => __('New Department', 'wphr'),
-				'dept_submit' => __('Create Department', 'wphr'),
-				'location_title' => __('New Location', 'wphr'),
-				'location_submit' => __('Create Location', 'wphr'),
-				'dept_update' => __('Update Department', 'wphr'),
-				'desig_title' => __('New Role', 'wphr'),
-				'desig_submit' => __('Create Role', 'wphr'),
-				'desig_update' => __('Update Role', 'wphr'),
-				'employee_title' => __('New Employee', 'wphr'),
-				'employee_create' => __('Create Employee', 'wphr'),
-				'employee_update' => __('Update Employee', 'wphr'),
-				'employment_status' => __('Employment Status', 'wphr'),
-				'update_status' => __('Update', 'wphr'),
-				'policy' => __('Leave Policy', 'wphr'),
-				'policy_create' => __('Create Policy', 'wphr'),
-				'holiday' => __('Holiday', 'wphr'),
-				'holiday_create' => __('Create Holiday', 'wphr'),
-				'holiday_update' => __('Update Holiday', 'wphr'),
-				'new_leave_req' => __('Leave Request', 'wphr'),
-				'take_leave' => __('Send Leave Request', 'wphr'),
-				'terminate' => __('Terminate', 'wphr'),
-				'leave_reject' => __('Reject Reason', 'wphr'),
-				'already_terminate' => __('Sorry, this employee is already terminated', 'wphr'),
-				'already_active' => __('Sorry, this employee is already active', 'wphr'),
+				'dept_title' => __('New Department', 'wp-hr-manager' ),
+				'dept_submit' => __('Create Department', 'wp-hr-manager' ),
+				'location_title' => __('New Location', 'wp-hr-manager' ),
+				'location_submit' => __('Create Location', 'wp-hr-manager' ),
+				'dept_update' => __('Update Department', 'wp-hr-manager' ),
+				'desig_title' => __('New Role', 'wp-hr-manager' ),
+				'desig_submit' => __('Create Role', 'wp-hr-manager' ),
+				'desig_update' => __('Update Role', 'wp-hr-manager' ),
+				'employee_title' => __('New Employee', 'wp-hr-manager' ),
+				'employee_create' => __('Create Employee', 'wp-hr-manager' ),
+				'employee_update' => __('Update Employee', 'wp-hr-manager' ),
+				'employment_status' => __('Employment Status', 'wp-hr-manager' ),
+				'update_status' => __('Update', 'wp-hr-manager' ),
+				'policy' => __('Leave Policy', 'wp-hr-manager' ),
+				'policy_create' => __('Create Policy', 'wp-hr-manager' ),
+				'holiday' => __('Holiday', 'wp-hr-manager' ),
+				'holiday_create' => __('Create Holiday', 'wp-hr-manager' ),
+				'holiday_update' => __('Update Holiday', 'wp-hr-manager' ),
+				'new_leave_req' => __('Leave Request', 'wp-hr-manager' ),
+				'take_leave' => __('Send Leave Request', 'wp-hr-manager' ),
+				'terminate' => __('Terminate', 'wp-hr-manager' ),
+				'leave_reject' => __('Reject Reason', 'wp-hr-manager' ),
+				'already_terminate' => __('Sorry, this employee is already terminated', 'wp-hr-manager' ),
+				'already_active' => __('Sorry, this employee is already active', 'wp-hr-manager' ),
 			),
-			'emp_upload_photo' => __('Upload Employee Photo', 'wphr'),
-			'emp_set_photo' => __('Set Photo', 'wphr'),
-			'confirm' => __('Are you sure?', 'wphr'),
-			'delConfirmDept' => __('Are you sure to delete this department?', 'wphr'),
-			'delConfirmPolicy' => __('If you delete this policy, the leave entitlements and requests related to it will also be deleted. Are you sure to delete this policy?', 'wphr'),
-			'delConfirmHoliday' => __('Are you sure to delete this Holiday?', 'wphr'),
-			'delConfirmEmployee' => __('Are you sure to delete this employee?', 'wphr'),
-			'restoreConfirmEmployee' => __('Are you sure to restore this employee?', 'wphr'),
-			'delConfirmEmployeeNote' => __('Are you sure to delete this employee note?', 'wphr'),
-			'delConfirmEntitlement' => __('Are you sure to delete this Entitlement? If yes, then all leave request under this entitlement also permanently deleted', 'wphr'),
-			'make_employee_text' => __('This user already exists, Do you want to make this user as a employee?', 'wphr'),
-			'employee_exit' => __('This employee already exists', 'wphr'),
-			'employee_created' => __('Employee successfully created', 'wphr'),
-			'create_employee_text' => __('Click to create employee', 'wphr'),
+			'emp_upload_photo' => __('Upload Employee Photo', 'wp-hr-manager' ),
+			'emp_set_photo' => __('Set Photo', 'wp-hr-manager' ),
+			'confirm' => __('Are you sure?', 'wp-hr-manager' ),
+			'delConfirmDept' => __('Are you sure to delete this department?', 'wp-hr-manager' ),
+			'delConfirmPolicy' => __('If you delete this policy, the leave entitlements and requests related to it will also be deleted. Are you sure to delete this policy?', 'wp-hr-manager' ),
+			'delConfirmHoliday' => __('Are you sure to delete this Holiday?', 'wp-hr-manager' ),
+			'delConfirmEmployee' => __('Are you sure to delete this employee?', 'wp-hr-manager' ),
+			'restoreConfirmEmployee' => __('Are you sure to restore this employee?', 'wp-hr-manager' ),
+			'delConfirmEmployeeNote' => __('Are you sure to delete this employee note?', 'wp-hr-manager' ),
+			'delConfirmEntitlement' => __('Are you sure to delete this Entitlement? If yes, then all leave request under this entitlement also permanently deleted', 'wp-hr-manager' ),
+			'make_employee_text' => __('This user already exists, Do you want to make this user as a employee?', 'wp-hr-manager' ),
+			'employee_exit' => __('This employee already exists', 'wp-hr-manager' ),
+			'employee_created' => __('Employee successfully created', 'wp-hr-manager' ),
+			'create_employee_text' => __('Click to create employee', 'wp-hr-manager' ),
 			'empty_entitlement_text' => sprintf(
 				'<span>%s <a href="%s" title="%s">%s</a></span>',
-				__('Please create entitlement first', 'wphr'),
+				__('Please create entitlement first', 'wp-hr-manager' ),
 				add_query_arg([
 					'page' => 'wphr-leave-assign',
 					'tab' => 'assignment',
 				], admin_url('admin.php')),
-				__('Create Entitlement', 'wphr'),
-				__('Create Entitlement', 'wphr')
+				__('Create Entitlement', 'wp-hr-manager' ),
+				__('Create Entitlement', 'wp-hr-manager' )
 			),
 			'date_format' => str_replace(['d', 'm', 'Y'], ['dd', 'mm', 'yy'], wphr_get_option('date_format', 'wphr_settings_general', 'd-m-Y')),
-			'confirmMsg_1' => __('Are you sure?', 'wphr'),
+			'confirmMsg_1' => __('Are you sure?', 'wp-hr-manager' ),
 		));
 		// if its an employee page
 
@@ -250,7 +254,7 @@ class Human_Resource {
 	public function admin_js_templates() {
 		global $current_screen;
 		// main HR menu
-		$hook = str_replace(sanitize_title(__('WPHR Manager', 'wphr')), 'wphr-manager', $current_screen->base);
+		$hook = str_replace(sanitize_title(__('WPHR Manager', 'wp-hr-manager' )), 'wphr-manager', $current_screen->base);
 		switch ($hook) {
 		case 'toplevel_page_wphr-hr':
 			wphr_get_js_template(WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req');
@@ -283,7 +287,7 @@ class Human_Resource {
 			break;
 		}
 		// leave menu
-		$hook = str_replace(sanitize_title(__('WPHR Leave', 'wphr')), 'wphr-leave', $current_screen->base);
+		$hook = str_replace(sanitize_title(__('WPHR Leave', 'wp-hr-manager' )), 'wphr-leave', $current_screen->base);
 		switch ($hook) {
 		case 'wphr-leave_page_wphr-leave-policies':
 			wphr_get_js_template(WPHR_HRM_JS_TMPL . '/leave-policy.php', 'wphr-leave-policy');

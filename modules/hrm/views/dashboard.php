@@ -1,5 +1,5 @@
 <div class="wrap wphr hrm-dashboard">
-    <h2><?php _e( 'HR Management', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'HR Management', 'wp-hr-manager' ); ?></h2>
 
     <div class="wphr-single-container">
 
@@ -16,25 +16,25 @@
                 <div class="badge-container">
                     <div class="badge-wrap badge-green">
                         <div class="badge-inner">
-                            <h3><?php echo number_format_i18n( count( $employees ), 0 ); ?></h3>
-                            <p><?php _e( 'Employees', 'wphr' ); ?></p>
+                            <h3><?php echo esc_html(number_format_i18n( count( $employees ), 0 )); ?></h3>
+                            <p><?php echo esc_html__( 'Employees', 'wp-hr-manager' ); ?></p>
                         </div>
 
                         <div class="badge-footer wp-ui-highlight">
-                            <a href="<?php echo wphr_hr_employee_list_url(); ?>"><?php _e( 'View Employees', 'wphr' ); ?></a>
+                            <a href="<?php echo esc_attr(wphr_hr_employee_list_url()); ?>"><?php echo esc_html__( 'View Employees', 'wp-hr-manager' ); ?></a>
                         </div>
                     </div><!-- .badge-wrap -->
 
                     <div class="badge-wrap badge-red">
                         <div class="badge-inner">
-                            <h3><?php echo number_format_i18n( count( $departments ), 0 ); ?></h3>
-                            <p><?php _e( 'Departments', 'wphr' ); ?></p>
+                            <h3><?php echo esc_html(number_format_i18n( count( $departments ), 0 )); ?></h3>
+                            <p><?php echo esc_html__( 'Departments', 'wp-hr-manager' ); ?></p>
                         </div>
                         <?php
                         if ( is_admin() ) {
                             ?>
                             <div class="badge-footer wp-ui-highlight">
-                                <a href="<?php echo admin_url( 'admin.php?page=wphr-hr-depts' ); ?>"><?php _e( 'View Departments', 'wphr' ); ?></a>
+                                <a href="<?php echo esc_attr(admin_url( 'admin.php?page=wphr-hr-depts' )); ?>"><?php echo esc_html__( 'View Departments', 'wp-hr-manager' ); ?></a>
                             </div>
                             <?php
                         }
@@ -44,14 +44,14 @@
 
                     <div class="badge-wrap badge-aqua">
                         <div class="badge-inner">
-                            <h3><?php echo number_format_i18n( count( $designations ), 0 ); ?></h3>
-                            <p><?php _e( 'Role', 'wphr' ); ?></p>
+                            <h3><?php echo esc_html(number_format_i18n( count( $designations ), 0 )); ?></h3>
+                            <p><?php echo esc_html__( 'Role', 'wp-hr-manager' ); ?></p>
                         </div>
                         <?php
                         if ( is_admin() ) {
                             ?>
                             <div class="badge-footer wp-ui-highlight">
-                                <a href="<?php echo admin_url( 'admin.php?page=wphr-hr-designation' ); ?>"><?php _e( 'View Role', 'wphr' ); ?></a>
+                                <a href="<?php echo esc_attr(admin_url( 'admin.php?page=wphr-hr-designation' )); ?>"><?php echo esc_html__( 'View Role', 'wp-hr-manager' ); ?></a>
                             </div>
                             <?php
                         }

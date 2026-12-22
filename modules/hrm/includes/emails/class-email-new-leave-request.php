@@ -13,11 +13,11 @@ class New_Leave_Request extends Email {
 
 	function __construct() {
 		$this->id = 'new-leave-request';
-		$this->title = __('New Leave Request', 'wphr');
-		$this->description = __('New leave request notification to HR Manager.', 'wphr');
+		$this->title = __('New Leave Request', 'wp-hr-manager' );
+		$this->description = __('New leave request notification to HR Manager.', 'wp-hr-manager' );
 
-		$this->subject = __('New leave request received', 'wphr');
-		$this->heading = __('New Leave Request', 'wphr');
+		$this->subject = __('New leave request received', 'wp-hr-manager' );
+		$this->heading = __('New Leave Request', 'wp-hr-manager' );
 
 		$this->find = [
 			'full-name' => '{employee_name}',
@@ -98,7 +98,7 @@ class New_Leave_Request extends Email {
 			'date_to' => wphr_format_date($request->end_date, $format),
 			'no_days' => $days,
 			'reason' => $request->reason,
-			'requests_url' => sprintf('<a class="button green" href="%s">%s</a>', admin_url('admin.php?page=wphr-leave'), __('View Request', 'wphr')),
+			'requests_url' => sprintf('<a class="button green" href="%s">%s</a>', admin_url('admin.php?page=wphr-leave'), __('View Request', 'wp-hr-manager' )),
 		];
 
 		$subject = $this->get_subject();
@@ -159,28 +159,28 @@ class New_Leave_Request extends Email {
 	public function init_form_fields() {
 		$this->form_fields = [
 			[
-				'title' => __('Subject', 'wphr'),
+				'title' => __('Subject', 'wp-hr-manager' ),
 				'id' => 'subject',
 				'type' => 'text',
-				'description' => sprintf(__('This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'wphr'), $this->subject),
+				'description' => sprintf(__('This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'wp-hr-manager' ), $this->subject),
 				'placeholder' => '',
 				'default' => $this->subject,
 				'desc_tip' => true,
 			],
 			[
-				'title' => __('Email Heading', 'wphr'),
+				'title' => __('Email Heading', 'wp-hr-manager' ),
 				'id' => 'heading',
 				'type' => 'text',
-				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wphr'), $this->heading),
+				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wp-hr-manager' ), $this->heading),
 				'placeholder' => '',
 				'default' => $this->heading,
 				'desc_tip' => true,
 			],
 			[
-				'title' => __('Email Body', 'wphr'),
+				'title' => __('Email Body', 'wp-hr-manager' ),
 				'type' => 'wysiwyg',
 				'id' => 'body',
-				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wphr'), $this->heading),
+				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wp-hr-manager' ), $this->heading),
 				'placeholder' => '',
 				'default' => '',
 				'desc_tip' => true,
@@ -203,10 +203,10 @@ class New_Leave_Request extends Email {
 	function replace_keys() {
 		?>
         <tr valign="top" class="single_select_page">
-            <th scope="row" class="titledesc"><?php _e('Template Tags', 'wphr');?></th>
+            <th scope="row" class="titledesc"><?php echo esc_html__('Template Tags', 'wp-hr-manager' );?></th>
             <td class="forminp">
-                <em><?php _e('You may use these template tags inside subject, heading, body and those will be replaced by original values', 'wphr');?></em>:
-                <?php echo '<code>' . implode('</code>, <code>', $this->find) . '</code>'; ?>
+                <em><?php echo esc_html__('You may use these template tags inside subject, heading, body and those will be replaced by original values', 'wp-hr-manager' );?></em>:
+                <?php echo wp_kses_post('<code>' . implode('</code>, <code>', $this->find) . '</code>'); ?>
             </td>
         </tr>
         <?php

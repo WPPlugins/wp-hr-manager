@@ -73,7 +73,7 @@ class Imap {
         $this->connection = imap_open( $this->mailbox, $username, $password );
 
         if ( ! $this->connection ) {
-            throw new \Exception( 'Cannot connect to Email: ' . imap_last_error() );
+            throw new \Exception( 'Cannot connect to Email: ' . wp_kses_post(imap_last_error()) );
         }
     }
 

@@ -37,13 +37,13 @@ function wphr_hr_get_employee_role() {
 function wphr_hr_get_roles() {
     $roles = [
         wphr_hr_get_manager_role() => [
-            'name'         => __( 'HR Manager', 'wphr' ),
+            'name'         => __( 'HR Manager', 'wp-hr-manager' ),
             'public'       => false,
             'capabilities' => wphr_hr_get_caps_for_role( wphr_hr_get_manager_role() )
         ],
 
         wphr_hr_get_employee_role() => [
-            'name'         => __( 'Employee', 'wphr' ),
+            'name'         => __( 'Employee', 'wp-hr-manager' ),
             'public'       => true,
             'capabilities' => wphr_hr_get_caps_for_role( wphr_hr_get_employee_role() )
         ]
@@ -283,4 +283,138 @@ function wphr_hr_new_admin_as_manager( $user_id ) {
     if ( $user && in_array('administrator', $user->roles) ) {
         $user->add_role( wphr_hr_get_manager_role() );
     }
+}
+
+/**
+ * Whether the current user may manage leave for a given employee.
+ *
+ * HR managers may manage leave for everyone. A line manager is only given the
+ * `wphr_leave_manage` capability because they have direct reports, so they are
+ * limited to those reports, exactly as the leave request list is.
+ *
+ * @since 3.2.1
+ *
+ * @param  int  $employee_id
+ *
+ * @return bool
+ */
+function wphr_hr_can_manage_leave_of( $employee_id ) {
+    $employee_id = absint( $employee_id );
+
+    if ( ! $employee_id || ! current_user_can( 'wphr_leave_manage' ) ) {
+        return false;
+    }
+
+    $user = wp_get_current_user();
+
+    if ( ! current_user_can( 'manage_options' )
+        && ! in_array( wphr_hr_get_manager_role(), $user->roles )
+        && in_array( wphr_hr_get_employee_role(), $user->roles )
+    ) {
+        $reports = array_map( 'absint', get_users_under_line_manager( $user->ID ) );
+
+        if ( $reports ) {
+            return in_array( $employee_id, $reports, true );
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Whether the current user may look up or request leave for a given employee.
+ *
+ * @since 3.2.1
+ *
+ * @param  int  $employee_id
+ *
+ * @return bool
+ */
+function wphr_hr_can_request_leave_for( $employee_id ) {
+    $employee_id = absint( $employee_id );
+
+    return $employee_id && ( get_current_user_id() === $employee_id || wphr_hr_can_manage_leave_of( $employee_id ) );
+}
+
+/**
+ * Whether the current user may act on a given leave request.
+ *
+ * @since 3.2.1
+ *
+ * @param  int  $request_id
+ *
+ * @return bool
+ */
+function wphr_hr_can_manage_leave_request( $request_id ) {
+    $request = \WPHR\HR_MANAGER\HRM\Models\Leave_request::find( absint( $request_id ) );
+
+    return $request && wphr_hr_can_manage_leave_of( $request->user_id );
+}
+
+/**
+ * Whether the current user may change leave policies, holidays and entitlements.
+ *
+ * These are the two capabilities the related admin screens require.
+ *
+ * @since 3.2.1
+ *
+ * @return bool
+ */
+function wphr_hr_can_manage_leave_setup() {
+    return current_user_can( 'wphr_leave_manage' ) && current_user_can( 'wphr_manage_hr_settings' );
+}
+
+/**
+ * Whether a user meta key must never be written from employee profile data.
+ *
+ * @since 3.2.1
+ *
+ * @param  string  $key
+ *
+ * @return bool
+ */
+function wphr_hr_is_reserved_user_meta( $key ) {
+    $key = strtolower( trim( (string) $key ) );
+
+    return '' === $key
+        || '_' === $key[0]
+        || 'session_tokens' === $key
+        || (bool) preg_match( '/(capabilities|user_level|user_roles)$/', $key );
+}
+
+/**
+ * Keep only the profile fields the current user is allowed to save.
+ *
+ * Accepts the plugin's own fields, plus fields created with the custom fields
+ * add-on. Developers adding their own fields can allow them with the
+ * `wphr_hr_employee_allowed_meta_keys` filter.
+ *
+ * @since 3.2.1
+ *
+ * @param  array  $fields    Submitted key => value pairs
+ * @param  array  $own_keys  The plugin's own keys for this group
+ *
+ * @return array
+ */
+function wphr_hr_filter_employee_meta( $fields, $own_keys = array() ) {
+    $allowed = $own_keys;
+    $custom  = get_option( 'wphr-employee-fields' );
+
+    if ( is_array( $custom ) ) {
+        foreach ( $custom as $field ) {
+            if ( isset( $field['name'] ) ) {
+                $allowed[] = $field['name'];
+            }
+        }
+    }
+
+    $allowed = apply_filters( 'wphr_hr_employee_allowed_meta_keys', $allowed, $fields );
+
+    foreach ( array_keys( (array) $fields ) as $key ) {
+        if ( wphr_hr_is_reserved_user_meta( $key ) || ! in_array( (string) $key, array_map( 'strval', $allowed ), true ) ) {
+            unset( $fields[ $key ] );
+        }
+    }
+
+    return $fields;
 }

@@ -3,7 +3,7 @@
 <div class="performance-form-wrap">
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Set Date', 'wphr' ),
+            'label'    => __( 'Set Date', 'wp-hr-manager' ),
             'name'     => 'performance_date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -13,7 +13,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Completion Date', 'wphr' ),
+            'label'    => __( 'Completion Date', 'wp-hr-manager' ),
             'name'     => 'completion_date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -24,7 +24,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Goal Description', 'wphr' ),
+            'label'   => __( 'Goal Description', 'wp-hr-manager' ),
             'name'    => 'goal_description',
             'value'   => '',
             'type'    => 'textarea',
@@ -34,7 +34,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Employee Assessment', 'wphr' ),
+            'label'   => __( 'Employee Assessment', 'wp-hr-manager' ),
             'name'    => 'employee_assessment',
             'value'   => '',
             'type'    => 'textarea',
@@ -44,7 +44,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Supervisor', 'wphr' ),
+            'label'   => __( 'Supervisor', 'wp-hr-manager' ),
             'name'    => 'supervisor',
             'value'   => '',
             'class'   => 'wphr-hrm-select2',
@@ -56,7 +56,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Supervisor Assessment', 'wphr' ),
+            'label'   => __( 'Supervisor Assessment', 'wp-hr-manager' ),
             'name'    => 'supervisor_assessment',
             'value'   => '',
             'type'    => 'textarea',

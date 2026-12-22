@@ -44,7 +44,7 @@ function wphr_get_peoples( $args = [] ) {
     $args        = wp_parse_args( $args, $defaults );
     $people_type = is_array( $args['type'] ) ? implode( '-', $args['type'] ) : $args['type'];
     $cache_key   = 'wphr-people-' . $people_type . '-' . md5( serialize( $args ) );
-    $items       = wp_cache_get( $cache_key, 'wphr' );
+    $items       = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     $pep_tb      = $wpdb->prefix . 'wphr_peoples';
     $pepmeta_tb  = $wpdb->prefix . 'wphr_peoplemeta';
@@ -149,7 +149,7 @@ function wphr_get_peoples( $args = [] ) {
             $items = ( $no_object ) ? $results : wphr_array_to_object( $results );
         }
 
-        wp_cache_set( $cache_key, $items, 'wphr' );
+        wp_cache_set( $cache_key, $items, 'wp-hr-manager' );
     }
 
     return $items;
@@ -167,11 +167,11 @@ function wphr_get_peoples( $args = [] ) {
 function wphr_delete_people( $data = [] ) {
 
     if ( empty( $data['id'] ) ) {
-        return new WP_Error( 'not-ids', __( 'No data found', 'wphr' ) );
+        return new WP_Error( 'not-ids', __( 'No data found', 'wp-hr-manager' ) );
     }
 
     if ( empty( $data['type'] ) ) {
-        return new WP_Error( 'not-types', __( 'No type found', 'wphr' ) );
+        return new WP_Error( 'not-types', __( 'No type found', 'wp-hr-manager' ) );
     }
 
     $people_ids = [];
@@ -229,11 +229,11 @@ function wphr_delete_people( $data = [] ) {
 function wphr_restore_people( $data ) {
 
     if ( empty( $data['id'] ) ) {
-        return new WP_Error( 'not-ids', __( 'No data found', 'wphr' ) );
+        return new WP_Error( 'not-ids', __( 'No data found', 'wp-hr-manager' ) );
     }
 
     if ( empty( $data['type'] ) ) {
-        return new WP_Error( 'not-types', __( 'No type found', 'wphr' ) );
+        return new WP_Error( 'not-types', __( 'No type found', 'wp-hr-manager' ) );
     }
 
     $people_ids = [];
@@ -295,12 +295,12 @@ function wphr_get_peoples_array( $args = [] ) {
  */
 function wphr_get_peoples_count( $type = 'contact' ) {
     $cache_key = 'wphr-people-count-' . $type;
-    $count     = wp_cache_get( $cache_key, 'wphr' );
+    $count     = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     if ( false === $count ) {
         $count = WPHR\HR_MANAGER\Framework\Models\People::type( $type )->count();
 
-        wp_cache_set( $cache_key, $count, 'wphr' );
+        wp_cache_set( $cache_key, $count, 'wp-hr-manager' );
     }
 
     return intval( $count );
@@ -331,15 +331,29 @@ function wphr_get_people_by( $field, $value ) {
     global $wpdb;
 
     if ( empty( $field ) ) {
-        return new WP_Error( 'no-field', __( 'No field provided', 'wphr' ) );
+        return new WP_Error( 'no-field', __( 'No field provided', 'wp-hr-manager' ) );
     }
 
     if ( empty( $value ) ) {
-        return new WP_Error( 'no-value', __( 'No value provided', 'wphr' ) );
+        return new WP_Error( 'no-value', __( 'No value provided', 'wp-hr-manager' ) );
     }
 
-    $cache_key = 'wphr-people-by-' . md5( serialize( $value ) );
-    $people    = wp_cache_get( $cache_key, 'wphr' );
+    // Whitelist the column name: it is interpolated into the query and can
+    // never be safely parameterised, so it must match a known column of the
+    // peoples table. Anything else (e.g. an injected value from check_people)
+    // is rejected outright.
+    $allowed_fields = array(
+        'id', 'user_id', 'first_name', 'last_name', 'company', 'email',
+        'phone', 'mobile', 'other', 'website', 'fax', 'street_1', 'street_2',
+        'city', 'state', 'postal_code', 'country', 'currency', 'created_by',
+    );
+
+    if ( ! in_array( $field, $allowed_fields, true ) ) {
+        return new WP_Error( 'invalid-field', __( 'Invalid field provided', 'wp-hr-manager' ) );
+    }
+
+    $cache_key = 'wphr-people-by-' . md5( $field . '|' . serialize( $value ) );
+    $people    = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     if ( false === $people ) {
 
@@ -351,10 +365,10 @@ function wphr_get_people_by( $field, $value ) {
         ";
 
         if ( is_array( $value ) ) {
-            $separeted_values = "'" . implode( "','", $value ) . "'";
-            $sql .= " WHERE `people`.$field IN ( $separeted_values )";
+            $placeholders = implode( ', ', array_fill( 0, count( $value ), '%s' ) );
+            $sql .= $wpdb->prepare( " WHERE `people`.`{$field}` IN ( $placeholders )", $value );
         } else {
-            $sql .= " WHERE `people`.$field = '$value'";
+            $sql .= $wpdb->prepare( " WHERE `people`.`{$field}` = %s", $value );
         }
 
         $sql .= " GROUP BY people.id ";
@@ -372,7 +386,7 @@ function wphr_get_people_by( $field, $value ) {
             $people = ( ! empty( $results ) ) ? $results[0] : false;
         }
 
-        wp_cache_set( $cache_key, $people, 'wphr' );
+        wp_cache_set( $cache_key, $people, 'wp-hr-manager' );
     }
 
     return $people;
@@ -429,7 +443,7 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
     if ( ! $existing_people->id ) {
         // if an empty type provided
         if ( '' == $people_type ) {
-            return new WP_Error( 'no-type', __( 'No user type provided.', 'wphr' ) );
+            return new WP_Error( 'no-type', __( 'No user type provided.', 'wp-hr-manager' ) );
         }
 
         // Some validation
@@ -437,7 +451,7 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
 
         // check if a valid people type exists in the database
         if ( null === $type_obj ) {
-            return new WP_Error( 'no-type_found', __( 'The people type is invalid.', 'wphr' ) );
+            return new WP_Error( 'no-type_found', __( 'The people type is invalid.', 'wp-hr-manager' ) );
         }
     }
 
@@ -445,7 +459,7 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
         if ( empty( $args['user_id'] ) ) {
             // Check if contact first name or email or phone provided or not
             if ( empty( $args['first_name'] ) && empty( $args['phone'] ) && empty( $args['email'] ) ) {
-                return new WP_Error( 'no-basic-data', __( 'You must need to fillup either first name or phone or email', 'wphr' ) );
+                return new WP_Error( 'no-basic-data', __( 'You must need to fillup either first name or phone or email', 'wp-hr-manager' ) );
             }
         }
     }
@@ -453,13 +467,13 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
     // Check if company name provide or not
     if ( 'company' == $people_type ) {
         if ( empty( $args['company'] ) && empty( $args['phone'] ) && empty( $args['email'] ) ) {
-            return new WP_Error( 'no-company', __( 'You must need to fillup either Company name or email or phone', 'wphr' ) );
+            return new WP_Error( 'no-company', __( 'You must need to fillup either Company name or email or phone', 'wp-hr-manager' ) );
         }
     }
 
     // Check if not empty and valid email
-    if ( ! empty( $args['email'] ) && ! is_email( $args['email'] ) ) {
-        return new WP_Error( 'invalid-email', __( 'Please provide a valid email address', 'wphr' ) );
+    if ( ! empty( $args['email'] ) && ! is_email( (string) $args['email'] ) ) {
+        return new WP_Error( 'invalid-email', __( 'Please provide a valid email address', 'wp-hr-manager' ) );
     }
 
     $errors = apply_filters( 'wphr_people_validation_error', [], $args );
@@ -506,7 +520,7 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
         }
 
         if ( ! $people->id ) {
-            return new WP_Error( 'people-not-created', __( 'Something went wrong, please try again', 'wphr' ) );
+            return new WP_Error( 'people-not-created', __( 'Something went wrong, please try again', 'wp-hr-manager' ) );
         }
     } else {
         $existing_people_by_email = \WPHR\HR_MANAGER\Framework\Models\People::type( $people_type )->where( 'email', $args['email'] )->first();
@@ -533,7 +547,7 @@ function wphr_insert_people( $args = array(), $return_object = false ) {
 
             unset( $args['id'], $args['user_id'], $args['email'], $args['website'] );
 
-            wp_cache_delete( 'wphr_people_id_user_' . $user->ID, 'wphr' );
+            wp_cache_delete( 'wphr_people_id_user_' . $user->ID, 'wp-hr-manager' );
 
             foreach ( $args as $key => $value ) {
                 if ( ! update_user_meta( $user_id, $key, $value ) ) {
@@ -734,7 +748,7 @@ function wphr_convert_to_people( $args = [] ) {
         $people_obj = \WPHR\HR_MANAGER\Framework\Models\People::find( $args['people_id'] );
 
         if ( empty( $people_obj ) ) {
-            return new \WP_Error( 'no-wphr-people', __( 'People not exists', 'wphr' ) );
+            return new \WP_Error( 'no-wphr-people', __( 'People not exists', 'wp-hr-manager' ) );
         }
 
         $type_obj   = \WPHR\HR_MANAGER\Framework\Models\PeopleTypes::name( $type )->first();

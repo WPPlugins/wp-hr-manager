@@ -3,7 +3,7 @@
  * List table class
  */
 class Leave_Policies_List_Table extends WP_List_Table {
-
+    public $page_status;
     function __construct() {
         global $status, $page;
 
@@ -44,7 +44,7 @@ class Leave_Policies_List_Table extends WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e( 'No policies found.', 'wphr' );
+        echo esc_html__( 'No policies found.', 'wp-hr-manager' );
     }
 
     /**
@@ -79,9 +79,9 @@ class Leave_Policies_List_Table extends WP_List_Table {
     function get_columns() {
         $columns = array(
             'cb'             => '<input type="checkbox" />',
-            'name'           => __( 'Policy Name', 'wphr' ),
-            'leave_day'      => __( 'Leave Entitlement', 'wphr' ),
-            'calendar_color' => __( 'Calendar Color', 'wphr' )
+            'name'           => __( 'Policy Name', 'wp-hr-manager' ),
+            'leave_day'      => __( 'Leave Entitlement', 'wp-hr-manager' ),
+            'calendar_color' => __( 'Calendar Color', 'wp-hr-manager' )
         );
 
         return apply_filters( 'wphr_hr_leave_policy_table_cols', $columns );
@@ -98,8 +98,8 @@ class Leave_Policies_List_Table extends WP_List_Table {
 
         $actions           = array();
         $delete_url        = '';
-        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $leave_policy->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );
-        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $leave_policy->id, __( 'Delete this item', 'wphr' ), __( 'Delete', 'wphr' ) );
+        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $leave_policy->id, __( 'Edit this item', 'wp-hr-manager' ), __( 'Edit', 'wp-hr-manager' ) );
+        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $leave_policy->id, __( 'Delete this item', 'wp-hr-manager' ), __( 'Delete', 'wp-hr-manager' ) );
 
         return sprintf( '<a href="#" class="link" data-id="%3$s"><strong>%1$s</strong></a> %2$s', esc_html( $leave_policy->name ), $this->row_actions( $actions ), $leave_policy->id );
     }
@@ -143,7 +143,7 @@ class Leave_Policies_List_Table extends WP_List_Table {
      */
     function get_bulk_actions() {
         $actions = array(
-            'trash'  => __( 'Move to Trash', 'wphr' ),
+            'trash'  => __( 'Move to Trash', 'wp-hr-manager' ),
         );
         return $actions;
     }
@@ -219,7 +219,7 @@ class Leave_Policies_List_Table extends WP_List_Table {
 ?>
 
 <div class="wrap wphr-hr-leave-policy">
-    <h2><?php _e( 'Leave Policies', 'wphr' ); ?> <a href="#" id="wphr-leave-policy-new" class="add-new-h2"><?php _e( 'Add New', 'wphr' ); ?></a></h2>
+    <h2><?php echo esc_html__( 'Leave Policies', 'wp-hr-manager' ); ?> <a href="#" id="wphr-leave-policy-new" class="add-new-h2"><?php echo esc_html__( 'Add New', 'wp-hr-manager' ); ?></a></h2>
 
     <div class="list-table-wrap">
         <div class="list-wrap-inner">

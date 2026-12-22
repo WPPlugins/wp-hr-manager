@@ -22,7 +22,7 @@
 
         $contact_groups = wphr_crm_get_contact_groups( [ 'number' => '-1' ] );
 
-        $groups = ['' => __( '&mdash; Select Group &mdash;', 'wphr' )];
+        $groups = ['' => __( '&mdash; Select Group &mdash;', 'wp-hr-manager' )];
         foreach ( $contact_groups as $group ) {
             $groups[ $group->id ] = $group->name;
         }
@@ -30,35 +30,36 @@
 ?>
 <div class="postbox">
     <div class="inside">
-        <h3><?php _e( 'Import CSV', 'wphr' ); ?></h3>
+        <h3><?php echo esc_html__( 'Import CSV', 'wp-hr-manager' ); ?></h3>
 
-        <form method="post" action="<?php echo admin_url( 'admin.php?page=wphr-tools' ); ?>" enctype="multipart/form-data" id="import_form">
+        <form method="post" action="<?php echo esc_attr( admin_url( 'admin.php?page=wphr-tools' )); ?>" enctype="multipart/form-data" id="import_form">
 
             <table class="form-table">
                 <tbody>
                     <tr>
                         <th>
-                            <label for="type"><?php _e( 'Type', 'wphr' ); ?></label>
+                            <label for="type"><?php echo esc_html__( 'Type', 'wp-hr-manager' ); ?></label>
                         </th>
                         <td>
                             <select name="type" id="type">
                                 <?php foreach ( $import_export_types as $key => $value ) { ?>
-                                    <option value="<?php echo $key; ?>"><?php _e( $value, 'wphr' ); ?></option>
+                                    <option value="<?php echo esc_attr($key); ?>"><?php echo esc_html__( $value, 'wp-hr-manager' ); ?></option>
                                 <?php } ?>
                             </select>
-                            <p class="description"><?php _e( 'Select item type to import.', 'wphr' ); ?></p>
+                            <p class="description"><?php echo esc_html__( 'Select item type to import.', 'wp-hr-manager' ); ?></p>
                         </td>
                     </tr>
                     <tr>
                         <th>
-                            <label for="type"><?php _e( 'CSV File', 'wphr' ); ?> <span class="required">*</span></label>
+                            <label for="type"><?php echo esc_html__( 'CSV File', 'wp-hr-manager' ); ?> <span class="required">*</span></label>
                         </th>
                         <td>
                             <input type="file" name="csv_file" id="csv_file" />
-                            <p class="description"><?php _e( 'Upload a csv file.', 'wphr' ); ?></p>
+                            <p class="description"><?php echo esc_html__( 'Upload a csv file.', 'wp-hr-manager' ); ?></p>
                             <p id="download_sample_wrap">
-                                <input type="hidden" value="<?php echo $csv_sample_url; ?>" />
-                                <a href="<?php echo $csv_sample_url; ?>&type=employee">Download Sample CSV</a>
+                                <input type="hidden" value="<?php echo esc_attr($csv_sample_url); ?>" />
+                            <p class="description"><?php echo esc_html__( 'Select item type to import.', 'wp-hr-manager' ); ?></p>
+                                <a href="<?php echo esc_url( $csv_sample_url); ?>&type=employee">Download Sample CSV</a>
                             </p>
                         </td>
                     </tr>
@@ -66,38 +67,38 @@
                 <tbody id="crm_contact_lifestage_owner_wrap">
                     <tr>
                         <th>
-                            <label for="contact_owner"><?php _e( 'Contact Owner', 'wphr' ); ?></label>
+                            <label for="contact_owner"><?php echo esc_html__( 'Contact Owner', 'wp-hr-manager' ); ?></label>
                         </th>
                         <td>
                             <select name="contact_owner" id="contact_owner">
                                 <?php
                                     $current_user = get_current_user_id();
-                                    echo wphr_html_generate_dropdown( $users, $current_user );
+                                    echo wp_kses_post( wphr_html_generate_dropdown( $users, $current_user ));
                                 ?>
                             </select>
-                            <p class="description"><?php _e( 'Contact owner for contact.', 'wphr' ); ?></p>
+                            <p class="description"><?php echo esc_html__( 'Contact owner for contact.', 'wp-hr-manager' ); ?></p>
                         </td>
                     </tr>
                     <tr>
                         <th>
-                            <label for="life_stage"><?php _e( 'Life Stage', 'wphr' ); ?></label>
+                            <label for="life_stage"><?php echo esc_html__( 'Life Stage', 'wp-hr-manager' ); ?></label>
                         </th>
                         <td>
                             <select name="life_stage" id="life_stage">
-                                <?php echo wphr_html_generate_dropdown( $life_stages ); ?>
+                                <?php echo wp_kses_post(wphr_html_generate_dropdown( $life_stages )); ?>
                             </select>
-                            <p class="description"><?php _e( 'Life stage for contact.', 'wphr' ); ?></p>
+                            <p class="description"><?php echo esc_html__( 'Life stage for contact.', 'wp-hr-manager' ); ?></p>
                         </td>
                     </tr>
                     <tr>
                         <th>
-                            <label for="contact_group"><?php _e( 'Contact Group', 'wphr' ); ?></label>
+                            <label for="contact_group"><?php echo esc_html__( 'Contact Group', 'wp-hr-manager' ); ?></label>
                         </th>
                         <td>
                             <select name="contact_group">
-                                <?php echo wphr_html_generate_dropdown( $groups ); ?>
+                                <?php echo wp_kses_post(wphr_html_generate_dropdown( $groups )); ?>
                             </select>
-                            <p class="description"><?php _e( 'Imported contacts will be subscribed in selected group.', 'wphr' ); ?></p>
+                            <p class="description"><?php echo esc_html__( 'Imported contacts will be subscribed in selected group.', 'wp-hr-manager' ); ?></p>
                         </td>
                     </tr>
                 </tbody>
@@ -108,7 +109,7 @@
             </table>
 
             <?php wp_nonce_field( 'wphr-import-export-nonce' ); ?>
-            <?php submit_button( __( 'Import', 'wphr' ), 'primary', 'wphr_import_csv' ); ?>
+            <?php submit_button( __( 'Import', 'wp-hr-manager' ), 'primary', 'wphr_import_csv' ); ?>
         </form>
     </div><!-- .inside -->
 </div><!-- .postbox -->
@@ -116,9 +117,9 @@
 <?php if ( $is_crm_activated ) { ?>
     <div class="postbox">
         <div class="inside">
-            <h3><?php _e( 'Import Users into CRM', 'wphr' ); ?></h3>
+            <h3><?php echo esc_html__( 'Import Users into CRM', 'wp-hr-manager' ); ?></h3>
 
-            <form method="post" action="<?php echo admin_url( 'admin.php?page=wphr-tools' ); ?>" enctype="multipart/form-data" id="users_import_form">
+            <form method="post" action="<?php echo esc_attr(admin_url( 'admin.php?page=wphr-tools' )); ?>" enctype="multipart/form-data" id="users_import_form">
 
                 <?php
                     global $wp_roles;
@@ -132,49 +133,49 @@
                     <tbody>
                         <tr>
                             <th>
-                                <label for="user_role"><?php _e( 'User Role', 'wphr' ); ?></label>
+                                <label for="user_role"><?php echo esc_html__( 'User Role', 'wp-hr-manager' ); ?></label>
                             </th>
                             <td>
                                 <select name="user_role" class="wphr-select2" id="user_role" multiple="true">
-                                    <?php echo wphr_html_generate_dropdown( $roles, $default_role ); ?>
+                                    <?php echo wp_kses_post(wphr_html_generate_dropdown( $roles, $default_role )); ?>
                                 </select>
-                                <p class="description"><?php _e( 'Selected user role are considered to import.', 'wphr' ); ?></p>
+                                <p class="description"><?php echo esc_html__( 'Selected user role are considered to import.', 'wp-hr-manager' ); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th>
-                                <label for="contact_owner"><?php _e( 'Contact Owner', 'wphr' ); ?></label>
+                                <label for="contact_owner"><?php echo esc_html__( 'Contact Owner', 'wp-hr-manager' ); ?></label>
                             </th>
                             <td>
                                 <select name="contact_owner" id="contact_owner">
                                     <?php
                                         $current_user = get_current_user_id();
-                                        echo wphr_html_generate_dropdown( $users, $current_user );
+                                        echo wp_kses_post(wphr_html_generate_dropdown( $users, $current_user ));
                                     ?>
                                 </select>
-                                <p class="description"><?php _e( 'Contact owner for contact.', 'wphr' ); ?></p>
+                                <p class="description"><?php echo esc_html__( 'Contact owner for contact.', 'wp-hr-manager' ); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th>
-                                <label for="life_stage"><?php _e( 'Life Stage', 'wphr' ); ?></label>
+                                <label for="life_stage"><?php echo esc_html__( 'Life Stage', 'wp-hr-manager' ); ?></label>
                             </th>
                             <td>
                                 <select name="life_stage" id="life_stage">
-                                    <?php echo wphr_html_generate_dropdown( $life_stages ); ?>
+                                    <?php echo wp_kses_post(wphr_html_generate_dropdown( $life_stages )); ?>
                                 </select>
-                                <p class="description"><?php _e( 'Life stage for contact.', 'wphr' ); ?></p>
+                                <p class="description"><?php echo esc_html__( 'Life stage for contact.', 'wp-hr-manager' ); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th>
-                                <label for="contact_group"><?php _e( 'Contact Group', 'wphr' ); ?></label>
+                                <label for="contact_group"><?php echo esc_html__( 'Contact Group', 'wp-hr-manager' ); ?></label>
                             </th>
                             <td>
                                 <select name="contact_group">
-                                    <?php echo wphr_html_generate_dropdown( $groups ); ?>
+                                    <?php echo wp_kses_post(wphr_html_generate_dropdown( $groups )); ?>
                                 </select>
-                                <p class="description"><?php _e( 'Imported contacts will be subscribed in selected group.', 'wphr' ); ?></p>
+                                <p class="description"><?php echo esc_html__( 'Imported contacts will be subscribed in selected group.', 'wp-hr-manager' ); ?></p>
                             </td>
                         </tr>
                     </tbody>
@@ -194,7 +195,7 @@
                 </div>
 
                 <?php wp_nonce_field( 'wphr-import-export-nonce' ); ?>
-                <?php submit_button( __( 'Import', 'wphr' ), 'primary', 'wphr_import_users' ); ?>
+                <?php submit_button( __( 'Import', 'wp-hr-manager' ), 'primary', 'wphr_import_users' ); ?>
             </form>
         </div><!-- .inside -->
     </div><!-- .postbox -->

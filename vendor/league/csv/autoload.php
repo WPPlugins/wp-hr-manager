@@ -11,7 +11,7 @@ spl_autoload_register(function ($class) {
         .DIRECTORY_SEPARATOR
         .'src'
         .DIRECTORY_SEPARATOR
-        .str_replace('\\', DIRECTORY_SEPARATOR, substr($class, strlen($prefix)))
+        .str_replace('\\', DIRECTORY_SEPARATOR, substr($class, strlen( (string) $prefix)))
         .'.php';
     if (!is_readable($file)) {
         return;

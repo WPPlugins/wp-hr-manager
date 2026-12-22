@@ -8,7 +8,7 @@ class Tracker extends \wphr_Insights {
 
     public function __construct() {
 
-        $notice = __( 'Want to help make <strong>WPHR Manager</strong> even more awesome? Allow WPHR to collect non-sensitive diagnostic data and usage information.', 'wphr' );
+        $notice = __( 'Want to help make <strong>WPHR Manager</strong> even more awesome? Allow WPHR to collect non-sensitive diagnostic data and usage information.', 'wp-hr-manager' );
 
         parent::__construct( 'wphr', 'WPHR Manager', WPHR_FILE, $notice );
     }

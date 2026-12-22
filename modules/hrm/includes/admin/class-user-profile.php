@@ -67,8 +67,8 @@ class User_Profile {
         $checked = in_array( wphr_hr_get_manager_role(), $profileuser->roles ) ? 'checked' : '';
         ?>
         <label for="wphr-hr-manager">
-            <input type="checkbox" id="wphr-hr-manager" <?php echo $checked; ?> name="hr_manager" value="<?php echo wphr_hr_get_manager_role(); ?>">
-            <span class="description"><?php _e( 'HR Manager', 'wphr' ); ?></span>
+            <input type="checkbox" id="wphr-hr-manager" <?php echo esc_attr($checked); ?> name="hr_manager" value="<?php echo esc_attr(wphr_hr_get_manager_role()); ?>">
+            <span class="description"><?php echo esc_html__( 'HR Manager', 'wp-hr-manager' ); ?></span>
         </label>
         <?php
     }

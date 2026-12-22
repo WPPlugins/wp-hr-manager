@@ -116,10 +116,14 @@ class Ajax_Handler {
 
         // Check permission
         if (!current_user_can('wphr_leave_manage')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $request_id = isset($_POST['leave_request_id']) ? intval(sanitize_text_field( $_POST['leave_request_id']) ) : 0;
+        if (!wphr_hr_can_manage_leave_request($request_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
         $comments = isset($_POST['reason']) ? sanitize_text_field($_POST['reason']) : '';
 
         global $wpdb;
@@ -143,8 +147,8 @@ class Ajax_Handler {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $holiday = wphr_hr_delete_holidays(array('id' => intval( sanitize_text_field($_POST['id']))));
@@ -160,6 +164,10 @@ class Ajax_Handler {
      */
     function get_holiday() {
         $this->verify_nonce('wp-wphr-hr-nonce');
+
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
 
         $holiday = wphr_hr_get_holidays([
             'id' => sanitize_text_field( absint($_POST['id']) ),
@@ -191,6 +199,10 @@ class Ajax_Handler {
     function get_holidayByLocation() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
         $holiday = wphr_hr_get_holidaysByLocation([
             'id' => sanitize_text_field( absint($_POST['id']) ),
             'number' => -1
@@ -213,6 +225,10 @@ class Ajax_Handler {
     function import_ical() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
         if (isset($_POST['location_id']) && sanitize_text_field($_POST['location_id']) != 0 && !empty($_POST['location_id'])) {
             $location_id = sanitize_text_field($_POST['location_id']);
         } else {
@@ -220,7 +236,7 @@ class Ajax_Handler {
         }
 
         if (empty($_FILES['ics']['tmp_name'])) {
-            $this->send_error(__('File upload error!', 'wphr'));
+            $this->send_error(__('File upload error!', 'wp-hr-manager' ));
         }
 
         /*
@@ -285,8 +301,8 @@ class Ajax_Handler {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
         // Check permission
-        if (!current_user_can('wphr_leave_manage')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
@@ -297,7 +313,7 @@ class Ajax_Handler {
             wphr_hr_delete_entitlement($id, $user_id, $policy_id);
             $this->send_success();
         } else {
-            $this->send_error(__('Somthing wrong !', 'wphr'));
+            $this->send_error(__('Somthing wrong !', 'wp-hr-manager' ));
         }
     }
 
@@ -309,6 +325,8 @@ class Ajax_Handler {
      * @return void
      */
     public function employee_template_refresh() {
+        $this->verify_capability( 'wphr_list_employee' );
+
         ob_start();
         include WPHR_HRM_JS_TMPL . '/new-employee.php';
         $this->send_success(array('content' => ob_get_clean()));
@@ -322,6 +340,8 @@ class Ajax_Handler {
      * @return void
      */
     public function new_dept_tmp_reload() {
+        $this->verify_capability( 'wphr_list_employee' );
+
         ob_start();
         include WPHR_HRM_JS_TMPL . '/new-dept.php';
         $this->send_success(array('content' => ob_get_clean()));
@@ -336,6 +356,7 @@ class Ajax_Handler {
      */
     public function department_get() {
         $this->verify_nonce('wp-wphr-hr-nonce');
+        $this->verify_capability( 'wphr_manage_department' );
 
         $id = isset($_POST['id']) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
@@ -344,7 +365,7 @@ class Ajax_Handler {
             $this->send_success($department);
         }
 
-        $this->send_success(__('Something went wrong!', 'wphr'));
+        $this->send_success(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
     /**
@@ -359,7 +380,7 @@ class Ajax_Handler {
 
         //check permission
         if (!current_user_can('wphr_manage_department')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $title = isset($_POST['title']) ? sanitize_text_field( $_POST['title'] ) : '';
@@ -406,7 +427,7 @@ class Ajax_Handler {
 
         //check permission
         if (!current_user_can('wphr_manage_department')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $id = isset($_POST['id']) ? intval( sanitize_text_field( $_POST['id']) ) : 0;
@@ -417,10 +438,10 @@ class Ajax_Handler {
                 $this->send_error($deleted->get_error_message());
             }
 
-            $this->send_success(__('Department has been deleted', 'wphr'));
+            $this->send_success(__('Department has been deleted', 'wp-hr-manager' ));
         }
 
-        $this->send_error(__('Something went worng!', 'wphr'));
+        $this->send_error(__('Something went worng!', 'wp-hr-manager' ));
     }
 
     /**
@@ -433,7 +454,7 @@ class Ajax_Handler {
 
         //check permission
         if (!current_user_can('wphr_manage_designation')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $title = isset($_POST['title']) ? sanitize_text_field( $_POST['title'] ) : '';
@@ -464,6 +485,7 @@ class Ajax_Handler {
      */
     public function designation_get() {
         $this->verify_nonce('wp-wphr-hr-nonce');
+        $this->verify_capability( 'wphr_manage_designation' );
 
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
@@ -472,7 +494,7 @@ class Ajax_Handler {
             $this->send_success($designation);
         }
 
-        $this->send_error(__('Something went wrong!', 'wphr'));
+        $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
     /**
@@ -485,7 +507,7 @@ class Ajax_Handler {
 
         //check permission
         if (!current_user_can('wphr_manage_designation')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
@@ -497,10 +519,10 @@ class Ajax_Handler {
                 $this->send_error($deleted->get_error_message());
             }
 
-            $this->send_success(__('Role has been deleted', 'wphr'));
+            $this->send_success(__('Role has been deleted', 'wp-hr-manager' ));
         }
 
-        $this->send_error(__('Something went wrong!', 'wphr'));
+        $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
    /**
@@ -524,11 +546,11 @@ class Ajax_Handler {
         // Check permission for editing and adding new employee
         if (isset($posted['user_id']) && $posted['user_id']) {
             if (!current_user_can('wphr_edit_employee', $posted['user_id'])) {
-                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
             }
         } else {
             if (!current_user_can('wphr_create_employee')) {
-                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
             }
         }
 
@@ -539,7 +561,7 @@ class Ajax_Handler {
         }
 
         // we cached empty employee data right after creating, calling from wphr_hr_employee_create method
-        wp_cache_delete('wphr-empl-' . $employee_id, 'wphr');
+        wp_cache_delete('wphr-empl-' . $employee_id, 'wp-hr-manager' );
 
         $employee = new Employee($employee_id);
         $data = $employee->to_array();
@@ -570,10 +592,15 @@ class Ajax_Handler {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
         $employee_id = isset($_REQUEST['id']) ? intval(sanitize_text_field($_REQUEST['id']) ) : 0;
+
+        if (!current_user_can('wphr_view_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
-            $this->send_error(__('Employee does not exists.', 'wphr'));
+            $this->send_error(__('Employee does not exists.', 'wp-hr-manager' ));
         }
 
         $employee = new Employee($user);
@@ -592,7 +619,7 @@ class Ajax_Handler {
 
         // Check permission
         if (!current_user_can('wphr_delete_employee')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $employee_id = isset($_REQUEST['id']) ?  intval(sanitize_text_field($_REQUEST['id']) ) : 0;
@@ -600,7 +627,7 @@ class Ajax_Handler {
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
-            $this->send_error(__('No employee found', 'wphr'));
+            $this->send_error(__('No employee found', 'wp-hr-manager' ));
         }
 
         if (in_array('employee', $user->roles)) {
@@ -608,7 +635,7 @@ class Ajax_Handler {
             wphr_employee_delete($employee_id, $hard);
         }
 
-        $this->send_success(__('Employee has been removed successfully', 'wphr'));
+        $this->send_success(__('Employee has been removed successfully', 'wp-hr-manager' ));
     }
 
     /**
@@ -620,6 +647,7 @@ class Ajax_Handler {
      */
     public function employee_restore() {
         $this->verify_nonce('wp-wphr-hr-nonce');
+        $this->verify_capability( 'wphr_delete_employee' );
 
         global $wpdb;
 
@@ -627,14 +655,14 @@ class Ajax_Handler {
         $user = get_user_by('id', $employee_id);
 
         if (!$user) {
-            $this->send_error(__('No employee found', 'wphr'));
+            $this->send_error(__('No employee found', 'wp-hr-manager' ));
         }
 
         if (in_array('employee', $user->roles)) {
             wphr_employee_restore($employee_id);
         }
 
-        $this->send_success(__('Employee has been restore successfully', 'wphr'));
+        $this->send_success(__('Employee has been restore successfully', 'wp-hr-manager' ));
     }
 
     /**
@@ -648,8 +676,8 @@ class Ajax_Handler {
         $employee_id = isset($_REQUEST['employee_id']) ? intval(sanitize_text_field( $_REQUEST['employee_id']) ) : 0;
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!current_user_can('wphr_manage_jobinfo') || !current_user_can('wphr_edit_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $date = ( empty($_POST['date']) ) ? current_time('mysql') : sanitize_text_field($_POST['date']);
@@ -659,7 +687,7 @@ class Ajax_Handler {
         $additional = serialize($_POST['additional']);
     
         if (!array_key_exists($status, $types)) {
-            $this->send_error(__('Status error', 'wphr'));
+            $this->send_error(__('Status error', 'wp-hr-manager' ));
         }
         $employee = new Employee($employee_id);
 
@@ -668,7 +696,7 @@ class Ajax_Handler {
             $employee->update_employment_status($status, convert_to_data_format( $date ), $comment, $additional);
             $this->send_success();
         }
-        $this->send_error(__('Something went wrong!', 'wphr'));
+        $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
      /**
@@ -682,8 +710,8 @@ class Ajax_Handler {
         $employee_id = isset($_REQUEST['employee_id']) ? intval(sanitize_text_field( $_REQUEST['employee_id']) ) : 0;
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!current_user_can('wphr_manage_jobinfo') || !current_user_can('wphr_edit_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $date = ( empty($_POST['date']) ) ? current_time('mysql') : sanitize_text_field($_POST['date']);
@@ -696,15 +724,15 @@ class Ajax_Handler {
         $reasons = wphr_hr_get_pay_change_reasons();
 
         if (!$pay_rate) {
-            $this->send_error(__('Enter a valid pay rate.', 'wphr'));
+            $this->send_error(__('Enter a valid pay rate.', 'wp-hr-manager' ));
         }
 
         if (!array_key_exists($pay_type, $types)) {
-            $this->send_error(__('Pay Type does not exists.', 'wphr'));
+            $this->send_error(__('Pay Type does not exists.', 'wp-hr-manager' ));
         }
 
         if (!array_key_exists($reason, $reasons)) {
-            $this->send_error(__('Reason does not exists.', 'wphr'));
+            $this->send_error(__('Reason does not exists.', 'wp-hr-manager' ));
         }
 
         $employee = new Employee($employee_id);
@@ -715,7 +743,7 @@ class Ajax_Handler {
             $this->send_success();
         }
 
-        $this->send_error(__('Something went wrong!', 'wphr'));
+        $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
     /**
@@ -733,8 +761,8 @@ class Ajax_Handler {
         $get_module = $wpdb->get_row($query);
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $get_module->user_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!$get_module || !current_user_can('wphr_manage_jobinfo') || !current_user_can('wphr_edit_employee', $get_module->user_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ($get_module->module == 'employment') {
@@ -769,8 +797,8 @@ class Ajax_Handler {
         $employee = new Employee($employee_id);
         if ($employee->id) {
             // Check permission
-            if (!current_user_can('wphr_edit_employee', $employee->id)) {
-                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            if (!current_user_can('wphr_manage_jobinfo') || !current_user_can('wphr_edit_employee', $employee->id)) {
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
             }
 
             do_action('wphr_hr_employee_job_info_create', $employee->id);
@@ -778,7 +806,7 @@ class Ajax_Handler {
             $this->send_success();
         }
 
-        $this->send_error(__('Something went wrong!', 'wphr'));
+        $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
     }
 
 
@@ -795,12 +823,12 @@ class Ajax_Handler {
         // $additional=isset($_POST['additional']) ? sanitize_text_field( $_POST['additional'] ) :0;
         $additional=serialize($_POST['additional']);
         $employee = new Employee($employee_id);
-        print_r($additional);
+        $note_by = get_current_user_id();
 
         if ($employee->id) {
             // Check permission
-            if (!current_user_can('wphr_edit_employee', $employee_id)) {
-                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            if (!current_user_can('wphr_create_review') || !current_user_can('wphr_edit_employee', $employee_id)) {
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
             }
 
             $employee->add_note_field($note_by,$additional);
@@ -832,8 +860,8 @@ class Ajax_Handler {
         $employee = new Employee($employee_id);
         if ($employee->id) {
             // Check permission
-            if (!current_user_can('wphr_edit_employee', $employee_id)) {
-                $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            if (!current_user_can('wphr_create_review') || !current_user_can('wphr_edit_employee', $employee_id)) {
+                $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
             }
           $employee->add_note($note, $note_by, $additional);
         }
@@ -849,6 +877,11 @@ class Ajax_Handler {
         $employee_id = isset($_POST['user_id']) ? intval(sanitize_text_field($_POST['user_id']) ) : 0;
         $total_no = isset($_POST['total_no']) ? intval(sanitize_text_field($_POST['total_no']) ) : 0;
         $offset_no = isset($_POST['offset_no']) ? intval(sanitize_text_field($_POST['offset_no']) ) : 0;
+
+
+        if (!current_user_can('wphr_create_review') || !current_user_can('wphr_edit_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
 
         $employee = new Employee($employee_id);
 
@@ -873,8 +906,14 @@ class Ajax_Handler {
         $employee = new Employee();
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $employee->id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        $note = \WPHR\HR_MANAGER\HRM\Models\Employee_Note::find($note_id);
+
+        if (!$note
+            || !current_user_can('wphr_create_review')
+            || !current_user_can('wphr_edit_employee', $note->user_id)
+            || (!current_user_can('manage_options') && intval($note->comment_by) !== get_current_user_id())
+        ) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ($employee->delete_note($note_id)) {
@@ -909,8 +948,8 @@ class Ajax_Handler {
         ];
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!current_user_can('wphr_create_employee') || !current_user_can('wphr_edit_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $result = wphr_hr_employee_terminate($fields);
@@ -935,12 +974,12 @@ class Ajax_Handler {
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if (!$id) {
-            $this->send_error(__('Something wrong', 'wphr'));
+            $this->send_error(__('Something wrong', 'wp-hr-manager' ));
         }
 
         // Check permission
-        if (!current_user_can('wphr_edit_employee', $id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!current_user_can('wphr_create_employee') || !current_user_can('wphr_edit_employee', $id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         \WPHR\HR_MANAGER\HRM\Models\Employee::where('user_id', $id)->update(['status' => 'active']);
@@ -958,10 +997,13 @@ class Ajax_Handler {
      * @return json
      */
     public function check_user() {
+        // Only used by the new employee form.
+        $this->verify_capability( array( 'wphr_create_employee', 'manage_options' ) );
+
         $email = isset($_REQUEST['email']) ? sanitize_text_field($_REQUEST['email']) : false;
 
         if (!$email) {
-            $this->send_error(__('No email address provided', 'wphr'));
+            $this->send_error(__('No email address provided', 'wp-hr-manager' ));
         }
 
         $user = get_user_by('email', $email);
@@ -977,7 +1019,11 @@ class Ajax_Handler {
         }
 
         // seems like we found one
-        $this->send_error(['type' => 'wp_user', 'data' => $user]);
+        $this->send_error(['type' => 'wp_user', 'data' => [
+            'ID' => $user->ID,
+            'display_name' => $user->display_name,
+            'user_email' => $user->user_email,
+        ]]);
     }
 
     /**
@@ -989,14 +1035,21 @@ class Ajax_Handler {
      */
     public function employee_create_from_wp_user() {
         $this->verify_nonce('wp-wphr-hr-nonce');
+        // Adds the `employee` role to an arbitrary WP user id and creates an HR
+        // record for them: a role-escalation vector without a capability gate.
+        $this->verify_capability( array( 'wphr_create_employee', 'manage_options' ) );
 
         $id = isset($_POST['user_id']) ? sanitize_text_field( $_POST['user_id'] ) : 0;
 
         if (!$id) {
-            $this->send_error(__('User not found', 'wphr'));
+            $this->send_error(__('User not found', 'wp-hr-manager' ));
         }
 
         $user = get_user_by('id', intval($id));
+
+        if ( ! $user ) {
+            $this->send_error(__('User not found', 'wp-hr-manager' ));
+        }
 
         $user->add_role('employee');
 
@@ -1013,7 +1066,7 @@ class Ajax_Handler {
 
             $this->send_success($employee);
         } else {
-            $this->send_error(__('Employee already exist.', 'wphr'));
+            $this->send_error(__('Employee already exist.', 'wp-hr-manager' ));
         }
     }
 
@@ -1028,7 +1081,7 @@ class Ajax_Handler {
         $this->verify_nonce('wp-wphr-hr-nonce');
         $row_id = intval(sanitize_text_field($_POST['id']) );
 
-        \WPHR\HR_MANAGER\HRM\Models\Announcement::find($row_id)->update(['status' => 'read']);
+        \WPHR\HR_MANAGER\HRM\Models\Announcement::where('id', $row_id)->where('user_id', get_current_user_id())->update(['status' => 'read']);
 
         return $this->send_success();
     }
@@ -1049,9 +1102,24 @@ class Ajax_Handler {
             $this->send_error();
         }
 
-        \WPHR\HR_MANAGER\HRM\Models\Announcement::where('post_id', $post_id)->update(['status' => 'read']);
+        $announcement = get_post($post_id);
 
-        $post = get_post($post_id);
+        if (!$announcement || 'wphr_hr_announcement' !== $announcement->post_type) {
+            $this->send_error();
+        }
+
+        $assigned = \WPHR\HR_MANAGER\HRM\Models\Announcement::where('post_id', $post_id)->where('user_id', get_current_user_id());
+
+        // Employees can only open published announcements sent to them.
+        if (!current_user_can(wphr_hr_get_manager_role()) && !current_user_can('wphr_manage_announcement')
+            && ('publish' !== $announcement->post_status || !$assigned->count())
+        ) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
+
+        \WPHR\HR_MANAGER\HRM\Models\Announcement::where('post_id', $post_id)->where('user_id', get_current_user_id())->update(['status' => 'read']);
+
+        $post = $announcement;
         setup_postdata($post);
 
         $post_data = [
@@ -1073,9 +1141,13 @@ class Ajax_Handler {
      */
     public function employee_update_performance() {
 
+        $this->verify_nonce('employee_update_performance');
+
+        $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
+
         // check permission for adding performance
-        if (isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) && !current_user_can('wphr_edit_employee', $_POST['employee_id'])) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!current_user_can('wphr_create_review') || !current_user_can('wphr_edit_employee', $employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $type = isset($_POST['type']) ? sanitize_text_field($_POST['type']) : '';
@@ -1094,8 +1166,8 @@ class Ajax_Handler {
 
             // some basic validations
             $requires = [
-                'performance_date' => __('Review Date', 'wphr'),
-                'reporting_to' => __('Reporting To', 'wphr'),
+                'performance_date' => __('Review Date', 'wp-hr-manager' ),
+                'reporting_to' => __('Reporting To', 'wp-hr-manager' ),
             ];
 
             $fields = [
@@ -1126,8 +1198,8 @@ class Ajax_Handler {
 
             // some basic validations
             $requires = [
-                'performance_date' => __('Reference Date', 'wphr'),
-                'reviewer' => __('Reviewer', 'wphr'),
+                'performance_date' => __('Reference Date', 'wp-hr-manager' ),
+                'reviewer' => __('Reviewer', 'wp-hr-manager' ),
             ];
 
             $fields = [
@@ -1154,8 +1226,8 @@ class Ajax_Handler {
 
             // some basic validations
             $requires = [
-                'performance_date' => __('Reference Date', 'wphr'),
-                'completion_date' => __('Completion Date', 'wphr'),
+                'performance_date' => __('Reference Date', 'wp-hr-manager' ),
+                'completion_date' => __('Completion Date', 'wp-hr-manager' ),
             ];
 
             $fields = [
@@ -1173,16 +1245,20 @@ class Ajax_Handler {
         }
 
 
+        if (!in_array($type, array('reviews', 'comments', 'goals'), true)) {
+            $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+        }
+
         foreach ($requires as $var_name => $label) {
             if (!$$var_name) {
-                $this->send_error(sprintf(__('%s is required', 'wphr'), $label));
+                $this->send_error(sprintf(__('%s is required', 'wp-hr-manager' ), $label));
             }
         }
 
         if (!$review_id) {
             \WPHR\HR_MANAGER\HRM\Models\Performance::create($fields);
         } else {
-            \WPHR\HR_MANAGER\HRM\Models\Performance::find($review_id)->update($fields);
+            \WPHR\HR_MANAGER\HRM\Models\Performance::where('id', $review_id)->where('employee_id', $employee_id)->update($fields);
         }
 
         $this->send_success();
@@ -1199,7 +1275,7 @@ class Ajax_Handler {
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if (!current_user_can('wphr_delete_review')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         \WPHR\HR_MANAGER\HRM\Models\Performance::find($id)->delete();
@@ -1219,7 +1295,7 @@ class Ajax_Handler {
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $exp_id = isset($_POST['exp_id']) ? intval(sanitize_text_field($_POST['exp_id']) ): 0;
@@ -1231,15 +1307,15 @@ class Ajax_Handler {
 
         // some basic validations
         $requires = [
-            'company_name' => __('Company Name', 'wphr'),
-            'job_title' => __('Role', 'wphr'),
-            'from' => __('From date', 'wphr'),
-            'to' => __('To date', 'wphr'),
+            'company_name' => __('Company Name', 'wp-hr-manager' ),
+            'job_title' => __('Role', 'wp-hr-manager' ),
+            'from' => __('From date', 'wp-hr-manager' ),
+            'to' => __('To date', 'wp-hr-manager' ),
         ];
 
         foreach ($requires as $var_name => $label) {
             if (!$$var_name) {
-                $this->send_error(sprintf(__('%s is required', 'wphr'), $label));
+                $this->send_error(sprintf(__('%s is required', 'wp-hr-manager' ), $label));
             }
         }
 
@@ -1256,7 +1332,13 @@ class Ajax_Handler {
             do_action('wphr_hr_employee_experience_new', $fields);
             Work_Experience::create($fields);
         } else {
-            Work_Experience::find($exp_id)->update($fields);
+            $record = Work_Experience::where('employee_id', $employee_id)->find($exp_id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
+            $record->update($fields);
         }
 
         $this->send_success();
@@ -1274,17 +1356,23 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
-            $this->send_error(__('No employee found', 'wphr'));
+            $this->send_error(__('No employee found', 'wp-hr-manager' ));
         }
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ($id) {
+            $record = Work_Experience::where('employee_id', $employee_id)->find($id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
             do_action('wphr_hr_employee_experience_delete', $id);
-            Work_Experience::find($id)->delete();
+            $record->delete();
         }
 
         $this->send_success();
@@ -1302,7 +1390,7 @@ class Ajax_Handler {
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $edu_id = isset($_POST['edu_id']) ? intval(sanitize_text_field($_POST['edu_id']) ) : 0;
@@ -1315,15 +1403,15 @@ class Ajax_Handler {
 
         // some basic validations
         $requires = [
-            'school' => __('School Name', 'wphr'),
-            'degree' => __('Degree', 'wphr'),
-            'field' => __('Field', 'wphr'),
-            'finished' => __('Completion date', 'wphr'),
+            'school' => __('School Name', 'wp-hr-manager' ),
+            'degree' => __('Degree', 'wp-hr-manager' ),
+            'field' => __('Field', 'wp-hr-manager' ),
+            'finished' => __('Completion date', 'wp-hr-manager' ),
         ];
 
         foreach ($requires as $var_name => $label) {
             if (!$$var_name) {
-                $this->send_error(sprintf(__('%s is required', 'wphr'), $label));
+                $this->send_error(sprintf(__('%s is required', 'wp-hr-manager' ), $label));
             }
         }
 
@@ -1341,7 +1429,13 @@ class Ajax_Handler {
             do_action('wphr_hr_employee_education_create', $fields);
             Education::create($fields);
         } else {
-            Education::find($edu_id)->update($fields);
+            $record = Education::where('employee_id', $employee_id)->find($edu_id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
+            $record->update($fields);
         }
 
         $this->send_success();
@@ -1359,17 +1453,23 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
-            $this->send_error(__('No employee found', 'wphr'));
+            $this->send_error(__('No employee found', 'wp-hr-manager' ));
         }
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ($id) {
+            $record = Education::where('employee_id', $employee_id)->find($id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
             do_action('wphr_hr_employee_education_delete', $id);
-            Education::find($id)->delete();
+            $record->delete();
         }
 
         $this->send_success();
@@ -1386,7 +1486,7 @@ class Ajax_Handler {
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $dep_id = isset($_POST['dep_id']) ? intval(sanitize_text_field($_POST['dep_id']) ): 0;
@@ -1396,13 +1496,13 @@ class Ajax_Handler {
 
         // some basic validations
         $requires = [
-            'name' => __('Name', 'wphr'),
-            'relation' => __('Relation', 'wphr'),
+            'name' => __('Name', 'wp-hr-manager' ),
+            'relation' => __('Relation', 'wp-hr-manager' ),
         ];
 
         foreach ($requires as $var_name => $label) {
             if (!$$var_name) {
-                $this->send_error(sprintf(__('%s is required', 'wphr'), $label));
+                $this->send_error(sprintf(__('%s is required', 'wp-hr-manager' ), $label));
             }
         }
 
@@ -1417,7 +1517,13 @@ class Ajax_Handler {
             do_action('wphr_hr_employee_dependents_create', $fields);
             Dependents::create($fields);
         } else {
-            Dependents::find($dep_id)->update($fields);
+            $record = Dependents::where('employee_id', $employee_id)->find($dep_id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
+            $record->update($fields);
         }
 
         $this->send_success();
@@ -1435,17 +1541,23 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
 
         if (!$employee_id) {
-            $this->send_error(__('No employee found', 'wphr'));
+            $this->send_error(__('No employee found', 'wp-hr-manager' ));
         }
 
         // Check permission
         if (!current_user_can('wphr_edit_employee', $employee_id)) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if ($id) {
+            $record = Dependents::where('employee_id', $employee_id)->find($id);
+
+            if (!$record) {
+                $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
+            }
+
             do_action('wphr_hr_employee_dependents_delete', $id);
-            Dependents::find($id)->delete();
+            $record->delete();
         }
 
         $this->send_success();
@@ -1461,8 +1573,8 @@ class Ajax_Handler {
     public function leave_policy_create() {
         $this->verify_nonce('wphr-leave-policy');
 
-        if (!current_user_can('wphr_leave_create_request')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $policy_id = isset($_POST['policy-id']) ? intval(sanitize_text_field($_POST['policy-id']) ) : 0;
@@ -1516,8 +1628,8 @@ class Ajax_Handler {
 
         $this->verify_nonce('wphr-leave-holiday');
 
-        if (!current_user_can('wphr_leave_manage')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $holiday_id = isset($_POST['holiday_id']) ? intval(sanitize_text_field( $_POST['holiday_id']) ) : 0;
@@ -1567,18 +1679,18 @@ class Ajax_Handler {
     public function leave_policy_delete() {
         $this->verify_nonce('wp-wphr-hr-nonce');
 
-        if (!current_user_can('wphr_leave_manage')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+        if (!wphr_hr_can_manage_leave_setup()) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $id = isset($_POST['id']) ? intval(sanitize_text_field($_POST['id']) ) : 0;
         if ($id) {
             wphr_hr_leave_policy_delete($id);
 
-            $this->send_success(__('Policy has been deleted', 'wphr'));
+            $this->send_success(__('Policy has been deleted', 'wp-hr-manager' ));
         }
 
-        $this->send_error(__('Something went worng!', 'wphr'));
+        $this->send_error(__('Something went worng!', 'wp-hr-manager' ));
     }
 
     /**
@@ -1598,7 +1710,11 @@ class Ajax_Handler {
         $id = isset($_POST['employee_id']) && $_POST['employee_id'] ? intval(sanitize_text_field( $_POST['employee_id']) ) : false;
 
         if (!$id) {
-            $this->send_error(__('Please select an employee', 'wphr'));
+            $this->send_error(__('Please select an employee', 'wp-hr-manager' ));
+        }
+
+        if (!wphr_hr_can_request_leave_for($id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where('user_id', $id)->get()->toArray();
@@ -1642,7 +1758,7 @@ class Ajax_Handler {
         $policy_id = isset($_POST['type']) && sanitize_text_field($_POST['type']) ? sanitize_text_field($_POST['type']) : false;
 
         if (!$policy_id) {
-            $this->send_error(__('Please select a policy', 'wphr'));
+            $this->send_error(__('Please select a policy', 'wp-hr-manager' ));
         }
 
         $start_date = isset($_POST['from']) ? convert_to_data_format( sanitize_text_field($_POST['from']) ) : date_i18n('Y-m-d');
@@ -1655,17 +1771,17 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) && sanitize_text_field( $_POST['employee_id'] ) > 0 ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
 
         if ($start_date > $end_date) {
-            $this->send_error(__('Invalid date range', 'wphr'));
+            $this->send_error(__('Invalid date range', 'wp-hr-manager' ));
         }
 
         if (!$valid_date_range) {
-            $this->send_error(sprintf(__('Date range must be within %s to %s', 'wphr'), wphr_format_date($financial_start_date), wphr_format_date($financial_end_date)));
+            $this->send_error(sprintf(__('Date range must be within %s to %s', 'wp-hr-manager' ), wphr_format_date($financial_start_date), wphr_format_date($financial_end_date)));
         }
 
         $leave_record_exist = wphr_hrm_is_leave_recored_exist_between_date($start_date, $end_date, $id);
 
         if ($leave_record_exist) {
-            $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
+            $this->send_error(__('Existing Leave Record found within selected range!', 'wp-hr-manager' ));
         }
 
         if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
@@ -1687,7 +1803,7 @@ class Ajax_Handler {
         }
 
         if (!$is_policy_valid) {
-            $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
+            $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wp-hr-manager' ));
         }
 
         $days = wphr_hr_get_work_days_between_dates($start_date, $end_date, $employee_id);
@@ -1703,7 +1819,7 @@ class Ajax_Handler {
         }
 
         $leave_count = $days['total'];
-        $days['total'] = sprintf('%d %s', $days['total'], _n('day', 'days', $days['total'], 'wphr'));
+        $days['total'] = sprintf('%d %s', $days['total'], _n('day', 'days', $days['total'], 'wp-hr-manager' ));
 		
 		/**
 		* Display leave message base on leave request finacial year
@@ -1736,7 +1852,7 @@ class Ajax_Handler {
             $content = ( $available_arr['balance_string'] ) ? '<span class=\'description green\'>' . $available_arr['balance_string'] . ' Disponible </span>' : '-';
         } else {
             $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
-            $content = sprintf('<span class=\'description\'>%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wphr'), $financial_start_date, $financial_end_date );
+            $content = sprintf('<span class=\'description\'>%d %s ( %s to %s )</span>', number_format_i18n($leave_policy_day), __('days are available', 'wp-hr-manager' ), $financial_start_date, $financial_end_date );
         }
 
         $this->send_success(array('print' => $days, 'leave_count' => $leave_count, 'time_slot' => $time_slot, 'message' => $content));
@@ -1756,14 +1872,18 @@ class Ajax_Handler {
 
         if (!$id) {
             $flag = false;
-            $this->send_error(__('Please select an employee', 'wphr'));
+            $this->send_error(__('Please select an employee', 'wp-hr-manager' ));
+        }
+
+        if (!wphr_hr_can_request_leave_for($id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $policy_id = isset($_POST['type']) && sanitize_text_field($_POST['type']) ? sanitize_text_field($_POST['type']) : false;
 
         if (!$policy_id) {
             $flag = false;
-            $this->send_error(__('Please select a policy', 'wphr'));
+            $this->send_error(__('Please select a policy', 'wp-hr-manager' ));
         }
 
         $start_time = isset($_POST['fromTime']) ? strtotime( sanitize_text_field( $_POST['fromTime']) ) : '';
@@ -1773,17 +1893,17 @@ class Ajax_Handler {
 
         if ($start_time == $end_time) {
             $flag = false;
-            $this->send_error(__('Start-time and End-time can not be same', 'wphr'));
+            $this->send_error(__('Start-time and End-time can not be same', 'wp-hr-manager' ));
         }
 
         if ($start_time > $end_time) {
             $flag = false;
-            $this->send_error(__('Invalid Time range', 'wphr'));
+            $this->send_error(__('Invalid Time range', 'wp-hr-manager' ));
         }
 
         if ($time_diff > 8) {
             //$flag = false;
-            //$this->send_error( sprintf( __( 'Leave Duration Should Be maximum 8 Hours', 'wphr' ) ) );
+            //$this->send_error( sprintf( __( 'Leave Duration Should Be maximum 8 Hours', 'wp-hr-manager' ) ) );
         }
 
         $start_date = sanitize_text_field($_POST['start_date']);
@@ -1795,7 +1915,7 @@ class Ajax_Handler {
         $leave_record_exist = wphr_hrm_is_leave_recored_exist_between_dateTime($start, $end, $id);
 
         if ($leave_record_exist) {
-            $this->send_error(__('Existing Leave Record found within selected Time range!', 'wphr'));
+            $this->send_error(__('Existing Leave Record found within selected Time range!', 'wp-hr-manager' ));
         }
 
         if ($flag == true) {
@@ -1816,7 +1936,11 @@ class Ajax_Handler {
         $employee_id = isset($_POST['employee_id']) && sanitize_text_field($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : false;
 
         if (!$employee_id) {
-            $this->send_error(__('Please select an employee', 'wphr'));
+            $this->send_error(__('Please select an employee', 'wp-hr-manager' ));
+        }
+
+        if (!wphr_hr_can_request_leave_for($employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         $location_id = \WPHR\HR_MANAGER\HRM\Models\Employee::select('location')->where('user_id', $employee_id)->get()->toArray();
@@ -1862,20 +1986,20 @@ class Ajax_Handler {
         if ($policies) {
             ob_start();
             wphr_html_form_input(array(
-                'label' => __('Leave Type', 'wphr'),
+                'label' => __('Leave Type', 'wp-hr-manager' ),
                 'name' => 'leave_policy',
                 'id' => 'wphr-hr-leave-req-leave-policy',
                 'value' => '',
                 'required' => true,
                 'type' => 'select',
-                'options' => array('' => __('- Select -', 'wphr')) + $policies
+                'options' => array('' => __('- Select -', 'wp-hr-manager' )) + $policies
             ));
             $content = ob_get_clean();
 
             return $this->send_success(array('data' => $content, 'time_slot' => $time_slot));
         }
 
-        return $this->send_error(__('Selected user is not entitled to any leave policy. Set leave entitlement to apply for leave', 'wphr'));
+        return $this->send_error(__('Selected user is not entitled to any leave policy. Set leave entitlement to apply for leave', 'wp-hr-manager' ));
     }
 
     /**
@@ -1894,11 +2018,15 @@ class Ajax_Handler {
         $available = 0;
 
         if (!$employee_id) {
-            $this->send_error(__('Please select an employee', 'wphr'));
+            $this->send_error(__('Please select an employee', 'wp-hr-manager' ));
+        }
+
+        if (!wphr_hr_can_request_leave_for($employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
 
         if (!$policy_id) {
-            $this->send_error(__('Please select a policy', 'wphr'));
+            $this->send_error(__('Please select a policy', 'wp-hr-manager' ));
         }
 
         $balance = wphr_hr_leave_get_balance($employee_id);
@@ -1929,7 +2057,7 @@ class Ajax_Handler {
             $content = ( $available_arr['balance_string'] ) ? '<span class="description green">' . $available_arr['balance_string'] . ' Disponible (  )</span>' : '-';
         } else {
             $leave_policy_day = \WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select('value')->where('id', $policy_id)->pluck('value');
-            $content = sprintf('<span class="description">%d </span>', number_format_i18n($leave_policy_day), __('Dias Disponible', 'wphr'), $start, $end);
+            $content = sprintf('<span class="description">%d </span>', number_format_i18n($leave_policy_day), __('Dias Disponible', 'wp-hr-manager' ), $start, $end);
         }
         $this->send_success($content);
     }
@@ -1947,12 +2075,21 @@ class Ajax_Handler {
     public function leave_request() {
 
         if (!wp_verify_nonce( sanitize_text_field( $_POST['_wpnonce'] ), 'wphr-leave-req-new')) {
-            $this->send_error(__('Something went wrong!', 'wphr'));
+            $this->send_error(__('Something went wrong!', 'wp-hr-manager' ));
         }
 
         if (!current_user_can('wphr_leave_create_request')) {
-            $this->send_error(__('You do not have sufficient permissions to do this action', 'wphr'));
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
         }
+
+        // Ownership check: an employee may only file leave for themselves, a line
+        // manager also for their reports, and an HR manager for anyone. In this
+        // data model the employee id is the WP user id.
+        $posted_employee_id = isset( $_POST['employee_id'] ) ? intval( sanitize_text_field( $_POST['employee_id'] ) ) : 0;
+        if ( ! wphr_hr_can_request_leave_for( $posted_employee_id ) ) {
+            $this->send_error( __( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
+        }
+
         $date_array = array();
         $working_hours = get_employee_working_hours( sanitize_text_field( $_POST['employee_id'] ) );
         $length_hours = $working_hours;
@@ -2041,7 +2178,6 @@ class Ajax_Handler {
                         } else {
                             $count--;
                             $date_array[$count]['to_time'] = date('Y-m-d', $i) . ' 23:59:59';
-                            $date_array[$count]['length_hours'] += $working_hours;
                         }
                         $count++;
                         $loop_count++;
@@ -2076,24 +2212,19 @@ class Ajax_Handler {
         if ($start_date < $financial_end_date && $end_date > $financial_end_date) {
             $new_end_date = $financial_end_date;
             $new_start_date = date('Y-m-d', strtotime("$financial_end_date +1 day"));
-            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true);
-
-            if ($is_policy_valid) {
-                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
-				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
-            }else{
-            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
-            }
+            // Each part of the leave counts against its own year, so make sure both years have an allowance before checking them.
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $new_end_date );
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $new_start_date, $end_date );
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true)
+                && wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
         } elseif ($start_date < $financial_start_date && $end_date > $financial_start_date) {
             $new_start_date = $financial_start_date;
             $new_end_date = date('Y-m-d', strtotime("$financial_start_date -1 day"));
-            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $policy_id, $id);
-            if ($is_policy_valid) {
-                $is_policy_valid = wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $policy_id, $id);
-				wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $new_start_date, $end_date );
-            }else{
-            	wphr_hr_add_custom_leave_entitlements( $employee_id, $policy_id, $start_date, $new_end_date );
-            }
+            // Each part of the leave counts against its own year, so make sure both years have an allowance before checking them.
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $new_end_date );
+            wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $new_start_date, $end_date );
+            $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $new_end_date, $leave_policy, $employee_id, true)
+                && wphr_hrm_is_valid_leave_duration($new_start_date, $end_date, $leave_policy, $employee_id, true);
         } else {
 			wphr_hr_add_custom_leave_entitlements( $employee_id, $leave_policy, $start_date, $end_date );
             $is_policy_valid = wphr_hrm_is_valid_leave_duration($start_date, $end_date, $leave_policy, $employee_id, true);
@@ -2101,7 +2232,7 @@ class Ajax_Handler {
 
 
         if (!$is_policy_valid) {
-            $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wphr'));
+            $this->send_error(__('Sorry! You do not have any leave left under this leave policy', 'wp-hr-manager' ));
         }
 
         if ($to_time != 0 && $from_time != 0) {
@@ -2125,8 +2256,8 @@ class Ajax_Handler {
                     'end_date' => $value['to_time'],
                     'reason' => $leave_reason,
                     'length_hours' => $value['length_hours'],
-                    'start_time' => date('H:i:s', $value['from_time']),
-                    'end_time' => date('H:i:s', $value['to_time'])
+                    'start_time' => date('H:i:s', strtotime($value['from_time'])),
+                    'end_time' => date('H:i:s', strtotime($value['to_time']))
                 ));
 
 
@@ -2143,12 +2274,12 @@ class Ajax_Handler {
             }
 
             if ($request_success == true) {
-                $this->send_success(__('Leave request has been submitted successfully!', 'wphr'));
+                $this->send_success(__('Leave request has been submitted successfully!', 'wp-hr-manager' ));
             } else {
                 if ($request_id[$request_count] == false) {
-                    $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
+                    $this->send_error(__('Existing Leave Record found within selected range!', 'wp-hr-manager' ));
                 } else {
-                    $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                    $this->send_error(__('Something went wrong, please try again.', 'wp-hr-manager' ));
                 }
             }
         } else {
@@ -2174,12 +2305,12 @@ class Ajax_Handler {
                     $emailer->trigger($request_id);
                 }
 
-                $this->send_success(__('Leave request has been submitted successfully!', 'wphr'));
+                $this->send_success(__('Leave request has been submitted successfully!', 'wp-hr-manager' ));
             } else {
                 if ($request_id == false) {
-                    $this->send_error(__('Existing Leave Record found within selected range!', 'wphr'));
+                    $this->send_error(__('Existing Leave Record found within selected range!', 'wp-hr-manager' ));
                 } else {
-                    $this->send_error(__('Something went wrong, please try again.', 'wphr'));
+                    $this->send_error(__('Something went wrong, please try again.', 'wp-hr-manager' ));
                 }
             }
         }
@@ -2199,6 +2330,10 @@ class Ajax_Handler {
         $year = isset($_POST['year']) ? intval(sanitize_text_field($_POST['year']) ) : date('Y');
         $employee_id = isset($_POST['employee_id']) ? intval(sanitize_text_field($_POST['employee_id']) ) : 0;
         $policy = isset($_POST['leave_policy']) ? intval(sanitize_text_field($_POST['leave_policy']) ) : 'all';
+
+        if (!current_user_can('wphr_edit_employee', $employee_id) && !wphr_hr_can_request_leave_for($employee_id)) {
+            $this->send_error(__('You do not have sufficient permissions to do this action', 'wp-hr-manager' ));
+        }
 
         $args = array(
             'year' => $year,
@@ -2232,6 +2367,7 @@ class Ajax_Handler {
     public function employee_resend_email() {
         global $wpdb;
         $this->verify_nonce('bulk-employees');
+        $this->verify_capability( wphr_hr_get_manager_role() );
         $emailer = wphr()->emailer->get_email('New_Employee_Welcome');
         $send_login = true;
         $employee_id = (int) sanitize_text_field( $_POST['user_id'] );

@@ -404,7 +404,7 @@ EOHTML;
             $v = $style.$v;
         }
         if ($cchrCount && '>' === substr($v, -1)) {
-            $v = substr($v, 0, -strlen($style));
+            $v = substr($v, 0, -strlen( (string) $style));
         } else {
             $v .= '</span>';
         }

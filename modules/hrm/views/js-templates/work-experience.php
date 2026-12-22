@@ -2,27 +2,27 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Previous Company', 'wphr' ),
+            'label'    => __( 'Previous Company', 'wp-hr-manager' ),
             'name'     => 'company_name',
             'value'    => '{{ data.company_name }}',
             'required' => true,
-            'placeholder' => __( 'ABC Corporation', 'wphr' )
+            'placeholder' => __( 'ABC Corporation', 'wp-hr-manager' )
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Role', 'wphr' ),
+            'label'       => __( 'Role', 'wp-hr-manager' ),
             'name'        => 'job_title',
             'value'       => '{{ data.job_title }}',
             'required'    => true,
-            'placeholder' => __( 'Project Manager', 'wphr' )
+            'placeholder' => __( 'Project Manager', 'wp-hr-manager' )
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'From', 'wphr' ),
+            'label'       => __( 'From', 'wp-hr-manager' ),
             'name'        => 'from',
             'value'       => '{{ data.from }}',
             'required'    => true,
@@ -33,7 +33,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'To', 'wphr' ),
+            'label'       => __( 'To', 'wp-hr-manager' ),
             'name'        => 'to',
             'value'       => '{{ data.to }}',
             'required'    => true,
@@ -44,11 +44,11 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Job Description', 'wphr' ),
+            'label'       => __( 'Job Description', 'wp-hr-manager' ),
             'name'        => 'description',
             'type'        => 'textarea',
             'value'       => '{{ data.description }}',
-            'placeholder' => __( 'Details about the job', 'wphr' )
+            'placeholder' => __( 'Details about the job', 'wp-hr-manager' )
         ) ); ?>
     </div>
 

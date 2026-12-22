@@ -5,7 +5,7 @@ namespace WPHR\HR_MANAGER\HRM;
  * List table class
  */
 class Entitlement_List_Table extends \WP_List_Table {
-
+    public $page_status;
     function __construct() {
         global $status, $page;
 
@@ -64,7 +64,7 @@ class Entitlement_List_Table extends \WP_List_Table {
         }
         ?>
         <div class="alignleft actions">
-            <select name="financial_year"><?php echo wphr_html_generate_dropdown($years, $selected); ?></select>
+            <select name="financial_year"><?php echo wp_kses_post(wphr_html_generate_dropdown($years, $selected)); ?></select>
             <?php submit_button(__('Filter'), 'button', 'filter_entitlement', false); ?>
         </div>
         <?php
@@ -76,7 +76,7 @@ class Entitlement_List_Table extends \WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e('No entitlement found.', 'wphr');
+        echo esc_html__('No entitlement found.', 'wp-hr-manager' );
     }
 
     /**
@@ -131,7 +131,7 @@ class Entitlement_List_Table extends \WP_List_Table {
 
 
             case 'scheduled':
-//                return $scheduled ? sprintf(__('%d days', 'wphr'), number_format_i18n($scheduled)) : '-';
+//                return $scheduled ? sprintf(__('%d days', 'wp-hr-manager' ), number_format_i18n($scheduled)) : '-';
                 return $scheduled_balance_string ? $scheduled_balance_string : '-';
             case 'available':
 
@@ -150,13 +150,13 @@ class Entitlement_List_Table extends \WP_List_Table {
     function get_columns() {
         $columns = array(
             'cb' => '<input type="checkbox" />',
-            'name' => __('Employee Name', 'wphr'),
-            'leave_policy' => __('Leave Policy', 'wphr'),
-            'valid_from' => __('Valid From', 'wphr'),
-            'valid_to' => __('Valid To', 'wphr'),
-            'days' => __('Leave Entitlement', 'wphr'),
-            'scheduled' => __('Scheduled', 'wphr'),
-            'available' => __('Available', 'wphr')
+            'name' => __('Employee Name', 'wp-hr-manager' ),
+            'leave_policy' => __('Leave Policy', 'wp-hr-manager' ),
+            'valid_from' => __('Valid From', 'wp-hr-manager' ),
+            'valid_to' => __('Valid To', 'wp-hr-manager' ),
+            'days' => __('Leave Entitlement', 'wp-hr-manager' ),
+            'scheduled' => __('Scheduled', 'wp-hr-manager' ),
+            'available' => __('Available', 'wp-hr-manager' )
         );
 
         return apply_filters('wphr_hr_entitlement_table_cols', $columns);
@@ -175,7 +175,7 @@ class Entitlement_List_Table extends \WP_List_Table {
         $delete_url = '';
 
         if (wphr_get_option('wphr_debug_mode', 'wphr_settings_general', 0)) {
-            $actions['delete'] = sprintf('<a href="%s" class="submitdelete" data-id="%d" data-user_id="%d" data-policy_id="%d" title="%s">%s</a>', $delete_url, $entitlement->id, $entitlement->user_id, $entitlement->policy_id, __('Delete this item', 'wphr'), __('Delete', 'wphr'));
+            $actions['delete'] = sprintf('<a href="%s" class="submitdelete" data-id="%d" data-user_id="%d" data-policy_id="%d" title="%s">%s</a>', $delete_url, $entitlement->id, $entitlement->user_id, $entitlement->policy_id, __('Delete this item', 'wp-hr-manager' ), __('Delete', 'wp-hr-manager' ));
         }
 
         return sprintf('<a href="%3$s"><strong>%1$s</strong></a> %2$s', esc_html($entitlement->employee_name), $this->row_actions($actions), wphr_hr_url_single_employee($entitlement->user_id));
@@ -215,7 +215,7 @@ class Entitlement_List_Table extends \WP_List_Table {
      */
     function get_bulk_actions() {
         $actions = array(
-            'entitlement_delete' => __('Delete', 'wphr'),
+            'entitlement_delete' => __('Delete', 'wp-hr-manager' ),
         );
         return $actions;
     }

@@ -97,18 +97,18 @@ class Admin_Page {
             return;
         }
 
-        $offer_msg  = __( '<h2><span class="dashicons dashicons-awards"></span> WPHR 4th Year Anniversary Offer</h2>', 'wphr' );
-        $offer_msg .= sprintf( __( '<p>Get <strong class="highlight-text">44&#37; discount</strong> on all extensions also <a target="_blank" href="%1$s"><strong>WIN any product</strong></a> from our 4th year anniversary giveaway. Offer ending soon!</p>', 'wphr' ), 'https://wphrmanager.com/in/4years' );
+        $offer_msg  = __( '<h2><span class="dashicons dashicons-awards"></span> WPHR 4th Year Anniversary Offer</h2>', 'wp-hr-manager' );
+        $offer_msg .= sprintf( __( '<p>Get <strong class="highlight-text">44&#37; discount</strong> on all extensions also <a target="_blank" href="%1$s"><strong>WIN any product</strong></a> from our 4th year anniversary giveaway. Offer ending soon!</p>', 'wp-hr-manager' ), 'https://wphrmanager.com/in/4years' );
         ?>
             <div class="notice is-dismissible" id="wphr-promotional-offer-notice">
                 <table>
                     <tbody>
                         <tr>
                             <td class="image-container">
-                                <img src="<?php echo WPHR_ASSETS . '/images/Barbara-Happy-600px-Trans.png';?>" alt="">
+                                <img src="<?php echo esc_attr(WPHR_ASSETS) . '/images/Barbara-Happy-600px-Trans.png';?>" alt="">
                             </td>
                             <td class="message-container">
-                                <?php echo $offer_msg; ?>
+                                <?php echo wp_kses_post($offer_msg); ?>
                             </td>
                         </tr>
                     </tbody>

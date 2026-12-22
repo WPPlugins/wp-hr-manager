@@ -8,24 +8,24 @@ function wphr_hr_get_reports() {
 
     $reports = [
         'age-profile' => [
-            'title' => __( 'Age Profile', 'wphr' ),
-            'description' => __( 'Shows age breakdown data in your company in different departments.', 'wphr' )
+            'title' => __( 'Age Profile', 'wp-hr-manager' ),
+            'description' => __( 'Shows age breakdown data in your company in different departments.', 'wp-hr-manager' )
         ],
         'gender-profile' => [
-            'title' => __( 'Gender Profile', 'wphr' ),
-            'description' => __( 'Shows differentiation data by age in your company.', 'wphr' )
+            'title' => __( 'Gender Profile', 'wp-hr-manager' ),
+            'description' => __( 'Shows differentiation data by age in your company.', 'wp-hr-manager' )
         ],
         'headcount' => [
-            'title' => __( 'Head Count', 'wphr' ),
-            'description' => __( 'Displays actual number of individuals in your company in different departments.', 'wphr' )
+            'title' => __( 'Head Count', 'wp-hr-manager' ),
+            'description' => __( 'Displays actual number of individuals in your company in different departments.', 'wp-hr-manager' )
         ],
         'salary-history' => [
-            'title' => __( 'Salary History', 'wphr' ),
-            'description' => __( 'Shows Salary History of the employees of your company.', 'wphr' ),
+            'title' => __( 'Salary History', 'wp-hr-manager' ),
+            'description' => __( 'Shows Salary History of the employees of your company.', 'wp-hr-manager' ),
         ],
         'years-of-service' => [
-            'title' => __( 'Years of Service', 'wphr' ),
-            'description' => __( 'Shows longevity and experience report of the employees of your company.', 'wphr' )
+            'title' => __( 'Years of Service', 'wp-hr-manager' ),
+            'description' => __( 'Shows longevity and experience report of the employees of your company.', 'wp-hr-manager' )
         ]
     ];
 

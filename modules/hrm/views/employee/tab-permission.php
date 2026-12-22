@@ -1,6 +1,5 @@
 <div class="permission-tab-wrap">
-    <h3><?php 
-_e( 'Permission Management', 'wphr' );
+    <h3><?php  echo esc_html__('Permission Management', 'wp-hr-manager' );
 
 //$leave=get_option('wphr-emp');
 $fields = get_option( 'wphr-employee-fields');
@@ -40,49 +39,49 @@ if ( $is_manager == 'on' ) {
 }
 
 wphr_html_form_input( array(
-    'label' => __( 'HR Manager', 'wphr' ),
+    'label' => __( 'HR Manager', 'wp-hr-manager' ),
     'name'  => 'enable_manager',
     'type'  => 'checkbox',
     'tag'   => 'div',
     'value' => $is_manager,
-    'help'  => __( 'This Employee is HR Manager', 'wphr' ),
+    'help'  => __( 'This Employee is HR Manager', 'wp-hr-manager' ),
 ) );
 wphr_html_form_input( array(
-    'label'         => __( 'Redirect to user profile page', 'wphr' ),
+    'label'         => __( 'Redirect to user profile page', 'wp-hr-manager' ),
     'name'          => 'enable_profile_redirect',
     'type'          => 'checkbox',
     'tag'           => 'div',
     'value'         => $is_enable_profile_redirect,
-    'help'          => __( 'If it is checked then this will redirect to profile page on login.', 'wphr' ),
+    'help'          => __( 'If it is checked then this will redirect to profile page on login.', 'wp-hr-manager' ),
 ) );
 wphr_html_form_input( array(
-    'label'         => __( 'Receive E-mail Notification', 'wphr' ),
+    'label'         => __( 'Receive E-mail Notification', 'wp-hr-manager' ),
     'name'          => 'receive_mail_for_leaves',
     'type'          => 'checkbox',
     'tag'           => 'div',
     'wrapper_class' => $class,
     'value'         => $is_receive_mail_for_leaves,
-    'help'          => __( 'If it is checked then this HR manager will receive email notification when any employee post leave request.', 'wphr' ),
+    'help'          => __( 'If it is checked then this HR manager will receive email notification when any employee post leave request.', 'wp-hr-manager' ),
 ) );
 wphr_html_form_input( array(
-    'label'         => __( 'Manage Leave', 'wphr' ),
+    'label'         => __( 'Manage Leave', 'wp-hr-manager' ),
     'name'          => 'manage_leave_of_employees',
     'type'          => 'checkbox',
     'tag'           => 'div',
     'wrapper_class' => $class,
     'value'         => $is_manage_leave_of_employees,
-    'help'          => __( 'If it is checked then this HR manager can able to view and manage leave requests of all employees', 'wphr' ),
+    'help'          => __( 'If it is checked then this HR manager can able to view and manage leave requests of all employees', 'wp-hr-manager' ),
 ) );
 ?>
 <input type="hidden" name="current_emp_leave_year" value="<?php 
-echo  $employee->wphr->leave_year ;
+echo  esc_html($employee->wphr->leave_year) ;
 ?>" />
 <input type="hidden" name="current_emp_apply_leave_year" value="<?php 
-echo  $employee->wphr->apply_leave_year ;
+echo  esc_html($employee->wphr->apply_leave_year) ;
 ?>" />
 <?php 
 wphr_html_form_input( array(
-    'label'    => __( 'Leave Year', 'wphr' ),
+    'label'    => __( 'Leave Year', 'wp-hr-manager' ),
     'name'     => 'emp_leave_year',
     'type'     => 'select',
     'tag'      => 'div',
@@ -91,7 +90,7 @@ wphr_html_form_input( array(
     'required' => true,
 ) );
 wphr_html_form_input( array(
-    'label' => __( 'Apply This Leave Year?', 'wphr' ),
+    'label' => __( 'Apply This Leave Year?', 'wp-hr-manager' ),
     'name'  => 'emp_apply_leave_year',
     'tag'   => 'div',
     'type'  => 'checkbox',
@@ -103,7 +102,7 @@ foreach ($permissionarray as $key => $value)
 
     ?>
 
-    <label><?php echo $value['label']; ?>:</label>
+    <label><?php echo esc_html($value['label']); ?>:</label>
     <?php
     # code...
     $name = 'additional['.$value['name'].']';
@@ -111,7 +110,7 @@ foreach ($permissionarray as $key => $value)
            wphr_html_form_input( array(
             'name'        => $name,
             'required'    => true,
-            'placeholder' => __( 'Add a extra field data', 'wphr' ),
+            'placeholder' => __( 'Add a extra field data', 'wp-hr-manager' ),
             'type'        => 'text',
             'custom_attr' => array( 'rows' => 2, 'cols' => 30 )
         ) ); 
@@ -121,21 +120,21 @@ foreach ($permissionarray as $key => $value)
 }?>
 <h3>Extra Field data</h3>
 <?php
-    $additional = unserialize( get_user_meta( $employee->id, 'additional', true ));
+    $additional = unserialize( get_user_meta( $employee->id, 'additional', true ), array('allowed_classes' => false));
    // print_r($additional);
 foreach ($permissionarray as $key1 => $value1)
  {
 
     ?>
     
-    <label><?php echo $value1['label']; ?>:</label>
+    <label><?php echo esc_html($value1['label']); ?>:</label>
 <?php }
 if($additional)
 {
   foreach ($additional as $key2 => $value2) 
   {?>
    <label> <?php
-    echo $value2;
+    echo esc_html($value2);
     ?>
     </label>
     <?php
@@ -152,7 +151,7 @@ do_action( 'wphr_hr_permission_management', $employee );
 ?>
 
         <input type="hidden" name="employee_id" value="<?php 
-echo  $employee->id ;
+echo  esc_attr($employee->id) ;
 ?>
 ">
         <input type="hidden" name="wphr-action" id="wphr-employee-action" value="wphr-hr-employee-permission">
@@ -161,7 +160,7 @@ echo  $employee->id ;
 wp_nonce_field( 'wp-wphr-hr-employee-permission-nonce' );
 ?>
         <?php 
-submit_button( __( 'Update Permission', 'wphr' ), 'primary' );
+submit_button( __( 'Update Permission', 'wp-hr-manager' ), 'primary' );
 
 ?>
 

@@ -41,7 +41,7 @@ class Commands extends \WP_CLI_Command {
         }
 
         $count   = count( $modules );
-        $message = sprintf( _n( 'Aactivated module %s', 'Activated modules %s', $count, 'wphr' ), implode( ', ', $modules ) );
+        $message = sprintf( _n( 'Aactivated module %s', 'Activated modules %s', $count, 'wp-hr-manager' ), implode( ', ', $modules ) );
 
         \WP_CLI::success( $message );
     }
@@ -79,7 +79,7 @@ class Commands extends \WP_CLI_Command {
         }
 
         $count   = count( $modules );
-        $message = sprintf( _n( 'Deactivated module %s', 'Deactivated modules %s', $count, 'wphr' ), implode( ', ', $modules ) );
+        $message = sprintf( _n( 'Deactivated module %s', 'Deactivated modules %s', $count, 'wp-hr-manager' ), implode( ', ', $modules ) );
 
         \WP_CLI::success( $message );
     }

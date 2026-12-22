@@ -173,7 +173,7 @@ class Emogrifier {
     private function clearCache($key) {
         $allowedCacheKeys = array(self::CACHE_KEY_CSS, self::CACHE_KEY_SELECTOR, self::CACHE_KEY_XPATH, self::CACHE_KEY_CSS_DECLARATION_BLOCK);
         if (!in_array($key, $allowedCacheKeys, true)) {
-            throw new InvalidArgumentException('Invalid cache key: ' . $key, 1391822035);
+            throw new InvalidArgumentException('Invalid cache key: ' . esc_html($key), 1391822035);
         }
 
         $this->caches[$key] = array();
@@ -270,7 +270,7 @@ class Emogrifier {
             $allSelectors = array();
             foreach ($matches as $key => $selectorString) {
                 // if there is a blank definition, skip
-                if (!strlen(trim($selectorString[2]))) {
+                if (!strlen( (string) trim($selectorString[2]))) {
                     continue;
                 }
 
@@ -653,7 +653,7 @@ class Emogrifier {
      * @return string
      */
     private function matchIdAttributes(array $match) {
-        return (strlen($match[1]) ? $match[1] : '*') . '[@id="' . $match[2] . '"]';
+        return (strlen( (string) $match[1]) ? $match[1] : '*') . '[@id="' . $match[2] . '"]';
     }
 
     /**
@@ -662,7 +662,7 @@ class Emogrifier {
      * @return string
      */
     private function matchClassAttributes(array $match) {
-        return (strlen($match[1]) ? $match[1] : '*') . '[contains(concat(" ",@class," "),concat(" ","' .
+        return (strlen( (string) $match[1]) ? $match[1] : '*') . '[contains(concat(" ",@class," "),concat(" ","' .
             implode(
                 '"," "))][contains(concat(" ",@class," "),concat(" ","',
                 explode('.', substr($match[2], 1))
@@ -733,7 +733,7 @@ class Emogrifier {
 
             $multiplier = str_ireplace('n', '', $multipleTerm);
 
-            if (!strlen($multiplier)) {
+            if (!strlen( (string) $multiplier)) {
                 $multiplier = 1;
             } elseif ($multiplier == 0) {
                 return array(self::INDEX => $index);

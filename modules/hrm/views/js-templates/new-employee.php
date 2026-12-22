@@ -5,7 +5,7 @@
     <fieldset class="no-border">
         <ol class="form-fields">
             <li>
-                <?php wphr_html_form_label(__('Employee Photo', 'wphr'), 'full-name');?>
+                <?php wphr_html_form_label(__('Employee Photo', 'wp-hr-manager' ), 'full-name');?>
 
                 <div class="photo-container">
                     <input type="hidden" name="personal[photo_id]" id="emp-photo-id" value="{{ data.avatar.id }}">
@@ -14,18 +14,18 @@
                         <img src="{{ data.avatar.url }}" alt="" />
                         <a href="#" class="wphr-remove-photo">&times;</a>
                     <# } else { #>
-                        <a href="#" id="wphr-set-emp-photo" class="button button-small"><?php _e('Upload Employee Photo', 'wphr');?></a>
+                        <a href="#" id="wphr-set-emp-photo" class="button button-small"><?php echo esc_html__('Upload Employee Photo', 'wp-hr-manager' );?></a>
                     <# } #>
                 </div>
             </li>
 
             <li class="full-width name-container clearfix">
-                <?php wphr_html_form_label(__('Full Name', 'wphr'), 'full-name', true);?>
+                <?php wphr_html_form_label(__('Full Name', 'wp-hr-manager' ), 'full-name', true);?>
 
                 <ol class="fields-inline">
                     <li>
                         <?php wphr_html_form_input(array(
-	'label' => __('First Name', 'wphr'),
+	'label' => __('First Name', 'wp-hr-manager' ),
 	'name' => 'personal[first_name]',
 	'id' => 'first_name',
 	'value' => '{{ data.name.first_name }}',
@@ -35,7 +35,7 @@
                     </li>
                     <li class="middle-name">
                         <?php wphr_html_form_input(array(
-	'label' => __('Middle Name', 'wphr'),
+	'label' => __('Middle Name', 'wp-hr-manager' ),
 	'name' => 'personal[middle_name]',
 	'id' => 'middle_name',
 	'value' => '{{ data.name.middle_name }}',
@@ -44,7 +44,7 @@
                     </li>
                     <li>
                         <?php wphr_html_form_input(array(
-	'label' => __('Last Name', 'wphr'),
+	'label' => __('Last Name', 'wp-hr-manager' ),
 	'name' => 'personal[last_name]',
 	'id' => 'last_name',
 	'value' => '{{ data.name.last_name }}',
@@ -60,7 +60,7 @@
             <?php if (current_user_can('wphr_edit_employee')): ?>
                 <li>
                     <?php wphr_html_form_input(array(
-	'label' => __('Employee ID', 'wphr'),
+	'label' => __('Employee ID', 'wp-hr-manager' ),
 	'name' => 'personal[employee_id]',
 	'value' => '{{ data.employee_id }}',
 ));?>
@@ -70,7 +70,7 @@
             <?php endif;?>
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Email', 'wphr'),
+	'label' => __('Email', 'wp-hr-manager' ),
 	'name' => 'user_email',
 	'value' => '{{ data.user_email }}',
 	'id' => 'wphr-hr-user-email',
@@ -84,14 +84,14 @@
     </fieldset>
     <?php if (current_user_can('wphr_edit_employee')): ?>
         <fieldset>
-            <legend><?php _e('Work', 'wphr')?></legend>
+            <legend><?php echo esc_html__('Work', 'wp-hr-manager' )?></legend>
 
             <ol class="form-fields two-col">
 
             <# if ( ! data.id ) { #>
                 <li class="wphr-hr-js-department" data-selected="{{ data.work.department }}">
                     <?php wphr_html_form_input(array(
-	'label' => __('Department', 'wphr'),
+	'label' => __('Department', 'wp-hr-manager' ),
 	'name' => 'work[department]',
 	'value' => '',
 	'class' => 'wphr-hrm-select2-add-more wphr-hr-dept-drop-down',
@@ -103,7 +103,7 @@
 
                 <li data-selected="{{ data.work.designation }}">
                     <?php wphr_html_form_input(array(
-	'label' => __('Role', 'wphr'),
+	'label' => __('Role', 'wp-hr-manager' ),
 	'name' => 'work[designation]',
 	'value' => '{{ data.work.designation }}',
 	'class' => 'wphr-hrm-select2-add-more wphr-hr-desi-drop-down',
@@ -114,7 +114,7 @@
                 </li>
                 <li>
                     <?php wphr_html_form_input(array(
-	'label' => __('Detailed Title', 'wphr'),
+	'label' => __('Detailed Title', 'wp-hr-manager' ),
 	'name' => 'work[job_title_detail]',
 	'value' => '{{ data.work.job_title_detail }}',
 	'type' => 'text',
@@ -124,13 +124,13 @@
                 <li data-selected="{{ data.work.type }}">
                     <?php
 wphr_html_form_input(array(
-	'label' => __('Employee Type', 'wphr'),
+	'label' => __('Employee Type', 'wp-hr-manager' ),
 	'name' => 'work[type]',
 	'value' => '{{ data.work.type }}',
 	'class' => 'wphr-hrm-select2',
 	'type' => 'select',
 	'required' => true,
-	'options' => array('' => __('- Select -', 'wphr')) + wphr_hr_get_employee_types(),
+	'options' => array('' => __('- Select -', 'wp-hr-manager' )) + wphr_hr_get_employee_types(),
 ));
 ?>
                 </li>
@@ -138,13 +138,13 @@ wphr_html_form_input(array(
                 <li data-selected="{{ data.work.status }}">
                     <?php
 wphr_html_form_input(array(
-	'label' => __('Employee Status', 'wphr'),
+	'label' => __('Employee Status', 'wp-hr-manager' ),
 	'name' => 'work[status]',
 	'value' => '{{ data.work.status }}',
 	'class' => 'wphr-hrm-select2',
 	'type' => 'select',
 	'required' => true,
-	'options' => array('' => __('- Select -', 'wphr')) + wphr_hr_get_employee_statuses(),
+	'options' => array('' => __('- Select -', 'wp-hr-manager' )) + wphr_hr_get_employee_statuses(),
 ));
 ?>
                 </li>
@@ -153,19 +153,19 @@ wphr_html_form_input(array(
 
                 <li data-selected="{{ data.work.hiring_source }}">
                     <?php wphr_html_form_input(array(
-	'label' => __('Source of Hire', 'wphr'),
+	'label' => __('Source of Hire', 'wp-hr-manager' ),
 	'name' => 'work[hiring_source]',
 	'value' => '{{ data.work.hiring_source }}',
 	'class' => 'wphr-hrm-select2',
 	'type' => 'select',
-	'options' => array('-1' => __('- Select -', 'wphr')) + wphr_hr_get_employee_sources(),
+	'options' => array('-1' => __('- Select -', 'wp-hr-manager' )) + wphr_hr_get_employee_sources(),
 ));?>
                 </li>
 
                 <li>
                     <?php
 wphr_html_form_input(array(
-	'label' => __('Date of Hire', 'wphr'),
+	'label' => __('Date of Hire', 'wp-hr-manager' ),
 	'name' => 'work[hiring_date]',
 	'value' => '{{ data.work.hiring_date }}',
 	'required' => true,
@@ -179,7 +179,7 @@ wphr_html_form_input(array(
 
                     <li>
                         <?php wphr_html_form_input(array(
-	'label' => __('Pay Rate', 'wphr'),
+	'label' => __('Pay Rate', 'wp-hr-manager' ),
 	'name' => 'work[pay_rate]',
 	'value' => '{{ data.work.pay_rate }}',
 	'type' => 'text',
@@ -188,12 +188,12 @@ wphr_html_form_input(array(
 
                     <li data-selected="{{ data.work.pay_type }}">
                         <?php wphr_html_form_input(array(
-	'label' => __('Pay Type', 'wphr'),
+	'label' => __('Pay Type', 'wp-hr-manager' ),
 	'name' => 'work[pay_type]',
 	'value' => '{{ data.work.pay_type }}',
 	'class' => 'wphr-hrm-select2',
 	'type' => 'select',
-	'options' => array('-1' => __('- Select -', 'wphr')) + wphr_hr_get_pay_type(),
+	'options' => array('-1' => __('- Select -', 'wp-hr-manager' )) + wphr_hr_get_pay_type(),
 ));?>
                     </li>
 
@@ -201,7 +201,7 @@ wphr_html_form_input(array(
 
                 <li data-selected="{{ data.work.location }}">
                     <?php wphr_html_form_input(array(
-	'label' => __('Location', 'wphr'),
+	'label' => __('Location', 'wp-hr-manager' ),
 	'name' => 'work[location]',
 	'value' => '{{ data.work.location }}',
 	'custom_attr' => array('data-id' => 'wphr-company-new-location'),
@@ -214,7 +214,7 @@ wphr_html_form_input(array(
 
                 <li>
                     <?php wphr_html_form_input(array(
-	'label' => __('Work Phone', 'wphr'),
+	'label' => __('Work Phone', 'wp-hr-manager' ),
 	'name' => 'personal[work_phone]',
 	'value' => '{{ data.personal.work_phone }}',
 ));?>
@@ -226,7 +226,7 @@ wphr_html_form_input(array(
             </ol>
             <ol class="form-fields">
                 <li class="full-width reporting-to-container clearfix">
-                    <?php wphr_html_form_label(__('Reporting To', 'wphr'), 'reporting-to', true);?>
+                    <?php wphr_html_form_label(__('Reporting To', 'wp-hr-manager' ), 'reporting-to', true);?>
 
                     <ol class="fields-inline">
                         <li data-selected="{{ data.work.reporting_to }}">
@@ -242,7 +242,7 @@ wphr_html_form_input(array(
                         </li>
                         <li data-selected="{{ data.work.send_mail_to_reporter }}">
                             <?php wphr_html_form_input(array(
-	'label' => __('Receive E-mail Notification', 'wphr'),
+	'label' => __('Receive E-mail Notification', 'wp-hr-manager' ),
 	'name' => 'work[send_mail_to_reporter]',
 	'id' => 'send_mail_to_reporter',
 	'type' => 'checkbox',
@@ -250,7 +250,7 @@ wphr_html_form_input(array(
                         </li>
                         <li data-selected="{{ data.work.manage_leave_by_reporter }}">
                             <?php wphr_html_form_input(array(
-	'label' => __('Manage Leave', 'wphr'),
+	'label' => __('Manage Leave', 'wp-hr-manager' ),
 	'name' => 'work[manage_leave_by_reporter]',
 	'id' => 'manage_leave_by_reporter',
 	'type' => 'checkbox',
@@ -264,7 +264,7 @@ if ($wed_birthday_option == 'yes') {
 
                          <li data-selected="{{ data.work.anniversary_permission}}">
                             <?php wphr_html_form_input(array(
-		'label' => __('Annual Anniversary', 'wphr'),
+		'label' => __('Annual Anniversary', 'wp-hr-manager' ),
 		'name' => 'work[anniversary_permission]',
 		'id' => 'anniversary_permission',
 		'type' => 'checkbox',
@@ -281,7 +281,7 @@ if ($wed_work_option == 'yes') {
 
                          <li data-selected="{{ data.work.work_permission}}">
                             <?php wphr_html_form_input(array(
-		'label' => __('Work Anniversary', 'wphr'),
+		'label' => __('Work Anniversary', 'wp-hr-manager' ),
 		'name' => 'work[work_permission]',
 		'id' => 'work_permission',
 		'type' => 'checkbox',
@@ -299,7 +299,7 @@ if ($wed_office_option == 'yes') {
 
                          <li data-selected="{{ data.work.inout_office}}">
                             <?php wphr_html_form_input(array(
-		'label' => __('InOut office', 'wphr'),
+		'label' => __('InOut office', 'wp-hr-manager' ),
 		'name' => 'work[inout_office]',
 		'id' => 'inout_office',
 		'type' => 'checkbox',
@@ -313,12 +313,12 @@ if ($wed_office_option == 'yes') {
         </fieldset>
     <?php endif;?>
     <fieldset>
-        <legend><?php _e('Personal Details', 'wphr')?></legend>
+        <legend><?php echo esc_html__('Personal Details', 'wp-hr-manager' )?></legend>
 
         <ol class="form-fields two-col">
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Mobile', 'wphr'),
+	'label' => __('Mobile', 'wp-hr-manager' ),
 	'name' => 'personal[mobile]',
 	'value' => '{{ data.personal.mobile }}',
 ));?>
@@ -326,7 +326,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Phone', 'wphr'),
+	'label' => __('Phone', 'wp-hr-manager' ),
 	'name' => 'personal[phone]',
 	'value' => '{{ data.personal.phone }}',
 ));?>
@@ -334,7 +334,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Other Email', 'wphr'),
+	'label' => __('Other Email', 'wp-hr-manager' ),
 	'name' => 'personal[other_email]',
 	'value' => '{{ data.personal.other_email }}',
 	'type' => 'email',
@@ -343,7 +343,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Date of Birth', 'wphr'),
+	'label' => __('Date of Birth', 'wp-hr-manager' ),
 	'name' => 'work[date_of_birth]',
 	'value' => '{{ data.work.date_of_birth }}',
 	'class' => 'wphr-date-field',
@@ -352,7 +352,7 @@ if ($wed_office_option == 'yes') {
 
             <li data-selected="{{ data.personal.nationality }}">
                 <?php wphr_html_form_input(array(
-	'label' => __('Nationality', 'wphr'),
+	'label' => __('Nationality', 'wp-hr-manager' ),
 	'name' => 'personal[nationality]',
 	'value' => '{{ data.personal.nationality }}',
 	'class' => 'wphr-hrm-select2',
@@ -363,7 +363,7 @@ if ($wed_office_option == 'yes') {
 
             <li data-selected="{{ data.personal.gender }}">
                 <?php wphr_html_form_input(array(
-	'label' => __('Gender', 'wphr'),
+	'label' => __('Gender', 'wp-hr-manager' ),
 	'name' => 'personal[gender]',
 	'value' => '{{ data.personal.gender }}',
 	'class' => 'wphr-hrm-select2',
@@ -374,7 +374,7 @@ if ($wed_office_option == 'yes') {
 
             <li data-selected="{{ data.personal.marital_status }}">
                 <?php wphr_html_form_input(array(
-	'label' => __('Marital Status', 'wphr'),
+	'label' => __('Marital Status', 'wp-hr-manager' ),
 	'name' => 'personal[marital_status]',
 	'value' => '{{ data.personal.marital_status }}',
 	'class' => 'wphr-hrm-select2',
@@ -385,7 +385,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Driving License', 'wphr'),
+	'label' => __('Driving License', 'wp-hr-manager' ),
 	'name' => 'personal[driving_license]',
 	'value' => '{{ data.personal.driving_license }}',
 ));?>
@@ -393,7 +393,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Hobbies', 'wphr'),
+	'label' => __('Hobbies', 'wp-hr-manager' ),
 	'name' => 'personal[hobbies]',
 	'value' => '{{ data.personal.hobbies }}',
 ));?>
@@ -401,7 +401,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Website', 'wphr'),
+	'label' => __('Website', 'wp-hr-manager' ),
 	'name' => 'personal[user_url]',
 	'value' => '{{ data.personal.user_url }}',
 	'type' => 'url',
@@ -410,7 +410,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Address 1', 'wphr'),
+	'label' => __('Address 1', 'wp-hr-manager' ),
 	'name' => 'personal[street_1]',
 	'value' => '{{ data.personal.street_1 }}',
 ));?>
@@ -418,7 +418,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Address 2', 'wphr'),
+	'label' => __('Address 2', 'wp-hr-manager' ),
 	'name' => 'personal[street_2]',
 	'value' => '{{ data.personal.street_2 }}',
 ));?>
@@ -426,46 +426,46 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('City', 'wphr'),
+	'label' => __('City', 'wp-hr-manager' ),
 	'name' => 'personal[city]',
 	'value' => '{{ data.personal.city }}',
 ));?>
             </li>
 
             <li data-selected="{{ data.personal.country }}">
-                <label for="wphr-popup-country"><?php _e('Country', 'wphr');?></label>
+                <label for="wphr-popup-country"><?php echo esc_html__('Country', 'wp-hr-manager' );?></label>
                 <select name="personal[country]" id="wphr-popup-country" class="wphr-country-select select2" data-parent="ol">
                     <?php $country = \WPHR\HR_MANAGER\Countries::instance();?>
-                    <?php echo $country->country_dropdown(); ?>
+                    <?php echo wp_kses_post($country->country_dropdown()); ?>
                 </select>
             </li>
 
              <li data-selected="{{ data.personal.state }}">
                 <?php wphr_html_form_input(array(
-	'label' => __('Province / State', 'wphr'),
+	'label' => __('Province / State', 'wp-hr-manager' ),
 	'name' => 'personal[state]',
 	'value' => '{{data.personal.state}}',
 	//  'id'      => 'wphr-state',
 	// 'type'    => 'select',
 	// 'class'   => 'wphr-state-select',
-	// 'options' => array( '' => __( '- Select -', 'wphr' ) )
+	// 'options' => array( '' => __( '- Select -', 'wp-hr-manager' ) )
 ));?>
             </li>
 
             <!-- <li data-selected="{{ data.personal.state }}">
                 <?php wphr_html_form_input(array(
-	'label' => __('Province / State', 'wphr'),
+	'label' => __('Province / State', 'wp-hr-manager' ),
 	'name' => 'personal[state]',
 	'id' => 'wphr-state',
 	'type' => 'select',
 	'class' => 'wphr-state-select',
-	'options' => array('' => __('- Select -', 'wphr')),
+	'options' => array('' => __('- Select -', 'wp-hr-manager' )),
 ));?>
             </li> -->
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Post Code/Zip Code', 'wphr'),
+	'label' => __('Post Code/Zip Code', 'wp-hr-manager' ),
 	'name' => 'personal[postal_code]',
 	'value' => '{{ data.personal.postal_code }}',
 ));?>
@@ -473,7 +473,7 @@ if ($wed_office_option == 'yes') {
 
             <li>
                 <?php wphr_html_form_input(array(
-	'label' => __('Biography', 'wphr'),
+	'label' => __('Biography', 'wp-hr-manager' ),
 	'name' => 'personal[description]',
 	'value' => '{{ data.personal.description }}',
 	'type' => 'textarea',
@@ -492,9 +492,9 @@ if ($wed_office_option == 'yes') {
             <ol class="form-fields">
                 <li>
                     <?php wphr_html_form_input(array(
-	'label' => __('Notification', 'wphr'),
+	'label' => __('Notification', 'wp-hr-manager' ),
 	'name' => 'user_notification',
-	'help' => __('Send the employee an welcome email.', 'wphr'),
+	'help' => __('Send the employee an welcome email.', 'wp-hr-manager' ),
 	'type' => 'checkbox',
 ));?>
                 </li>
@@ -503,7 +503,7 @@ if ($wed_office_option == 'yes') {
                     <?php wphr_html_form_input(array(
 	'label' => '&nbsp;',
 	'name' => 'login_info',
-	'help' => __('Send the login details as well. If <code>{login_info}</code> present.', 'wphr'),
+	'help' => __('Send the login details as well. If <code>{login_info}</code> present.', 'wp-hr-manager' ),
 	'type' => 'checkbox',
 ));?>
                 </li>

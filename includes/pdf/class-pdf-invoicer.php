@@ -1,6 +1,14 @@
 <?php
 namespace WPHR\HR_MANAGER;
 
+// Pin FPDF at this plugin's own complete font set even when another
+// plugin's bundled FPDF class won the global class_exists('FPDF') race -
+// a trimmed foreign font dir would otherwise fatal on SetFont (the
+// estate shared-vendor convention, 2026-07-11).
+if ( ! defined( 'FPDF_FONTPATH' ) && file_exists( __DIR__ . '/font/helveticab.php' ) ) {
+	define( 'FPDF_FONTPATH', __DIR__ . '/font/' );
+}
+
 class PDF_Invoicer extends FPDF {
 
 	public $font;
@@ -537,7 +545,7 @@ class PDF_Invoicer extends FPDF {
 
 		$hex = str_replace( "#", "", $hex );
 
-		if ( strlen( $hex ) == 3 ) {
+		if ( strlen( (string) $hex ) == 3 ) {
 			$r = hexdec( substr( $hex, 0, 1 ) . substr( $hex, 0, 1 ) );
 			$g = hexdec( substr( $hex, 1, 1 ) . substr( $hex, 1, 1 ) );
 			$b = hexdec( substr( $hex, 2, 1 ) . substr( $hex, 2, 1 ) );
@@ -708,7 +716,7 @@ class PDF_Invoicer extends FPDF {
 		$Aguid = "";                                                                      // Création des guides de choix ABC
 		$Bguid = "";
 		$Cguid = "";
-		for ( $i = 0; $i < strlen( $code ); $i++ ) {
+		for ( $i = 0; $i < strlen( (string) $code ); $i++ ) {
 			$needle = substr( $code, $i, 1 );
 			$Aguid .= ( ( strpos( $this->Aset, $needle ) === false ) ? "N" : "O" );
 			$Bguid .= ( ( strpos( $this->Bset, $needle ) === false ) ? "N" : "O" );
@@ -731,7 +739,7 @@ class PDF_Invoicer extends FPDF {
 				$crypt .= chr( ( $crypt > "" ) ? $this->JSwap["C"] : $this->JStart["C"] );  // début Cstart, sinon Cswap
 				$made = strpos( $Cguid, "N" );                                             // étendu du set C
 				if ( $made === false ) {
-					$made = strlen( $Cguid );
+					$made = strlen( (string) $Cguid );
 				}
 				if ( fmod( $made, 2 ) == 1 ) {
 					$made--;                                                            // seulement un nombre pair
@@ -743,11 +751,11 @@ class PDF_Invoicer extends FPDF {
 			} else {
 				$madeA = strpos( $Aguid, "N" );                                            // étendu du set A
 				if ( $madeA === false ) {
-					$madeA = strlen( $Aguid );
+					$madeA = strlen( (string) $Aguid );
 				}
 				$madeB = strpos( $Bguid, "N" );                                            // étendu du set B
 				if ( $madeB === false ) {
-					$madeB = strlen( $Bguid );
+					$madeB = strlen( (string) $Bguid );
 				}
 				$made = ( ( $madeA < $madeB ) ? $madeB : $madeA );                         // étendu traitée
 				$jeu  = ( ( $madeA < $madeB ) ? "B" : "A" );                                // Jeu en cours
@@ -764,17 +772,17 @@ class PDF_Invoicer extends FPDF {
 		}                                                                          // FIN BOUCLE PRINCIPALE
 
 		$check = ord( $crypt[0] );                                                   // calcul de la somme de contrôle
-		for ( $i = 0; $i < strlen( $crypt ); $i++ ) {
+		for ( $i = 0; $i < strlen( (string) $crypt ); $i++ ) {
 			$check += ( ord( $crypt[$i] ) * $i );
 		}
 		$check %= 103;
 
 		$crypt .= chr( $check ) . chr( 106 ) . chr( 107 );                               // Chaine cryptée complète
 
-		$i     = ( strlen( $crypt ) * 11 ) - 8;                                            // calcul de la largeur du module
+		$i     = ( strlen( (string) $crypt ) * 11 ) - 8;                                            // calcul de la largeur du module
 		$modul = $w / $i;
 
-		for ( $i = 0; $i < strlen( $crypt ); $i++ ) {                                      // BOUCLE D'IMPRESSION
+		for ( $i = 0; $i < strlen( (string) $crypt ); $i++ ) {                                      // BOUCLE D'IMPRESSION
 			$c = $this->T128[ord( $crypt[$i] )];
 			for ( $j = 0; $j < count( $c ); $j++ ) {
 				$this->Rect( $x, $y, $c[$j] * $modul, $h, "F" );

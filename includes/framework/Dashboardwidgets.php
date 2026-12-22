@@ -10,7 +10,7 @@ class WPHR_Settings_widget extends WPHR_Settings_Page
     public function __construct()
     {
         $this->id = 'widget';
-        $this->label = __( 'Dashboard Widget', 'wphr' );
+        $this->label = __( 'Dashboard Widget', 'wp-hr-manager' );
     }
     
     /**
@@ -23,49 +23,49 @@ class WPHR_Settings_widget extends WPHR_Settings_Page
     {
         $fields = array(
             array(
-            'title' => __( 'DashBoard Options', 'wphr' ),
+            'title' => __( 'DashBoard Options', 'wp-hr-manager' ),
             'type'  => 'title',
             'desc'  => '',
             'id'    => 'widget_options',
         ),
             array(
-            'title'   => __( 'Birthday', 'wphr' ),
+            'title'   => __( 'Birthday', 'wp-hr-manager' ),
             'id'      => 'birthday_id',
             'type'    => 'checkbox',
             'tooltip' => true,
         ),
              array(
-            'title'   => __( 'Work Anniversary', 'wphr' ),
+            'title'   => __( 'Work Anniversary', 'wp-hr-manager' ),
             'id'      => 'work_id',
             'type'    => 'checkbox',
             'tooltip' => true,
         ),
               array(
-            'title'   => __( 'In/Out of Office', 'wphr' ),
+            'title'   => __( 'In/Out of Office', 'wp-hr-manager' ),
             'id'      => 'office_id',
             'type'    => 'checkbox',
             'tooltip' => true,
         ),
             
                   array(
-            'title' => __( 'All Employee Opt Out', 'wphr' ),
+            'title' => __( 'All Employee Opt Out', 'wp-hr-manager' ),
             'type'  => 'title2',
             'desc'  => '',
             'id'    => 'widget_options',
         ),   array(
-            'title'   => __( 'Birthday', 'wphr' ),
+            'title'   => __( 'Birthday', 'wp-hr-manager' ),
             'id'      => 'ebirthday_id',
             'type'    => 'checkbox',
             'tooltip' => true,
         ),
                 array(
-            'title'   => __( ' Work Anniversary', 'wphr' ),
+            'title'   => __( ' Work Anniversary', 'wp-hr-manager' ),
             'id'      => 'ework_id',
             'type'    => 'checkbox',
             'tooltip' => true,
         ),
                   array(
-            'title'   => __( 'In/Out of Office', 'wphr' ),
+            'title'   => __( 'In/Out of Office', 'wp-hr-manager' ),
             'id'      => 'inout_id',
             'type'    => 'checkbox',
             'tooltip' => true,

@@ -130,7 +130,7 @@ class Hr_Log {
     public function create_employee( $emp_id, $fields ) {
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee has been created', 'wphr' ), $fields['personal']['first_name'] ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee has been created', 'wp-hr-manager' ), $fields['personal']['first_name'] ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -154,7 +154,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -184,7 +184,7 @@ class Hr_Log {
         //if ( empty( $changes['old_val'] ) && empty( $changes['new_val'] ) ) {
         //$message = false;
         //} else {
-        $message = sprintf( __( '<strong>%s</strong> employee has been edited', 'wphr' ), $fields['personal']['first_name'] );
+        $message = sprintf( __( '<strong>%s</strong> employee has been edited', 'wp-hr-manager' ), $fields['personal']['first_name'] );
         //}
 
         if ( $message ) {
@@ -214,7 +214,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee experience has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee experience has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -240,7 +240,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee experience has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee experience has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -261,7 +261,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee education has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee education has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -287,7 +287,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee education has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee education has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -308,7 +308,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee dependents has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee dependents has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -334,7 +334,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee dependents has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee dependents has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -355,7 +355,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee employment status has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee employment status has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -385,7 +385,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee employment status has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee employment status has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -406,7 +406,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee compensation has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee compensation has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -436,7 +436,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee compensation has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee compensation has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -457,7 +457,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee job info has been created', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee job info has been created', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -487,7 +487,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'employee',
-            'message'       => sprintf( __( '<strong>%s</strong> employee job info has been deleted', 'wphr' ), $employee->get_full_name() ),
+            'message'       => sprintf( __( '<strong>%s</strong> employee job info has been deleted', 'wp-hr-manager' ), $employee->get_full_name() ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -506,7 +506,7 @@ class Hr_Log {
     public function create_department( $dept_id, $fields ) {
         wphr_log()->add([
             'sub_component' => 'department',
-            'message'       => sprintf( __( '<strong>%s</strong> department has been created', 'wphr' ), $fields['title'] ),
+            'message'       => sprintf( __( '<strong>%s</strong> department has been created', 'wp-hr-manager' ), $fields['title'] ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -530,7 +530,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'department',
-            'message'       => sprintf( __( '<strong>%s</strong> department has been deleted', 'wphr' ), $department->title ),
+            'message'       => sprintf( __( '<strong>%s</strong> department has been deleted', 'wp-hr-manager' ), $department->title ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -566,7 +566,7 @@ class Hr_Log {
                         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $key['lead'] ) );
                         $key['department_lead'] = $employee->get_full_name();
                     } else {
-                        $key['department_lead'] = __( 'No deparment leader', 'wphr' );
+                        $key['department_lead'] = __( 'No deparment leader', 'wp-hr-manager' );
                     }
                     unset( $key['lead'] );
                 }
@@ -576,13 +576,13 @@ class Hr_Log {
                         $department = new \WPHR\HR_MANAGER\HRM\Department( intval( $key['parent'] ) );
                         $key['parent_department'] = $department->title;
                     } else {
-                        $key['parent_department'] = __( 'No Parent Department', 'wphr' );
+                        $key['parent_department'] = __( 'No Parent Department', 'wp-hr-manager' );
                     }
                     unset( $key['parent'] );
                 }
             } );
 
-            $message = sprintf( __( '<strong>%s</strong> department has been edited', 'wphr' ), $old_department['title'] );
+            $message = sprintf( __( '<strong>%s</strong> department has been edited', 'wp-hr-manager' ), $old_department['title'] );
         }
 
         if ( $message ) {
@@ -611,7 +611,7 @@ class Hr_Log {
     public function create_designation( $desig_id, $fields ) {
         wphr_log()->add([
             'sub_component' => 'designation',
-            'message'       => sprintf( __( '<strong>%s</strong> designation has been created', 'wphr' ), $fields['title'] ),
+            'message'       => sprintf( __( '<strong>%s</strong> designation has been created', 'wp-hr-manager' ), $fields['title'] ),
             'created_by'    => get_current_user_id()
         ]);
     }
@@ -632,7 +632,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'designation',
-            'message'       => sprintf( __( '<strong>%s</strong> designation has been deleted', 'wphr' ), $desig->title ),
+            'message'       => sprintf( __( '<strong>%s</strong> designation has been deleted', 'wp-hr-manager' ), $desig->title ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -661,7 +661,7 @@ class Hr_Log {
         if ( empty( $changes['old_val'] ) && empty( $changes['new_val'] ) ) {
             $message = false;
         } else {
-            $message = sprintf( __( '<strong>%s</strong> designation has been edited', 'wphr' ), $old_desig['title'] );
+            $message = sprintf( __( '<strong>%s</strong> designation has been edited', 'wp-hr-manager' ), $old_desig['title'] );
         }
 
         if ( $message ) {
@@ -694,7 +694,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'leave',
-            'message'       => sprintf( __( '<strong>%s</strong> policy has been created', 'wphr' ), $fields['name'] ),
+            'message'       => sprintf( __( '<strong>%s</strong> policy has been created', 'wp-hr-manager' ), $fields['name'] ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'add',
         ]);
@@ -717,7 +717,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'leave',
-            'message'       => sprintf( __( '<strong>%s</strong> policy has been deleted', 'wphr' ), $policy->name ),
+            'message'       => sprintf( __( '<strong>%s</strong> policy has been deleted', 'wp-hr-manager' ), $policy->name ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -763,7 +763,7 @@ class Hr_Log {
 
                 if ( isset( $key['department'] ) ) {
                     if ( $key['department'] == '-1' ) {
-                        $key['department'] = __( 'All Department', 'wphr' );
+                        $key['department'] = __( 'All Department', 'wp-hr-manager' );
                     } else {
                         $department = new \WPHR\HR_MANAGER\HRM\Department( intval( $key['department'] ) );
                         $key['department'] = $department->title;
@@ -772,7 +772,7 @@ class Hr_Log {
 
                 if ( isset( $key['designation'] ) ) {
                     if ( $key['designation'] == '-1' ) {
-                        $key['designation'] = __( 'All Roles', 'wphr' );
+                        $key['designation'] = __( 'All Roles', 'wp-hr-manager' );
                     } else {
                         $designation = new \WPHR\HR_MANAGER\HRM\Designation( intval( $key['designation'] ) );
                         $key['designation'] = $designation->title;
@@ -781,7 +781,7 @@ class Hr_Log {
 
                 if ( isset( $key['location'] ) ) {
                     if ( $key['location'] == '-1' ) {
-                        $key['location'] = __( 'All Location', 'wphr' );
+                        $key['location'] = __( 'All Location', 'wp-hr-manager' );
                     } else {
                         $location = wphr_company_get_location_dropdown_raw();
                         $key['location'] = $location[$key['location']];
@@ -789,17 +789,17 @@ class Hr_Log {
                 }
 
                 if ( isset( $key['gender'] ) ) {
-                    $gender = wphr_hr_get_genders( __( 'All', 'wphr' ) );
+                    $gender = wphr_hr_get_genders( __( 'All', 'wp-hr-manager' ) );
                     $key['gender'] = $gender[$key['gender']];
                 }
 
                 if ( isset( $key['marital'] ) ) {
-                    $marital = wphr_hr_get_marital_statuses( __( 'All', 'wphr' ) );
+                    $marital = wphr_hr_get_marital_statuses( __( 'All', 'wp-hr-manager' ) );
                     $key['marital'] = $marital[$key['marital']];
                 }
 
                 if ( isset( $key['activate'] ) ) {
-                    $activate = array( '1' => __( 'Immediately apply after hiring', 'wphr' ), '2' => __( 'Apply after X days from hiring', 'wphr' ), '3' => __( 'Manually', 'wphr' ) );
+                    $activate = array( '1' => __( 'Immediately apply after hiring', 'wp-hr-manager' ), '2' => __( 'Apply after X days from hiring', 'wp-hr-manager' ), '3' => __( 'Manually', 'wp-hr-manager' ) );
 
                     if ( $key['activate'] == 2 ) {
                         $key['activation']   = str_replace( 'X', $key['execute_day'], $activate[$key['activate']] );
@@ -818,7 +818,7 @@ class Hr_Log {
 
             } );
 
-            $message = sprintf( __( '<strong>%s</strong> policy has been edited', 'wphr' ), $old_policy['name'] );
+            $message = sprintf( __( '<strong>%s</strong> policy has been edited', 'wp-hr-manager' ), $old_policy['name'] );
         }
 
         if ( $message ) {
@@ -852,7 +852,7 @@ class Hr_Log {
 
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $request['user_id'] ) );
 
-        $message = sprintf( __( '<strong>%s</strong> took leave from <strong>%s</strong> to <strong>%s</strong> for <strong>%d</strong> days', 'wphr' ),
+        $message = sprintf( __( '<strong>%s</strong> took leave from <strong>%s</strong> to <strong>%s</strong> for <strong>%d</strong> days', 'wp-hr-manager' ),
             $employee->get_full_name(),
             wphr_format_date( $request['start_date'] ),
             wphr_format_date( $request['end_date'] ),
@@ -884,7 +884,7 @@ class Hr_Log {
         }
 
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $fields['user_id'] ) );
-        $message  = sprintf( '%s <strong>%s</strong>', __( 'A new entitlement has been created for', 'wphr' ), $employee->get_full_name() );
+        $message  = sprintf( '%s <strong>%s</strong>', __( 'A new entitlement has been created for', 'wp-hr-manager' ), $employee->get_full_name() );
 
         wphr_log()->add([
             'sub_component' => 'leave',
@@ -912,7 +912,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'leave',
-            'message'       => sprintf( __( 'A new holiday named <strong>%s</strong> has been created', 'wphr' ), $fields['title'] ),
+            'message'       => sprintf( __( 'A new holiday named <strong>%s</strong> has been created', 'wp-hr-manager' ), $fields['title'] ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'add',
         ]);
@@ -941,7 +941,7 @@ class Hr_Log {
 
         wphr_log()->add([
             'sub_component' => 'leave',
-            'message'       => sprintf( __( '<strong>%s</strong> holiday has been deleted', 'wphr' ), $holiday->title ),
+            'message'       => sprintf( __( '<strong>%s</strong> holiday has been deleted', 'wp-hr-manager' ), $holiday->title ),
             'created_by'    => get_current_user_id(),
             'changetype'    => 'delete',
         ]);
@@ -988,7 +988,7 @@ class Hr_Log {
                     unset( $key['end'] );
                 }
             } );
-            $message = sprintf( __( '<strong>%s</strong> holiday has been edited', 'wphr' ), $old_holiday['title'] );
+            $message = sprintf( __( '<strong>%s</strong> holiday has been edited', 'wp-hr-manager' ), $old_holiday['title'] );
         }
 
         if ( $message ) {
@@ -1026,10 +1026,10 @@ class Hr_Log {
         $overview = add_query_arg( array( 'page' => 'wphr-hr' ), admin_url('admin.php') );
 
         if ( 'publish' === $old_status ) {
-            $message     = sprintf( __( "<strong>%s</strong> announcement has been edited", 'wphr' ), $post->post_title );
+            $message     = sprintf( __( "<strong>%s</strong> announcement has been edited", 'wp-hr-manager' ), $post->post_title );
             $change_type = 'edit';
         } else {
-            $message     = sprintf( __( "<strong>%s</strong> announcement has been created", 'wphr' ), $post->post_title );
+            $message     = sprintf( __( "<strong>%s</strong> announcement has been created", 'wp-hr-manager' ), $post->post_title );
             $change_type = 'add';
         }
 

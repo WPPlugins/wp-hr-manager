@@ -8,19 +8,19 @@ $time_slot = get_office_timing();
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Leave Type', 'wphr' ),
+            'label'    => __( 'Leave Type', 'wp-hr-manager' ),
             'name'     => 'leave_policy',
             'id'       => 'wphr-hr-leave-req-leave-policy',
             'value'    => '',
             'required' => true,
             'type'     => 'select',
-            'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $types
+            'options'  => array( '' => __( '- Select -', 'wp-hr-manager' ) ) + $types
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'From', 'wphr' ),
+            'label'    => __( 'From', 'wp-hr-manager' ),
             'name'     => 'leave_from',
             'id'       => 'wphr-hr-leave-req-from-date',
             'value'    => '',
@@ -31,7 +31,7 @@ $time_slot = get_office_timing();
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'To', 'wphr' ),
+            'label'    => __( 'To', 'wp-hr-manager' ),
             'name'     => 'leave_to',
             'id'       => 'wphr-hr-leave-req-to-date',
             'value'    => '',
@@ -42,7 +42,7 @@ $time_slot = get_office_timing();
 
     <div class="row" style="display: none;">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Hourly Leave', 'wphr' ),
+            'label'    => __( 'Hourly Leave', 'wp-hr-manager' ),
             'name'     => 'hourly_req',
             'id'       => 'wphr-hr-leave-houly-req',
             'value'    => '',
@@ -52,25 +52,25 @@ $time_slot = get_office_timing();
 	
     <div class="row" style="display: none;">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'From (Time)', 'wphr' ),
+            'label'    => __( 'From (Time)', 'wp-hr-manager' ),
             'name'     => 'from_time',
             'id'       => 'wphr-hr-leave-req-from-time',
             'value'    => '',
             'class'    => 'wphr-leave-time-slot',
             'type'     => 'select',
-            'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+            'options'  => array( '' => __( '- Select -', 'wp-hr-manager' ) ) + $time_slot
         ) ); ?>
     </div>
 
     <div class="row" style="display: none;">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'To (Time)', 'wphr' ),
+            'label'    => __( 'To (Time)', 'wp-hr-manager' ),
             'name'     => 'to_time',
             'id'       => 'wphr-hr-leave-req-to-time',
             'value'    => '',
             'class'    => 'wphr-leave-time-slot',
             'type'     => 'select',
-            'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+            'options'  => array( '' => __( '- Select -', 'wp-hr-manager' ) ) + $time_slot
         ) ); ?>
     </div>
 
@@ -78,14 +78,14 @@ $time_slot = get_office_timing();
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Reason', 'wphr' ),
+            'label'       => __( 'Reason', 'wp-hr-manager' ),
             'name'        => 'leave_reason',
             'type'        => 'textarea',
             'custom_attr' => array( 'cols' => 25, 'rows' => 3 )
         ) ); ?>
     </div>
 
-    <input type="hidden" name="employee_id" id="wphr-hr-leave-req-employee-id" value="<?php echo get_current_user_id(); ?>">
+    <input type="hidden" name="employee_id" id="wphr-hr-leave-req-employee-id" value="<?php echo esc_attr(get_current_user_id()); ?>">
     <input type="hidden" name="action" value="wphr-hr-leave-req-new">
     <?php wp_nonce_field( 'wphr-leave-req-new' ); ?>
 </div>

@@ -1,8 +1,8 @@
 <div id="wphr-modal">
     <div class="wphr-modal">
 
-        <span id="modal-label" class="screen-reader-text"><?php _e( 'Modal window. Press escape to close.', 'wphr' ); ?></span>
-        <a href="#" class="close">× <span class="screen-reader-text"><?php _e( 'Close modal window', 'wphr' ); ?></span></a>
+        <span id="modal-label" class="screen-reader-text"><?php echo esc_html__( 'Modal window. Press escape to close.', 'wp-hr-manager' ); ?></span>
+        <a href="#" class="close">× <span class="screen-reader-text"><?php echo esc_html__( 'Close modal window', 'wp-hr-manager' ); ?></span></a>
 
         <form action="" class="wphr-modal-form" method="post">
             <header class="modal-header">
@@ -10,7 +10,7 @@
             </header>
 
             <div class="content-container modal-footer">
-                <div class="content"><?php _e( 'Loading', 'wphr' ); ?></div>
+                <div class="content"><?php echo esc_html__( 'Loading', 'wp-hr-manager' ); ?></div>
             </div>
 
             <footer>

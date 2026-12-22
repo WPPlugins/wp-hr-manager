@@ -1,5 +1,5 @@
 <div class="wrap">
-    <h2><?php _e( 'Gender Profile', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'Gender Profile', 'wp-hr-manager' ); ?></h2>
 
     <?php
         $gender_all   = wphr_hr_get_gender_count();
@@ -39,19 +39,19 @@
 
     <div class="wphr-area-left" id="poststuff">
 
-        <?php echo wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart"></i> Employee Gender Count', 'wphr' ), function() {
+        <?php echo wp_kses_post(wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart"></i> Employee Gender Count', 'wp-hr-manager' ), function() {
             ?>
             <div id="emp-gender-ratio" style="width:50%;height:400px;"></div>
             <?php
-            } );
+            } ));
         ?>
 
         <table class="widefat striped">
             <thead>
                 <tr>
-                    <th><?php _e( 'Gender', 'wphr' ); ?></th>
-                    <th><?php _e( 'Count', 'wphr' ); ?></th>
-                    <th><?php _e( 'Percentage', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Gender', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Count', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Percentage', 'wp-hr-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -70,20 +70,20 @@
         <br>
 
         <?php
-        echo wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart"></i> Employee Gender Ratio By Department', 'wphr' ), function() {
+        echo wp_kses_post(wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart"></i> Employee Gender Ratio By Department', 'wp-hr-manager' ), function() {
            ?>
             <div id="emp-gender-ratio-by-department" style="width:800px;height:400px;"></div>
            <?php
-          } );
+          } ));
         ?>
 
         <table class="widefat striped">
             <thead>
                 <tr>
-                    <th><?php _e( 'Department', 'wphr' ); ?></th>
-                    <th><?php _e( 'Male', 'wphr' ); ?></th>
-                    <th><?php _e( 'Female', 'wphr' ); ?></th>
-                    <th><?php _e( 'Unspecified', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Department', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Male', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Female', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Unspecified', 'wp-hr-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -209,7 +209,7 @@
                             showTooltip(item.pageX,
                             item.pageY,
                             color,
-                            "<strong>" + item.series.yaxis.ticks[item.dataIndex].label + "</strong><br><?php _e( 'Category :', 'wphr' ); ?><strong>" + item.series.label + "</strong><br><?php _e( 'Employee :', 'wphr' ); ?><strong>" + y + "</strong>");
+                            "<strong>" + item.series.yaxis.ticks[item.dataIndex].label + "</strong><br><?php echo esc_html__( 'Category :', 'wp-hr-manager' ); ?><strong>" + item.series.label + "</strong><br><?php echo esc_html__( 'Employee :', 'wp-hr-manager' ); ?><strong>" + y + "</strong>");
                         }
                     } else {
                         $("#tooltip").remove();

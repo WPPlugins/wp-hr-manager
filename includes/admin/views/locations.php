@@ -1,11 +1,11 @@
 <div class="wrap">
 
-    <h2><?php _e( 'Company Locations', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'Company Locations', 'wp-hr-manager' ); ?></h2>
 
     <table class="table table-details">
   <tbody>
     <tr>
-      <td class="name"><?php _e( 'Filing Address', 'wphr' ); ?></td>
+      <td class="name"><?php echo esc_html__( 'Filing Address', 'wp-hr-manager' ); ?></td>
       <td class="value">
 
           <address>
@@ -21,7 +21,7 @@ Miami, FL 33142
       </td>
     </tr>
     <tr>
-      <td class="name"><?php _e( 'Mailing Address', 'wphr' ); ?></td>
+      <td class="name"><?php echo esc_html__( 'Mailing Address', 'wp-hr-manager' ); ?></td>
       <td class="value">
 
           <address>
@@ -39,7 +39,7 @@ Miami, FL 33142
   </tbody>
 </table>
 
-<h2><?php _e( 'All Company Locations', 'wphr' ); ?></h2>
+<h2><?php echo esc_html__( 'All Company Locations', 'wp-hr-manager' ); ?></h2>
 
 <table class="table table-details">
       <tbody>

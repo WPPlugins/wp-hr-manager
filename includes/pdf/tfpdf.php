@@ -284,7 +284,7 @@ class tFPDF
     function Error($msg)
     {
         // Fatal error
-        die('<b>FPDF error:</b> '.$msg);
+        die('<b>FPDF error:</b> '.wp_kses_post($msg));
     }
 
     function Open()
@@ -445,7 +445,7 @@ class tFPDF
             }
         }
         else {
-            $l = strlen($s);
+            $l = strlen( (string) $s);
             for($i=0;$i<$l;$i++)
                 $w += $cw[$s[$i]];
         }
@@ -540,10 +540,10 @@ class tFPDF
                 $s.="?>";
                 if (is_writable(dirname($this->_getfontpath().'unifont/'.'x'))) {
                     $fh = fopen($unifilename.'.mtx.php',"w");
-                    fwrite($fh,$s,strlen($s));
+                    fwrite($fh,$s,strlen( (string) $s));
                     fclose($fh);
                     $fh = fopen($unifilename.'.cw.dat',"wb");
-                    fwrite($fh,$cw,strlen($cw));
+                    fwrite($fh,$cw,strlen( (string) $cw));
                     fclose($fh);
                     @unlink($unifilename.'.cw127.php');
                 }
@@ -819,11 +819,11 @@ class tFPDF
         $wmax = ($w-2*$this->cMargin);
         $s = str_replace("\r",'',$txt);
         if ($this->unifontSubset) {
-            $nb=mb_strlen($s, 'utf-8');
+            $nb=mb_strlen(  $s, 'utf-8');
             while($nb>0 && mb_substr($s,$nb-1,1,'utf-8')=="\n")	$nb--;
         }
         else {
-            $nb = strlen($s);
+            $nb = strlen( (string) $s);
             if($nb>0 && $s[$nb-1]=="\n")
                 $nb--;
         }
@@ -966,14 +966,14 @@ class tFPDF
         $wmax = ($w-2*$this->cMargin);
         $s = str_replace("\r",'',$txt);
         if ($this->unifontSubset) {
-            $nb = mb_strlen($s, 'UTF-8');
+            $nb = mb_strlen(  $s, 'UTF-8');
             if($nb==1 && $s==" ") {
                 $this->x += $this->GetStringWidth($s);
                 return;
             }
         }
         else {
-            $nb = strlen($s);
+            $nb = strlen( (string) $s);
         }
         $sep = -1;
         $i = 0;
@@ -1217,7 +1217,7 @@ class tFPDF
                     header('Cache-Control: private, max-age=0, must-revalidate');
                     header('Pragma: public');
                 }
-                echo $this->buffer;
+                echo wp_kses_post($this->buffer);
                 break;
             case 'D':
                 // Download file
@@ -1226,14 +1226,14 @@ class tFPDF
                 header('Content-Disposition: attachment; filename="'.$name.'"');
                 header('Cache-Control: private, max-age=0, must-revalidate');
                 header('Pragma: public');
-                echo $this->buffer;
+                echo wp_kses_post($this->buffer);
                 break;
             case 'F':
                 // Save to local file
                 $f = fopen($name,'wb');
                 if(!$f)
                     $this->Error('Unable to create output file: '.$name);
-                fwrite($f,$this->buffer,strlen($this->buffer));
+                fwrite($f,$this->buffer,strlen( (string) $this->buffer));
                 fclose($f);
                 break;
             case 'S':
@@ -1385,7 +1385,7 @@ class tFPDF
     {
         // Convert UTF-8 to UTF-16BE with BOM
         $res = "\xFE\xFF";
-        $nb = strlen($s);
+        $nb = strlen( (string) $s);
         $i = 0;
         while($i<$nb)
         {
@@ -1587,7 +1587,7 @@ class tFPDF
             $s = fread($f,$n);
             if($s===false)
                 $this->Error('Error while reading stream');
-            $n -= strlen($s);
+            $n -= strlen( (string) $s);
             $res .= $s;
         }
         if($n>0)
@@ -1645,7 +1645,7 @@ class tFPDF
     {
         // Begin a new object
         $this->n++;
-        $this->offsets[$this->n] = strlen($this->buffer);
+        $this->offsets[$this->n] = strlen( (string) $this->buffer);
         $this->_out($this->n.' 0 obj');
     }
 
@@ -1725,12 +1725,12 @@ class tFPDF
             // Page content
             $p = ($this->compress) ? gzcompress($this->pages[$n]) : $this->pages[$n];
             $this->_newobj();
-            $this->_out('<<'.$filter.'/Length '.strlen($p).'>>');
+            $this->_out('<<'.$filter.'/Length '.strlen( (string) $p).'>>');
             $this->_putstream($p);
             $this->_out('endobj');
         }
         // Pages root
-        $this->offsets[1] = strlen($this->buffer);
+        $this->offsets[1] = strlen( (string) $this->buffer);
         $this->_out('1 0 obj');
         $this->_out('<</Type /Pages');
         $kids = '/Kids [';
@@ -1781,7 +1781,7 @@ class tFPDF
                         $font=substr($font,0,$info['length1']).substr($font,$info['length1']+6);
                     }
                 }
-                $this->_out('<</Length '.strlen($font));
+                $this->_out('<</Length '.strlen( (string) $font));
                 if($compressed)
                     $this->_out('/Filter /FlateDecode');
                 $this->_out('/Length1 '.$info['length1']);
@@ -1859,7 +1859,7 @@ class tFPDF
                 $subset = $font['subset'];
                 unset($subset[0]);
                 $ttfontstream = $ttf->makeSubset($font['ttffile'], $subset);
-                $ttfontsize = strlen($ttfontstream);
+                $ttfontsize = strlen( (string) $ttfontstream);
                 $fontstream = gzcompress($ttfontstream);
                 $codeToGlyph = $ttf->codeToGlyph;
                 unset($codeToGlyph[0]);
@@ -1916,7 +1916,7 @@ class tFPDF
                 $toUni .= "CMapName currentdict /CMap defineresource pop\n";
                 $toUni .= "end\n";
                 $toUni .= "end";
-                $this->_out('<</Length '.(strlen($toUni)).'>>');
+                $this->_out('<</Length '.(strlen( (string) $toUni)).'>>');
                 $this->_putstream($toUni);
                 $this->_out('endobj');
 
@@ -1950,7 +1950,7 @@ class tFPDF
                 }
                 $cidtogidmap = gzcompress($cidtogidmap);
                 $this->_newobj();
-                $this->_out('<</Length '.strlen($cidtogidmap).'');
+                $this->_out('<</Length '.strlen( (string) $cidtogidmap).'');
                 $this->_out('/Filter /FlateDecode');
                 $this->_out('>>');
                 $this->_putstream($cidtogidmap);
@@ -1958,7 +1958,7 @@ class tFPDF
 
                 //Font file
                 $this->_newobj();
-                $this->_out('<</Length '.strlen($fontstream));
+                $this->_out('<</Length '.strlen( (string) $fontstream));
                 $this->_out('/Filter /FlateDecode');
                 $this->_out('/Length1 '.$ttfontsize);
                 $this->_out('>>');
@@ -2006,7 +2006,7 @@ class tFPDF
                     else { $cw127.='$interval=false'.";\n"; }
                     $cw127.='$range='.var_export($range,true).";\n";
                     $cw127.="?>";
-                    fwrite($fh,$cw127,strlen($cw127));
+                    fwrite($fh,$cw127,strlen( (string) $cw127));
                     fclose($fh);
                 }
             }
@@ -2097,7 +2097,7 @@ class tFPDF
         $this->_out('/Width '.$info['w']);
         $this->_out('/Height '.$info['h']);
         if($info['cs']=='Indexed')
-            $this->_out('/ColorSpace [/Indexed /DeviceRGB '.(strlen($info['pal'])/3-1).' '.($this->n+1).' 0 R]');
+            $this->_out('/ColorSpace [/Indexed /DeviceRGB '.(strlen( (string) $info['pal'])/3-1).' '.($this->n+1).' 0 R]');
         else
         {
             $this->_out('/ColorSpace /'.$info['cs']);
@@ -2118,7 +2118,7 @@ class tFPDF
         }
         if(isset($info['smask']))
             $this->_out('/SMask '.($this->n+1).' 0 R');
-        $this->_out('/Length '.strlen($info['data']).'>>');
+        $this->_out('/Length '.strlen( (string) $info['data']).'>>');
         $this->_putstream($info['data']);
         $this->_out('endobj');
         // Soft mask
@@ -2134,7 +2134,7 @@ class tFPDF
             $filter = ($this->compress) ? '/Filter /FlateDecode ' : '';
             $pal = ($this->compress) ? gzcompress($info['pal']) : $info['pal'];
             $this->_newobj();
-            $this->_out('<<'.$filter.'/Length '.strlen($pal).'>>');
+            $this->_out('<<'.$filter.'/Length '.strlen( (string) $pal).'>>');
             $this->_putstream($pal);
             $this->_out('endobj');
         }
@@ -2164,7 +2164,7 @@ class tFPDF
         $this->_putfonts();
         $this->_putimages();
         // Resource dictionary
-        $this->offsets[2] = strlen($this->buffer);
+        $this->offsets[2] = strlen( (string) $this->buffer);
         $this->_out('2 0 obj');
         $this->_out('<<');
         $this->_putresourcedict();
@@ -2238,7 +2238,7 @@ class tFPDF
         $this->_out('>>');
         $this->_out('endobj');
         // Cross-ref
-        $o = strlen($this->buffer);
+        $o = strlen( (string) $this->buffer);
         $this->_out('xref');
         $this->_out('0 '.($this->n+1));
         $this->_out('0000000000 65535 f ');
@@ -2269,7 +2269,7 @@ class tFPDF
 // Converts UTF-8 strings to codepoints array
     function UTF8StringToArray($str) {
         $out = array();
-        $len = strlen($str);
+        $len = strlen( (string) $str);
         for ($i = 0; $i < $len; $i++) {
             $uni = -1;
             $h = ord($str[$i]);

@@ -13,7 +13,9 @@ class Countries {
 
     /** @var array Array of locales */
     public $locale;
-
+    public $countries;
+    public $states;
+    
     /** @var array Array of address formats for locales */
     public $address_formats;
 
@@ -55,7 +57,7 @@ class Countries {
             }
         }
         if ( '-1' == $default ) {
-            $this->countries = array( '-1' => __( '- Select -', 'wphr' ) ) + $this->countries;
+            $this->countries = array( '-1' => __( '- Select -', 'wp-hr-manager' ) ) + $this->countries;
         }
         return $this->countries;
     }
@@ -147,7 +149,7 @@ class Countries {
      * @return string  the country dropdown
      */
     public function country_dropdown( $selected = '' ) {
-        $dropdown  = sprintf( '<option value="-1">%s</option>', __( '- Select -', 'wphr' ) );
+        $dropdown  = sprintf( '<option value="-1">%s</option>', __( '- Select -', 'wp-hr-manager' ) );
         $countries = $this->get_countries();
         $selected  = empty( $selected ) ? $this->get_base_country() : $selected;
 
@@ -172,7 +174,7 @@ class Countries {
         if ( $this->countries ) foreach ( $this->countries as $key => $value ) :
             if ( $states = $this->get_states( $key ) ) :
                 $html .= '<optgroup label="' . esc_attr( $value ) . '">';
-                    $html .= '<option value="' . esc_attr( $key ) .'">' . $value . ' &mdash; '. __( 'Any State', 'wphr' ). '</option>';
+                    $html .= '<option value="' . esc_attr( $key ) .'">' . $value . ' &mdash; '. esc_html__( 'Any State', 'wp-hr-manager' ). '</option>';
                     foreach ( $states as $state_key => $state_value ) :
                         $html .= '<option value="' . esc_attr( $key ) . ':' . $state_key . '"';
 

@@ -35,16 +35,16 @@ class Modules {
     public function init_modules() {
         $this->modules = [
             'hrm' => [
-                'title'       => __( 'HR Management', 'wphr' ),
+                'title'       => __( 'HR Management', 'wp-hr-manager' ),
                 'slug'        => 'wphr-hrm',
-                'description' => __( 'Human Resource Management', 'wphr' ),
+                'description' => __( 'Human Resource Management', 'wp-hr-manager' ),
                 'callback'    => '\WPHR\HR_MANAGER\HRM\Human_Resource',
                 'modules'     => apply_filters( 'wphr_hr_modules', [ ] )
             ],
             'wphr-hr-frontend' => [
-                'title'       => __( 'HR Frontend', 'wphr' ),
+                'title'       => __( 'HR Frontend', 'wp-hr-manager' ),
                 'slug'        => 'wphr-hr-frontend',
-                'description' => __( 'Human Resource Frontend', 'wphr' ),
+                'description' => __( 'Human Resource Frontend', 'wp-hr-manager' ),
                 'callback'    => '\WPHR\HR_MANAGER\WP_HR_FRONTEND\Human_Resource',
                 'modules'     => apply_filters( 'wphr_hr_modules', [ ] )
             ],
@@ -211,7 +211,7 @@ class Modules {
 
         foreach ( $modules as $module_name ) {
             if ( ! in_array( $module_name , $wphr_module_names ) ) {
-                return new \WP_Error( 'invalid-module-name', sprintf( __( 'Invalid module name %s', 'wphr' ), $module_name ) );
+                return new \WP_Error( 'invalid-module-name', sprintf( __( 'Invalid module name %s', 'wp-hr-manager' ), $module_name ) );
             }
         }
 

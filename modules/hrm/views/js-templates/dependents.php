@@ -2,27 +2,27 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Name', 'wphr' ),
+            'label'    => __( 'Name', 'wp-hr-manager' ),
             'name'     => 'name',
             'value'    => '{{ data.name }}',
             'required' => true,
-            'placeholder' => __( 'Name of the person', 'wphr' )
+            'placeholder' => __( 'Name of the person', 'wp-hr-manager' )
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Relationship', 'wphr' ),
+            'label'       => __( 'Relationship', 'wp-hr-manager' ),
             'name'        => 'relation',
             'value'       => '{{ data.relation }}',
             'required'    => true,
-            'placeholder' => __( 'Father', 'wphr' )
+            'placeholder' => __( 'Father', 'wp-hr-manager' )
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Date of Birth', 'wphr' ),
+            'label'       => __( 'Date of Birth', 'wp-hr-manager' ),
             'name'        => 'dob',
             'value'       => '{{ data.dob }}',
             'class'       => 'wphr-date-field',

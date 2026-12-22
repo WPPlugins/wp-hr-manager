@@ -7,8 +7,8 @@
         <strong><a href="#">{{ data.title }}</a></strong>
 
         <div class="row-actions">
-            <span class="edit"><a href="#" title="Edit this item" data-id="{{ data.id }}"><?php _e( 'Edit', 'wphr' ); ?></a> | </span>
-            <span class="trash"><a class="submitdelete" data-id="{{ data.id }}" title="<?php esc_attr_e( 'Delete this item', 'wphr' ); ?>" href="#"><?php _e( 'Delete', 'wphr' ); ?></a></span>
+            <span class="edit"><a href="#" title="Edit this item" data-id="{{ data.id }}"><?php echo esc_html__( 'Edit', 'wp-hr-manager' ); ?></a> | </span>
+            <span class="trash"><a class="submitdelete" data-id="{{ data.id }}" title="<?php esc_attr_e( 'Delete this item', 'wp-hr-manager' ); ?>" href="#"><?php echo esc_html__( 'Delete', 'wp-hr-manager' ); ?></a></span>
         </div>
     </td>
     <td class="col-">{{ data.employee }}</td>

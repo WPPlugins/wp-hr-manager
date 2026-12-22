@@ -35,14 +35,62 @@ class Admin_Menu {
      * @return void
      */
     public function admin_menu() {
-        add_menu_page( __( 'wphr', 'wphr' ), __( 'WPHR Settings', 'wphr' ), 'manage_options', 'wphr-support', array( $this, 'support_page' ), 'dashicons-hr-settings-icon', 70);
-        add_submenu_page( 'wphr-support', __( 'Support', 'wphr' ), __( 'Support', 'wphr' ), 'manage_options', 'wphr-support', array( $this, 'support_page' ));
-        add_submenu_page( 'wphr-support', __( 'Company', 'wphr' ), __( 'Company', 'wphr' ), 'manage_options', 'wphr-company', array( $this, 'company_page' ) );
-        add_submenu_page( 'wphr-support', __( 'Tools', 'wphr' ), __( 'Tools', 'wphr' ), 'manage_options', 'wphr-tools', array( $this, 'tools_page' ) );
-        add_submenu_page( 'wphr-support', __( 'Audit Log', 'wphr' ), __( 'Audit Log', 'wphr' ), 'manage_options', 'wphr-audit-log', array( $this, 'log_page' ) );
-        add_submenu_page( 'wphr-support', __( 'Settings', 'wphr' ), __( 'Settings', 'wphr' ), 'manage_options', 'wphr-settings', array( $this, 'settings_page' ) );
-        add_submenu_page( 'wphr-support', __( 'Modules', 'wphr' ), __( 'Modules', 'wphr' ), 'manage_options', 'wphr-modules', array( $this, 'module' ) );
+        add_menu_page( 
+            __( 'wphr', 'wp-hr-manager' ), 
+            __( 'WPHR Settings', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-support', 
+            array( $this, 'support_page' ), 
+            'dashicons-admin-generic', // Changed to a valid Dashicon
+            70
+        );
+    
+        add_submenu_page( 
+            'wphr-support', 
+            __( 'Company', 'wp-hr-manager' ), 
+            __( 'Company', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-company', 
+            array( $this, 'company_page' ) 
+        );
+    
+        add_submenu_page( 
+            'wphr-support', 
+            __( 'Tools', 'wp-hr-manager' ), 
+            __( 'Tools', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-tools', 
+            array( $this, 'tools_page' ) 
+        );
+    
+        add_submenu_page( 
+            'wphr-support', 
+            __( 'Audit Log', 'wp-hr-manager' ), 
+            __( 'Audit Log', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-audit-log', 
+            array( $this, 'log_page' ) 
+        );
+    
+        add_submenu_page( 
+            'wphr-support', 
+            __( 'Settings', 'wp-hr-manager' ), 
+            __( 'Settings', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-settings', 
+            array( $this, 'settings_page' ) 
+        );
+    
+        add_submenu_page( 
+            'wphr-support', 
+            __( 'Modules', 'wp-hr-manager' ), 
+            __( 'Modules', 'wp-hr-manager' ), 
+            'manage_options', 
+            'wphr-modules', 
+            array( $this, 'module' ) 
+        );
     }
+    
 
     /**
      * wphr Settings page

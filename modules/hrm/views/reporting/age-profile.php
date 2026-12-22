@@ -1,5 +1,5 @@
 <div class="wrap">
-    <h2><?php _e( 'Age Profile', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'Age Profile', 'wp-hr-manager' ); ?></h2>
 
     <?php
         $employees    = new \WPHR\HR_MANAGER\HRM\Models\Employee();
@@ -28,35 +28,42 @@
         }
 
     ?>
-    <div class="wphr-single-container">
-        <div class="wphr-area-left" id="poststuff">
-        <?php
-            echo wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart"></i> Employee Age Breakdown Chart', 'wphr' ), function() {
-        ?>
-            <div id="emp-age-breakdown-chart" style="width:800px;height:400px;"></div>
-        <?php
-            } );
+        <div class="wphr-single-container">
+            <div class="wphr-area-left" id="poststuff">
+                <?php
+                echo wp_kses_post(wphr_admin_dash_metabox(
+                    wp_kses_post( '<i class="fa fa-bar-chart"></i> ' . esc_html__( 'Employee Age Breakdown Chart', 'wp-hr-manager' ) ),
+                    function() {
+                        ?>
+                        <div id="emp-age-breakdown-chart" style="width:800px;height:400px;"></div>
+                        <?php
+                    }
+                ));
 
-            echo wphr_admin_dash_metabox( __( '<i class="fa fa-bar-chart-o"></i> Employee Age Breakdown by Department', 'wphr' ), function() {
-        ?>
-            <div id="emp-age-breakdown-by-department" style="width:800px;height:400px;"></div>
-        <?php
-            } );
-        ?>
+                echo wp_kses_post(wphr_admin_dash_metabox(
+                    wp_kses_post( '<i class="fa fa-bar-chart-o"></i> ' . esc_html__( 'Employee Age Breakdown by Department', 'wp-hr-manager' ) ),
+                    function() {
+                        ?>
+                        <div id="emp-age-breakdown-by-department" style="width:800px;height:400px;"></div>
+                        <?php
+                    }
+                ));
+                ?>
+            </div>
         </div>
-    </div>
+
 
         <table class="widefat striped">
             <thead>
                 <tr>
-                    <th><?php _e( 'Department', 'wphr' ); ?></th>
-                    <th><?php _e( 'Under 18 year', 'wphr' ); ?></th>
-                    <th><?php _e( '18 to 25 year', 'wphr' ); ?></th>
-                    <th><?php _e( '26 to 35 year', 'wphr' ); ?></th>
-                    <th><?php _e( '36 to 45 year', 'wphr' ); ?></th>
-                    <th><?php _e( '46 to 55 year', 'wphr' ); ?></th>
-                    <th><?php _e( '56 to 65 year', 'wphr' ); ?></th>
-                    <th><?php _e( '65+ year', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Department', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Under 18 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '18 to 25 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '26 to 35 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '36 to 45 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '46 to 55 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '56 to 65 year', 'wp-hr-manager' ); ?></th>
+                    <th><?php echo esc_html__( '65+ year', 'wp-hr-manager' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -91,7 +98,7 @@
                 [6, <?php echo esc_attr( $emp_all_data['_65plus'] ); ?>]
             ] ;
 
-            var dataset = [{ label: "<?php _e( 'Employee by age', 'wphr' ); ?>", data: ageBreakdown }];
+            var dataset = [{ label: "<?php echo esc_html__( 'Employee by age', 'wp-hr-manager' ); ?>", data: ageBreakdown }];
 
             $(document).ready(function () {
                 $.plot($("#emp-age-breakdown-chart"), dataset, {
@@ -172,7 +179,7 @@
                             showTooltip(item.pageX,
                             item.pageY,
                             color,
-                            "<?php _e(' Age :', 'wphr' ); ?><strong>" + item.series.xaxis.ticks[x].label + "  yr</strong><br><?php _e( 'Employee :', 'wphr' ); ?> <strong>" + y + "</strong>");
+                            "<?php echo esc_html__(' Age :', 'wp-hr-manager' ); ?><strong>" + item.series.xaxis.ticks[x].label + "  yr</strong><br><?php echo esc_html__( 'Employee :', 'wp-hr-manager' ); ?> <strong>" + y + "</strong>");
                         }
                     } else {
                         $("#tooltip").remove();
@@ -282,7 +289,7 @@
                             showTooltip(item.pageX,
                             item.pageY,
                             color,
-                            "<strong>" + item.series.yaxis.ticks[item.dataIndex].label + "</strong><br><?php _e( 'Age : ', 'wphr' ); ?><strong>" + item.series.label + " yr </strong><br><?php _e( 'Employee :', 'wphr' ); ?> <strong>" + y + "</strong>");
+                            "<strong>" + item.series.yaxis.ticks[item.dataIndex].label + "</strong><br><?php echo esc_html__( 'Age : ', 'wp-hr-manager' ); ?><strong>" + item.series.label + " yr </strong><br><?php echo esc_html__( 'Employee :', 'wp-hr-manager' ); ?> <strong>" + y + "</strong>");
                         }
                     } else {
                         $("#tooltip").remove();

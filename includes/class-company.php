@@ -34,12 +34,12 @@ class Company {
     public function defaults() {
         $defaults = [
             'logo'    => 0,
-            'name'    => __( 'Untitled Company', 'wphr' ),
+            'name'    => __( 'Untitled Company', 'wp-hr-manager' ),
             'address' => [
-                'address_1' => __( 'Street Address 1', 'wphr' ),
-                'address_2' => __( 'Address Line 2', 'wphr' ),
-                'city'      => __( 'City', 'wphr' ),
-                'state'     => __( 'State', 'wphr' ),
+                'address_1' => __( 'Street Address 1', 'wp-hr-manager' ),
+                'address_2' => __( 'Address Line 2', 'wp-hr-manager' ),
+                'city'      => __( 'City', 'wp-hr-manager' ),
+                'state'     => __( 'State', 'wp-hr-manager' ),
                 'postcode'  => '',
                 'country'   => 'US'
             ],
@@ -200,19 +200,19 @@ class Company {
 		//return new \WP_Error( 'no-name',$fields['office_working_hours'] );
         // validation
         if ( empty( $fields['name'] ) ) {
-            return new \WP_Error( 'no-name', __( 'No location name provided.', 'wphr' ) );
+            return new \WP_Error( 'no-name', __( 'No location name provided.', 'wp-hr-manager' ) );
         }
 
         if ( empty( $fields['address_1'] ) ) {
-            return new \WP_Error( 'no-address_1', __( 'No address provided.', 'wphr' ) );
+            return new \WP_Error( 'no-address_1', __( 'No address provided.', 'wp-hr-manager' ) );
         }
 
         if ( empty( $fields['country'] ) ) {
-            return new \WP_Error( 'no-country', __( 'No country provided.', 'wphr' ) );
+            return new \WP_Error( 'no-country', __( 'No country provided.', 'wp-hr-manager' ) );
         }
 		
         /*if ( $fields['office_end_time'] != '00:00:00' && $fields['office_start_time'] != '00:00:00' &&  strtotime( $fields['office_end_time'] ) <= strtotime( $fields['office_start_time'] ) ) {
-            return new \WP_Error( 'no-timing', __( 'Please check office time.', 'wphr' ) );
+            return new \WP_Error( 'no-timing', __( 'Please check office time.', 'wp-hr-manager' ) );
         }*/
 
         $location = new Company_Locations();

@@ -481,7 +481,7 @@ class Builder {
 		{
 			if ($this->isNested($name, $relation))
 			{
-				$nested[substr($name, strlen($relation.'.'))] = $constraints;
+				$nested[substr($name, strlen( (string) $relation.'.'))] = $constraints;
 			}
 		}
 

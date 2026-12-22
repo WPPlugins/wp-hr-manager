@@ -14,11 +14,11 @@ class Approved_Leave_Request extends Email {
 
     function __construct() {
         $this->id = 'approved-leave-request';
-        $this->title = __('Approved Leave Request', 'wphr');
-        $this->description = __('Approved leave request notification to employee.', 'wphr');
+        $this->title = __('Approved Leave Request', 'wp-hr-manager' );
+        $this->description = __('Approved leave request notification to employee.', 'wp-hr-manager' );
 
-        $this->subject = __('Your leave request has been approved', 'wphr');
-        $this->heading = __('Leave Request Approved', 'wphr');
+        $this->subject = __('Your leave request has been approved', 'wp-hr-manager' );
+        $this->heading = __('Leave Request Approved', 'wp-hr-manager' );
 
         $this->find = [
             'full-name' => '{employee_name}',

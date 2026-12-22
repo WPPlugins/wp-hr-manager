@@ -26,7 +26,7 @@ class HR_Manager_List_Table extends \WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e( 'No HR managers found.', 'wphr' );
+        echo esc_html__( 'No HR managers found.', 'wp-hr-manager' );
     }
 
     /**
@@ -79,18 +79,18 @@ class HR_Manager_List_Table extends \WP_List_Table {
         $actions     = array();
         $delete_url  = '';
         $data_hard   = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] == 'trash' ) ) ? 1 : 0;
-        $delete_text = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] == 'trash' ) ) ? __( 'Permanent Delete', 'wphr' ) : __( 'Delete', 'wphr' );
+        $delete_text = ( isset( $_REQUEST['status'] ) && sanitize_text_field( $_REQUEST['status'] == 'trash' ) ) ? __( 'Permanent Delete', 'wp-hr-manager' ) : __( 'Delete', 'wp-hr-manager' );
 
         if ( current_user_can( 'wphr_edit_employee', $employee->id ) ) {
-            $actions['edit']   =  sprintf( '<a href="%s" data-id="%d"  title="%s">%s</a>', $delete_url, $employee->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );
+            $actions['edit']   =  sprintf( '<a href="%s" data-id="%d"  title="%s">%s</a>', $delete_url, $employee->id, __( 'Edit this item', 'wp-hr-manager' ), __( 'Edit', 'wp-hr-manager' ) );
         }
 
         if ( current_user_can( 'wphr_delete_employee' ) ) {
-            $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" data-hard=%d title="%s">%s</a>', $delete_url, $employee->id, $data_hard, __( 'Delete this item', 'wphr' ), $delete_text );
+            $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" data-hard=%d title="%s">%s</a>', $delete_url, $employee->id, $data_hard, __( 'Delete this item', 'wp-hr-manager' ), $delete_text );
         }
 
         if ( $data_hard ) {
-            $actions['restore'] = sprintf( '<a href="%s" class="submitrestore" data-id="%d" title="%s">%s</a>', $delete_url, $employee->id,  __( 'Restore this item', 'wphr' ), __( 'Restore', 'wphr' ) );
+            $actions['restore'] = sprintf( '<a href="%s" class="submitrestore" data-id="%d" title="%s">%s</a>', $delete_url, $employee->id,  __( 'Restore this item', 'wp-hr-manager' ), __( 'Restore', 'wp-hr-manager' ) );
         }
 		$name = $employee->get_full_name();
 		$name = $name ? $name : '-';
@@ -140,13 +140,13 @@ class HR_Manager_List_Table extends \WP_List_Table {
      */
     function get_columns() {
         $columns = array(
-            'no'           => __( 'No.', 'wphr' ),
-            'name'         => __( 'Employee Name', 'wphr' ),
-            'department'   => __( 'Department', 'wphr' ),
-            'type'         => __( 'Employment Type', 'wphr' ),
-            'date_of_hire' => __( 'Joined', 'wphr' ),
-            'received_mail'=> __( 'Receive Leave Notifications', 'wphr' ),
-            'manage_leave' => __( 'Manage Leave', 'wphr' ),
+            'no'           => __( 'No.', 'wp-hr-manager' ),
+            'name'         => __( 'Employee Name', 'wp-hr-manager' ),
+            'department'   => __( 'Department', 'wp-hr-manager' ),
+            'type'         => __( 'Employment Type', 'wp-hr-manager' ),
+            'date_of_hire' => __( 'Joined', 'wp-hr-manager' ),
+            'received_mail'=> __( 'Receive Leave Notifications', 'wp-hr-manager' ),
+            'manage_leave' => __( 'Manage Leave', 'wp-hr-manager' ),
         );
 
         return apply_filters( 'wphr_hr_manager_table_cols', $columns );
@@ -171,8 +171,8 @@ class HR_Manager_List_Table extends \WP_List_Table {
 
         ?>
         <p class="search-box">
-            <label class="screen-reader-text" for="<?php echo $input_id ?>"><?php echo $text; ?>:</label>
-            <input type="search" id="<?php echo $input_id ?>" name="s" value="<?php _admin_search_query(); ?>" />
+            <label class="screen-reader-text" for="<?php echo esc_attr($input_id) ?>"><?php echo esc_html($text); ?>:</label>
+            <input type="search" id="<?php echo esc_attr($input_id) ?>" name="s" value="<?php _admin_search_query(); ?>" />
             <?php submit_button( $text, 'button', 'employee_search', false, array( 'id' => 'search-submit' ) ); ?>
         </p>
         <?php

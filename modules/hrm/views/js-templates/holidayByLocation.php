@@ -7,7 +7,7 @@
      ?>
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Holiday Name', 'wphr' ),
+            'label'    => __( 'Holiday Name', 'wp-hr-manager' ),
             'name'     => 'title',
             'id'       => 'wphr-hr-holiday-by-location-title',
             'value'    => '{{ data.title }}',
@@ -17,7 +17,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Start Date', 'wphr' ),
+            'label'    => __( 'Start Date', 'wp-hr-manager' ),
             'name'     => 'start_date',
             'value'    => '{{ data.start_date }}',
             'id'       => 'wphr-hr-holiday-by-location-start',
@@ -28,11 +28,11 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Range', 'wphr' ),
+            'label'    => __( 'Range', 'wp-hr-manager' ),
             'name'     => 'range',
             'value'    => '{{ data.range }}',
             'id'       => 'wphr-hr-holiday-by-location-range',
-            'help'     => __( 'Enable', 'wphr' ),
+            'help'     => __( 'Enable', 'wp-hr-manager' ),
             'type'     => 'checkbox',
             'class'    => 'wphr-hr-holiday-by-location-date-range',
         ) ); ?>
@@ -40,7 +40,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'End Date', 'wphr' ),
+            'label'    => __( 'End Date', 'wp-hr-manager' ),
             'name'     => 'end_date',
             'id'       => 'wphr-hr-holiday-by-location-end',
             'value'    => '{{ data.end_date }}',
@@ -51,7 +51,7 @@
     <div class="row">
         <?php wphr_html_form_input( array(
             'type'     => 'textarea',
-            'label'    => __( 'Description', 'wphr' ),
+            'label'    => __( 'Description', 'wp-hr-manager' ),
             'name'     => 'description',
             'id'       => 'wphr-hr-holiday-by-location-description',
             'value'    => '{{ data.description }}',
@@ -62,7 +62,7 @@
     <div class="row">
         
         <?php  wphr_html_form_input( array(
-            'label'    => __( 'Select Location', 'wphr' ),
+            'label'    => __( 'Select Location', 'wp-hr-manager' ),
             'name'     => 'location_id',
             'value'    => '{{ data.location_id }}',
             'class'    => 'wphr-hr-leave-holiday-by-location-country',

@@ -24,7 +24,7 @@ class Form_Handler {
         $this->action( 'admin_init', 'update_hr_managers' );
         $this->action( 'admin_init', 'update_line_managers' );
 
-        $wphr_settings = sanitize_title( __( 'wphr Settings', 'wphr' ) );
+        $wphr_settings = sanitize_title( __( 'wphr Settings', 'wp-hr-manager' ) );
         add_action( "load-{$wphr_settings}_page_wphr-audit-log", array( $this, 'audit_log_bulk_action' ) );
     }
 
@@ -42,6 +42,10 @@ class Form_Handler {
 
         if ( ! wp_verify_nonce( $_POST['wphr_hr_manager'], 'wphr_nonce' ) ) {
             return;
+        }
+
+        if ( ! current_user_can( 'wphr_manage_hr_settings' ) ) {
+            wp_die( esc_html__( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
         }
 		
 		if( is_array( $_POST['users'] ) ){
@@ -80,6 +84,10 @@ class Form_Handler {
 
         if ( ! wp_verify_nonce( $_POST['wphr_line_manager'], 'wphr_nonce' ) ) {
             return;
+        }
+
+        if ( ! current_user_can( 'wphr_manage_hr_settings' ) ) {
+            wp_die( esc_html__( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
         }
 		global $wpdb;
 		if( is_array( $_POST['users'] ) ){
@@ -121,6 +129,10 @@ class Form_Handler {
 
         if ( ! wp_verify_nonce( $_POST['wphr_settings'], 'wphr_nonce' ) ) {
             return;
+        }
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
         }
 
         $inactive    =  ( isset( $_GET['tab'] ) && sanitize_text_field($_GET['tab']) == 'inactive' ) ? true : false;
@@ -166,10 +178,15 @@ class Form_Handler {
      * @return void
      */
     public function create_new_company() {
-        if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'wphr-new-company' ) ) {
-            wp_die( __( 'Cheating?', 'wphr' ) );
+        if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'wphr-new-company' ) ) {
+            wp_redirect( admin_url( 'admin.php?page=wphr-companies&error=invalid_nonce' ) );
+            exit;
         }
 
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( esc_html__( 'You do not have sufficient permissions to do this action', 'wp-hr-manager' ) );
+        }
+        
        // $posted   = array_map( 'sanitize_text_field', $_POST );
         $posted = custom_sanitize_array($_POST);
 
@@ -177,9 +194,9 @@ class Form_Handler {
 
         $errors   = [];
         $required = [
-            'name'    => __( 'Company name', 'wphr' ),
+            'name'    => __( 'Company name', 'wp-hr-manager' ),
             'address' => [
-                'country' => __( 'Country', 'wphr' )
+                'country' => __( 'Country', 'wp-hr-manager' )
             ]
         ];
 
@@ -257,7 +274,7 @@ class Form_Handler {
     public function tools_general() {
 
         // admin menu form
-        if ( isset( $_POST['wphr_admin_menu'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-remove-menu-nonce' ) ) {
+        if ( isset( $_POST['wphr_admin_menu'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-remove-menu-nonce' ) && current_user_can( 'manage_options' ) ) {
 
             $menu     = isset( $_POST['menu'] ) ? array_map( 'sanitize_text_field', $_POST['menu'] ) : [];
             $bar_menu = isset( $_POST['admin_menu'] ) ? array_map( 'sanitize_text_field', $_POST['admin_menu'] ) : [];
@@ -275,14 +292,14 @@ class Form_Handler {
      * @return void
      */
     public function tools_test_mail() {
-        if ( isset( $_POST['wphr_send_test_email'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-test-email-nonce' ) ) {
+        if ( isset( $_POST['wphr_send_test_email'] ) && wp_verify_nonce( sanitize_text_field( $_REQUEST['_wpnonce'] ), 'wphr-test-email-nonce' ) && current_user_can( 'manage_options' ) ) {
 
             $to      = isset( $_POST['to'] ) ? sanitize_text_field( $_POST['to'] ) : '';
-            $subject = sprintf( __( 'Test email from %s', 'wphr' ), get_bloginfo( 'name' ) );
+            $subject = sprintf( __( 'Test email from %s', 'wp-hr-manager' ), get_bloginfo( 'name' ) );
             $body    = isset( $_POST['body'] ) ? sanitize_text_field( $_POST['body'] ) : '';
 
             if ( empty( $body ) ) {
-                $body = sprintf( __( 'This test email proves that your WordPress installation at %1$s can send emails.\n\nSent: %2$s', 'wphr' ), get_bloginfo( 'url' ), date( 'r' ) );
+                $body = sprintf( __( 'This test email proves that your WordPress installation at %1$s can send emails.\n\nSent: %2$s', 'wp-hr-manager' ), get_bloginfo( 'url' ), date( 'r' ) );
             }
 
             wphr_mail( $to, $subject, $body );

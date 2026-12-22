@@ -289,6 +289,10 @@
          * @return bool
          */
         function is_first_payment_pending() {
+            if ( $this->is_lifetime() ) {
+                return false;
+            }
+
             return ( WP_FS__TIME_24_HOURS_IN_SEC >= strtotime( $this->expiration ) - strtotime( $this->created ) );
         }
 
@@ -322,7 +326,7 @@
                 // Initial 6 chars - sk_ABC
                 htmlspecialchars( substr( $secret_key, 0, 6 ) ) .
                 // Masking
-                str_pad( '', ( strlen( $secret_key ) - 9 ) * 6, '&bull;' ) .
+                str_pad( '', ( strlen( (string) $secret_key ) - 9 ) * 6, '&bull;' ) .
                 // Last 3 chars.
                 htmlspecialchars( substr( $secret_key, - 3 ) )
             );

@@ -9,7 +9,7 @@ use WPHR\HR_MANAGER\Framework\WPHR_Settings_Page;
 class WPHR_Settings_Deactivation extends WPHR_Settings_Page {
 	public function __construct() {
 		$this->id = 'deactivation';
-		$this->label = __('Deactivation Option', 'wphr');
+		$this->label = __('Deactivation Option', 'wp-hr-manager' );
 	}
 
 	/**
@@ -23,20 +23,20 @@ class WPHR_Settings_Deactivation extends WPHR_Settings_Page {
 
 			array(
 				'title' => __('Deactivation Options,
-                    Do you want to Delete All Data when Plugin deactivated?', 'wphr'),
+                    Do you want to Delete All Data when Plugin deactivated?', 'wp-hr-manager' ),
 				'type' => 'title',
 				'desc' => '',
 				'id' => 'deactivation_options',
 			),
 			array(
-				'title' => __('Do you want to delete all data when plugin deactivated?', 'wphr'),
+				'title' => __('Do you want to delete all data when plugin deactivated?', 'wp-hr-manager' ),
 				'id' => 'dactivatedata_id',
 				'type' => 'checkbox',
 				'tooltip' => true,
 			),
 
 			// array(
-			// 	'title' => __('Do you want to delete all data when plugin deleted?', 'wphr'),
+			// 	'title' => __('Do you want to delete all data when plugin deleted?', 'wp-hr-manager' ),
 			// 	'id' => 'deletedata_id',
 			// 	'type' => 'checkbox',
 			// 	'tooltip' => true,

@@ -84,7 +84,7 @@ class Str {
 	{
 		foreach ((array) $needles as $needle)
 		{
-			if ((string) $needle === substr($haystack, -strlen($needle))) return true;
+			if ((string) $needle === substr($haystack, -strlen( (string) $needle))) return true;
 		}
 
 		return false;
@@ -133,7 +133,7 @@ class Str {
 	 */
 	public static function length($value)
 	{
-		return mb_strlen($value);
+		return mb_strlen(  $value);
 	}
 
 	/**
@@ -146,7 +146,7 @@ class Str {
 	 */
 	public static function limit($value, $limit = 100, $end = '...')
 	{
-		if (mb_strlen($value) <= $limit) return $value;
+		if (mb_strlen(  $value) <= $limit) return $value;
 
 		return rtrim(mb_substr($value, 0, $limit, 'UTF-8')).$end;
 	}
@@ -174,7 +174,7 @@ class Str {
 	{
 		preg_match('/^\s*+(?:\S++\s*+){1,'.$words.'}/u', $value, $matches);
 
-		if ( ! isset($matches[0]) || strlen($value) === strlen($matches[0])) return $value;
+		if ( ! isset($matches[0]) || strlen( (string) $value) === strlen( (string) $matches[0])) return $value;
 
 		return rtrim($matches[0]).$end;
 	}
@@ -215,7 +215,7 @@ class Str {
 	{
 		$string = '';
 
-		while (($len = strlen($string)) < $length)
+		while (($len = strlen( (string) $string)) < $length)
 		{
 			$size = $length - $len;
 			$bytes = static::randomBytes($size);

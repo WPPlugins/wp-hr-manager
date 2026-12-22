@@ -146,7 +146,7 @@ class License {
         // Call the API
         $response = wp_remote_post( $this->api_url, array(
             'timeout'   => 15,
-            'sslverify' => false,
+            'sslverify' => true,
             'body'      => $api_params
         ) );
 
@@ -228,7 +228,7 @@ class License {
         $url         = esc_url( admin_url( 'admin.php?page=wphr-settings&tab=wphr-license' ) );
 
         if ( empty( $license_key ) ) {
-            $this->show_error( sprintf( __( 'Please <a href="%s">enter</a> <strong>%s</strong> license key to get automatic updates and support', 'wphr' ), $url, $this->item_name ) );
+            $this->show_error( sprintf( __( 'Please <a href="%s">enter</a> <strong>%s</strong> license key to get automatic updates and support', 'wp-hr-manager' ), $url, $this->item_name ) );
             return;
         }
 
@@ -236,7 +236,7 @@ class License {
 
         if ( is_object( $license_status ) && 'valid' !== $license_status->license ) {
             $this->show_error( sprintf(
-                __( 'You have invalid or expired license keys for %s. Please go to the <a href="%s" title="Go to Licenses page">Licenses page</a> to correct this issue.', 'wphr' ),
+                __( 'You have invalid or expired license keys for %s. Please go to the <a href="%s" title="Go to Licenses page">Licenses page</a> to correct this issue.', 'wp-hr-manager' ),
                 $this->item_name,
                 admin_url( 'admin.php?page=wphr-settings&tab=wphr-license' )
             ) );
@@ -252,7 +252,7 @@ class License {
      */
     public function show_error( $message ) {
         echo '<div class="error">';
-            echo '<p>' . $message . '</p>';
+        echo '<p>' . esc_html($message) . '</p>';
         echo '</div>';
     }
 
@@ -267,8 +267,7 @@ class License {
         $license = $this->get_license_status();
 
         if ( ( ! is_object( $license ) || 'valid' !== $license->license ) && empty( $showed_imissing_key_message[ $this->get_license_option_key() ] ) ) {
-
-            echo '&nbsp;<strong><a href="' . esc_url( admin_url( 'admin.php?page=wphr-settings&tab=wphr-license' ) ) . '">' . __( 'Enter valid license key for automatic updates.', 'wphr' ) . '</a></strong>';
+            echo '&nbsp;<strong><a href="' . esc_url( admin_url( 'admin.php?page=wphr-settings&tab=wphr-license' ) ) . '">' . esc_html__( 'Enter valid license key for automatic updates.', 'wp-hr-manager' ) . '</a></strong>';
             $showed_imissing_key_message[ $this->get_license_option_key() ] = true;
         }
 

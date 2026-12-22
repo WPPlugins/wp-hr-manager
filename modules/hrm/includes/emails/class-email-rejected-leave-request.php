@@ -13,11 +13,11 @@ class Rejected_Leave_Request extends Email {
 
     function __construct() {
         $this->id             = 'rejected-leave-request';
-        $this->title          = __( 'Rejected Leave Request', 'wphr' );
-        $this->description    = __( 'Rejected leave request notification to employee.', 'wphr' );
+        $this->title          = __( 'Rejected Leave Request', 'wp-hr-manager' );
+        $this->description    = __( 'Rejected leave request notification to employee.', 'wp-hr-manager' );
 
-        $this->subject        = __( 'Your leave request has been rejected', 'wphr');
-        $this->heading        = __( 'Leave Request Rejected', 'wphr');
+        $this->subject        = __( 'Your leave request has been rejected', 'wp-hr-manager' );
+        $this->heading        = __( 'Leave Request Rejected', 'wp-hr-manager' );
 
         $this->find = [
             'full-name'    => '{employee_name}',

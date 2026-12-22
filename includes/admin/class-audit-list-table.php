@@ -5,7 +5,7 @@ namespace WPHR\HR_MANAGER\Admin;
  * List table class
  */
 class Auditlog_List_Table extends \WP_List_Table {
-
+    public $page_status;
     function __construct() {
         global $status, $page;
 
@@ -60,35 +60,41 @@ class Auditlog_List_Table extends \WP_List_Table {
         ?>
         <div class="alignleft actions">
 
-            <label class="screen-reader-text" for="filter_module"><?php _e( 'Filter by Module', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="filter_module"><?php echo esc_html__( 'Filter by Module', 'wp-hr-manager' ) ?></label>
             <select name="filter_module" id="filter_module">
-                <option value=""><?php _e( '&mdash; All Modules &mdash;', 'wphr' ); ?></option>
+                <option value=""><?php echo esc_html__( '&mdash; All Modules &mdash;', 'wp-hr-manager' ); ?></option>
                 <?php foreach ( $modules as $key => $module ): ?>
-                    <option value="<?php echo $module['component'] ?>" <?php selected( $selected_module, $module['component'] ); ?>><?php echo $module['component']; ?></option>
+                    <option value="<?php echo esc_attr($module['component']) ?>" <?php selected( $selected_module, $module['component'] ); ?>><?php echo esc_attr($module['component']); ?></option>
                 <?php endforeach ?>
             </select>
 
-            <label class="screen-reader-text" for="filter_section"><?php _e( 'Filter by Section', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="filter_section"><?php echo esc_html__( 'Filter by Section', 'wp-hr-manager' ) ?></label>
             <select name="filter_section" id="filter_section">
-                <option value=""><?php _e( '&mdash; All Sections &mdash;', 'wphr' ); ?></option>
+                <option value=""><?php echo esc_html__( '&mdash; All Sections &mdash;', 'wp-hr-manager' ); ?></option>
                 <?php foreach ( $sections as $key => $section ): ?>
-                    <option value="<?php echo $section['sub_component'] ?>" <?php selected( $section['sub_component'], $selected_section ); ?>><?php echo ucfirst( $section['sub_component'] ); ?></option>
+                    <option value="<?php echo esc_attr($section['sub_component']) ?>" <?php selected( $section['sub_component'], $selected_section ); ?>><?php echo esc_attr(ucfirst( $section['sub_component'] )); ?></option>
                 <?php endforeach ?>
             </select>
-            <label class="screen-reader-text" for="new_role"><?php _e( 'Filter by Duration', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="new_role"><?php echo esc_html__( 'Filter by Duration', 'wp-hr-manager' ) ?></label>
             <select name="filter_duration" id="filter_duration">
-                <option value="-1"><?php _e( '&mdash; All Times &mdash;', 'wphr' ) ?></option>
+                <option value="-1"><?php echo esc_html__( '&mdash; All Times &mdash;', 'wp-hr-manager' ) ?></option>
                 <?php
                 $types = $this->wphr_log_get_filters();
 
                 foreach ( $types as $key => $title ) {
-                    echo sprintf( "<option value='%s'%s>%s</option>\n", $key, selected( $selected_duration, $key, false ), $title );
+                    printf(
+                        "<option value='%s' %s>%s</option>\n",
+                        esc_attr( $key ),
+                        selected( $selected_duration, $key, false ),
+                        esc_html( $title )
+                    );
                 }
+                
                 ?>
             </select>
 
             <?php
-            submit_button( __( 'Filter', 'wphr' ), 'button', 'filter_audit_log', false );
+            submit_button( __( 'Filter', 'wp-hr-manager' ), 'button', 'filter_audit_log', false );
         echo '</div>';
     }
 
@@ -106,7 +112,7 @@ class Auditlog_List_Table extends \WP_List_Table {
             'yesterday'    => __( 'Yesterday',    'wphr' ),
             'this_month'   => __( 'This Month',   'wphr' ),
             'last_month'   => __( 'Last Month',   'wphr' ),
-            'this_quarter' => __( 'This Quarter', 'wphr' ),
+            'this_quarter' => __( 'This Quarter', 'wp-hr-manager' ),
             'last_quarter' => __( 'Last Quarter',  'wphr' ),
             'this_year'    => __( 'This Year',    'wphr' ),
             'last_year'    => __( 'Last Year',    'wphr' ),
@@ -136,7 +142,7 @@ class Auditlog_List_Table extends \WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e( 'No logs found.', 'wphr' );
+        echo esc_html__( 'No logs found.', 'wp-hr-manager' );
     }
 
     /**
@@ -159,7 +165,7 @@ class Auditlog_List_Table extends \WP_List_Table {
             case 'message':
                 if ( $audit_log->changetype == 'edit' ) {
                     if ( !empty( $audit_log->old_value ) && !empty( $audit_log->new_value ) ) {
-                        return sprintf( __( '%s. <a href="#" class="wphr-audit-log-view-changes wphr-tips" data-id="%d" title="%s"> (view changes)</a>', 'wphr' ), htmlspecialchars_decode( $audit_log->message ), $audit_log->id, __( 'View what elements are changes', 'wphr' ) );
+                        return sprintf( __( '%s. <a href="#" class="wphr-audit-log-view-changes wphr-tips" data-id="%d" title="%s"> (view changes)</a>', 'wp-hr-manager' ), htmlspecialchars_decode( $audit_log->message ), $audit_log->id, __( 'View what elements are changes', 'wp-hr-manager' ) );
                     } else {
                         return htmlspecialchars_decode( $audit_log->message );
                     }
@@ -186,11 +192,11 @@ class Auditlog_List_Table extends \WP_List_Table {
     function get_columns() {
         $columns = array(
             'cb'         => '',
-            'name'       => __( 'Module', 'wphr' ),
-            'sections'   => __( 'Sections', 'wphr' ),
-            'message'    => __( 'Message', 'wphr' ),
-            'created_by' => __( 'Created By', 'wphr' ),
-            'created_at' => __( 'Created At', 'wphr' ),
+            'name'       => __( 'Module', 'wp-hr-manager' ),
+            'sections'   => __( 'Sections', 'wp-hr-manager' ),
+            'message'    => __( 'Message', 'wp-hr-manager' ),
+            'created_by' => __( 'Created By', 'wp-hr-manager' ),
+            'created_at' => __( 'Created At', 'wp-hr-manager' ),
         );
 
         return apply_filters( 'wphr_hr_audit_table_cols', $columns );

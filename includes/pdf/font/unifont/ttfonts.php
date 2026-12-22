@@ -76,7 +76,7 @@ var $maxStrLenRead;
 
 	function getMetrics($file) {
 		$this->filename = $file;
-		$this->fh = fopen($file,'rb') or die('Can\'t open file ' . $file);
+		$this->fh = fopen($file,'rb') or die('Can\'t open file ' . esc_html($file));
 		$this->_pos = 0;
 		$this->charWidths = '';
 		$this->glyphPos = array();
@@ -92,7 +92,7 @@ var $maxStrLenRead;
 		if ($version==0x74746366) 
 			die("ERROR - TrueType Fonts Collections not supported");
 		if (!in_array($version, array(0x00010000,0x74727565)))
-			die("Not a TrueType font: version=".$version);
+			die("Not a TrueType font: version=".esc_html($version));
 		$this->readTableDirectory();
 		$this->extractInfo();
 		fclose($this->fh);
@@ -130,10 +130,10 @@ var $maxStrLenRead;
 	}
 
 	function calcChecksum($data)  {
-		if (strlen($data) % 4) { $data .= str_repeat("\0",(4-(strlen($data) % 4))); }
+		if (strlen( (string) $data) % 4) { $data .= str_repeat("\0",(4-(strlen( (string) $data) % 4))); }
 		$hi=0x0000;
 		$lo=0x0000;
-		for($i=0;$i<strlen($data);$i+=4) {
+		for($i=0;$i<strlen( (string) $data);$i+=4) {
 			$hi += (ord($data[$i])<<8) + ord($data[$i+1]);
 			$lo += (ord($data[$i+2])<<8) + ord($data[$i+3]);
 			$hi += $lo >> 16;
@@ -223,7 +223,7 @@ var $maxStrLenRead;
 	}
 
 	function splice($stream, $offset, $value) {
-		return substr($stream,0,$offset) . $value . substr($stream,$offset+strlen($value));
+		return substr($stream,0,$offset) . $value . substr($stream,$offset+strlen( (string) $value));
 	}
 
 	function _set_ushort($stream, $offset, $value) {
@@ -249,7 +249,7 @@ var $maxStrLenRead;
 
 	function get_table($tag) {
 		list($pos, $length) = $this->get_table_pos($tag);
-		if ($length == 0) { die('Truetype font ('.$this->filename.'): error reading table: '.$tag); }
+		if ($length == 0) { die('Truetype font ('.esc_html($this->filename).'): error reading table: '.esc_html($tag)); }
 		fseek($this->fh,$pos);
 		return (fread($this->fh,$length));
 	}
@@ -278,7 +278,7 @@ var $maxStrLenRead;
 			$name_offset = $this->seek_table("name");
 			$format = $this->read_ushort();
 			if ($format != 0)
-				die("Unknown name table format ".$format);
+				die("Unknown name table format ".esc_html($format));
 			$numRecords = $this->read_ushort();
 			$string_data_offset = $name_offset + $this->read_ushort();
 			$names = array(1=>'',2=>'',3=>'',4=>'',6=>'');
@@ -354,7 +354,7 @@ var $maxStrLenRead;
 		$indexToLocFormat = $this->read_ushort();
 		$glyphDataFormat = $this->read_ushort();
 		if ($glyphDataFormat != 0)
-			die('Unknown glyph data format '.$glyphDataFormat);
+			die('Unknown glyph data format '.esc_html($glyphDataFormat));
 
 		///////////////////////////////////
 		// hhea metrics table
@@ -380,7 +380,7 @@ var $maxStrLenRead;
 			$this->skip(2);
 			$fsType = $this->read_ushort();
 			if ($fsType == 0x0002 || ($fsType & 0x0300) != 0) {
-				die('ERROR - Font file '.$this->filename.' cannot be embedded due to copyright restrictions.');
+				die('ERROR - Font file '.esc_html($this->filename).' cannot be embedded due to copyright restrictions.');
 				$this->restrictedUse = true;
 			}
 			$this->skip(20);
@@ -437,7 +437,7 @@ var $maxStrLenRead;
 		$this->skip(32); 
 		$metricDataFormat = $this->read_ushort();
 		if ($metricDataFormat != 0)
-			die('Unknown horizontal metric data format '.$metricDataFormat);
+			die('Unknown horizontal metric data format '.esc_html($metricDataFormat));
 		$numberOfHMetrics = $this->read_ushort();
 		if ($numberOfHMetrics == 0) 
 			die('Number of horizontal metrics is 0');
@@ -472,7 +472,7 @@ var $maxStrLenRead;
 			$this->seek($save_pos );
 		}
 		if (!$unicode_cmap_offset)
-			die('Font ('.$this->filename .') does not have cmap for Unicode (platform 3, encoding 1, format 4, or platform 0, any encoding, format 4)');
+			die('Font ('.esc_html($this->filename) .') does not have cmap for Unicode (platform 3, encoding 1, format 4, or platform 0, any encoding, format 4)');
 
 
 		$glyphToChar = array();
@@ -493,7 +493,7 @@ var $maxStrLenRead;
 
 	function makeSubset($file, &$subset) {
 		$this->filename = $file;
-		$this->fh = fopen($file ,'rb') or die('Can\'t open file ' . $file);
+		$this->fh = fopen($file ,'rb') or die('Can\'t open file ' . esc_html($file));
 		$this->_pos = 0;
 		$this->charWidths = '';
 		$this->glyphPos = array();
@@ -554,7 +554,7 @@ var $maxStrLenRead;
 		}
 
 		if (!$unicode_cmap_offset)
-			die('Font ('.$this->filename .') does not have cmap for Unicode (platform 3, encoding 1, format 4, or platform 0, any encoding, format 4)');
+			die('Font ('.esc_html($this->filename) .') does not have cmap for Unicode (platform 3, encoding 1, format 4, or platform 0, any encoding, format 4)');
 
 
 		$glyphToChar = array();
@@ -982,7 +982,7 @@ var $maxStrLenRead;
 			}
 		}
 		else 
-			die('Unknown location table format '.$indexToLocFormat);
+			die('Unknown location table format '.esc_html($indexToLocFormat));
 	}
 
 
@@ -1062,15 +1062,15 @@ var $maxStrLenRead;
 			$stm .= $tag;
 			$checksum = $this->calcChecksum($data);
 			$stm .= pack("nn", $checksum[0],$checksum[1]);
-			$stm .= pack("NN", $offset, strlen($data));
-			$paddedLength = (strlen($data)+3)&~3;
+			$stm .= pack("NN", $offset, strlen( (string) $data));
+			$paddedLength = (strlen( (string) $data)+3)&~3;
 			$offset = $offset + $paddedLength;
 		}
 
 		// Table data
 		foreach ($tables AS $tag=>$data) {
 			$data .= "\0\0\0";
-			$stm .= substr($data,0,(strlen($data)&~3));
+			$stm .= substr($data,0,(strlen( (string) $data)&~3));
 		}
 
 		$checksum = $this->calcChecksum($stm);

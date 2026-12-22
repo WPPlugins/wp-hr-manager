@@ -693,10 +693,16 @@ class Employees_Controller extends REST_Controller {
         $request['id'] = (int) $request['exp_id'];
 
         $item       = $this->prepare_experience_for_database( $request );
-        $experience = Work_Experience::find( $request['id'] );
-        if ( $experience ) {
-            $is_updated = $experience->update( $item );
+        // Constrain the lookup by employee_id (from the URL) as well as the
+        // sub-resource id, so a record belonging to another employee cannot be
+        // updated by its id alone (IDOR).
+        $experience = Work_Experience::where( [ 'id' => (int) $request['id'], 'employee_id' => (int) $request['employee_id'] ] )->first();
+
+        if ( ! $experience ) {
+            return new WP_Error( 'rest_invalid_experience', __( 'Invalid experience id.' ), array( 'status' => 404 ) );
         }
+
+        $is_updated = $experience->update( $item );
 
         $request->set_param( 'context', 'edit' );
         $response = $this->prepare_experience_for_response( $experience, $request );
@@ -716,9 +722,13 @@ class Employees_Controller extends REST_Controller {
      * @return WP_Error|WP_REST_Request
      */
     public function delete_experience( $request ) {
-        $id = (int) $request['exp_id'];
+        $experience = Work_Experience::where( [ 'id' => (int) $request['exp_id'], 'employee_id' => (int) $request['id'] ] )->first();
 
-        Work_Experience::find( $id )->delete();
+        if ( ! $experience ) {
+            return new WP_Error( 'rest_invalid_experience', __( 'Invalid experience id.' ), array( 'status' => 404 ) );
+        }
+
+        $experience->delete();
 
         return new WP_REST_Response( true, 204 );
     }
@@ -888,10 +898,14 @@ class Employees_Controller extends REST_Controller {
         $request['id'] = (int) $request['edu_id'];
 
         $item      = $this->prepare_education_for_database( $request );
-        $education = Education::find( $request['id'] );
-        if ( $education ) {
-            $is_updated = $education->update( $item );
+        // Constrain by employee_id as well as the sub-resource id (IDOR).
+        $education = Education::where( [ 'id' => (int) $request['id'], 'employee_id' => (int) $request['employee_id'] ] )->first();
+
+        if ( ! $education ) {
+            return new WP_Error( 'rest_invalid_education', __( 'Invalid education id.' ), array( 'status' => 404 ) );
         }
+
+        $is_updated = $education->update( $item );
 
         $request->set_param( 'context', 'edit' );
         $response = $this->prepare_education_for_response( $education, $request );
@@ -911,9 +925,13 @@ class Employees_Controller extends REST_Controller {
      * @return WP_Error|WP_REST_Request
      */
     public function delete_education( $request ) {
-        $id = (int) $request['edu_id'];
+        $education = Education::where( [ 'id' => (int) $request['edu_id'], 'employee_id' => (int) $request['id'] ] )->first();
 
-        Education::find( $id )->delete();
+        if ( ! $education ) {
+            return new WP_Error( 'rest_invalid_education', __( 'Invalid education id.' ), array( 'status' => 404 ) );
+        }
+
+        $education->delete();
 
         return new WP_REST_Response( true, 204 );
     }
@@ -1084,10 +1102,14 @@ class Employees_Controller extends REST_Controller {
         $request['id'] = (int) $request['dep_id'];
 
         $item      = $this->prepare_dependent_for_database( $request );
-        $dependent = Dependents::find( $request['id'] );
-        if ( $dependent ) {
-            $is_updated = $dependent->update( $item );
+        // Constrain by employee_id as well as the sub-resource id (IDOR).
+        $dependent = Dependents::where( [ 'id' => (int) $request['id'], 'employee_id' => (int) $request['employee_id'] ] )->first();
+
+        if ( ! $dependent ) {
+            return new WP_Error( 'rest_invalid_dependent', __( 'Invalid dependent id.' ), array( 'status' => 404 ) );
         }
+
+        $is_updated = $dependent->update( $item );
 
         $request->set_param( 'context', 'edit' );
         $response = $this->prepare_dependent_for_response( $dependent, $request );
@@ -1107,9 +1129,13 @@ class Employees_Controller extends REST_Controller {
      * @return WP_Error|WP_REST_Request
      */
     public function delete_dependent( $request ) {
-        $id = (int) $request['dep_id'];
+        $dependent = Dependents::where( [ 'id' => (int) $request['dep_id'], 'employee_id' => (int) $request['id'] ] )->first();
 
-        Dependents::find( $id )->delete();
+        if ( ! $dependent ) {
+            return new WP_Error( 'rest_invalid_dependent', __( 'Invalid dependent id.' ), array( 'status' => 404 ) );
+        }
+
+        $dependent->delete();
 
         return new WP_REST_Response( true, 204 );
     }

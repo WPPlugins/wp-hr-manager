@@ -47,30 +47,30 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
         ?>
         <div class="alignleft actions">
 
-            <label class="screen-reader-text" for="new_role"><?php _e( 'Filter by Role', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="new_role"><?php echo esc_html__( 'Filter by Role', 'wp-hr-manager' ) ?></label>
             <select name="filter_designation" id="filter_designation">
-                <?php echo wphr_hr_get_designation_dropdown( $selected_desingnation ); ?>
+                <?php echo wp_kses_post(wphr_hr_get_designation_dropdown( $selected_desingnation )); ?>
             </select>
 
-            <label class="screen-reader-text" for="new_role"><?php _e( 'Filter by Role', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="new_role"><?php echo esc_html__( 'Filter by Role', 'wp-hr-manager' ) ?></label>
             <select name="filter_department" id="filter_department">
-                <?php echo wphr_hr_get_departments_dropdown( $selected_department ); ?>
+                <?php echo wp_kses_post(wphr_hr_get_departments_dropdown( $selected_department )); ?>
             </select>
 
-            <label class="screen-reader-text" for="new_role"><?php _e( 'Filter by Employment Type', 'wphr' ) ?></label>
+            <label class="screen-reader-text" for="new_role"><?php echo esc_html__( 'Filter by Employment Type', 'wp-hr-manager' ) ?></label>
             <select name="filter_employment_type" id="filter_employment_type">
-                <option value="-1"><?php _e( '- Select Employment Type -', 'wphr' ) ?></option>
+                <option value="-1"><?php echo esc_html__( '- Select Employment Type -', 'wp-hr-manager' ) ?></option>
                 <?php
                     $types = wphr_hr_get_employee_types();
 
                     foreach ( $types as $key => $title ) {
-                        echo sprintf( "<option value='%s'%s>%s</option>\n", $key, selected( $selected_type, $key, false ), $title );
+                        echo sprintf( "<option value='%s'%s>%s</option>\n", esc_attr($key), selected( $selected_type, $key, false ), esc_html($title) );
                     }
                 ?>
             </select>
 
             <?php
-            submit_button( __( 'Filter' ), 'button', 'filter_employee', false );
+            submit_button( esc_html__( 'Filter' ), 'button', 'filter_employee', false );
         echo '</div>';
     }
 
@@ -80,7 +80,7 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
      * @return void
      */
     function no_items() {
-        _e( 'No employee found.', 'wphr' );
+        echo esc_html__( 'No employee found.', 'wp-hr-manager' );
     }
 
     /**
@@ -143,12 +143,12 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
      */
     function get_columns() {
         $columns = array(
-            'name'         => __( 'Employee Name', 'wphr' ),
-            'designation'  => __( 'Role', 'wphr' ),
-            'department'   => __( 'Department', 'wphr' ),
-            'type'         => __( 'Employment Type', 'wphr' ),
-            'date_of_hire' => __( 'Joined', 'wphr' ),
-            'status'       => __( 'Status', 'wphr' ),
+            'name'         => __( 'Employee Name', 'wp-hr-manager' ),
+            'designation'  => __( 'Role', 'wp-hr-manager' ),
+            'department'   => __( 'Department', 'wp-hr-manager' ),
+            'type'         => __( 'Employment Type', 'wp-hr-manager' ),
+            'date_of_hire' => __( 'Joined', 'wp-hr-manager' ),
+            'status'       => __( 'Status', 'wp-hr-manager' ),
         );
 
         return apply_filters( 'wphr_hr_employee_table_cols', $columns );
@@ -192,7 +192,7 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
             $status_links[ $key ] = sprintf( '<a href="%s" class="%s">%s <span class="count">(%s)</span></a>', add_query_arg( array( 'status' => $key ), $base_link ), $class, $value['label'], $value['count'] );
         }
 
-        $status_links[ 'trash' ] = sprintf( '<a href="%s" class="status-trash">%s <span class="count">(%s)</span></a>', add_query_arg( array( 'status' => 'trash' ), $base_link ), __( 'Trash', 'wphr' ), wphr_hr_count_trashed_employees() );
+        $status_links[ 'trash' ] = sprintf( '<a href="%s" class="status-trash">%s <span class="count">(%s)</span></a>', add_query_arg( array( 'status' => 'trash' ), $base_link ), __( 'Trash', 'wp-hr-manager' ), wphr_hr_count_trashed_employees() );
 
         return $status_links;
     }
@@ -235,8 +235,8 @@ class Frontend_Employee_List_Table extends \WPHR\HR_MANAGER\HRM\Employee_List_Ta
         ?>
         <p class="search-box">
 
-            <label class="screen-reader-text" for="<?php echo $input_id ?>"><?php echo $text; ?>:</label>
-            <input type="search" id="<?php echo $input_id ?>" name="search_employee" value="<?php echo empty( $_GET['search_employee'] ) ? '' : sanitize_text_field($_GET['search_employee']); ?>" />
+            <label class="screen-reader-text" for="<?php echo esc_attr($input_id) ?>"><?php echo esc_html($text); ?>:</label>
+            <input type="search" id="<?php echo esc_attr($input_id) ?>" name="search_employee" value="<?php echo empty( $_GET['search_employee'] ) ? '' : esc_attr($_GET['search_employee']); ?>" />
             <?php submit_button( $text, 'button', 'employee_search', false, array( 'id' => 'search-submit' ) ); ?>
         </p>
         <?php

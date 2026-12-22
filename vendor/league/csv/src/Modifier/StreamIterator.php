@@ -125,7 +125,7 @@ class StreamIterator implements Iterator
      */
     private function filterControl($char, $type)
     {
-        if (1 == strlen($char)) {
+        if (1 == strlen( (string) $char)) {
             return $char;
         }
 

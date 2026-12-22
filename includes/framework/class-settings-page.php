@@ -63,7 +63,7 @@ class WPHR_Settings_Page {
 	public function save($section = false) {
 		global $current_class;
 
-		if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'wphr-settings-nonce')) {
+		if (isset($_POST['_wpnonce']) && wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'wphr-settings-nonce') && current_user_can('manage_options')) {
 
 			$from_sections = false;
 
@@ -338,7 +338,7 @@ class WPHR_Settings_Page {
 					echo '<h3>' . esc_html($value['title']) . '</h3>';
 				}
 				if (!empty($value['desc'])) {
-					echo wpautop(wptexturize(wp_kses_post($value['desc'])));
+					echo wp_kses_post( wpautop( wp_kses_post( wptexturize( $value['desc'] ) ) ) );
 				}
 				echo '<table class="form-table">' . "\n\n";
 				if (!empty($value['id'])) {
@@ -389,11 +389,11 @@ class WPHR_Settings_Page {
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
                             <?php if (!empty($value['title_before_field'])): ?>
-                                <h4 class="wphr-settings-title-before-field"><?php echo $value['title_before_field']; ?></h4>
+                                <h4 class="wphr-settings-title-before-field"><?php echo esc_html($value['title_before_field']); ?></h4>
                             <?php endif;?>
                             <input
                                 name="<?php echo esc_attr($value['id']); ?>"
@@ -402,8 +402,8 @@ class WPHR_Settings_Page {
                                 style="<?php echo esc_attr($value['css']); ?>"
                                 value="<?php echo esc_attr($option_value); ?>"
                                 class="<?php echo esc_attr($value['class']); ?>"
-                                <?php echo implode(' ', $custom_attributes); ?>
-                                /> <?php echo $description; ?>
+                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
+                                /> <?php echo wp_kses_post($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -416,7 +416,7 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post( $tip ); ?>
                         </th>
 
                         <td>
@@ -424,12 +424,12 @@ break;
                                 <input type="hidden" class="wphr-file-field" name="<?php echo esc_attr($value['id']); ?>" value="<?php echo esc_attr($option_value); ?>">
                                 <img class="wphr-option-image" src="<?php echo esc_url($image_url); ?>">
 
-                                <a class="wphr-remove-image" title="<?php _e('Delete this image?', 'wphr');?>">&times;</a>
+                                <a class="wphr-remove-image" title="<?php echo esc_html__('Delete this image?', 'wp-hr-manager' );?>">&times;</a>
                             </div>
 
                             <div class="button-area<?php echo $option_value ? ' wphr-hide' : ''; ?>">
-                                <a href="#" class="wphr-image-upload button"><?php _e('Upload Image', 'wphr');?></a>
-                                <?php echo $description; ?>
+                                <a href="#" class="wphr-image-upload button"><?php echo esc_html__('Upload Image', 'wp-hr-manager' );?></a>
+                                <?php echo wp_kses_post($description); ?>
                             </div>
 
                         </td>
@@ -446,11 +446,11 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
                             <?php if (!empty($value['title_before_field'])): ?>
-                                <h4 class="wphr-settings-title-before-field"><?php echo $value['title_before_field']; ?></h4>
+                                <h4 class="wphr-settings-title-before-field"><?php echo esc_html($value['title_before_field']); ?></h4>
                             <?php endif;?>
 
                             <textarea
@@ -458,10 +458,10 @@ break;
                                 id="<?php echo esc_attr($value['id']); ?>"
                                 style="<?php echo esc_attr($value['css']); ?>"
                                 class="<?php echo esc_attr($value['class']); ?>"
-                                <?php echo implode(' ', $custom_attributes); ?>
+                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
                                 ><?php echo esc_textarea($option_value); ?></textarea>
 
-                                <?php echo $description; ?>
+                                <?php echo wp_kses_post($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -478,13 +478,13 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
 
                             <?php wp_editor($option_value, $value['id'], $editor_args);?>
 
-                            <?php echo $description; ?>
+                            <?php echo wp_kses_post($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -498,9 +498,9 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
                             <select
                                 name="<?php echo esc_attr($value['id']); ?><?php if ($value['type'] == 'multiselect') {
 					echo '[]';
@@ -509,7 +509,7 @@ break;
                                 id="<?php echo esc_attr($value['id']); ?>"
                                 style="<?php echo esc_attr($value['css']); ?>"
                                 class="<?php echo esc_attr($value['class']); ?>"
-                                <?php echo implode(' ', $custom_attributes); ?>
+                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
                                 <?php if ($value['type'] == 'multiselect') {
 					echo 'multiple="multiple"';
 				}
@@ -526,11 +526,11 @@ foreach ($value['options'] as $key => $val) {
 						selected($option_value, $key);
 					}
 
-					?>><?php echo $val ?></option>
+					?>><?php echo esc_html($val) ?></option>
                                         <?php
 }
 				?>
-                           </select> <?php echo $description; ?>
+                           </select> <?php echo wp_kses_post($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -543,9 +543,9 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
                             <fieldset>
                                 <ul class="wphr-settings-radio">
                                 <?php
@@ -554,19 +554,19 @@ foreach ($value['options'] as $key => $val) {
                                         <li>
                                             <label><input
                                                 name="<?php echo esc_attr($value['id']); ?>"
-                                                value="<?php echo $key; ?>"
+                                                value="<?php echo esc_attr($key); ?>"
                                                 type="radio"
                                                 style="<?php echo esc_attr($value['css']); ?>"
                                                 class="<?php echo esc_attr($value['class']); ?>"
-                                                <?php echo implode(' ', $custom_attributes); ?>
+                                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
                                                 <?php checked($key, $option_value);?>
-                                                /> <?php echo $val ?></label>
+                                                /> <?php echo esc_html($val) ?></label>
                                         </li>
                                         <?php
 }
 				?>
                                 </ul>
-                                <?php echo $description; ?>
+                                <?php echo wp_kses_post($description); ?>
                             </fieldset>
                         </td>
                     </tr><?php
@@ -581,9 +581,9 @@ break;
 				?><tr valign="top">
                         <th scope="row" class="titledesc">
                             <label for="<?php echo esc_attr($value['id']); ?>"><?php echo esc_html($value['title']); ?></label>
-                            <?php echo $tip; ?>
+                            <?php echo wp_kses_post($tip); ?>
                         </th>
-                        <td class="forminp forminp-<?php echo sanitize_title($value['type']) ?>">
+                        <td class="forminp forminp-<?php echo esc_attr($value['type']) ?>">
                             <fieldset>
                                 <ul>
                                 <?php
@@ -592,20 +592,20 @@ foreach ($value['options'] as $key => $val) {
                                         <li>
                                             <label><input
                                                 name="<?php echo esc_attr($value['id']); ?>[<?php echo esc_attr($key); ?>]"
-                                                value="<?php echo $key; ?>"
+                                                value="<?php echo esc_attr($key); ?>"
                                                 type="checkbox"
                                                 style="<?php echo esc_attr($value['css']); ?>"
                                                 class="<?php echo esc_attr($value['class']); ?>"
-                                                <?php echo implode(' ', $custom_attributes); ?>
+                                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
                                                 <?php checked(in_array($key, $option_value));?>
-                                                /> <?php echo $val ?></label>
+                                                /> <?php echo esc_html($val); ?></label>
                                         </li>
                                         <?php
 }
 				?>
                                 </ul>
                             </fieldset>
-                            <?php echo $description; ?>
+                            <?php echo wp_kses_post($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -652,16 +652,16 @@ break;
 }
 
 				?>
-                        <label for="<?php echo $value['id'] ?>">
+                        <label for="<?php echo esc_attr($value['id']) ?>">
                             <input
                                 name="<?php echo esc_attr($value['id']); ?>"
                                 id="<?php echo esc_attr($value['id']); ?>"
                                 type="checkbox"
                                 value="1"
                                 <?php checked($option_value, 'yes');?>
-                                <?php echo implode(' ', $custom_attributes); ?>
-                            /> <?php echo $description ?>
-                        </label> <?php echo $tip; ?>
+                                <?php echo wp_kses_post(implode(' ', $custom_attributes)); ?>
+                            /> <?php echo wp_kses_post($description) ?>
+                        </label> <?php echo wp_kses_post($tip); ?>
                     <?php
 
 				if (!isset($value['checkboxgroup']) || 'end' == $value['checkboxgroup']) {
@@ -702,12 +702,12 @@ break;
 				$crop = checked(1, $this->get_option($value['id'] . '[crop]', $value['default']['crop']), false);
 
 				?><tr valign="top">
-                        <th scope="row" class="titledesc"><?php echo esc_html($value['title']) ?> <?php echo $tip; ?></th>
+                        <th scope="row" class="titledesc"><?php echo esc_html($value['title']) ?> <?php echo esc_html($tip); ?></th>
                         <td class="forminp image_width_settings">
 
-                            <input name="<?php echo esc_attr($value['id']); ?>[width]" id="<?php echo esc_attr($value['id']); ?>-width" type="text" size="3" value="<?php echo $width; ?>" /> &times; <input name="<?php echo esc_attr($value['id']); ?>[height]" id="<?php echo esc_attr($value['id']); ?>-height" type="text" size="3" value="<?php echo $height; ?>" />px
+                            <input name="<?php echo esc_attr($value['id']); ?>[width]" id="<?php echo esc_attr($value['id']); ?>-width" type="text" size="3" value="<?php echo esc_attr($width); ?>" /> &times; <input name="<?php echo esc_attr($value['id']); ?>[height]" id="<?php echo esc_attr($value['id']); ?>-height" type="text" size="3" value="<?php echo esc_attr($height); ?>" />px
 
-                            <label><input name="<?php echo esc_attr($value['id']); ?>[crop]" id="<?php echo esc_attr($value['id']); ?>-crop" type="checkbox" <?php echo $crop; ?> /> <?php _e('Hard Crop?', 'wphr');?></label>
+                            <label><input name="<?php echo esc_attr($value['id']); ?>[crop]" id="<?php echo esc_attr($value['id']); ?>-crop" type="checkbox" <?php echo esc_attr($crop); ?> /> <?php echo esc_html__('Hard Crop?', 'wp-hr-manager' );?></label>
 
                             </td>
                     </tr><?php
@@ -732,9 +732,10 @@ break;
 				}
 
 				?><tr valign="top" class="single_select_page">
-                        <th scope="row" class="titledesc"><?php echo esc_html($value['title']) ?> <?php echo $tip; ?></th>
+                        <th scope="row" class="titledesc"><?php echo esc_html($value['title']) ?> <?php echo esc_html__($tip); ?></th>
                         <td class="forminp">
-                            <?php echo str_replace(' id=', " data-placeholder='" . __('Select a page&hellip;', 'wphr') . "' style='" . $value['css'] . "' class='" . $value['class'] . "' id=", wp_dropdown_pages($args)); ?> <?php echo $description; ?>
+                            <?php echo wp_kses_post(str_replace(' id=', " data-placeholder='" . esc_attr__(__('Select a page&hellip;', 'wp-hr-manager' )) . "' style='" . $value['css'] . "' class='" . esc_attr($value['class']) . "' id=", wp_dropdown_pages($args))); ?> 
+							<?php echo esc_html__($description); ?>
                         </td>
                     </tr><?php
 break;
@@ -764,7 +765,7 @@ break;
 		$array_keys = array_keys($sections);
 
 		foreach ($sections as $id => $label) {
-			echo '<li><a href="' . admin_url('admin.php?page=wphr-settings&tab=' . $this->id . '&section=' . sanitize_title($id)) . '" class="' . ($current_section == $id ? 'current' : '') . '">' . $label . '</a> ' . (end($array_keys) == $id ? '' : '|') . ' </li>';
+			echo '<li><a href="' . esc_attr(admin_url('admin.php?page=wphr-settings&tab=' . $this->id . '&section=' . esc_attr($id))) . '" class="' . esc_attr(($current_section == $id ? 'current' : '')) . '">' . esc_html($label) . '</a> ' . (end($array_keys) == $id ? '' : '|') . ' </li>';
 		}
 
 		echo '</ul><br class="clear" />';

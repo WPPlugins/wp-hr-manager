@@ -5,12 +5,12 @@ $active_tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : '';
 <div class="wrap wphr-hr-employees" id="wp-wphr">
 
     <h2>
-        <?php _e('Leave Entitlements', 'wphr');?>
+        <?php echo esc_html__('Leave Entitlements', 'wp-hr-manager' );?>
         <?php if ('assignment' == $active_tab): ?>
-            <a href="<?php echo admin_url('admin.php?page=wphr-leave-assign'); ?>" id="wphr-new-leave-request" class="add-new-h2"><?php _e('Back to Entitlement list', 'wphr');?></a>
+            <a href="<?php echo esc_attr(admin_url('admin.php?page=wphr-leave-assign')); ?>" id="wphr-new-leave-request" class="add-new-h2"><?php echo esc_html__('Back to Entitlement list', 'wp-hr-manager' );?></a>
         <?php else: ?>
         <!-- Mostrar Boton-->
-              <a href="<?php echo add_query_arg(array('tab' => 'assignment'), admin_url('admin.php?page=wphr-leave-assign')); ?>" id="wphr-new-leave-request" class="add-new-h2"><?php _e('Add New ', 'wphr');?></a>
+              <a href="<?php echo esc_attr(add_query_arg(array('tab' => 'assignment'), admin_url('admin.php?page=wphr-leave-assign'))); ?>" id="wphr-new-leave-request" class="add-new-h2"><?php echo esc_html__('Add New ', 'wp-hr-manager' );?></a>
         <?php endif?>
     </h2>
 
@@ -18,18 +18,18 @@ $active_tab = isset($_GET['tab']) ? sanitize_text_field($_GET['tab']) : '';
 	?>
 
         <p class="description">
-            <?php _e('Assign a leave policy to employees.', 'wphr');?>
+            <?php echo esc_html__('Assign a leave policy to employees.', 'wp-hr-manager' );?>
         </p>
 
         <?php
 $errors = array(
-		'invalid-policy' => __('Error: Please select a leave policy.', 'wphr'),
-		'invalid-period' => __('Error: Please select a valid period.', 'wphr'),
-		'invalid-employee' => __('Error: Please select an employee.', 'wphr'),
+		'invalid-policy' => __('Error: Please select a leave policy.', 'wp-hr-manager' ),
+		'invalid-period' => __('Error: Please select a valid period.', 'wp-hr-manager' ),
+		'invalid-employee' => __('Error: Please select an employee.', 'wp-hr-manager' ),
 	);
 
 	if (isset($_GET['affected'])) {
-		wphr_html_show_notice(sprintf(__('%d Employee(s) has been entitled to this leave policy.', 'wphr'), $_GET['affected']));
+		wphr_html_show_notice(sprintf(__('%d Employee(s) has been entitled to this leave policy.', 'wp-hr-manager' ), $_GET['affected']));
 	}
 
 	if (isset($_GET['error']) && array_key_exists(sanitize_text_field($_GET['error']), $errors)) {
@@ -42,25 +42,25 @@ $errors = array(
             <ul class="wphr-list separated">
             <?php
 wphr_html_form_input(array(
-		'label' => __('Assignment', 'wphr'),
+		'label' => __('Assignment', 'wp-hr-manager' ),
 		'name' => 'assignment_to',
 		'type' => 'checkbox',
-		'help' => __('Assign to multiple employees', 'wphr'),
+		'help' => __('Assign to multiple employees', 'wp-hr-manager' ),
 		'tag' => 'li',
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Leave Policy', 'wphr'),
+		'label' => __('Leave Policy', 'wp-hr-manager' ),
 		'name' => 'leave_policy',
 		'type' => 'select',
 		'class' => 'leave-policy-select',
 		'tag' => 'li',
 		'required' => true,
-		'options' => array(0 => __('- Select -', 'wphr')) + wphr_hr_leave_get_policies_dropdown_raw(),
+		'options' => array(0 => __('- Select -', 'wp-hr-manager' )) + wphr_hr_leave_get_policies_dropdown_raw(),
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Leave Period', 'wphr'),
+		'label' => __('Leave Period', 'wp-hr-manager' ),
 		'name' => 'leave_period',
 		'type' => 'select',
 		'tag' => 'li',
@@ -70,7 +70,7 @@ wphr_html_form_input(array(
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Employee', 'wphr'),
+		'label' => __('Employee', 'wp-hr-manager' ),
 		'name' => 'single_employee',
 		'type' => 'select',
 		'class' => 'wphr-select2 show-if-single',
@@ -80,29 +80,29 @@ wphr_html_form_input(array(
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Location', 'wphr'),
+		'label' => __('Location', 'wp-hr-manager' ),
 		'name' => 'location',
 		'type' => 'select',
 		'class' => 'wphr-select2 show-if-multiple',
 		'tag' => 'li',
-		'options' => wphr_company_get_location_dropdown_raw(__('All Locations', 'wphr')),
+		'options' => wphr_company_get_location_dropdown_raw(__('All Locations', 'wp-hr-manager' )),
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Department', 'wphr'),
+		'label' => __('Department', 'wp-hr-manager' ),
 		'name' => 'department',
 		'type' => 'select',
 		'class' => 'wphr-select2 show-if-multiple',
 		'tag' => 'li',
-		'options' => wphr_hr_get_departments_dropdown_raw(__('All Departments', 'wphr')),
+		'options' => wphr_hr_get_departments_dropdown_raw(__('All Departments', 'wp-hr-manager' )),
 	));
 
 	wphr_html_form_input(array(
-		'label' => __('Comment', 'wphr'),
+		'label' => __('Comment', 'wp-hr-manager' ),
 		'name' => 'comment',
 		'type' => 'textarea',
 		'tag' => 'li',
-		'placeholder' => __('Optional Comment', 'wphr'),
+		'placeholder' => __('Optional Comment', 'wp-hr-manager' ),
 	));
 
 	?>
@@ -111,7 +111,7 @@ wphr_html_form_input(array(
             <input type="hidden" name="wphr-action" value="hr-leave-assign-policy">
 
             <?php wp_nonce_field('wphr-hr-leave-assign');?>
-            <?php submit_button(__('Assign Policies', 'wphr'), 'primary');?>
+            <?php submit_button(__('Assign Policies', 'wp-hr-manager' ), 'primary');?>
         </form>
 
         <script type="text/javascript">

@@ -8,17 +8,17 @@
 global $states;
 
 $states['CA'] = array(
-	'AB' => __( 'Alberta', 'wphr' ),
-	'BC' => __( 'British Columbia', 'wphr' ),
-	'MB' => __( 'Manitoba', 'wphr' ),
-	'NB' => __( 'New Brunswick', 'wphr' ),
-	'NL' => __( 'Newfoundland', 'wphr' ),
-	'NT' => __( 'Northwest Territories', 'wphr' ),
-	'NS' => __( 'Nova Scotia', 'wphr' ),
-	'NU' => __( 'Nunavut', 'wphr' ),
-	'ON' => __( 'Ontario', 'wphr' ),
-	'PE' => __( 'Prince Edward Island', 'wphr' ),
-	'QC' => __( 'Quebec', 'wphr' ),
-	'SK' => __( 'Saskatchewan', 'wphr' ),
-	'YT' => __( 'Yukon Territory', 'wphr' )
+	'AB' => __( 'Alberta', 'wp-hr-manager' ),
+	'BC' => __( 'British Columbia', 'wp-hr-manager' ),
+	'MB' => __( 'Manitoba', 'wp-hr-manager' ),
+	'NB' => __( 'New Brunswick', 'wp-hr-manager' ),
+	'NL' => __( 'Newfoundland', 'wp-hr-manager' ),
+	'NT' => __( 'Northwest Territories', 'wp-hr-manager' ),
+	'NS' => __( 'Nova Scotia', 'wp-hr-manager' ),
+	'NU' => __( 'Nunavut', 'wp-hr-manager' ),
+	'ON' => __( 'Ontario', 'wp-hr-manager' ),
+	'PE' => __( 'Prince Edward Island', 'wp-hr-manager' ),
+	'QC' => __( 'Quebec', 'wp-hr-manager' ),
+	'SK' => __( 'Saskatchewan', 'wp-hr-manager' ),
+	'YT' => __( 'Yukon Territory', 'wp-hr-manager' )
 );

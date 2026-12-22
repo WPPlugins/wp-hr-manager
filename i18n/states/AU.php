@@ -8,12 +8,12 @@
 global $states;
 
 $states['AU'] = array(
-	'ACT' => __( 'Australian Capital Territory', 'wphr' ),
-	'NSW' => __( 'New South Wales', 'wphr' ),
-	'NT'  => __( 'Northern Territory', 'wphr' ),
-	'QLD' => __( 'Queensland', 'wphr' ),
-	'SA'  => __( 'South Australia', 'wphr' ),
-	'TAS' => __( 'Tasmania', 'wphr' ),
-	'VIC' => __( 'Victoria', 'wphr' ),
-	'WA'  => __( 'Western Australia', 'wphr' )
+	'ACT' => __( 'Australian Capital Territory', 'wp-hr-manager' ),
+	'NSW' => __( 'New South Wales', 'wp-hr-manager' ),
+	'NT'  => __( 'Northern Territory', 'wp-hr-manager' ),
+	'QLD' => __( 'Queensland', 'wp-hr-manager' ),
+	'SA'  => __( 'South Australia', 'wp-hr-manager' ),
+	'TAS' => __( 'Tasmania', 'wp-hr-manager' ),
+	'VIC' => __( 'Victoria', 'wp-hr-manager' ),
+	'WA'  => __( 'Western Australia', 'wp-hr-manager' )
 );

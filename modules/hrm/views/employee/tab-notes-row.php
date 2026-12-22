@@ -7,16 +7,16 @@
 
             <div class="note-wrap">
                 <div class="by">
-                    <a href="#" class="author"><?php echo $note->user->display_name;; ?></a>
-                    <span class="date"><?php echo wphr_format_date( $note->created_at, __( 'M j, Y \a\t g:i a', 'wphr' ) ); ?></span>
+                    <a href="#" class="author"><?php echo esc_html($note->user->display_name);; ?></a>
+                    <span class="date"><?php echo esc_html__(wphr_format_date( $note->created_at, __( 'M j, Y \a\t g:i a', 'wp-hr-manager' ) )); ?></span>
                 </div>
 
                 <div class="note-body">
-                    <?php echo wpautop( $note->comment ); ?>
+                    <?php echo wp_kses_post( wpautop( $note->comment )); ?>
                 </div>
                  <?php if( current_user_can( 'manage_options' ) OR (wp_get_current_user()->ID == $note->comment_by ) ) { ?>
                  <div class="row-action">
-                    <span class="delete"><a href="#" class="delete_note " data-note_id="<?php echo $note->id; ?>"><?php _e( 'Delete', 'wphr' ); ?></a></span>
+                    <span class="delete"><a href="#" class="delete_note " data-note_id="<?php echo esc_attr($note->id); ?>"><?php echo esc_html__( 'Delete', 'wp-hr-manager' ); ?></a></span>
                 </div>
                  <?php } ?>
             </div>

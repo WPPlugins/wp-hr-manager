@@ -25,7 +25,7 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 	 * @return void
 	 */
 	function no_items() {
-		_e('No requests found.', 'wphr');
+		esc_html__('No requests found.', 'wp-hr-manager' );
 	}
 
 	/**
@@ -105,42 +105,42 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 				return sprintf(
 					'<span class="green">%d %s, %d %s, %d %s</span>',
 					number_format_i18n($days),
-					__('days', 'wphr'),
+					__('days', 'wp-hr-manager' ),
 					number_format_i18n($hours),
-					__('hours', 'wphr'),
+					__('hours', 'wp-hr-manager' ),
 					number_format_i18n($minutes),
-					__('minutes', 'wphr')
+					__('minutes', 'wp-hr-manager' )
 				);
 			} elseif ($days > 0 && $hours > 0) {
 				return sprintf(
 					'<span class="green">%d %s, %d %s</span>',
 					number_format_i18n($days),
-					__('days', 'wphr'),
+					__('days', 'wp-hr-manager' ),
 					number_format_i18n($hours),
-					__('hours', 'wphr')
+					__('hours', 'wp-hr-manager' )
 				);
 			} elseif ($hours > 0 && $minutes > 0) {
 				return sprintf(
 					'<span class="green">%d %s, %d %s</span>',
 					number_format_i18n($hours),
-					__('hours', 'wphr'),
+					__('hours', 'wp-hr-manager' ),
 					number_format_i18n($minutes),
-					__('minutes', 'wphr')
+					__('minutes', 'wp-hr-manager' )
 				);
 			} elseif ($hours > 0) {
-				return sprintf('<span class="green">%d %s</span>', number_format_i18n($hours), __('hours', 'wphr'));
+				return sprintf('<span class="green">%d %s</span>', number_format_i18n($hours), __('hours', 'wp-hr-manager' ));
 			} elseif ($minutes > 0) {
-				return sprintf('<span class="green">%d %s</span>', number_format_i18n($minutes), __('minutes', 'wphr'));
+				return sprintf('<span class="green">%d %s</span>', number_format_i18n($minutes), __('minutes', 'wp-hr-manager' ));
 			} elseif ($available < 0) {
-				return sprintf('<span class="red">%d %s</span>', number_format_i18n($available), __('days', 'wphr'));
+				return sprintf('<span class="red">%d %s</span>', number_format_i18n($available), __('days', 'wp-hr-manager' ));
 			} elseif ($available > 0) {
-				return sprintf('<span class="green">%d %s</span>', number_format_i18n($available), __('days', 'wphr'));
+				return sprintf('<span class="green">%d %s</span>', number_format_i18n($available), __('days', 'wp-hr-manager' ));
 			} else {
 
 				if ($available === 0) {
-					return sprintf('<span class="gray">%d %s</span>', 0, __('days', 'wphr'));
+					return sprintf('<span class="gray">%d %s</span>', 0, __('days', 'wp-hr-manager' ));
 				} else {
-					return sprintf('<span class="green">%d %s</span>', number_format_i18n($policy->value), __('days', 'wphr'));
+					return sprintf('<span class="green">%d %s</span>', number_format_i18n($policy->value), __('days', 'wp-hr-manager' ));
 				}
 
 			}
@@ -202,18 +202,18 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 	function get_columns() {
 		$columns = array(
 			'cb' => '<input type="checkbox" />',
-			'name' => __('Employee Name', 'wphr'),
-			'policy' => __('Leave Policy', 'wphr'),
-			'department' => __('Department', 'wphr'),
-			'from_date' => __('From Date', 'wphr'),
-			'to_date' => __('To Date', 'wphr'),
-			'days' => __('Days', 'wphr'),
-			'available' => __('Leave Entitlement', 'wphr'),
-			'status' => __('Status', 'wphr'),
-			'reason' => __('Leave Reason', 'wphr'),
+			'name' => __('Employee Name', 'wp-hr-manager' ),
+			'policy' => __('Leave Policy', 'wp-hr-manager' ),
+			'department' => __('Department', 'wp-hr-manager' ),
+			'from_date' => __('From Date', 'wp-hr-manager' ),
+			'to_date' => __('To Date', 'wp-hr-manager' ),
+			'days' => __('Days', 'wp-hr-manager' ),
+			'available' => __('Leave Entitlement', 'wp-hr-manager' ),
+			'status' => __('Status', 'wp-hr-manager' ),
+			'reason' => __('Leave Reason', 'wp-hr-manager' ),
 		);
 		if (isset($_GET['status']) && sanitize_text_field($_GET['status']) == 3) {
-			$columns['comment'] = __('Reject Reason', 'wphr');
+			$columns['comment'] = __('Reject Reason', 'wp-hr-manager' );
 		}
 		return $columns;
 	}
@@ -234,7 +234,7 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 		$approve_url = wp_nonce_url(sprintf($tpl, 'approve', $item->id), $nonce);
 		$pending_url = wp_nonce_url(sprintf($tpl, 'pending', $item->id), $nonce);
 		if (wphr_get_option('wphr_debug_mode', 'wphr_settings_general', 0)) {
-			$actions['delete'] = sprintf('<a href="%s">%s</a>', $delete_url, __('Delete', 'wphr'));
+			$actions['delete'] = sprintf('<a href="%s">%s</a>', $delete_url, __('Delete', 'wp-hr-manager' ));
 		}
 
 		if ($item->status == '2') {
@@ -242,14 +242,14 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 				'<a class="wphr-hr-leave-reject-btn" data-id="%s" href="%s">%s</a>',
 				$item->id,
 				$reject_url,
-				__('Reject', 'wphr')
+				__('Reject', 'wp-hr-manager' )
 			);
-			$actions['approved'] = sprintf('<a href="%s">%s</a>', $approve_url, __('Approve', 'wphr'));
-			$actions['delete'] = sprintf('<a href="%s">%s</a>', $delete_url, __('Delete', 'wphr'));
+			$actions['approved'] = sprintf('<a href="%s">%s</a>', $approve_url, __('Approve', 'wp-hr-manager' ));
+			$actions['delete'] = sprintf('<a href="%s">%s</a>', $delete_url, __('Delete', 'wp-hr-manager' ));
 		} elseif ($item->status == '1') {
-			$actions['pending'] = sprintf('<a href="%s">%s</a>', $pending_url, __('Mark Pending', 'wphr'));
+			$actions['pending'] = sprintf('<a href="%s">%s</a>', $pending_url, __('Mark Pending', 'wp-hr-manager' ));
 		} elseif ($item->status == '3') {
-			$actions['approved'] = sprintf('<a href="%s">%s</a>', $approve_url, __('Approve', 'wphr'));
+			$actions['approved'] = sprintf('<a href="%s">%s</a>', $approve_url, __('Approve', 'wp-hr-manager' ));
 		}
 
 		return sprintf(
@@ -267,25 +267,25 @@ class Leave_Requests_List_Table extends \WP_List_Table {
 	 */
 	function get_bulk_actions() {
 		if (wphr_get_option('wphr_debug_mode', 'wphr_settings_general', 0)) {
-			$actions['delete'] = __('Delete', 'wphr');
+			$actions['delete'] = __('Delete', 'wp-hr-manager' );
 		}
 
 		if ($this->page_status == '2') {
-			$actions['reject'] = __('Reject', 'wphr');
-			$actions['approved'] = __('Approve', 'wphr');
-			$actions['delete'] = __('Delete', 'wphr');
+			$actions['reject'] = __('Reject', 'wp-hr-manager' );
+			$actions['approved'] = __('Approve', 'wp-hr-manager' );
+			$actions['delete'] = __('Delete', 'wp-hr-manager' );
 		} elseif ($this->page_status == '1') {
-			$actions['pending'] = __('Mark Pending', 'wphr');
-			$actions['reject'] = __('Reject', 'wphr');
+			$actions['pending'] = __('Mark Pending', 'wp-hr-manager' );
+			$actions['reject'] = __('Reject', 'wp-hr-manager' );
 		} elseif ($this->page_status == '3') {
-			$actions['approved'] = __('Approve', 'wphr');
-			$actions['pending'] = __('Mark Pending', 'wphr');
+			$actions['approved'] = __('Approve', 'wp-hr-manager' );
+			$actions['pending'] = __('Mark Pending', 'wp-hr-manager' );
 		} elseif ($this->page_status == '4') {
-			$actions['pending'] = __('Mark Pending', 'wphr');
+			$actions['pending'] = __('Mark Pending', 'wp-hr-manager' );
 		} else {
-			$actions['reject'] = __('Reject', 'wphr');
-			$actions['approved'] = __('Approve', 'wphr');
-			$actions['pending'] = __('Mark Pending', 'wphr');
+			$actions['reject'] = __('Reject', 'wp-hr-manager' );
+			$actions['approved'] = __('Approve', 'wp-hr-manager' );
+			$actions['pending'] = __('Mark Pending', 'wp-hr-manager' );
 		}
 
 		return $actions;

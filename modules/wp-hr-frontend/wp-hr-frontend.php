@@ -240,7 +240,7 @@ class WPHR_HR_Frontend {
     **/
     public function inistantiate( $void='' ) {
         if ( is_admin() && class_exists( '\WPHR\HR_MANAGER\License' ) ) {
-            new \WPHR\HR_MANAGER\License( __FILE__, 'HR Frontend', $this->version, 'wphr' );
+            new \WPHR\HR_MANAGER\License( __FILE__, 'HR Frontend', $this->version, 'wp-hr-manager' );
         }
     }
 

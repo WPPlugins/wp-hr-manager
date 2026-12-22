@@ -53,28 +53,28 @@ class Settings extends WPHR_Settings_Page {
         }
 
         $fields['hr-frontend-page'][] = [
-            'title' => __( 'HR Frontend Page', 'wp-hr-frontend' ),
+            'title' => __( 'HR Frontend Page', 'wp-hr-manager' ),
             'type'  => 'title',
-            'desc'  => __( 'Select HR frontend page', 'wp-hr-frontend' ),
+            'desc'  => __( 'Select HR frontend page', 'wp-hr-manager' ),
             'id'    => 'general_options'
         ];
 
         $fields['hr-frontend-page'][] = [
-            'title'   => __( 'Employee List', 'wp-hr-frontend'),
+            'title'   => __( 'Employee List', 'wp-hr-manager'),
             'id'      => 'emp_list',
             'type'    => 'select',
             'options' => ['test', 'test'],
         ];
 
         $fields['hr-frontend-page'][] = [
-            'title'   => __( 'Employee Profile', 'wp-hr-frontend'),
+            'title'   => __( 'Employee Profile', 'wp-hr-manager'),
             'id'      => 'emp_profile',
             'type'    => 'select',
             'options' => ['test', 'test'],
         ];
 
         $fields['hr-frontend-page'][] = [
-            'title'   => __( 'Dashboard', 'wp-hr-frontend'),
+            'title'   => __( 'Dashboard', 'wp-hr-manager'),
             'id'      => 'hr_dshboard',
             'type'    => 'select',
             'options' => ['test', 'test'],
@@ -99,7 +99,7 @@ class Settings extends WPHR_Settings_Page {
      */
     function frontend_page_settings( $sections ) {
         //do not change this key. because its use in crate page function as static value
-        $sections['hr-frontend-page'] = __( 'Page', 'wp-hr-frontend' );
+        $sections['hr-frontend-page'] = __( 'Page', 'wp-hr-manager' );
         return $sections;
     }
 }

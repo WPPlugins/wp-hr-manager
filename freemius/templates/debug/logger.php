@@ -47,7 +47,7 @@
 					<?php
 						printf(
 							'<a href="#" style="color: darkorange !important;" onclick="jQuery(this).parent().find(\'div\').toggle(); return false;"><nobr>%s</nobr></a>',
-							esc_html( substr( $log['msg'], 0, 32 ) ) . ( 32 < strlen( $log['msg'] ) ? '...' : '' )
+							esc_html( substr( $log['msg'], 0, 32 ) ) . ( 32 < strlen( (string) $log['msg'] ) ? '...' : '' )
 						);
 					?>
 					<div style="display: none;">

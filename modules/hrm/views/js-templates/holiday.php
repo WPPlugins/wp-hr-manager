@@ -2,7 +2,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Holiday Name', 'wphr' ),
+            'label'    => __( 'Holiday Name', 'wp-hr-manager' ),
             'name'     => 'title',
             'id'       => 'wphr-hr-holiday-title',
             'value'    => '{{ data.title }}',
@@ -12,7 +12,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Start Date', 'wphr' ),
+            'label'    => __( 'Start Date', 'wp-hr-manager' ),
             'name'     => 'start_date',
             'value'    => '{{ data.start_date }}',
             'id'       => 'wphr-hr-holiday-start',
@@ -23,11 +23,11 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Range', 'wphr' ),
+            'label'    => __( 'Range', 'wp-hr-manager' ),
             'name'     => 'range',
             'value'    => '{{ data.range }}',
             'id'       => 'wphr-hr-holiday-range',
-            'help'     => __( 'Enable', 'wphr' ),
+            'help'     => __( 'Enable', 'wp-hr-manager' ),
             'type'     => 'checkbox',
             'class'    => 'wphr-hr-holiday-date-range',
         ) ); ?>
@@ -35,7 +35,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'End Date', 'wphr' ),
+            'label'    => __( 'End Date', 'wp-hr-manager' ),
             'name'     => 'end_date',
             'id'       => 'wphr-hr-holiday-end',
             'value'    => '{{ data.end_date }}',
@@ -46,7 +46,7 @@
     <div class="row">
         <?php wphr_html_form_input( array(
             'type'     => 'textarea',
-            'label'    => __( 'Description', 'wphr' ),
+            'label'    => __( 'Description', 'wp-hr-manager' ),
             'name'     => 'description',
             'id'       => 'wphr-hr-holiday-description',
             'value'    => '{{ data.description }}',

@@ -9,53 +9,61 @@ function wphr_hr_dashboard_widget_birthday_callback()
     
 if($wed_birthday_option=="yes" && $wed_work_option=="yes" && $wed_inout_option=="yes")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
-    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
-     wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_anniversary');
+     wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_whoisout' );
 }
 elseif($wed_birthday_option=="yes" && $wed_work_option=="yes" && $wed_inout_option=="no")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
-    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary'); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_anniversary'); 
 }
 elseif($wed_birthday_option=="yes" && $wed_work_option=="no" && $wed_inout_option=="yes")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
-    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_whoisout' );
 }
 elseif($wed_birthday_option=="no" && $wed_work_option=="yes" && $wed_inout_option=="yes")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
-    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_anniversary');
+    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_whoisout' );
 }
 elseif($wed_birthday_option=="yes")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wphr' ), 'wphr_hr_dashboard_widget_birthday' ); 
+    wphr_admin_dash_metabox( __( '<i class="fa fa-birthday-cake"></i> Birthday Buddies', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_birthday' ); 
  
 }
 
 elseif($wed_work_option=="yes")
 {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wphr' ), 'wphr_hr_dashboard_widget_anniversary');
+    wphr_admin_dash_metabox( __( '<i class="fa fa-user-circle-o"></i> Work Anniversary', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_anniversary');
  
 }
 elseif ($wed_inout_option=="yes") 
     {
 
-    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wphr' ), 'wphr_hr_dashboard_widget_whoisout' );
+    wphr_admin_dash_metabox( __( '<i class="fa fa-paper-plane"></i> Who is out', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_whoisout' );
    }
           
 }
 
 
 function wphr_hr_dashboard_widget_announcement_callback() {
-    wphr_admin_dash_metabox( __( '<i class="fa fa-microphone"></i> Latest Announcement', 'wphr' ), 'wphr_hr_dashboard_widget_latest_announcement' );
-    wphr_admin_dash_metabox( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wphr' ), 'wphr_hr_dashboard_widget_leave_calendar' );
+    wphr_admin_dash_metabox( 
+        wp_kses_post( __( '<i class="fa fa-microphone"></i> Latest Announcement', 'wp-hr-manager' ) ), 
+        'wphr_hr_dashboard_widget_latest_announcement' 
+    );
+
+    wphr_admin_dash_metabox( 
+        wp_kses_post( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wp-hr-manager' ) ), 
+        'wphr_hr_dashboard_widget_leave_calendar' 
+    );
 }
+
 
 function wphr_hr_dashboard_widget_calendar_callback(){
     if( wphr_get_option( 'employee_leave_public', 'wphr_settings_general', 0 ) ):
-        wphr_admin_dash_metabox( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wphr' ), 'wphr_hr_dashboard_widget_leave_calendar' );   
+        wphr_admin_dash_metabox( __( '<i class="fa fa-calendar-o"></i> My Leave Calendar', 'wp-hr-manager' ), 'wphr_hr_dashboard_widget_leave_calendar' );   
     endif;
 }
 
@@ -76,14 +84,14 @@ function wphr_hr_dashboard_widget_birthday() {
     ?>
     <?php if ( $todays_birthday ) { ?>
 
-        <h4><?php _e( 'Today\'s Birthday', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'Today\'s Birthday', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-inline">
             <?php
             foreach ( $todays_birthday as $key => $user ) {
                 $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) );
                 ?>
-                <li><a href="<?php echo $employee->get_details_url(); ?>" class="wphr-tips" title="<?php echo $employee->get_full_name(); ?>"><?php echo $employee->get_avatar( 32 ); ?></a></li>
+                <li><a href="<?php echo esc_attr($employee->get_details_url()); ?>" class="wphr-tips" title="<?php echo esc_attr($employee->get_full_name()); ?>"><?php echo wp_kses_post($employee->get_avatar( 32 )); ?></a></li>
             <?php } ?>
         </ul>
 
@@ -93,7 +101,7 @@ function wphr_hr_dashboard_widget_birthday() {
 
     <?php if ( $upcoming_birtday ) { ?>
 
-        <h4><?php _e( 'Upcoming Birthdays', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'Upcoming Birthdays', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-two-side list-sep">
 
@@ -102,8 +110,8 @@ function wphr_hr_dashboard_widget_birthday() {
                 <?php $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) ); ?>
 
                 <li>
-                    <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><?php echo wphr_format_date( $user->date_of_birth, 'M, d' ); ?></span>
+                    <a href="<?php echo esc_attr($employee->get_details_url()); ?>"><?php echo esc_html($employee->get_full_name()); ?></a>
+                    <span><?php echo esc_html__(wphr_format_date( $user->date_of_birth, 'M, d' )); ?></span>
                 </li>
 
             <?php endforeach; ?>
@@ -113,7 +121,7 @@ function wphr_hr_dashboard_widget_birthday() {
     }
 
     if ( ! $todays_birthday && ! $upcoming_birtday ) {
-        _e( 'No one has birthdays this week!', 'wphr' );
+        echo esc_html__( 'No one has birthdays this week!', 'wp-hr-manager' );
     }
 }
 function wphr_hr_dashboard_widget_anniversary() {
@@ -122,14 +130,14 @@ function wphr_hr_dashboard_widget_anniversary() {
     ?>
     <?php if ( $todays_anniversary ) { ?>
 
-        <h4><?php _e( 'Today\'s Work Anniversary', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'Today\'s Work Anniversary', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-inline">
             <?php
             foreach ( $todays_anniversary as $key => $user ) {
                 $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) );
                 ?>
-                <li><a href="<?php echo $employee->get_details_url(); ?>" class="wphr-tips" title="<?php echo $employee->get_full_name(); ?>"><?php echo $employee->get_avatar( 32 ); ?></a></li>
+                <li><a href="<?php echo esc_attr($employee->get_details_url()); ?>" class="wphr-tips" title="<?php echo esc_attr($employee->get_full_name()); ?>"><?php echo wp_kses_post($employee->get_avatar( 32 )); ?></a></li>
             <?php } ?>
         </ul>
 
@@ -139,7 +147,7 @@ function wphr_hr_dashboard_widget_anniversary() {
 
     <?php if ( $upcoming_anniversary ) { ?>
 
-        <h4><?php _e( 'Upcoming Work Anniversary', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'Upcoming Work Anniversary', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-two-side list-sep">
 
@@ -148,8 +156,8 @@ function wphr_hr_dashboard_widget_anniversary() {
                 <?php $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user->user_id ) ); ?>
 
                 <li>
-                    <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><?php echo wphr_format_date( $user->date_of_birth, 'M, d' ); ?></span>
+                    <a href="<?php echo esc_url($employee->get_details_url()); ?>"><?php echo esc_html($employee->get_full_name()); ?></a>
+                    <span><?php echo esc_html__(wphr_format_date( $user->date_of_birth, 'M, d' )); ?></span>
                 </li>
 
             <?php endforeach; ?>
@@ -159,7 +167,7 @@ function wphr_hr_dashboard_widget_anniversary() {
     }
 
     if ( ! $todays_anniversary && ! $upcoming_anniversary ) {
-        _e( 'No one has work anniversary this week!', 'wphr' );
+        echo esc_html__( 'No one has work anniversary this week!', 'wp-hr-manager' );
     }
 }
 
@@ -193,17 +201,17 @@ function wphr_hr_dashboard_widget_latest_announcement() {
             <li class="<?php echo ($announcement->status !== 'read') ? 'unread' : 'read'; ?>">
                 <div class="announcement-title">
                     <a href="#" <?php echo ( $announcement->status == 'read' ) ? 'class="read"' : ''; ?>>
-                        <?php echo $announcement->post_title; ?>
-                    </a> | <span class="announcement-date"><?php echo wphr_format_date( $announcement->post_date ); ?></span>
+                        <?php echo esc_html($announcement->post_title); ?>
+                    </a> | <span class="announcement-date"><?php echo esc_html__(wphr_format_date( $announcement->post_date )); ?></span>
                 </div >
 
-                <?php echo ( 0 == $i ) ? '<p>' . wp_trim_words( $announcement->post_content, 50 ) . '</p>' : ''; ?>
+                <?php echo ( 0 == $i ) ? '<p>' . esc_html(wp_trim_words( $announcement->post_content, 50 )) . '</p>' : ''; ?>
 
                 <div class="announcement-row-actions">
                     <?php if ( ! current_user_can( wphr_hr_get_manager_role() ) ): ?>
-                        <a href="#" class="mark-read wphr-tips <?php echo ( $announcement->status == 'read' ) ? 'wphr-hide' : ''; ?>" title="<?php _e( 'Mark as Read', 'wphr' ); ?>" data-row_id="<?php echo $announcement->id; ?>"><i class="dashicons dashicons-yes"></i></a>
+                        <a href="#" class="mark-read wphr-tips <?php echo ( $announcement->status == 'read' ) ? 'wphr-hide' : ''; ?>" title="<?php echo esc_html__( 'Mark as Read', 'wp-hr-manager' ); ?>" data-row_id="<?php echo esc_attr($announcement->id); ?>"><i class="dashicons dashicons-yes"></i></a>
                     <?php endif; ?>
-                    <a href="#" class="view-full wphr-tips" title="<?php _e( 'View full announcement', 'wphr' ); ?>" data-row_id="<?php echo $announcement->ID; ?>"><i class="dashicons dashicons-editor-expand"></i></a>
+                    <a href="#" class="view-full wphr-tips" title="<?php echo esc_html__( 'View full announcement', 'wp-hr-manager' ); ?>" data-row_id="<?php echo esc_attr($announcement->ID); ?>"><i class="dashicons dashicons-editor-expand"></i></a>
                 </div>
             </li>
         <?php $i++;
@@ -211,7 +219,7 @@ function wphr_hr_dashboard_widget_latest_announcement() {
     </ul>
     <?php
     } else {
-        _e( 'No announcement found', 'wphr' );
+        echo esc_html__( 'No announcement found', 'wp-hr-manager' );
     }
 }
 
@@ -227,10 +235,10 @@ function wphr_hr_dashboard_widget_whoisout() {
     $leave_requests_nextmonth = wphr_hr_get_next_month_leave_list();
     $month = strtolower( date('F_Y') );
     ?>
-    <div class="<?php echo $month; ?>_month_leave_list month_leave_list">
+    <div class="<?php echo esc_attr($month); ?>_month_leave_list month_leave_list">
     <?php if ( $leave_requests ) { ?>
 
-        <h4><?php _e( 'This Month', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'This Month', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-two-side list-sep">
             <?php foreach ( $leave_requests as $key => $leave ): ?>
@@ -247,15 +255,15 @@ function wphr_hr_dashboard_widget_whoisout() {
                     endif;
                 ?>
                 <li>
-                    <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><i class="fa fa-calendar"></i> <?php echo $start_date . $seperator . $end_date; ?></span>
+                    <a href="<?php echo esc_url($employee->get_details_url()); ?>"><?php echo esc_html($employee->get_full_name()); ?></a>
+                    <span><i class="fa fa-calendar"></i> <?php echo esc_html($start_date) . esc_html($seperator) . esc_html($end_date); ?></span>
                 </li>
             <?php endforeach ?>
         </ul>
     <?php } ?>
 
     <?php if ( $leave_requests_nextmonth ) { ?>
-        <h4><?php _e( 'Next Month', 'wphr' ); ?></h4>
+        <h4><?php echo esc_html__( 'Next Month', 'wp-hr-manager' ); ?></h4>
 
         <ul class="wphr-list list-two-side list-sep">
             <?php foreach ( $leave_requests_nextmonth as $key => $leave ): ?>
@@ -272,8 +280,8 @@ function wphr_hr_dashboard_widget_whoisout() {
                     endif;
                 ?>
                 <li>
-                    <a href="<?php echo $employee->get_details_url(); ?>"><?php echo $employee->get_full_name(); ?></a>
-                    <span><i class="fa fa-calendar"></i> <?php echo $start_date . $seperator . $end_date; ?></span>
+                    <a href="<?php echo esc_url($employee->get_details_url()); ?>"><?php echo esc_html($employee->get_full_name()); ?></a>
+                    <span><i class="fa fa-calendar"></i> <?php echo esc_html($start_date) . esc_html($seperator) . esc_html($end_date); ?></span>
                 </li>
             <?php endforeach ?>
         </ul>
@@ -283,7 +291,7 @@ function wphr_hr_dashboard_widget_whoisout() {
     <div class="zero_leave_list">
     <?php //if ( ! $leave_requests && ! $leave_requests_nextmonth ) { ?>
 
-        <?php _e( 'No one is on vacation on this or next month', 'wphr' ); ?>
+        <?php echo esc_html__( 'No one is on vacation on this or next month', 'wp-hr-manager' ); ?>
 
     <?php //} ?>
     </div>
@@ -362,7 +370,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
         $event_label = $policy->name;
         if ( 2 == $leave_request->status ) {
             $policy = wphr_hr_leave_get_policy( $leave_request->policy_id );
-            $event_label .= sprintf( ' ( %s ) ', __( 'Pending', 'wphr' ) );
+            $event_label .= sprintf( ' ( %s ) ', __( 'Pending', 'wp-hr-manager' ) );
         }
         $list = $url = '';
         $employee = new \WPHR\HR_MANAGER\HRM\Employee( intval( $leave_request->user_id ) );
@@ -439,7 +447,7 @@ function wphr_hr_dashboard_widget_leave_calendar() {
 
     <?php if ( wphr_hr_get_assign_policy_from_entitlement( $user_id ) ): ?>
         <div class="wphr-hr-new-leave-request-wrap">
-            <a href="#" class="button button-primary" id="wphr-hr-new-leave-req"><?php _e( 'Take a Leave', 'wphr' ); ?></a>
+            <a href="#" class="button button-primary" id="wphr-hr-new-leave-req"><?php echo esc_html__( 'Take a Leave', 'wp-hr-manager' ); ?></a>
         </div>
     <?php endif ?>
 

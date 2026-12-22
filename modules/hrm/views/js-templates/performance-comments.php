@@ -3,7 +3,7 @@
 <div class="performance-form-wrap">
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Reference Date', 'wphr' ),
+            'label'    => __( 'Reference Date', 'wp-hr-manager' ),
             'name'     => 'performance_date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -13,7 +13,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Reviewer', 'wphr' ),
+            'label'   => __( 'Reviewer', 'wp-hr-manager' ),
             'name'    => 'reviewer',
             'value'   => '',
             'class'   => 'wphr-hrm-select2',
@@ -25,7 +25,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Comments', 'wphr' ),
+            'label'   => __( 'Comments', 'wp-hr-manager' ),
             'name'    => 'comments',
             'value'   => '',
             'type'    => 'textarea',

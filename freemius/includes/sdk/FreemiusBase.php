@@ -90,7 +90,7 @@
                 $format_length = strlen( '.' . self::FORMAT );
                 $start         = $format_length * ( - 1 ); //negative
                 if ( substr( strtolower( $pPath ), $start ) === ( '.' . self::FORMAT ) ) {
-                    $pPath = substr( $pPath, 0, strlen( $pPath ) - $format_length );
+                    $pPath = substr( $pPath, 0, strlen( (string) $pPath ) - $format_length );
                 }
 
                 switch ( $this->_scope ) {

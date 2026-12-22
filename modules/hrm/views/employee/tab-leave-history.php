@@ -3,10 +3,10 @@ if ( $requests ) {
 
     foreach ($requests as $num => $request) {
         ?>
-        <tr class="<?php echo $num % 2 == 0 ? 'alternate' : 'odd'; ?>">
+        <tr class="<?php echo esc_attr( $num % 2 == 0 ? 'alternate' : 'odd'); ?>">
             <td>
                 <?php
-                printf( '%s - %s', wphr_format_date( $request->start_date, 'd M' ), wphr_format_date( $request->end_date, 'd M' ) );
+                printf( '%s - %s', esc_html(wphr_format_date( $request->start_date, 'd M' )), esc_html(wphr_format_date( $request->end_date, 'd M' )) );
                 ?>
             </td>
             <td><?php echo esc_html( $request->policy_name ); ?></td>
@@ -36,12 +36,12 @@ if ( $requests ) {
 						$leave_days++;
 						$days = $leave_days > 1 ? sprintf( __('%s Days','hrm'), $leave_days ) : sprintf( __('%d Day','hrm'), $leave_days );	
 					}
-					echo $days;
+					echo esc_html($days);
 				}else{
 					if( $request->days > 1 ){
-						echo sprintf('%d days', number_format_i18n( $request->days ) );
+						echo sprintf('%d days', esc_html(number_format_i18n( $request->days ) ) );
 					}else{
-						echo sprintf('%d day', number_format_i18n( $request->days ) );
+						echo sprintf('%d day', esc_html(number_format_i18n( $request->days ) ) );
 					}
 				}
 				?></td>
@@ -52,7 +52,7 @@ if ( $requests ) {
 <?php } else { ?>
     <tr class="alternate">
         <td colspan="4">
-            <?php _e( 'No history found!', 'wphr' ); ?>
+            <?php echo esc_html__( 'No history found!', 'wp-hr-manager' ); ?>
         </td>
     </tr>
 <?php } ?>

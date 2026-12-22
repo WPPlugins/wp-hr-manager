@@ -2,11 +2,11 @@
 
     <h2>
         <?php
-        _e( 'Employee', 'wphr' );
+        echo esc_html__( 'Employee', 'wp-hr-manager' );
 
         if ( current_user_can( 'wphr_create_employee' ) ) {
             ?>
-                <a href="#" id="wphr-employee-new" class="add-new-h2"><?php _e( 'Add New', 'wphr' ); ?></a>
+                <a href="#" id="wphr-employee-new" class="add-new-h2"><?php echo esc_html__( 'Add New', 'wp-hr-manager' ); ?></a>
             <?php
         }
         ?>
@@ -20,7 +20,7 @@
                 <?php
                 $employee_table = new \WPHR\HR_MANAGER\HRM\Employee_List_Table();
                 $employee_table->prepare_items();
-                $employee_table->search_box( __( 'Search Employee', 'wphr' ), 'wphr-employee-search' );
+                $employee_table->search_box( __( 'Search Employee', 'wp-hr-manager' ), 'wphr-employee-search' );
 
                 if ( current_user_can( wphr_hr_get_manager_role() ) ) {
                     $employee_table->views();

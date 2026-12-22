@@ -1,10 +1,10 @@
 <div class="wrap wphr wphr-hr-designation">
 
-    <h2><?php _e( 'Role', 'wphr' ); ?> <a href="#" id="wphr-new-designation" data-single="1" class="add-new-h2"><?php _e( 'Add New', 'wphr' ); ?></a></h2>
+    <h2><?php echo esc_html__( 'Role', 'wp-hr-manager' ); ?> <a href="#" id="wphr-new-designation" data-single="1" class="add-new-h2"><?php echo esc_html__( 'Add New', 'wp-hr-manager' ); ?></a></h2>
 
     <?php if ( isset( $_GET['desig_delete'] ) ): ?>
         <div id="message" class="error notice is-dismissible below-h2">
-            <p><?php _e( 'Some designation doesn\'t delete because those designation assign some employees.', 'wphr' ) ?></p>
+            <p><?php echo esc_html__( 'Some designation doesn\'t delete because those designation assign some employees.', 'wp-hr-manager' ) ?></p>
             <button type="button" class="notice-dismiss"><span class="screen-reader-text">Dismiss this notice.</span></button>
         </div>
     <?php endif ?>

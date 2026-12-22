@@ -3,7 +3,7 @@
 <div class="info-form-wrap">
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Date', 'wphr' ),
+            'label'    => __( 'Date', 'wp-hr-manager' ),
             'name'     => 'date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -13,17 +13,17 @@
 
     <div class="row" data-selected="{{ data.work.location }}">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Location', 'wphr' ),
+            'label'    => __( 'Location', 'wp-hr-manager' ),
             'name'     => 'location',
             'value'    => '',
             'type'    => 'select',
-            'options'  => array( 0 => __( '- Select -', 'wphr' ) ) + wphr_company_get_location_dropdown_raw()
+            'options'  => array( 0 => __( '- Select -', 'wp-hr-manager' ) ) + wphr_company_get_location_dropdown_raw()
         ) ); ?>
     </div>
 
     <div class="row" data-selected="{{ data.work.department }}">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Department', 'wphr' ),
+            'label'   => __( 'Department', 'wp-hr-manager' ),
             'name'    => 'department',
             'value'   => '',
             'type'    => 'select',
@@ -33,7 +33,7 @@
 
     <div class="row" data-selected="{{ data.work.designation }}">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Role', 'wphr' ),
+            'label'   => __( 'Role', 'wp-hr-manager' ),
             'name'    => 'designation',
             'value'   => '',
             'type'    => 'select',
@@ -43,7 +43,7 @@
 
     <div class="row" data-selected="{{ data.work.reporting_to }}">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Reporting To', 'wphr' ),
+            'label'   => __( 'Reporting To', 'wp-hr-manager' ),
             'name'    => 'reporting_to',
             'value'   => '',
             'type'    => 'select',

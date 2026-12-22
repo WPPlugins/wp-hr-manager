@@ -6,7 +6,8 @@ namespace WPHR\HR_MANAGER\HRM;
  */
 class Designation_List_Table extends \WP_List_Table {
 
-
+    public $page_status;
+    
     function __construct() {
         global $status, $page;
 
@@ -27,7 +28,7 @@ class Designation_List_Table extends \WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e( 'No designation found.', 'wphr' );
+        echo esc_html__( 'No designation found.', 'wp-hr-manager' );
     }
 
     /**
@@ -61,8 +62,8 @@ class Designation_List_Table extends \WP_List_Table {
     function get_columns() {
         $columns = array(
             'cb'           => '<input type="checkbox" />',
-            'name'         => __( 'Title', 'wphr' ),
-            'number_employee'   => __( 'No. of Employees', 'wphr' )
+            'name'         => __( 'Title', 'wp-hr-manager' ),
+            'number_employee'   => __( 'No. of Employees', 'wp-hr-manager' )
         );
 
         return apply_filters( 'wphr_hr_designation_table_cols', $columns );
@@ -80,8 +81,8 @@ class Designation_List_Table extends \WP_List_Table {
         $actions           = array();
         $delete_url        = '';
         $link_to_employee  = add_query_arg( array( 'page'=>'wphr-hr-employee', 'filter_designation' => $designation->id ), admin_url( 'admin.php' ) );
-        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $designation->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );
-        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $designation->id, __( 'Delete this item', 'wphr' ), __( 'Delete', 'wphr' ) );
+        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $designation->id, __( 'Edit this item', 'wp-hr-manager' ), __( 'Edit', 'wp-hr-manager' ) );
+        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $designation->id, __( 'Delete this item', 'wp-hr-manager' ), __( 'Delete', 'wp-hr-manager' ) );
 
         return sprintf( '<a href="%3$s"><strong>%1$s</strong></a> %2$s', $designation->title, $this->row_actions( $actions ), $link_to_employee );
     }
@@ -106,7 +107,7 @@ class Designation_List_Table extends \WP_List_Table {
      */
     function get_bulk_actions() {
         $actions = array(
-            'designation_delete'  => __( 'Delete', 'wphr' ),
+            'designation_delete'  => __( 'Delete', 'wp-hr-manager' ),
         );
         return $actions;
     }

@@ -36,7 +36,7 @@ foreach ( $leave_requests as $key => $leave_request ) {
 </style>
 <div class="wrap wphr-hr-calendar-wrap">
 
-    <h1><?php _e( 'Calendar', 'wphr' ); ?></h1>
+    <h1><?php echo esc_html__( 'Calendar', 'wp-hr-manager' ); ?></h1>
 
     <div class="tablenav top wphr-calendar-filter">
         <form method="post" action="">
@@ -59,7 +59,7 @@ foreach ( $leave_requests as $key => $leave_request ) {
                     'options'     => wphr_hr_get_designation_dropdown_raw()
                 ) );
             ?>
-            <input type="submit" class="button" name="wphr_leave_calendar_filter" value="<?php _e( 'Filter', 'wphr' ); ?>">
+            <input type="submit" class="button" name="wphr_leave_calendar_filter" value="<?php echo esc_html__( 'Filter', 'wp-hr-manager' ); ?>">
         </form>
     </div>
 

@@ -1,0 +1,219 @@
+WP-HR Manager changelog
+
+= 3.1.1 - 11 February 2025 =
+* bug and security fix
+
+= 3.1.1 - 11 February 2025 =
+* Freemius SDK verion 2.11.0
+
+= 3.0.8 - 31 October 2023 =
+* Freemius SDK verion 2.6.0
+
+= v3.0.7 - 10 August 2022 =
+* Fixed Email Issue
+
+= v3.0.6 - 03 July 2022 =
+* Fixed Email Issue
+* Fixed other Minor issues
+
+= v3.0.5 - 19 April 2022 =
+* Fixed Minor Issues
+
+= v3.0.4 - 24 March 2022 =
+* Fixed Leave Hours Issue
+* Fixed WP-HR-Manager Menu issue
+
+= v3.0.3 - 23 February 2022 =
+* Security fix
+
+= v3.0.2 - 17 January 2022 =
+* Fixed Leave Request Hours(Hour Display when single day selects)
+
+= v3.0.1 - 31 December 2021 =
+* Fixed Leave Entitlement Add issue
+* Fixed WP-HR-Field issue
+
+= v3.0.0 - 16 November 2021 =
+* Fixed Employee Shift Issue
+
+= v2.9.9 - 07 October 2021 =
+* Fixed  Emplyee Welcome Email Format Issue
+* Add Option to delete all data when plugin deactivate
+* Add Department column in Leave Request admin Table
+
+= v2.9.8 - 17 Augtust 2021 =
+* Fixed Employee redirect Issue
+* Fixed theme conflict Issue
+
+= v2.9.7 - 13 April 2021 =
+* Fixed Company Update Issue
+
+= v2.9.6 - 09 April 2021 =
+* Fixed Leave Issue
+* Fixed Add  New Employee Issue
+
+= v2.9.5 - 22 March 2021 =
+* Fixed All Security Issues
+* Update - Freemius SDK updated to Version 2.4.2
+
+= v2.9.4 - 03 March 2021 =
+* Fixed All Security Issues
+
+= v2.9.2 - 16 February 2021 =
+* Fix Security Issues
+
+= v2.9.1 - 05 January 2021 =
+* Fix Security Issues
+* Update - Freemius SDK updated to Version 2.4.1
+
+= v2.9 - 16 December 2020 =
+* Fix Popup Model issue
+* Update - Freemius SDK updated to Version 2.4.1
+
+= v2.8 - 04 September 2020 =
+* Fix-Leave Entitlement deletion issue
+
+= v2.7 - 29 July 2020 =
+* Update - Freemius SDK updated to Version 2.4.0
+
+= v2.6 - 8 April 2020 =
+* Fix - Fix leave entitlement issue
+* Feature - Add dishboardwidget Tab to hid/show widgets on Dashboard and employee profile
+* Fix-Fix company location issue
+* Feature - change the province/state dropdown with text Field in the employee profile
+
+= v2.5 - 20 March 2020 =
+* Update - Freemius SDK updated to Version 2.3.2
+
+= v2.4 - 25 November 2019 =
+* Fix - Fix minor issues
+
+= v2.3 - 3 October 2019 =
+* Fix - Fix date formatting issue in email
+
+= v2.2 - 16 September 2019 =
+* Fix - Minor issue
+
+= v2.1 - 6 September 2019 =
+* Feature - Change employee profile title base on the department
+
+= v2.0 - 7 August 2019 =
+* Feature - Add option to display assigned a policy to the employee
+* Feature - Add option to display employee leaves to the line manager
+
+= v1.9 - 20 July 2019 =
+* Tweak   - Display only assigned a policy to the employee
+* Fix     - Date formate issue during leave request
+
+= v1.8 - 14 June 2019 =
+* Fix     - Invalid function issue during update
+
+= v1.7 - 13 June 2019 =
+* Feature - Display all employees to the calendar of who is going to be off throughout the year
+* Feature - Sync "Who is out" widget with the calendar
+* Fix     - Date standardisations bug
+* Fix     - Policy limit issue
+* Fix     - Import leave issue
+
+= v1.6 - 26 February 2019 =
+* Tweak - Fixed Date of Hire Incorrectly shows Today's Date
+
+= v1.5 - 19 February 2019 =
+* Tweak - Handle invalid location
+
+= v1.4 - 29 January 2019 =
+* Fix - Licence code bug
+
+= v1.3 - 25 January 2019 =
+* Feature - Enable Leave for Future and Past Years
+
+= v1.2 - 08 January 2019 =
+* Fix - Leave requests not displaying issue
+
+= v1.1 - 07 January 2019 =
+* Feature - Resend Welcome Email
+* Feature - Enable more than one leave per day
+* Feature - Leave Emails to Show Hours
+* Feature - Archive old leave requests  (PRO VERSION ONLY)
+* Feature - Calculate leave from start date (by months left in the year)
+* Update - Freemius SDK updated to Version 2.2.2
+* Translation - Added Turkish translation thanks to Kaya Zeren
+* Translation - Added Arabic translation draft
+* Fix - Affiliate scheme settings
+* Tweak - some English (UK) translations
+
+= v1.0 - 08 November 2018 =
+* Tweak - Enable WP-HR Mobile Check In to work with WP-HR Manager Pro
+* Tweak - Enable WP-HR SMS WP-HR Manager
+* Update - Freemius SDK updated to Version 2.1.3
+
+= v0.1.9 - 24 August 2018 =
+* Feature - Allow / restrict Leave requests and approvals from HR and Line Managers
+* Fix - Email templates losing customizations following updates
+* Tweak - Enable integration with Documents addon (amended functions-capabilities.php)
+
+= v0.1.8.4 - 7 August 2018 =
+* Second attemmpt
+
+= v0.1.8.3 - 7 August 2018 =
+* Fix - missing files
+
+= v0.1.8.2 - 3 August 2018 =
+* Fix - Leave button in employee profile not working
+* Fix - Available Leave showing as a hyphen
+* Fix - Common holidays not taken into account on leave requests
+* Tweak - Added Pagination on Holiday page
+* Updated - Freemius SDK
+
+= v0.1.8.1 - 19 July 2018 =
+* Fix - Leave totals not displaying correctly
+
+= v0.1.8 - 4 June 2018 =
+* Tweak - Improved labelling of leave management fields
+* Feature - Add option to book leave from front end view
+
+= v0.1.7.5 - 23 May 2018 =
+* Fix - Incorrect SDK added to last update
+* Feature - Additional translations included
+
+= v0.1.7.4 - 22 May 2018 =
+* Fix - Issue with leave available displaying incorrectly
+
+= v0.1.7.3 - 14 April 2018 =
+* Fix - Replace files dropped in previous upload
+
+= v0.1.7.2 - 12 April 2018 =
+* Fix - Incorrect Text Domain
+* Update - Freemius SDK
+
+= v0.1.7.1 - 22 February 2018 =
+* Fix - Resolve plugin clash 'cannot redeclare... etc' on installation
+
+= v0.1.7 - 12 February 2018 =
+* Feature - Add multiple holiday calendars (eg for different countries) in Pro version
+* Feature - Add Danish language translation (thanks to Mark M)
+* Feature - Make leave applications more granular - you can now take less than a whole day
+* Fix - Updates Freemius SDK to V3 - should fix upgrading errors
+
+= v0.1.6 - 30 January 2018 =
+* Quick fix for Library error
+
+= v0.1.5 - 30 October 2017 =
+* Fixes plugin clash
+
+= v0.1.4 - 23 October 2017 =
+* Fixes missing reports
+
+= v0.1.3 - 03 October 2017 =
+* Fixes compatibility issues with mobiles
+* Improves responsive displays on front and back end
+* Added UK English, Polish and Lithuanian (part) translation files
+
+= v0.1.2 - 27 September 2017 =
+* Updated more code with WordPress slug
+
+= v0.1.1 - 24 September 2017 =
+* Updated Freemius code with WordPress slug
+
+= v0.1 - 24 September 2017 =
+* Beta Release

@@ -324,7 +324,7 @@ class Email extends WPHR_Settings_Page {
 
 			} catch (Exception $e) {
 
-				echo $e->getMessage();
+				echo wp_kses_post($e->getMessage());
 			}
 		}
 
@@ -390,7 +390,7 @@ class Email extends WPHR_Settings_Page {
 	public function admin_options() {
 		?>
         <h3><?php echo esc_html($this->get_title()); ?></h3>
-        <?php echo wpautop(wp_kses_post($this->get_description())); ?>
+        <?php echo wp_kses_post(wpautop($this->get_description())); ?>
 
         <?php
 /**
@@ -446,28 +446,28 @@ class Email extends WPHR_Settings_Page {
 	public function init_form_fields() {
 		$this->form_fields = [
 			[
-				'title' => __('Subject', 'wphr'),
+				'title' => __('Subject', 'wp-hr-manager' ),
 				'id' => 'subject',
 				'type' => 'text',
-				'description' => sprintf(__('This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'wphr'), $this->subject),
+				'description' => sprintf(__('This controls the email subject line. Leave blank to use the default subject: <code>%s</code>.', 'wp-hr-manager' ), $this->subject),
 				'placeholder' => '',
 				'default' => $this->subject,
 				'desc_tip' => true,
 			],
 			[
-				'title' => __('Email Heading', 'wphr'),
+				'title' => __('Email Heading', 'wp-hr-manager' ),
 				'id' => 'heading',
 				'type' => 'text',
-				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wphr'), $this->heading),
+				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wp-hr-manager' ), $this->heading),
 				'placeholder' => '',
 				'default' => $this->heading,
 				'desc_tip' => true,
 			],
 			[
-				'title' => __('Email Body', 'wphr'),
+				'title' => __('Email Body', 'wp-hr-manager' ),
 				'type' => 'wysiwyg',
 				'id' => 'body',
-				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wphr'), $this->heading),
+				'description' => sprintf(__('This controls the main heading contained within the email notification. Leave blank to use the default heading: <code>%s</code>.', 'wp-hr-manager' ), $this->heading),
 				'placeholder' => '',
 				'default' => '',
 				'desc_tip' => true,
@@ -490,10 +490,10 @@ class Email extends WPHR_Settings_Page {
 	function replace_keys() {
 		?>
         <tr valign="top" class="single_select_page">
-            <th scope="row" class="titledesc"><?php _e('Template Tags', 'wphr');?></th>
+            <th scope="row" class="titledesc"><?php echo esc_html__('Template Tags', 'wp-hr-manager' );?></th>
             <td class="forminp">
-                <em><?php _e('You may use these template tags inside subject, heading, body and those will be replaced by original values', 'wphr');?></em>:
-                <?php echo '<code>' . implode('</code>, <code>', $this->find) . '</code>'; ?>
+                <em><?php echo esc_html__('You may use these template tags inside subject, heading, body and those will be replaced by original values', 'wp-hr-manager' );?></em>:
+                <?php echo wp_kses_post('<code>' . implode('</code>, <code>', $this->find) . '</code>'); ?>
             </td>
         </tr>
         <?php

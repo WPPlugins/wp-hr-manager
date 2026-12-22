@@ -207,6 +207,12 @@ function wphr_hrm_is_valid_leave_duration(
 	}
 	$financial_start_date = date('Y-m-d', strtotime(wphr_financial_start_date()));
 	$financial_end_date = date('Y-m-d', strtotime(wphr_financial_end_date()));
+	// Count only the leave already booked in the employee's own leave year that contains this request.
+	$leave_year = wphr_get_financial_year_dates_by_user($user_id, $start_date);
+	if (is_array($leave_year)) {
+		$financial_start_date = $leave_year['start'];
+		$financial_end_date = $leave_year['end'];
+	}
 	/*if ($end_date > $financial_end_date) {
 		            $financial_start_date = date('Y-m-d', strtotime("$financial_end_date + 1 Day"));
 		            $financial_end_date = date('Y-m-d', strtotime("$financial_start_date +12 Month -1 Day"));
@@ -220,7 +226,7 @@ function wphr_hrm_is_valid_leave_duration(
 		                    $new_financial_end_date = $year['new_financial_end_date'];
 		                    $error_msg = sprintf(__('Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm'), $new_financial_start_date, $new_financial_end_date);
 		                } else {
-		                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wphr');
+		                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wp-hr-manager' );
 		                }
 
 		                wp_die($error_msg);
@@ -237,7 +243,7 @@ function wphr_hrm_is_valid_leave_duration(
 		                    $new_financial_end_date = $year['new_financial_end_date'];
 		                    $error_msg = sprintf(__('Sorry, you are not allowed to send leave request between this financial year %s to %s', 'hrm'), $new_financial_start_date, $new_financial_end_date);
 		                } else {
-		                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wphr');
+		                    $error_msg = __('Sorry, you are not allowed to send leave request between provided financial year', 'wp-hr-manager' );
 		                }
 
 		                wp_die($error_msg);
@@ -352,10 +358,10 @@ function wphr_hr_leave_insert_policy($args = array()) {
 	$args = wp_parse_args($args, $defaults);
 	// some validation
 	if (empty($args['name'])) {
-		return new WP_Error('no-name', __('No name provided.', 'wphr'));
+		return new WP_Error('no-name', __('No name provided.', 'wp-hr-manager' ));
 	}
 	if (!intval($args['value'])) {
-		return new WP_Error('no-value', __('No duration provided.', 'wphr'));
+		return new WP_Error('no-value', __('No duration provided.', 'wp-hr-manager' ));
 	}
 	$args['name'] = sanitize_text_field($args['name']);
 	$policy_id = (int) $args['id'];
@@ -531,13 +537,13 @@ function wphr_hr_leave_insert_entitlement($args = array()) {
 	);
 	$fields = wp_parse_args($args, $defaults);
 	if (!intval($fields['user_id'])) {
-		return new WP_Error('no-user', __('No employee provided.', 'wphr'));
+		return new WP_Error('no-user', __('No employee provided.', 'wp-hr-manager' ));
 	}
 	if (!intval($fields['policy_id'])) {
-		return new WP_Error('no-policy', __('No policy provided.', 'wphr'));
+		return new WP_Error('no-policy', __('No policy provided.', 'wp-hr-manager' ));
 	}
 	if (empty($fields['from_date']) || empty($fields['to_date'])) {
-		return new WP_Error('no-date', __('No date provided.', 'wphr'));
+		return new WP_Error('no-date', __('No date provided.', 'wp-hr-manager' ));
 	}
 	$entitlement = new \WPHR\HR_MANAGER\HRM\Models\Leave_Entitlement();
 	$user_id = intval($fields['user_id']);
@@ -659,13 +665,13 @@ function wphr_hr_leave_insert_holiday($args = array()) {
 	$args = wp_parse_args($args, $defaults);
 	// some validation
 	if (empty($args['title'])) {
-		return new WP_Error('no-name', __('No title provided.', 'wphr'));
+		return new WP_Error('no-name', __('No title provided.', 'wp-hr-manager' ));
 	}
 	if (empty($args['start'])) {
-		return new WP_Error('no-value', __('No start date provided.', 'wphr'));
+		return new WP_Error('no-value', __('No start date provided.', 'wp-hr-manager' ));
 	}
 	if (empty($args['end'])) {
-		return new WP_Error('no-value', __('No end date provided.', 'wphr'));
+		return new WP_Error('no-value', __('No end date provided.', 'wp-hr-manager' ));
 	}
 	$args['title'] = sanitize_text_field($args['title']);
 	$holiday_id = (int) $args['id'];
@@ -711,7 +717,7 @@ function wphr_hr_leave_get_policies($args = array()) {
 	);
 	$args = wp_parse_args($args, $defaults);
 	$cache_key = 'wphr-leave-pol';
-	$policies = wp_cache_get($cache_key, 'wphr');
+	$policies = wp_cache_get($cache_key, 'wp-hr-manager' );
 
 	if (false === $policies) {
 		$policies = wphr_array_to_object(\WPHR\HR_MANAGER\HRM\Models\Leave_Policies::select(array(
@@ -729,7 +735,7 @@ function wphr_hr_leave_get_policies($args = array()) {
 			'location',
 			'description',
 		))->skip($args['offset'])->take($args['number'])->orderBy($args['orderby'], $args['order'])->get()->toArray());
-		wp_cache_set($cache_key, $policies, 'wphr');
+		wp_cache_set($cache_key, $policies, 'wp-hr-manager' );
 	}
 
 	return $policies;
@@ -794,7 +800,7 @@ function wphr_hr_get_holidays($args = array()) {
 	}
 
 	$cache_key = 'wphr-get-holidays-' . md5(serialize($args));
-	$holidays = wp_cache_get($cache_key, 'wphr');
+	$holidays = wp_cache_get($cache_key, 'wp-hr-manager' );
 
 	if (false === $holidays) {
 
@@ -804,7 +810,7 @@ function wphr_hr_get_holidays($args = array()) {
 			$holidays = wphr_array_to_object($holiday_results->skip($args['offset'])->take($args['number'])->orderBy($args['orderby'], $args['order'])->get()->toArray());
 		}
 
-		wp_cache_set($cache_key, $holidays, 'wphr');
+		wp_cache_set($cache_key, $holidays, 'wp-hr-manager' );
 	}
 
 	return $holidays;
@@ -846,7 +852,7 @@ function wphr_hr_get_holidaysByLocation($args = array()) {
 	}
 
 	$cache_key = 'wphr-get-holidays-' . md5(serialize($args));
-	$holidays = wp_cache_get($cache_key, 'wphr');
+	$holidays = wp_cache_get($cache_key, 'wp-hr-manager' );
 
 	if (false === $holidays) {
 
@@ -856,7 +862,7 @@ function wphr_hr_get_holidaysByLocation($args = array()) {
 			$holidays = wphr_array_to_object($holiday_results->skip($args['offset'])->take($args['number'])->orderBy($args['orderby'], $args['order'])->get()->toArray());
 		}
 
-		wp_cache_set($cache_key, $holidays, 'wphr');
+		wp_cache_set($cache_key, $holidays, 'wp-hr-manager' );
 	}
 
 	return $holidays;
@@ -1076,10 +1082,10 @@ function wphr_hr_leave_insert_request($args = array()) {
 	}
 
 	if (!intval($user_id)) {
-		return new WP_Error('no-employee', __('No employee ID provided.', 'wphr'));
+		return new WP_Error('no-employee', __('No employee ID provided.', 'wp-hr-manager' ));
 	}
 	if (!intval($leave_policy)) {
-		return new WP_Error('no-policy', __('No leave policy provided.', 'wphr'));
+		return new WP_Error('no-policy', __('No leave policy provided.', 'wp-hr-manager' ));
 	}
 	$period = wphr_hr_get_work_days_between_dates($start_date, $end_date, $user_id);
 	if (is_wp_error($period)) {
@@ -1190,6 +1196,15 @@ function wphr_hr_get_leave_requests($args = array()) {
 	$args = wp_parse_args($args, $defaults);
 	$where = '';
 
+	// orderby/order arrive from $_REQUEST via the list tables and are
+	// interpolated into the query below - whitelist both, since
+	// sanitize_text_field() does not block SQL syntax.
+	$allowed_orderby = array('id', 'user_id', 'display_name', 'policy_id', 'policy_name', 'status', 'created_on', 'days', 'start_date', 'end_date', 'name', 'reason', 'req.start_date', 'req.end_date', 'req.created_on', 'req.id');
+	if (!in_array($args['orderby'], $allowed_orderby, true)) {
+		$args['orderby'] = 'created_on';
+	}
+	$args['order'] = ('ASC' === strtoupper($args['order'])) ? 'ASC' : 'DESC';
+
 	if ('all' != $args['status'] && $args['status'] != '') {
 
 		if (empty($where)) {
@@ -1217,10 +1232,11 @@ function wphr_hr_get_leave_requests($args = array()) {
 	}
 	if (isset($args['user_id_in']) && is_array($args['user_id_in'])) {
 
+		$user_id_in = implode(',', array_map('intval', $args['user_id_in']));
 		if (empty($where)) {
-			$where .= " WHERE req.user_id IN (" . implode(',', $args['user_id_in']) . " )";
+			$where .= " WHERE req.user_id IN (" . $user_id_in . " )";
 		} else {
-			$where .= " AND req.user_id IN (" . implode(',', $args['user_id_in']) . " )";
+			$where .= " AND req.user_id IN (" . $user_id_in . " )";
 		}
 
 	}
@@ -1265,7 +1281,7 @@ function wphr_hr_get_leave_requests($args = array()) {
 	}
 
 	$cache_key = 'wphr_hr_leave_requests_' . md5(serialize($args));
-	$requests = wp_cache_get($cache_key, 'wphr');
+	$requests = wp_cache_get($cache_key, 'wp-hr-manager' );
 	$limit = ($args['number'] == '-1' ? '' : 'LIMIT %d, %d');
 	$table_name = $wpdb->prefix . 'wphr_hr_leave_requests';
 	$sql = "SELECT req.id, req.user_id, u.display_name, req.policy_id, pol.name as policy_name, req.status, req.reason, req.comments, req.created_on, req.days, req.start_date, req.end_date FROM {$table_name} as req LEFT JOIN {$wpdb->prefix}wphr_hr_leave_policies AS pol ON pol.id = req.policy_id LEFT JOIN {$wpdb->users} AS u ON req.user_id = u.ID {$where} ORDER BY {$args['orderby']} {$args['order']} {$limit}";
@@ -1301,7 +1317,7 @@ function wphr_hr_leave_get_requests_count($args = array()) {
 	$statuses = wphr_hr_leave_request_get_statuses();
 	$counts = array();
 	$cache_key = 'wphr-hr-leave-request-counts';
-	$results = wp_cache_get($cache_key, 'wphr');
+	$results = wp_cache_get($cache_key, 'wp-hr-manager' );
 	$user_id_in = '';
 	$user_id_list = (isset($args['user_id_in']) && is_array($args['user_id_in'])) ? $args['user_id_in'] : [];
 	if (isset($args['user_id_in']) && is_array($args['user_id_in'])) {
@@ -1341,7 +1357,7 @@ function wphr_hr_leave_get_requests_count($args = array()) {
 		$sql = "SELECT status, COUNT(id) as num FROM {$wpdb->prefix}wphr_hr_leave_requests WHERE status != %d {$user_id_in} GROUP BY status;";
 		$data = array(0) + $user_id_list;
 		$results = $wpdb->get_results($wpdb->prepare($sql, $data));
-		wp_cache_set($cache_key, $results, 'wphr');
+		wp_cache_set($cache_key, $results, 'wp-hr-manager' );
 	}
 
 	foreach ($results as $row) {
@@ -1377,7 +1393,7 @@ function wphr_hr_leave_get_requests_count($args = array()) {
 function wphr_hr_leave_request_update_status($request_id, $status) {
 	$request = \WPHR\HR_MANAGER\HRM\Models\Leave_request::find($request_id);
 	if (empty($request)) {
-		return new WP_Error('no-request-found', __('Invalid leave request', 'wphr'));
+		return new WP_Error('no-request-found', __('Invalid leave request', 'wp-hr-manager' ));
 	}
 	$status = absint($status);
 	$request->status = $status;
@@ -1418,7 +1434,7 @@ function wphr_hr_leave_request_update_status($request_id, $status) {
 function wphr_hr_archive_unarchive_approved_leaves($request_id, $unarchive = 1) {
 	$request = \WPHR\HR_MANAGER\HRM\Models\Leave_request::find($request_id);
 	if (empty($request)) {
-		return new WP_Error('no-request-found', __('Invalid leave request', 'wphr'));
+		return new WP_Error('no-request-found', __('Invalid leave request', 'wp-hr-manager' ));
 	}
 
 	if ($request->status == 1) {
@@ -1441,10 +1457,10 @@ function wphr_hr_archive_unarchive_approved_leaves($request_id, $unarchive = 1) 
  */
 function wphr_hr_leave_request_get_statuses($status = false) {
 	$statuses = array(
-		'all' => __('All', 'wphr'),
-		'1' => __('Approved', 'wphr'),
-		'2' => __('Pending', 'wphr'),
-		'3' => __('Rejected', 'wphr'),
+		'all' => __('All', 'wp-hr-manager' ),
+		'1' => __('Approved', 'wp-hr-manager' ),
+		'2' => __('Pending', 'wp-hr-manager' ),
+		'3' => __('Rejected', 'wp-hr-manager' ),
 	);
 	if (false !== $status && array_key_exists($status, $statuses)) {
 		return $statuses[$status];
@@ -1509,6 +1525,15 @@ function wphr_hr_leave_get_entitlements($args = array()) {
 		'debug' => false,
 	);
 	$args = wp_parse_args($args, $defaults);
+
+	// order arrives from $_REQUEST via the entitlements list table and is
+	// interpolated below; orderby is whitelisted to the known-safe expressions.
+	$allowed_orderby = array('en.user_id, en.created_on', 'u.display_name', 'en.created_on', 'en.user_id', 'pol.name');
+	if (!in_array($args['orderby'], $allowed_orderby, true)) {
+		$args['orderby'] = 'en.user_id, en.created_on';
+	}
+	$args['order'] = ('ASC' === strtoupper($args['order'])) ? 'ASC' : 'DESC';
+
 	$where = 'WHERE 1 = 1';
 	/**
 	 * @deprecated 1.2.0 Use $args['from_date'] and $args['to_date'] instead

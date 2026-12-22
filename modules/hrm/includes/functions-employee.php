@@ -80,19 +80,26 @@ function wphr_hr_employee_create( $args = array() ) {
     $posted = array_map( 'strip_tags_deep', $args );
     $posted = array_map( 'trim_deep', $posted );
     $data   = wphr_parse_args_recursive( $posted, $defaults );
+
+    // Only save known profile fields, never arbitrary user meta.
+    $data['personal'] = wphr_hr_filter_employee_meta( $data['personal'], array_keys( $defaults['personal'] ) );
+
+    if ( isset( $data['additional'] ) && is_array( $data['additional'] ) ) {
+        $data['additional'] = wphr_hr_filter_employee_meta( $data['additional'] );
+    }
    
 
     // some basic validation
     if ( empty( $data['personal']['first_name'] ) ) {
-        return new WP_Error( 'empty-first-name', __( 'Please provide the first name.', 'wphr' ) );
+        return new WP_Error( 'empty-first-name', __( 'Please provide the first name.', 'wp-hr-manager' ) );
     }
 
     if ( empty( $data['personal']['last_name'] ) ) {
-        return new WP_Error( 'empty-last-name', __( 'Please provide the last name.', 'wphr' ) );
+        return new WP_Error( 'empty-last-name', __( 'Please provide the last name.', 'wp-hr-manager' ) );
     }
 
-    if ( ! is_email( $data['user_email'] ) ) {
-        return new WP_Error( 'invalid-email', __( 'Please provide a valid email address.', 'wphr' ) );
+    if ( ! is_email( (string) $data['user_email'] ) ) {
+        return new WP_Error( 'invalid-email', __( 'Please provide a valid email address.', 'wp-hr-manager' ) );
     }
 
     // attempt to create the user
@@ -123,6 +130,32 @@ function wphr_hr_employee_create( $args = array() ) {
     $userdata = apply_filters( 'wphr_hr_employee_args', $userdata );
 
     $wp_user = get_user_by( 'email', $userdata['user_login'] );
+
+    // The permission check was made for the submitted user id, so an update
+    // must never be redirected to whoever owns the submitted email address.
+    if ( $update && $wp_user && intval( $wp_user->ID ) !== $user_id ) {
+        return new WP_Error( 'email-in-use', __( 'This email address is already used by another account.', 'wp-hr-manager' ) );
+    }
+
+    // An administrator's account can only be taken on or given a new email
+    // address by another administrator.
+    $target_user = $wp_user ? $wp_user : ( $update ? get_userdata( $user_id ) : false );
+
+    if ( $target_user
+        && is_user_logged_in()
+        && get_current_user_id() !== intval( $target_user->ID )
+        && ! current_user_can( 'manage_options' )
+        && user_can( $target_user->ID, 'manage_options' )
+        && ( ! $update || strtolower( $target_user->user_email ) !== strtolower( $userdata['user_email'] ) )
+    ) {
+        return new WP_Error( 'administrator-account', __( 'This account belongs to an administrator. Please ask an administrator to make this change.', 'wp-hr-manager' ) );
+    }
+
+    // Employees editing their own record can only change the fields their form shows.
+    $own_record_only = $update
+        && get_current_user_id() === $user_id
+        && ! current_user_can( wphr_hr_get_manager_role() )
+        && ! current_user_can( 'manage_options' );
 
     /**
      * We hook `wphr_hr_existing_role_to_employee` to the `set_user_role` action
@@ -190,6 +223,10 @@ function wphr_hr_employee_create( $args = array() ) {
         unset( $employee_table_data['hiring_date'] );
     }
 
+    if ( $own_record_only ) {
+        $employee_table_data = array_intersect_key( $employee_table_data, array( 'date_of_birth' => true ) );
+    }
+
     if ( ! $update ) {
         $employee_table_data['status'] = $data['work']['status'];
     }
@@ -218,6 +255,11 @@ function wphr_hr_employee_create( $args = array() ) {
     foreach ( $data['personal'] as $key => $value ) {
 
         if ( in_array( $key, [ 'employee_id', 'user_url' ] ) ) {
+            continue;
+        }
+
+        // Leave fields that are not on the employee's own form as they are.
+        if ( $own_record_only && ( 'work_phone' === $key || ! isset( $posted['personal'][ $key ] ) ) ) {
             continue;
         }
 
@@ -309,7 +351,7 @@ function wphr_hr_get_employees( $args = array() ) {
     }
 
     $cache_key = 'wphr-get-employees-' . md5( serialize( $args ) );
-    $results   = wp_cache_get( $cache_key, 'wphr' );
+    $results   = wp_cache_get( $cache_key, 'wp-hr-manager' );
     $users     = array();
 
     // Check if want all data without any pagination
@@ -399,7 +441,7 @@ function wphr_hr_count_employees() {
 function wphr_hr_employee_get_status_count() {
     global $wpdb;
 
-    $statuses = array( 'all' => __( 'All', 'wphr' ) ) + wphr_hr_get_employee_statuses();
+    $statuses = array( 'all' => __( 'All', 'wp-hr-manager' ) ) + wphr_hr_get_employee_statuses();
     $counts   = array();
 
     foreach ( $statuses as $status => $label ) {
@@ -407,7 +449,7 @@ function wphr_hr_employee_get_status_count() {
     }
 
     $cache_key = 'wphr-hr-employee-status-counts';
-    $results = wp_cache_get( $cache_key, 'wphr' );
+    $results = wp_cache_get( $cache_key, 'wp-hr-manager' );
 
     if ( false === $results ) {
 
@@ -419,7 +461,7 @@ function wphr_hr_employee_get_status_count() {
                             ->groupBy('status')
                             ->get()->toArray();
 
-        wp_cache_set( $cache_key, $results, 'wphr' );
+        wp_cache_set( $cache_key, $results, 'wp-hr-manager' );
     }
 
     foreach ( $results as $row ) {
@@ -623,7 +665,7 @@ function wphr_hr_get_next_seven_days_birthday() {
  */
 function wphr_hr_get_employees_dropdown_raw( $exclude = null, $include = array() ) {
     $employees = wphr_hr_get_employees( [ 'number' => -1 , 'no_object' => true ] );
-    $dropdown  = array( 0 => __( '- Select Employee -', 'wphr' ) );
+    $dropdown  = array( 0 => __( '- Select Employee -', 'wp-hr-manager' ) );
 
     if ( $employees ) {
         foreach ($employees as $key => $employee) {
@@ -671,10 +713,10 @@ function wphr_hr_get_employees_dropdown( $selected = '' ) {
  */
 function wphr_hr_get_employee_statuses() {
     $statuses = array(
-        'active'     => __( 'Active', 'wphr' ),
-        'terminated' => __( 'Terminated', 'wphr' ),
-        'deceased'   => __( 'Deceased', 'wphr' ),
-        'resigned'   => __( 'Resigned', 'wphr' )
+        'active'     => __( 'Active', 'wp-hr-manager' ),
+        'terminated' => __( 'Terminated', 'wp-hr-manager' ),
+        'deceased'   => __( 'Deceased', 'wp-hr-manager' ),
+        'resigned'   => __( 'Resigned', 'wp-hr-manager' )
     );
 
     return apply_filters( 'wphr_hr_employee_statuses', $statuses );
@@ -687,10 +729,10 @@ function wphr_hr_get_employee_statuses() {
  */
 function wphr_hr_get_employee_statuses_icons( $selected = NULL ) {
     $statuses = apply_filters( 'wphr_hr_employee_statuses_icons', array(
-        'active'     => sprintf( '<span class="wphr-tips dashicons dashicons-yes" title="%s"></span>', __( 'Active', 'wphr' ) ),
-        'terminated' => sprintf( '<span class="wphr-tips dashicons dashicons-dismiss" title="%s"></span>', __( 'Terminated', 'wphr' ) ),
-        'deceased'   => sprintf( '<span class="wphr-tips dashicons dashicons-marker" title="%s"></span>', __( 'Deceased', 'wphr' ) ),
-        'resigned'   => sprintf( '<span class="wphr-tips dashicons dashicons-warning" title="%s"></span>', __( 'Resigned', 'wphr' ) )
+        'active'     => sprintf( '<span class="wphr-tips dashicons dashicons-yes" title="%s"></span>', __( 'Active', 'wp-hr-manager' ) ),
+        'terminated' => sprintf( '<span class="wphr-tips dashicons dashicons-dismiss" title="%s"></span>', __( 'Terminated', 'wp-hr-manager' ) ),
+        'deceased'   => sprintf( '<span class="wphr-tips dashicons dashicons-marker" title="%s"></span>', __( 'Deceased', 'wp-hr-manager' ) ),
+        'resigned'   => sprintf( '<span class="wphr-tips dashicons dashicons-warning" title="%s"></span>', __( 'Resigned', 'wp-hr-manager' ) )
     ) );
 
     if ( $selected && array_key_exists( $selected, $statuses ) ) {
@@ -708,11 +750,11 @@ function wphr_hr_get_employee_statuses_icons( $selected = NULL ) {
  */
 function wphr_hr_get_employee_types() {
     $types = array(
-        'permanent' => __( 'Full Time', 'wphr' ),
-        'parttime'  => __( 'Part Time', 'wphr' ),
-        'contract'  => __( 'On Contract', 'wphr' ),
-        'temporary' => __( 'Temporary', 'wphr' ),
-        'trainee'   => __( 'Trainee', 'wphr' )
+        'permanent' => __( 'Full Time', 'wp-hr-manager' ),
+        'parttime'  => __( 'Part Time', 'wp-hr-manager' ),
+        'contract'  => __( 'On Contract', 'wp-hr-manager' ),
+        'temporary' => __( 'Temporary', 'wp-hr-manager' ),
+        'trainee'   => __( 'Trainee', 'wp-hr-manager' )
     );
 
     return apply_filters( 'wphr_hr_employee_types', $types );
@@ -725,13 +767,13 @@ function wphr_hr_get_employee_types() {
  */
 function wphr_hr_get_employee_sources() {
     $sources = array(
-        'direct'        => __( 'Direct', 'wphr' ),
-        'referral'      => __( 'Referral', 'wphr' ),
-        'web'           => __( 'Web', 'wphr' ),
-        'newspaper'     => __( 'Newspaper', 'wphr' ),
-        'advertisement' => __( 'Advertisement', 'wphr' ),
-        'social'        => __( 'Social Network', 'wphr' ),
-        'other'         => __( 'Other', 'wphr' ),
+        'direct'        => __( 'Direct', 'wp-hr-manager' ),
+        'referral'      => __( 'Referral', 'wp-hr-manager' ),
+        'web'           => __( 'Web', 'wp-hr-manager' ),
+        'newspaper'     => __( 'Newspaper', 'wp-hr-manager' ),
+        'advertisement' => __( 'Advertisement', 'wp-hr-manager' ),
+        'social'        => __( 'Social Network', 'wp-hr-manager' ),
+        'other'         => __( 'Other', 'wp-hr-manager' ),
     );
 
     return apply_filters( 'wphr_hr_employee_sources', $sources );
@@ -747,15 +789,15 @@ function wphr_hr_get_marital_statuses( $select_text = null ) {
     if ( $select_text ) {
         $statuses = array(
             '-1'      => $select_text,
-            'single'  => __( 'Single', 'wphr' ),
-            'married' => __( 'Married', 'wphr' ),
-            'widowed' => __( 'Widowed', 'wphr' )
+            'single'  => __( 'Single', 'wp-hr-manager' ),
+            'married' => __( 'Married', 'wp-hr-manager' ),
+            'widowed' => __( 'Widowed', 'wp-hr-manager' )
         );
     } else {
         $statuses = array(
-            'single'  => __( 'Single', 'wphr' ),
-            'married' => __( 'Married', 'wphr' ),
-            'widowed' => __( 'Widowed', 'wphr' )
+            'single'  => __( 'Single', 'wp-hr-manager' ),
+            'married' => __( 'Married', 'wp-hr-manager' ),
+            'widowed' => __( 'Widowed', 'wp-hr-manager' )
         );
     }
 
@@ -769,8 +811,8 @@ function wphr_hr_get_marital_statuses( $select_text = null ) {
  */
 function wphr_hr_get_terminate_type( $selected = NULL ) {
     $type = apply_filters( 'wphr_hr_terminate_type', [
-        'voluntary'   => __( 'Voluntary', 'wphr' ),
-        'involuntary' => __( 'Involuntary', 'wphr' )
+        'voluntary'   => __( 'Voluntary', 'wp-hr-manager' ),
+        'involuntary' => __( 'Involuntary', 'wp-hr-manager' )
     ] );
 
     if ( $selected ) {
@@ -787,18 +829,18 @@ function wphr_hr_get_terminate_type( $selected = NULL ) {
  */
 function wphr_hr_get_terminate_reason( $selected = NULL ) {
     $reason = apply_filters( 'wphr_hr_terminate_reason', [
-        'attendance'            => __( 'Attendance', 'wphr' ),
-        'better_employment'     => __( 'Better Employment Conditions', 'wphr' ),
-        'career_prospect'       => __( 'Career Prospect', 'wphr' ),
-        'death'                 => __( 'Death', 'wphr' ),
-        'desertion'             => __( 'Desertion', 'wphr' ),
-        'dismissed'             => __( 'Dismissed', 'wphr' ),
-        'dissatisfaction'       => __( 'Dissatisfaction with the job', 'wphr' ),
-        'higher_pay'            => __( 'Higher Pay', 'wphr' ),
-        'other_employement'     => __( 'Other Employment', 'wphr' ),
-        'personality_conflicts' => __( 'Personality Conflicts', 'wphr' ),
-        'relocation'            => __( 'Relocation', 'wphr' ),
-        'retirement'            => __( 'Retirement', 'wphr' ),
+        'attendance'            => __( 'Attendance', 'wp-hr-manager' ),
+        'better_employment'     => __( 'Better Employment Conditions', 'wp-hr-manager' ),
+        'career_prospect'       => __( 'Career Prospect', 'wp-hr-manager' ),
+        'death'                 => __( 'Death', 'wp-hr-manager' ),
+        'desertion'             => __( 'Desertion', 'wp-hr-manager' ),
+        'dismissed'             => __( 'Dismissed', 'wp-hr-manager' ),
+        'dissatisfaction'       => __( 'Dissatisfaction with the job', 'wp-hr-manager' ),
+        'higher_pay'            => __( 'Higher Pay', 'wp-hr-manager' ),
+        'other_employement'     => __( 'Other Employment', 'wp-hr-manager' ),
+        'personality_conflicts' => __( 'Personality Conflicts', 'wp-hr-manager' ),
+        'relocation'            => __( 'Relocation', 'wp-hr-manager' ),
+        'retirement'            => __( 'Retirement', 'wp-hr-manager' ),
     ] );
 
     if ( $selected ) {
@@ -815,9 +857,9 @@ function wphr_hr_get_terminate_reason( $selected = NULL ) {
  */
 function wphr_hr_get_terminate_rehire_options( $selected = NULL ) {
     $reason = apply_filters( 'wphr_hr_terminate_rehire_option', array(
-        'yes'         => __( 'Yes', 'wphr' ),
-        'no'          => __( 'No', 'wphr' ),
-        'upon_review' => __( 'Upon Review', 'wphr' )
+        'yes'         => __( 'Yes', 'wp-hr-manager' ),
+        'no'          => __( 'No', 'wp-hr-manager' ),
+        'upon_review' => __( 'Upon Review', 'wp-hr-manager' )
     ) );
 
     if ( $selected ) {
@@ -857,11 +899,11 @@ function wphr_hr_employee_terminate( $data ) {
     $result = \WPHR\HR_MANAGER\HRM\Models\Employee::where( 'user_id', $data['employee_id'] )->update( [ 'status'=>'terminated', 'termination_date' => $data['terminate_date'] ] );
 
     $comments = sprintf( '%s: %s; %s: %s; %s: %s',
-                        __( 'Termination Type', 'wphr' ),
+                        __( 'Termination Type', 'wp-hr-manager' ),
                         wphr_hr_get_terminate_type( $data['termination_type'] ),
-                        __( 'Termination Reason', 'wphr' ),
+                        __( 'Termination Reason', 'wp-hr-manager' ),
                         wphr_hr_get_terminate_reason( $data['termination_reason'] ),
-                        __( 'Eligible for Hire', 'wphr' ),
+                        __( 'Eligible for Hire', 'wp-hr-manager' ),
                         wphr_hr_get_terminate_rehire_options( $data['eligible_for_rehire'] ) );
 
     wphr_hr_employee_add_history( [
@@ -889,15 +931,15 @@ function wphr_hr_get_genders( $select_text = null ) {
     if ( $select_text ) {
         $genders = array(
             '-1'     => $select_text,
-            'male'   => __( 'Male', 'wphr' ),
-            'female' => __( 'Female', 'wphr' ),
-            'other'  => __( 'Other', 'wphr' )
+            'male'   => __( 'Male', 'wp-hr-manager' ),
+            'female' => __( 'Female', 'wp-hr-manager' ),
+            'other'  => __( 'Other', 'wp-hr-manager' )
         );
     } else {
         $genders = array(
-            'male'   => __( 'Male', 'wphr' ),
-            'female' => __( 'Female', 'wphr' ),
-            'other'  => __( 'Other', 'wphr' )
+            'male'   => __( 'Male', 'wp-hr-manager' ),
+            'female' => __( 'Female', 'wp-hr-manager' ),
+            'other'  => __( 'Other', 'wp-hr-manager' )
         );
     }
 
@@ -911,12 +953,12 @@ function wphr_hr_get_genders( $select_text = null ) {
  */
 function wphr_hr_get_pay_type() {
     $types = array(
-        'hourly'   => __( 'Hourly', 'wphr' ),
-        'daily'    => __( 'Daily', 'wphr' ),
-        'weekly'   => __( 'Weekly', 'wphr' ),
-        'biweekly' => __( 'Biweekly', 'wphr' ),
-        'monthly'  => __( 'Monthly', 'wphr' ),
-        'contract' => __( 'Contract', 'wphr' ),
+        'hourly'   => __( 'Hourly', 'wp-hr-manager' ),
+        'daily'    => __( 'Daily', 'wp-hr-manager' ),
+        'weekly'   => __( 'Weekly', 'wp-hr-manager' ),
+        'biweekly' => __( 'Biweekly', 'wp-hr-manager' ),
+        'monthly'  => __( 'Monthly', 'wp-hr-manager' ),
+        'contract' => __( 'Contract', 'wp-hr-manager' ),
     );
 
     return apply_filters( 'wphr_hr_pay_type', $types );
@@ -929,9 +971,9 @@ function wphr_hr_get_pay_type() {
  */
 function wphr_hr_get_pay_change_reasons() {
     $reasons = array(
-        'promotion'   => __( 'Promotion', 'wphr' ),
-        'performance' => __( 'Performance', 'wphr' ),
-        'increment'   => __( 'Increment', 'wphr' )
+        'promotion'   => __( 'Promotion', 'wp-hr-manager' ),
+        'performance' => __( 'Performance', 'wp-hr-manager' ),
+        'increment'   => __( 'Increment', 'wp-hr-manager' )
     );
 
     return apply_filters( 'wphr_hr_pay_change_reasons', $reasons );

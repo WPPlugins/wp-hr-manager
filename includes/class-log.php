@@ -103,7 +103,7 @@ class Log {
 
 
 	    $cache_key = 'wphr-get-audit-log' . md5( serialize( $args ) );
-	    $results   = wp_cache_get( $cache_key, 'wphr' );
+	    $results   = wp_cache_get( $cache_key, 'wp-hr-manager' );
 	    $users     = array();
 
 	    if ( false === $results ) {

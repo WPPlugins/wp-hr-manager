@@ -16,23 +16,23 @@ foreach ($fields as $key => $field)
     ?>
 <div class="note-tab-wrap wphr-grid-container">
 
-    <h3><?php _e( 'Notes', 'wphr' ) ?></h3>
+    <h3><?php echo esc_html__( 'Notes', 'wp-hr-manager' ) ?></h3>
 
     <form action="" class="note-form row" method="post">
         <?php wphr_html_form_input( array(
             'name'        => 'note',
             'required'    => true,
-            'placeholder' => __( 'Add a note...', 'wphr' ),
+            'placeholder' => __( 'Add a note...', 'wp-hr-manager' ),
             'type'        => 'textarea',
             'custom_attr' => array( 'rows' => 3, 'cols' => 30 )
         ) ); ?>
-        <h3><?php _e( 'Extra Field Notes', 'wphr' ) ?></h3>
+        <h3><?php echo esc_html__( 'Extra Field Notes', 'wp-hr-manager' ) ?></h3>
 
         <?php 
 
 foreach ($notesarray as $key => $value) {
     ?>
-    <label><?php echo $value['label']; ?>:</label>
+    <label><?php echo esc_html($value['label']); ?>:</label>
     <?php
     # code...
     $name = 'additional['.$value['name'].']';
@@ -40,19 +40,19 @@ foreach ($notesarray as $key => $value) {
            wphr_html_form_input( array(
             'name'        => $name,
             'required'    => true,
-            'placeholder' => __( 'Add a extra note...', 'wphr' ),
+            'placeholder' => __( 'Add a extra note...', 'wp-hr-manager' ),
             'type'        => 'textarea',
             'custom_attr' => array( 'rows' => 2, 'cols' => 30 )
         ) ); 
 }
 
          ?>
-        <?php submit_button( __( 'Add Note', 'wphr' ), 'primary' ); ?>
+        <?php submit_button( __( 'Add Note', 'wp-hr-manager' ), 'primary' ); ?>
            <?php
 
             ?>
         
-        <input type="hidden" name="user_id" value="<?php echo $employee->id; ?>">
+        <input type="hidden" name="user_id" value="<?php echo esc_attr($employee->id); ?>">
         <input type="hidden" name="action" id="wphr-employee-action" value="wphr-hr-employee-new-note">
         <?php wp_nonce_field( 'wp-wphr-hr-employee-nonce' ); ?>       
         <span class="wphr-loader wphr-note-loader"></span>
@@ -74,13 +74,13 @@ foreach ($notesarray as $key => $value) {
                      foreach ($notesarray as $keyr => $valuex) 
                      {
                     ?>
-                    <label style="display: inline;"><?php echo $valuex['label']; ?>:</label>
+                    <label style="display: inline;"><?php echo esc_html($valuex['label']); ?>:</label>
                 <th>
                 <?php
                 $additional = null;
                 if($note->additional)
                 {
-                 $additional = unserialize($note->additional);  
+                 $additional = unserialize($note->additional, array('allowed_classes' => false));  
                 }
                 if($additional) {
                     foreach ($additional as $kxey => $value) {
@@ -89,7 +89,7 @@ foreach ($notesarray as $key => $value) {
                         ?>
                         <label>
                         <?php
-                        echo $value;?>
+                        echo esc_html($value);?>
                         </label>
                         <?php
                        }
@@ -117,18 +117,18 @@ foreach ($notesarray as $key => $value) {
                 </div>
                 <div class="note-wrap">
                     <div class="by">
-                        <a href="#" class="author"><?php echo $note->user->display_name; ?></a>
-                        <span class="date"><?php echo wphr_format_date( $note->created_at, __( 'M j, Y \a\t g:i a', 'wphr' ) ); ?></span>
+                        <a href="#" class="author"><?php echo esc_html($note->user->display_name); ?></a>
+                        <span class="date"><?php echo esc_html__(wphr_format_date( $note->created_at, __( 'M j, Y \a\t g:i a', 'wp-hr-manager' )) ); ?></span>
                     </div>
 
                     <div class="note-body">
-                        <?php echo wpautop( $note->comment ); ?> </br>
+                        <?php echo wp_kses_post(wpautop( $note->comment )); ?> </br>
                         <?php //echo 'Extra:'. wpautop( $note->additional ); ?> </br>
                         
                     </div>
                     <?php if( current_user_can( 'manage_options' ) OR (wp_get_current_user()->ID == $note->comment_by ) ) { ?>
                         <div class="row-action">
-                            <span class="delete"><a href="#" class="delete_note" data-note_id="<?php echo $note->id; ?>"><?php _e( 'Delete', 'wphr' ); ?></a></span>
+                            <span class="delete"><a href="#" class="delete_note" data-note_id="<?php echo esc_attr($note->id); ?>"><?php echo esc_html__( 'Delete', 'wp-hr-manager' ); ?></a></span>
                         </div>
                     <?php } ?>
                 </div>
@@ -138,7 +138,7 @@ foreach ($notesarray as $key => $value) {
 
     <?php } ?>
      <?php  $display_class =  ( $no_of_notes < $total_notes ) ? 'show':'hide' ; ?>
-    <div class="wpwphr-load-more-btn <?php echo $display_class?>">
+    <div class="wpwphr-load-more-btn <?php echo esc_attr($display_class); ?>">
             <?php submit_button( 'Load More', false, 'wphr-load-notes', true, array( 'id' => 'wphr-load-notes', 'data-total_no' => $total_notes, 'data-offset_no' => $no_of_notes, 'data-user_id' => $employee->id ) ); ?>
 
     </div>

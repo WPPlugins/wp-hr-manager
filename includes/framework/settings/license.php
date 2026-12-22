@@ -11,7 +11,7 @@ class WPHR_License_Settings extends WPHR_Settings_Page {
      */
     function __construct() {
         $this->id    = 'wphr-license';
-        $this->label = __( 'Licenses', 'wphr' );
+        $this->label = __( 'Licenses', 'wp-hr-manager' );
 
         add_action( 'wphr_admin_field_licenses', [ $this, 'integrations' ] );
     }
@@ -24,8 +24,8 @@ class WPHR_License_Settings extends WPHR_Settings_Page {
     public function get_settings() {
         $fields = [
             [
-                'title' => __( 'License Manager', 'wphr' ),
-                'desc'  => sprintf( __( 'Enter your extension license keys here to receive updates for purchased extensions. Visit <a href="%s" target="_blank">your account</a> page.', 'wphr' ), 'https://wphrmanager.com/my-account/' ),
+                'title' => __( 'License Manager', 'wp-hr-manager' ),
+                'desc'  => sprintf( __( 'Enter your extension license keys here to receive updates for purchased extensions. Visit <a href="%s" target="_blank">your account</a> page.', 'wp-hr-manager' ), 'https://wphrmanager.com/my-account/' ),
                 'type'  => 'title',
                 'id'    => 'integration_settings'
             ],
@@ -53,9 +53,9 @@ class WPHR_License_Settings extends WPHR_Settings_Page {
                         <tr>
                             <?php
                                 $columns = apply_filters( 'wphr_license_setting_columns', array(
-                                    'name'    => __( 'Extension', 'wphr' ),
-                                    'version'    => __( 'Version', 'wphr' ),
-                                    'license' => __( 'License Key', 'wphr' ),
+                                    'name'    => __( 'Extension', 'wp-hr-manager' ),
+                                    'version'    => __( 'Version', 'wp-hr-manager' ),
+                                    'license' => __( 'License Key', 'wp-hr-manager' ),
                                 ) );
 
                                 foreach ( $columns as $key => $column ) {
@@ -73,20 +73,20 @@ class WPHR_License_Settings extends WPHR_Settings_Page {
                                 switch ( $key ) {
                                     case 'name' :
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
-                                            <strong>' . $addon['name'] . '</strong>
+                                            <strong>' . esc_html__($addon['name']) . '</strong>
                                         </td>';
                                         break;
 
                                     case 'version':
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
-                                            ' . $addon['version'] . '
+                                            ' . esc_html__($addon['version']) . '
                                         </td>';
                                         break;
 
                                     case 'license':
                                         echo '<td class="wphr-settings-table-' . esc_attr( $key ) . '">
                                             <input type="text" name="' . esc_attr( $addon['id'] ) .'" value="' . esc_attr( $addon['license'] ) .'" class="regular-text" />';
-                                        echo wphr_get_license_status( $addon );
+                                        echo wp_kses_post(wphr_get_license_status( $addon ));
                                         echo '</td>';
                                         break;
                                 }

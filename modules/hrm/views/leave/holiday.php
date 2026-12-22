@@ -5,6 +5,7 @@
  */
 class Leave_Holiday_List_Table extends WP_List_Table
 {
+    public $page_status;
     function __construct()
     {
         global  $status, $page ;
@@ -41,21 +42,21 @@ class Leave_Holiday_List_Table extends WP_List_Table
         ?>
 
         <label class="screen-reader-text" for="new_role"><?php 
-        _e( 'From', 'wphr' );
+        echo esc_html__( 'From', 'wp-hr-manager' );
         ?></label>
         <input type="text" placeholder="<?php 
-        _e( 'From date', 'wphr' );
+        echo esc_html__( 'From date', 'wp-hr-manager' );
         ?>" name="from" value="<?php 
-        echo  $from ;
+        echo  esc_attr($from) ;
         ?>" class="wphr-leave-date-picker-from">
 
         <label class="screen-reader-text" for="new_role"><?php 
-        _e( 'To', 'wphr' );
+        echo esc_html__( 'To', 'wp-hr-manager' );
         ?></label>
         <input type="text" placeholder="<?php 
-        _e( 'To date', 'wphr' );
+        echo esc_html__( 'To date', 'wp-hr-manager' );
         ?>" name="to" value="<?php 
-        echo  $to ;
+        echo  esc_attr($to);
         ?>" class="wphr-leave-date-picker-to">
         <?php 
         submit_button(
@@ -73,7 +74,7 @@ class Leave_Holiday_List_Table extends WP_List_Table
      */
     function no_items()
     {
-        _e( 'No holiday record found!', 'wphr' );
+        echo esc_html__( 'No holiday record found!', 'wp-hr-manager' );
     }
     
     /**
@@ -103,7 +104,7 @@ class Leave_Holiday_List_Table extends WP_List_Table
                     $end_date = $holiday->start;
                 }
                 $days = wphr_date_duration( $holiday->start, $end_date );
-                return $days . ' ' . _n( __( 'day', 'wphr' ), __( 'days', 'wphr' ), $days );
+                return $days . ' ' . _n( __( 'day', 'wp-hr-manager' ), __( 'days', 'wp-hr-manager' ), $days );
             case 'description':
                 return ( !empty($holiday->description) ? $holiday->description : '--' );
             default:
@@ -120,11 +121,11 @@ class Leave_Holiday_List_Table extends WP_List_Table
     {
         $columns = array(
             'cb'          => '<input type="checkbox" />',
-            'name'        => __( 'Title', 'wphr' ),
-            'start'       => __( 'Start Date', 'wphr' ),
-            'end'         => __( 'End Date', 'wphr' ),
-            'duration'    => __( 'Duration', 'wphr' ),
-            'description' => __( 'Description', 'wphr' ),
+            'name'        => __( 'Title', 'wp-hr-manager' ),
+            'start'       => __( 'Start Date', 'wp-hr-manager' ),
+            'end'         => __( 'End Date', 'wp-hr-manager' ),
+            'duration'    => __( 'Duration', 'wp-hr-manager' ),
+            'description' => __( 'Description', 'wp-hr-manager' ),
         );
         return apply_filters( 'wphr_hr_holiday_table_cols', $columns );
     }
@@ -144,15 +145,15 @@ class Leave_Holiday_List_Table extends WP_List_Table
             '<a href="%s" data-id="%d" class="wphr-hr-holiday-edit" title="%s">%s</a>',
             $delete_url,
             $holiday->id,
-            __( 'Edit this item', 'wphr' ),
-            __( 'Edit', 'wphr' )
+            __( 'Edit this item', 'wp-hr-manager' ),
+            __( 'Edit', 'wp-hr-manager' )
         );
         $actions['delete'] = sprintf(
             '<a href="%s" class="wphr-hr-holiday-delete" data-id="%d" title="%s">%s</a>',
             $delete_url,
             $holiday->id,
-            __( 'Delete this item', 'wphr' ),
-            __( 'Delete', 'wphr' )
+            __( 'Delete this item', 'wp-hr-manager' ),
+            __( 'Delete', 'wp-hr-manager' )
         );
         return sprintf(
             '<a href="#" class="link" data-id="%3$s"><strong>%1$s</strong></a> %2$s',
@@ -206,7 +207,7 @@ class Leave_Holiday_List_Table extends WP_List_Table
     function get_bulk_actions()
     {
         $actions = array(
-            'trash' => __( 'Delete', 'wphr' ),
+            'trash' => __( 'Delete', 'wp-hr-manager' ),
         );
         return $actions;
     }
@@ -304,15 +305,12 @@ class Leave_Holiday_List_Table extends WP_List_Table
 
 <div class="wrap wphr-hr-holiday-wrap">
     <h2>
-        <?php 
-_e( 'Holiday', 'wphr' );
+        <?php  echo esc_html__('Holiday', 'wp-hr-manager' );
 ?>
-        <a href="#" id="wphr-hr-new-holiday" class="add-new-h2"><?php 
-_e( 'Add New', 'wphr' );
+        <a href="#" id="wphr-hr-new-holiday" class="add-new-h2"><?php  echo esc_html__('Add New', 'wp-hr-manager' );
 ?></a>
 
-        <a href="#import-ical" id="wphr-hr-import-ical" class="add-new-h2"><?php 
-_e( 'Import iCal', 'wphr' );
+        <a href="#import-ical" id="wphr-hr-import-ical" class="add-new-h2"><?php  echo esc_html__('Import iCal', 'wp-hr-manager' );
 ?></a>
     </h2>
 	<?php 
@@ -325,7 +323,7 @@ _e( 'Import iCal', 'wphr' );
                 <?php 
 $holiday = new Leave_Holiday_List_Table();
 $holiday->prepare_items();
-$holiday->search_box( __( 'Search Holiday', 'wphr' ), 'wphr-hr-holiday-serach' );
+$holiday->search_box( __( 'Search Holiday', 'wp-hr-manager' ), 'wphr-hr-holiday-serach' );
 $holiday->views();
 $holiday->display();
 ?>

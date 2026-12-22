@@ -140,7 +140,14 @@ class Scripts {
     public function enqueue_scripts() {
         $screen = get_current_screen();
         $screen_base = isset( $screen->base ) ? $screen->base : false;
-       $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wphr' ) ) , 'wphr-manager', $screen_base );
+
+        // Only hand the plugin's scripts and security tokens to people who use
+        // it. This also covers the front-end employee pages and add-on screens.
+        if ( ! wphr_current_user_uses_wphr() ) {
+            return;
+        }
+
+       $hook = str_replace( sanitize_title( __( 'WPHR Manager', 'wp-hr-manager' ) ) , 'wphr-manager', $screen_base );
 
         wp_enqueue_script( 'wphr-select2' );
         wp_enqueue_script( 'wphr-popup' );
@@ -149,12 +156,12 @@ class Scripts {
         wp_localize_script( 'wphr-script', 'wpHr', array(
             'nonce'           => wp_create_nonce( 'wphr-nonce' ),
             'ajaxurl'         => admin_url( 'admin-ajax.php' ),
-            'set_logo'        => __( 'Set company logo', 'wphr' ),
-            'upload_logo'     => __( 'Upload company logo', 'wphr' ),
-            'remove_logo'     => __( 'Remove company logo', 'wphr' ),
-            'update_location' => __( 'Update Location', 'wphr' ),
-            'create'          => __( 'Create', 'wphr' ),
-            'update'          => __( 'Update', 'wphr' ),
+            'set_logo'        => __( 'Set company logo', 'wp-hr-manager' ),
+            'upload_logo'     => __( 'Upload company logo', 'wp-hr-manager' ),
+            'remove_logo'     => __( 'Remove company logo', 'wp-hr-manager' ),
+            'update_location' => __( 'Update Location', 'wp-hr-manager' ),
+            'create'          => __( 'Create', 'wp-hr-manager' ),
+            'update'          => __( 'Update', 'wp-hr-manager' ),
             'confirmMsg'      => __( 'Are you sure?', 'wpuf' ),
             'ajaxurl'         => admin_url( 'admin-ajax.php' ),
             'plupload'        => array(

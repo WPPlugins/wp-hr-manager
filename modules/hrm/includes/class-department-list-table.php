@@ -7,7 +7,8 @@ namespace WPHR\HR_MANAGER\HRM;
 class Department_List_Table extends \WP_List_Table {
 
     protected $per_page;
-
+    public $page_status;
+    
     function __construct() {
         global $status, $page;
 
@@ -24,7 +25,7 @@ class Department_List_Table extends \WP_List_Table {
      * @return void
      */
     function no_items() {
-        _e( 'No department found.', 'wphr' );
+        echo esc_html__( 'No department found.', 'wp-hr-manager' );
     }
 
     /**
@@ -193,8 +194,8 @@ class Department_List_Table extends \WP_List_Table {
                     ?>
                     <th scope="row" class="check-column">
 
-                        <label class="screen-reader-text" for="cb-select-<?php the_ID(); ?>"><?php printf( __( 'Select %s' ), $department->title ); ?></label>
-                        <input id="cb-select-<?php the_ID(); ?>" type="checkbox" name="department_id[]" value="<?php echo $department->id; ?>" />
+                        <label class="screen-reader-text" for="cb-select-<?php esc_attr(the_ID()); ?>"><?php printf( esc_html__( 'Select %s' ), esc_html($department->title) ); ?></label>
+                        <input id="cb-select-<?php esc_attr(the_ID()); ?>" type="checkbox" name="department_id[]" value="<?php echo esc_attr($department->id); ?>" />
                         <div class="locked-indicator"></div>
 
                     </th>
@@ -208,17 +209,17 @@ class Department_List_Table extends \WP_List_Table {
                         $actions           = array();
                         $delete_url        = '';
                         $link_to_employee  = add_query_arg( array( 'page'=>'wphr-hr-employee', 'filter_department' => $department->id ), admin_url( 'admin.php' ) );
-                        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $department->id, __( 'Edit this item', 'wphr' ), __( 'Edit', 'wphr' ) );
-                        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $department->id, __( 'Delete this item', 'wphr' ), __( 'Delete', 'wphr' ) );
+                        $actions['edit']   = sprintf( '<a href="%s" data-id="%d" title="%s">%s</a>', $delete_url, $department->id, __( 'Edit this item', 'wp-hr-manager' ), __( 'Edit', 'wp-hr-manager' ) );
+                        $actions['delete'] = sprintf( '<a href="%s" class="submitdelete" data-id="%d" title="%s">%s</a>', $delete_url, $department->id, __( 'Delete this item', 'wp-hr-manager' ), __( 'Delete', 'wp-hr-manager' ) );
 
-                        printf( '<a href="%4$s"><strong>%1$s %2$s</strong></a> %3$s', $pad, $department->title, $this->row_actions( $actions ), $link_to_employee );
+                        printf( '<a href="%4$s"><strong>%1$s %2$s</strong></a> %3$s', esc_html($pad), esc_html($department->title), esc_html($this->row_actions( $actions )), esc_url($link_to_employee) );
                     echo '</td>';
                     break;
 
                 case 'lead':
                     echo '<td>';
                         if ( $new_lead = $department->get_lead() ) {
-                             echo $new_lead->get_link();
+                             echo wp_kses_post($new_lead->get_link());
                         } else {
                            echo '-';
                         }
@@ -228,7 +229,7 @@ class Department_List_Table extends \WP_List_Table {
                 case 'employee_label':
                     echo '<td>';
                     if( $department->employee_label ):
-                        echo $department->employee_label;
+                        echo esc_html($department->employee_label);
                     else:
                         echo '-';
                     endif;
@@ -237,7 +238,7 @@ class Department_List_Table extends \WP_List_Table {
 
                 case 'number_employee':
                     echo '<td>';
-                        echo $department->num_of_employees();
+                        echo esc_html($department->num_of_employees());
                     echo '</td>';
                     break;
 
@@ -274,10 +275,10 @@ class Department_List_Table extends \WP_List_Table {
     function get_columns() {
         $columns = array(
             'cb'              => '<input type="checkbox" />',
-            'name'            => __( 'Department', 'wphr' ),
-            'employee_label'  => __( 'Employees Label', 'wphr' ),
-            'lead'            => __( 'Department Lead', 'wphr' ),
-            'number_employee' => __( 'No. of Employees', 'wphr' )
+            'name'            => __( 'Department', 'wp-hr-manager' ),
+            'employee_label'  => __( 'Employees Label', 'wp-hr-manager' ),
+            'lead'            => __( 'Department Lead', 'wp-hr-manager' ),
+            'number_employee' => __( 'No. of Employees', 'wp-hr-manager' )
         );
 
         return apply_filters( 'wphr_hr_department_table_cols', $columns );
@@ -291,7 +292,7 @@ class Department_List_Table extends \WP_List_Table {
      */
     function get_bulk_actions() {
         $actions = array(
-            'delete_department'  => __( 'Move to Trash', 'wphr' ),
+            'delete_department'  => __( 'Move to Trash', 'wp-hr-manager' ),
         );
         return $actions;
     }

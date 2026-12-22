@@ -1,6 +1,6 @@
 <div class="wrap wphr wphr-company-single">
     <h2><?php 
-_e( 'Support', 'wphr' );
+echo esc_html__( 'Support', 'wp-hr-manager' );
 ?>
 </h2>
     <div class="metabox-holder support_page">
@@ -52,10 +52,7 @@ For additional support, see our <a href="http://www.wphrmanager.com/documentatio
 								</p>
 							</div>
 							<div class="half-container-2 text-right">
-								<img src="<?php 
-echo  WPHR_URL ;
-?>
-/assets/images/Barbara-Podium-600px-Trans.png"/><br/>
+								<img src="<?php  echo  esc_attr(WPHR_URL) ; ?> /assets/images/Barbara-Podium-600px-Trans.png"/><br/>
 							</div>
 							<style type="text/css">
 									#mc_embed_signup{background:#fff; clear:left; font:14px Helvetica,Arial,sans-serif; }
@@ -111,8 +108,8 @@ echo  WPHR_URL ;
 									<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 										<input type="hidden" name="cmd" value="_s-xclick">
 										<input type="hidden" name="hosted_button_id" value="GLKGN964GRZJW">
-										<input type="image" src="<?php echo WPHR_ASSETS . '/images/btn_donateCC_LG.gif';?>" border="0" name="submit" alt="PayPal – The safer, easier way to pay online!">
-										<img alt="" border="0" src="<?php echo WPHR_ASSETS . '/images/pixel.gif';?>" width="1" height="1">
+										<input type="image" src="<?php echo esc_attr(WPHR_ASSETS) . '/images/btn_donateCC_LG.gif';?>" border="0" name="submit" alt="PayPal – The safer, easier way to pay online!">
+										<img alt="" border="0" src="<?php echo esc_attr(WPHR_ASSETS) . '/images/pixel.gif';?>" width="1" height="1">
 									</form>
 								</div>
 							</div>		

@@ -1,7 +1,7 @@
 <div class="compensation-form-wrap">
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Date', 'wphr' ),
+            'label'    => __( 'Date', 'wp-hr-manager' ),
             'name'     => 'date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -11,7 +11,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Pay Rate', 'wphr' ),
+            'label'    => __( 'Pay Rate', 'wp-hr-manager' ),
             'name'     => 'pay_rate',
             'value'    => '{{ data.work.pay_rate }}',
             'required' => true,
@@ -20,30 +20,30 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Pay Type', 'wphr' ),
+            'label'   => __( 'Pay Type', 'wp-hr-manager' ),
             'name'    => 'pay_type',
             'value'   => '',
             'type'    => 'select',
-            'options' => array( 0 => __( '- Select -', 'wphr' ) ) + wphr_hr_get_pay_type()
+            'options' => array( 0 => __( '- Select -', 'wp-hr-manager' ) ) + wphr_hr_get_pay_type()
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Change Reason', 'wphr' ),
+            'label'   => __( 'Change Reason', 'wp-hr-manager' ),
             'name'    => 'change-reason',
             'value'   => '',
             'type'    => 'select',
-            'options' => array( 0 => __( '- Select -', 'wphr' ) ) + wphr_hr_get_pay_change_reasons()
+            'options' => array( 0 => __( '- Select -', 'wp-hr-manager' ) ) + wphr_hr_get_pay_change_reasons()
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Comment', 'wphr' ),
+            'label'       => __( 'Comment', 'wp-hr-manager' ),
             'name'        => 'comment',
             'value'       => '',
-            'placeholder' => __( 'Optional comment', 'wphr' ),
+            'placeholder' => __( 'Optional comment', 'wp-hr-manager' ),
             'type'        => 'textarea',
             'custom_attr' => array( 'rows' => 4, 'cols' => 25 )
         ) ); ?>

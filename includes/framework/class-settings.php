@@ -121,7 +121,13 @@ class WPHR_Admin_Settings {
 				$current_class = $obj;
 			}
 
-			printf('<a class="nav-tab%s" href="%s">%s</a>', $class, $url, $obj->get_label());
+			printf(
+				'<a class="nav-tab%s" href="%s">%s</a>',
+				esc_attr( $class ),
+				esc_url( $url ),
+				esc_html( $obj->get_label() )
+			);
+
 		}
 
 		echo '</h2>';
@@ -143,42 +149,52 @@ class WPHR_Admin_Settings {
 	public static function section_output() {
 		$settings = self::get_settings();
 		$query_arg = self::get_current_tab_and_section();
-		$current_tab = $query_arg['tab'];
-		$current_section = $query_arg['subtab'];
+		$current_tab = isset($query_arg['tab']) ? $query_arg['tab'] : '';
+		$current_section = isset($query_arg['subtab']) ? $query_arg['subtab'] : '';
 		$sections = [];
-
+	
 		if (!$current_section) {
 			return;
 		}
-
+	
 		foreach ($settings as $obj) {
-			$sections[$obj->get_id()] = isset($obj->sections) ? $obj->sections : array();
+			$sections[$obj->get_id()] = isset($obj->sections) ? $obj->sections : [];
 		}
-
-		$tab_sections = $sections[$current_tab];
-
-		// don't print sub-sections if only one section available
-		if (count($tab_sections) < 1) {
+	
+		// Ensure the current tab exists before accessing
+		if (!isset($sections[$current_tab])) {
 			return;
 		}
-
+	
+		$tab_sections = $sections[$current_tab];
+	
+		// Don't print sub-sections if only one section is available
+		if (empty($tab_sections)) {
+			return;
+		}
+	
 		if (!array_key_exists($current_section, $tab_sections)) {
 			return;
 		}
-
+	
 		echo '<ul class="wphr-subsubsub">';
-
-		echo '<li>';
+	
+		$link = []; // Ensure array is initialized before use
+	
 		foreach ($tab_sections as $slug => $label) {
-			$url = 'admin.php?page=wphr-settings&tab=' . $current_tab . '&section=' . $slug;
-			$class = ($current_section == $slug) ? ' wphr-nav-tab-active' : '';
-			$link[] = '<a class="wphr-nav-tab' . $class . '" href="' . $url . '">' . $label . '</a>';
+			$url = esc_url(admin_url('admin.php?page=wphr-settings&tab=' . urlencode($current_tab) . '&section=' . urlencode($slug)));
+			$class = ($current_section === $slug) ? ' wphr-nav-tab-active' : '';
+	
+			$link[] = sprintf(
+				'<li><a class="wphr-nav-tab%s" href="%s">%s</a></li>',
+				esc_attr($class),
+				$url,
+				esc_html($label)
+			);
 		}
-
-		echo implode(' | </li><li>', $link);
-		echo '</li>';
-
+	
+		echo wp_kses_post( implode('', $link) ); // No incorrect `| </li><li>` separator
 		echo '</ul>';
-
 	}
+	
 }

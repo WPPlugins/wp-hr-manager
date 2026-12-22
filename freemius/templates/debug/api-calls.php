@@ -113,7 +113,7 @@
 						$body = $log['body'];
 						printf(
 							'<a href="#" onclick="jQuery(this).parent().find(\'pre\').toggle(); return false;">%s</a>',
-							substr( $body, 0, 32 ) . ( 32 < strlen( $body ) ? '...' : '' )
+							substr( $body, 0, 32 ) . ( 32 < strlen( (string) $body ) ? '...' : '' )
 						);
 						if ( $pretty_print ) {
 							$body = $encode( json_decode( $log['body'] ), JSON_PRETTY_PRINT );
@@ -132,7 +132,7 @@
 					if ( $is_not_empty_result ) {
 						printf(
 							'<a href="#" onclick="jQuery(this).parent().find(\'pre\').toggle(); return false;">%s</a>',
-							substr( $result, 0, 32 ) . ( 32 < strlen( $result ) ? '...' : '' )
+							substr( $result, 0, 32 ) . ( 32 < strlen( (string) $result ) ? '...' : '' )
 						);
 					}
 

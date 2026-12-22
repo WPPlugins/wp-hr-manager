@@ -53,12 +53,12 @@ class User_Profile {
 
         ?>
 
-        <h3><?php esc_html_e( 'WPHR Manager Role', 'wphr' ); ?></h3>
+        <h3><?php esc_html_e( 'WPHR Manager Role', 'wp-hr-manager' ); ?></h3>
 
         <table class="form-table">
             <tbody>
                 <tr>
-                    <th><label for="wphr-hr-role"><?php esc_html_e( 'Role', 'wphr' ); ?></label></th>
+                    <th><label for="wphr-hr-role"><?php esc_html_e( 'Role', 'wp-hr-manager' ); ?></label></th>
                     <td>
                         <?php do_action( 'wphr_user_profile_role', $profileuser ); ?>
                     </td>

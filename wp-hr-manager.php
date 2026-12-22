@@ -4,11 +4,12 @@
  * Plugin Name: WP-HR Manager
  * Description: Manage your HR processes and information within WordPress
  * Plugin URI: http://www.wphrmanager.com
- * Author: Black and White Digital Ltd
+ * Author: Black and White Digital
  * Author URI: http://www.wphrmanager.com
- * Version: 3.0.8
+ * Version: 3.2.2
  * Requires at least: 5
  * License: GPLv2
+ * Copyright: Copyright (c) 2026 Symposium Group Ltd
  * Text Domain: wphr
  * Forked from a plugin by weDevs
  * Domain Path: /i18n/languages/
@@ -44,13 +45,10 @@ if ( !defined( 'ABSPATH' ) ) {
     die;
 }
 // Freemius Code starts here
-
 if ( !function_exists( 'wphr_fs' ) ) {
     // Create a helper function for easy SDK access.
-    function wphr_fs()
-    {
-        global  $wphr_fs ;
-        
+    function wphr_fs() {
+        global $wphr_fs;
         if ( !isset( $wphr_fs ) ) {
             // Include Freemius SDK.
             require_once dirname( __FILE__ ) . '/freemius/start.php';
@@ -64,72 +62,72 @@ if ( !function_exists( 'wphr_fs' ) ) {
                 'has_addons'      => true,
                 'has_paid_plans'  => true,
                 'trial'           => array(
-                'days'               => 14,
-                'is_require_payment' => true,
-            ),
+                    'days'               => 14,
+                    'is_require_payment' => true,
+                ),
                 'has_affiliation' => 'all',
                 'menu'            => array(
-                'slug'           => 'wphr-settings',
-                'override_exact' => true,
-                'affiliation'    => false,
-                'parent'         => array(
-                'slug' => 'wphr-support',
-            ),
-            ),
+                    'slug'           => 'wphr-settings',
+                    'override_exact' => true,
+                    'affiliation'    => false,
+                    'parent'         => array(
+                        'slug' => 'wphr-support',
+                    ),
+                ),
                 'is_live'         => true,
             ) );
         }
-        
         return $wphr_fs;
     }
-    
+
     // Init Freemius.
     wphr_fs();
     // Signal that SDK was initiated.
     do_action( 'wphr_fs_loaded' );
-    function wphr_fs_settings_url()
-    {
+    function wphr_fs_settings_url() {
         return admin_url( 'admin.php?page=wphr-settings' );
     }
-    
+
     wphr_fs()->add_filter( 'connect_url', 'wphr_fs_settings_url' );
     wphr_fs()->add_filter( 'after_skip_url', 'wphr_fs_settings_url' );
     wphr_fs()->add_filter( 'after_connect_url', 'wphr_fs_settings_url' );
     wphr_fs()->add_filter( 'after_pending_connect_url', 'wphr_fs_settings_url' );
 }
-
 //Fremius ends here
 /**
  * clsWP_HR class
  *
  * @class clsWP_HR The class that holds the entire clsWP_HR plugin
  */
-final class clsWP_HR
-{
+final class clsWP_HR {
     /**
      * Plugin version
      *
      * @var string
      */
-    public  $version = '0.1' ;
+    public $version = '3.2.2';
+
     /**
      * Minimum PHP version required
      *
      * @var string
      */
-    private  $min_php = '5.4.0' ;
+    private $min_php = '5.4.0';
+
     /**
      * Holds various class instances
      *
      * @var array
      */
-    private  $container = array() ;
+    private $container = array();
+
     /**
      * @var object
      *
      * @since 1.2.1
      */
-    private static  $instance ;
+    private static $instance;
+
     /**
      * Initializes the clsWP_HR() class
      *
@@ -141,17 +139,14 @@ final class clsWP_HR
      *
      * @return object
      */
-    public static function wphr_init()
-    {
-        
+    public static function wphr_init() {
         if ( !isset( self::$instance ) && !self::$instance instanceof clsWP_HR ) {
             self::$instance = new clsWP_HR();
             self::$instance->wphr_setup();
         }
-        
         return self::$instance;
     }
-    
+
     /**
      * Setup the plugin
      *
@@ -162,10 +157,9 @@ final class clsWP_HR
      * @return void
      *
      */
-    private function wphr_setup()
-    {
+    private function wphr_setup() {
         // dry check on older PHP versions, if found deactivate itself with an error
-        register_activation_hook( __FILE__, array( $this, 'wphr_auto_deactivate' ) );
+        register_activation_hook( __FILE__, array($this, 'wphr_auto_deactivate') );
         if ( !$this->wphr_is_supported_php() ) {
             return;
         }
@@ -182,7 +176,7 @@ final class clsWP_HR
         // Loaded action
         do_action( 'wphr_loaded' );
     }
-    
+
     /**
      * Magic getter to bypass referencing plugin.
      *
@@ -190,14 +184,13 @@ final class clsWP_HR
      *
      * @return mixed
      */
-    public function __get( $prop )
-    {
+    public function __get( $prop ) {
         if ( array_key_exists( $prop, $this->container ) ) {
             return $this->container[$prop];
         }
         return $this->{$prop};
     }
-    
+
     /**
      * Magic isset to bypass referencing plugin.
      *
@@ -205,53 +198,49 @@ final class clsWP_HR
      *
      * @return mixed
      */
-    public function __isset( $prop )
-    {
+    public function __isset( $prop ) {
         return isset( $this->{$prop} ) || isset( $this->container[$prop] );
     }
-    
+
     /**
      * Check if the PHP version is supported
      *
      * @return bool
      */
-    public function wphr_is_supported_php()
-    {
+    public function wphr_is_supported_php() {
         if ( version_compare( PHP_VERSION, $this->min_php, '<=' ) ) {
             return false;
         }
         return true;
     }
-    
+
     /**
      * Bail out if the php version is lower than
      *
      * @return void
      */
-    public function wphr_auto_deactivate()
-    {
+    public function wphr_auto_deactivate() {
         if ( $this->wphr_is_supported_php() ) {
             return;
         }
         deactivate_plugins( basename( __FILE__ ) );
-        $error = __( '<h1>An Error Occured</h1>', 'wphr' );
-        $error .= __( '<h2>Your installed PHP Version is: ', 'wphr' ) . PHP_VERSION . '</h2>';
-        $error .= __( '<p>The <strong>WPHR Manager</strong> plugin requires PHP version <strong>', 'wphr' ) . $this->min_php . __( '</strong> or greater', 'wphr' );
-        $error .= __( '<p>The version of your PHP is ', 'wphr' ) . '<a href="http://php.net/supported-versions.php" target="_blank"><strong>' . __( 'unsupported and old', 'wphr' ) . '</strong></a>.';
-        $error .= __( 'You should update your PHP software or contact your host regarding this matter.</p>', 'wphr' );
-        wp_die( $error, __( 'Plugin Activation Error', 'wphr' ), array(
+        $error = __( '<h1>An Error Occured</h1>', 'wp-hr-manager' );
+        $error .= __( '<h2>Your installed PHP Version is: ', 'wp-hr-manager' ) . PHP_VERSION . '</h2>';
+        $error .= __( '<p>The <strong>WPHR Manager</strong> plugin requires PHP version <strong>', 'wp-hr-manager' ) . $this->min_php . esc_html__( '</strong> or greater', 'wp-hr-manager' );
+        $error .= __( '<p>The version of your PHP is ', 'wp-hr-manager' ) . '<a href="http://php.net/supported-versions.php" target="_blank"><strong>' . esc_html__( 'unsupported and old', 'wp-hr-manager' ) . '</strong></a>.';
+        $error .= __( 'You should update your PHP software or contact your host regarding this matter.</p>', 'wp-hr-manager' );
+        wp_die( wp_kses_post( $error ), esc_html__( 'Plugin Activation Error', 'wp-hr-manager' ), array(
             'response'  => 200,
             'back_link' => true,
         ) );
     }
-    
+
     /**
      * Define the plugin constants
      *
      * @return void
      */
-    private function wphr_define_constants()
-    {
+    private function wphr_define_constants() {
         define( 'WPHR_VESRSION', $this->version );
         define( 'WPHR_FILE', __FILE__ );
         define( 'WPHR_PATH', dirname( WPHR_FILE ) );
@@ -261,14 +250,13 @@ final class clsWP_HR
         define( 'WPHR_ASSETS', WPHR_URL . '/assets' );
         define( 'WPHR_VIEWS', WPHR_INCLUDES . '/admin/views' );
     }
-    
+
     /**
      * Include the required files
      *
      * @return void
      */
-    private function wphr_includes()
-    {
+    private function wphr_includes() {
         include dirname( __FILE__ ) . '/vendor/autoload.php';
         require_once WPHR_INCLUDES . '/functions.php';
         require_once WPHR_INCLUDES . '/class-install.php';
@@ -278,19 +266,17 @@ final class clsWP_HR
         require_once WPHR_INCLUDES . '/functions-people.php';
         //require_once WPHR_INCLUDES . '/lib/class-wphr-insights.php';
         //require_once WPHR_INCLUDES . '/api/class-api-registrar.php';
-        
         if ( is_admin() ) {
             require_once WPHR_INCLUDES . '/admin/functions.php';
             require_once WPHR_INCLUDES . '/admin/class-menu.php';
             require_once WPHR_INCLUDES . '/admin/class-admin.php';
         }
-        
         // cli command
         if ( defined( 'WP_CLI' ) && WP_CLI ) {
             include WPHR_INCLUDES . '/cli/commands.php';
         }
     }
-    
+
     /**
      * Instantiate classes
      *
@@ -299,8 +285,7 @@ final class clsWP_HR
      *
      * @return void
      */
-    private function wphr_instantiate()
-    {
+    private function wphr_instantiate() {
         $this->wphr_setup_database();
         new \WPHR\HR_MANAGER\Admin\User_Profile();
         new \WPHR\HR_MANAGER\Scripts();
@@ -311,7 +296,7 @@ final class clsWP_HR
         $this->container['emailer'] = \WPHR\HR_MANAGER\Emailer::wphr_init();
         $this->container['integration'] = \WPHR\HR_MANAGER\Integration::wphr_init();
     }
-    
+
     /**
      * Initialize WordPress action hooks
      *
@@ -320,34 +305,31 @@ final class clsWP_HR
      *
      * @return void
      */
-    private function wphr_init_actions()
-    {
+    private function wphr_init_actions() {
         // Localize our plugin
-        add_action( 'init', array( $this, 'wphr_localization_setup' ) );
+        add_action( 'init', array($this, 'wphr_localization_setup') );
         $plugin = plugin_basename( __FILE__ );
-        add_filter( "plugin_action_links_{$plugin}", array( $this, 'plugin_add_settings_link' ) );
+        add_filter( "plugin_action_links_{$plugin}", array($this, 'plugin_add_settings_link') );
         // initialize emailer class
-        add_action( 'wphr_loaded', array( $this->container['emailer'], 'init_emails' ) );
+        add_action( 'wphr_loaded', array($this->container['emailer'], 'init_emails') );
         // initialize integration class
-        add_action( 'wphr_loaded', array( $this->container['integration'], 'init_integrations' ) );
+        add_action( 'wphr_loaded', array($this->container['integration'], 'init_integrations') );
     }
-    
-    public function plugin_add_settings_link( $links )
-    {
-        $settings_link = '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW" target="_blank">' . __( 'Donate' ) . '</a>';
+
+    public function plugin_add_settings_link( $links ) {
+        $settings_link = '<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GLKGN964GRZJW" target="_blank">' . esc_html__( 'Donate' ) . '</a>';
         array_push( $links, $settings_link );
         return $links;
     }
-    
+
     /**
      * Initialize plugin for localization
      *
      * @uses load_plugin_textdomain()
      */
-    public function wphr_localization_setup()
-    {
+    public function wphr_localization_setup() {
         load_plugin_textdomain( 'wphr', false, dirname( plugin_basename( __FILE__ ) ) . '/i18n/languages/' );
-        global  $current_user ;
+        global $current_user;
         $oldCapArray = array(
             'erp_list_employee',
             'erp_view_employee',
@@ -372,7 +354,6 @@ final class clsWP_HR
             'erp_manage_hr_settings'
         );
         foreach ( $current_user->allcaps as $key => $cap ) {
-            
             if ( in_array( $key, $oldCapArray ) ) {
                 $newKey = substr_replace(
                     $key,
@@ -381,23 +362,21 @@ final class clsWP_HR
                     4
                 );
                 $current_user->allcaps[$newKey] = $current_user->allcaps[$key];
-                unset( $current_user->allcaps[$key] );
+                unset($current_user->allcaps[$key]);
             }
-        
         }
     }
-    
+
     /**
      * Setup database related tasks
      *
      * @return void
      */
-    public function wphr_setup_database()
-    {
-        global  $wpdb ;
+    public function wphr_setup_database() {
+        global $wpdb;
         $wpdb->wphr_peoplemeta = $wpdb->prefix . 'wphr_peoplemeta';
     }
-    
+
     /**
      * Load the current wphr module
      *
@@ -406,8 +385,7 @@ final class clsWP_HR
      *
      * @return void
      */
-    public function wphr_load_module()
-    {
+    public function wphr_load_module() {
         $modules = $this->modules->get_modules();
         if ( !$modules ) {
             return;
@@ -417,20 +395,20 @@ final class clsWP_HR
                 continue;
             }
             if ( isset( $module['callback'] ) && class_exists( $module['callback'] ) ) {
-                new $module['callback']( $this );
+                new $module['callback']($this);
             }
         }
     }
 
 }
+
 // clsWP_HR
 /**
  * Init the wphr plugin
  *
  * @return clsWP_HR the plugin object
  */
-function wphr()
-{
+function wphr() {
     return clsWP_HR::wphr_init();
 }
 

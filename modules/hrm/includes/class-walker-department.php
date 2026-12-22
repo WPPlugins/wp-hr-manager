@@ -31,29 +31,29 @@ class Department_Walker extends \Walker {
         $padding    = str_repeat( '&#8212; ', $depth );
 
         ?>
-        <tr class="<?php echo $alternate; ?>" id="wphr-dept-<?php echo $department->id; ?>">
+        <tr class="<?php echo esc_attr($alternate); ?>" id="wphr-dept-<?php echo esc_attr($department->id); ?>">
             <th scope="row" class="check-column">
                 <input id="cb-select-1" type="checkbox" name="dept[]" value="1">
             </th>
             <td class="col-">
 
-                <strong><a href="#"><?php echo $padding . $department->name; ?></a></strong>
+                <strong><a href="#"><?php echo esc_html($padding) . esc_html($department->name); ?></a></strong>
 
                 <div class="row-actions">
-                    <span class="edit"><a href="#" data-id="<?php echo $department->id; ?>" title="<?php _e( 'Edit this item', 'wphr' ); ?>"><?php _e( 'Edit', 'wphr' ); ?></a> | </span>
-                    <span class="trash"><a class="submitdelete" data-id="<?php echo $department->id; ?>" title="Delete this item" href="#"><?php _e( 'Delete', 'wphr' ); ?></a></span>
+                    <span class="edit"><a href="#" data-id="<?php echo esc_attr($department->id); ?>" title="<?php echo esc_html__( 'Edit this item', 'wp-hr-manager' ); ?>"><?php echo esc_html__( 'Edit', 'wp-hr-manager' ); ?></a> | </span>
+                    <span class="trash"><a class="submitdelete" data-id="<?php echo esc_attr($department->id); ?>" title="Delete this item" href="#"><?php echo esc_html__( 'Delete', 'wp-hr-manager' ); ?></a></span>
                 </div>
             </td>
             <td class="col-">
                 <?php
                 if ( $lead = $department->get_lead() ) {
-                    echo $lead->get_link();
+                    echo wp_kses_post($lead->get_link());
                 } else {
                     echo '-';
                 }
                 ?>
             </td>
-            <td class="col-"><?php echo $department->num_of_employees(); ?></td>
+            <td class="col-"><?php echo esc_html( $department->num_of_employees()); ?></td>
         </tr>
         <?php
     }

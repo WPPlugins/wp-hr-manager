@@ -2,7 +2,7 @@
      <?php //do_action( 'wphr-hr-employee-form-basic' ); ?>
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Date', 'wphr' ),
+            'label'    => __( 'Date', 'wp-hr-manager' ),
             'name'     => 'date',
             'value'    => wphr_format_date( current_time( 'timestamp' ) ),
             'required' => true,
@@ -12,20 +12,20 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'   => __( 'Employment Status', 'wphr' ),
+            'label'   => __( 'Employment Status', 'wp-hr-manager' ),
             'name'    => 'status',
             'value'   => '',
             'type'    => 'select',
-            'options' => array( 0 => __( '- Select -', 'wphr' ) ) + wphr_hr_get_employee_types()
+            'options' => array( 0 => __( '- Select -', 'wp-hr-manager' ) ) + wphr_hr_get_employee_types()
         ) ); ?>
     </div>
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'       => __( 'Comment', 'wphr' ),
+            'label'       => __( 'Comment', 'wp-hr-manager' ),
             'name'        => 'comment',
             'value'       => '',
-            'placeholder' => __( 'Optional comment', 'wphr' ),
+            'placeholder' => __( 'Optional comment', 'wp-hr-manager' ),
             'type'        => 'textarea',
             'custom_attr' => array( 'rows' => 4, 'cols' => 25 )
         ) ); ?>

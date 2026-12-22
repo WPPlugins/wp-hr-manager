@@ -204,12 +204,12 @@ trait Output
         $csv->setFlags(SplFileObject::READ_CSV);
         $csv->rewind();
         if (!empty($bom)) {
-            $csv->fseek(mb_strlen($input_bom));
+            $csv->fseek(mb_strlen(  $input_bom));
         }
         echo $bom;
         $res = $csv->fpassthru();
 
-        return $res + strlen($bom);
+        return $res + strlen( (string) $bom);
     }
 
     /**

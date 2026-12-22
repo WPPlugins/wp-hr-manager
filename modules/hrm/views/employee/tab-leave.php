@@ -1,4 +1,4 @@
-<h3><?php _e('Balances', 'wphr') ?></h3>
+<h3><?php echo esc_html__('Balances', 'wp-hr-manager' ) ?></h3>
 <?php
 //$leave=get_option('wphr-emp');
 $fields = get_option( 'wphr-employee-fields');
@@ -28,11 +28,11 @@ if ($policies) {
     <table class="widefat">
         <thead>
             <tr>
-                <th><?php _e('Leave', 'wphr') ?></th>
-                <th><?php _e('Current', 'wphr') ?></th>
-                <th><?php _e('Scheduled', 'wphr') ?></th>
-                <th><?php _e('Available', 'wphr') ?></th>
-                <th><?php _e('Period', 'wphr') ?></th>
+                <th><?php echo esc_html__('Leave', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Current', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Scheduled', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Available', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Period', 'wp-hr-manager' ) ?></th>
             </tr>
         </thead>
 
@@ -100,19 +100,19 @@ if ($policies) {
                     $en = isset( $entitlements[$key] ) ?  $entitlements[$key] : false;
                 ?>
 
-                <tr class="<?php echo $num % 2 == 0 ? 'alternate' : 'odd'; ?>">
+                <tr class="<?php echo esc_attr( $num % 2 == 0 ? 'alternate' : 'odd'); ?>">
                     <td><?php echo esc_html($policy->name); ?></td>
-                    <td><?php echo $en ? sprintf(__('%d days', 'wphr'), number_format_i18n($en->days)) : '-'; ?></td>
-                    <td><?php echo ( $scheduled_balance_string ) ? $scheduled_balance_string : '-'; ?></td>
+                    <td><?php echo $en ? sprintf(esc_html__('%d days', 'wp-hr-manager' ), esc_html(number_format_i18n($en->days))) : '-'; ?></td>
+                    <td><?php echo ( $scheduled_balance_string ) ? esc_html($scheduled_balance_string) : '-'; ?></td>
                     <td>
-                        <?php echo ( $available_balance_string ) ? '<span class="green">' . $available_balance_string . '</span>' : '-'; ?>
+                        <?php echo ( $available_balance_string ) ? '<span class="green">' . esc_html($available_balance_string) . '</span>' : '-'; ?>
                     </td>
                     <td>
                         <?php
                         if ($en) {
-                            printf('%s - %s', wphr_format_date($en->from_date), wphr_format_date($en->to_date));
+                            printf('%s - %s', esc_html(wphr_format_date($en->from_date)), esc_html(wphr_format_date($en->to_date)));
                         } else {
-                            _e('No Policy', 'wphr');
+                            echo esc_html__('No Policy', 'wp-hr-manager' );
                         }
                         ?>
                    
@@ -120,7 +120,7 @@ if ($policies) {
         <?php } ?>
         <?php if( !$hasPolicy ): ?>
             <tr>
-                <td colspan="5"><?php _e('No Policy', 'wphr'); ?></td>
+                <td colspan="5"><?php echo esc_html__('No Policy', 'wp-hr-manager' ); ?></td>
             </tr>
         <?php endif; ?>
 
@@ -140,7 +140,7 @@ if ($policies) {
 
 <?php } ?>
 
-<h3><?php _e('History', 'wphr') ?></h3>
+<h3><?php echo esc_html__('History', 'wp-hr-manager' ) ?></h3>
 
 <?php
 $cur_year = date('Y');
@@ -165,7 +165,7 @@ arsort( $leave_years );
     wphr_html_form_input(array(
         'name' => 'leave_policy',
         'type' => 'select',
-        'options' => array('all' => __('All Policy', 'wphr')) + wphr_hr_leave_get_policies_dropdown_raw()
+        'options' => array('all' => __('All Policy', 'wp-hr-manager' )) + wphr_hr_leave_get_policies_dropdown_raw()
     ));
     ?>
 
@@ -175,23 +175,23 @@ arsort( $leave_years );
             foreach ($leave_years as $year ) { 
                 $selected = ( $year == $cur_year ? 'selected' : '' );
             ?>
-            <option <?php echo $selected; ?> value="<?php echo $year; ?>"><?php echo $year; ?></option>
+            <option <?php echo esc_attr($selected); ?> value="<?php echo esc_attr($year); ?>"><?php echo esc_html($year); ?></option>
         <?php } ?>
     </select>
 
     <input type="hidden" name="employee_id" value="<?php echo esc_attr($employee->id); ?>">
 
     <?php wp_nonce_field('wphr-hr-empl-leave-history'); ?>
-    <?php submit_button(__('Filter', 'wphr'), 'secondary', 'submit', false); ?>
+    <?php submit_button(__('Filter', 'wp-hr-manager' ), 'secondary', 'submit', false); ?>
 </form>
 <div class="inside">
     <table class="widefat" id="wphr-hr-empl-leave-history">
         <thead>
             <tr>
-                <th><?php _e('Date', 'wphr') ?></th>
-                <th><?php _e('Policy', 'wphr') ?></th>
-                <th><?php _e('Description', 'wphr') ?></th>
-                <th><?php _e('Days', 'wphr') ?></th>
+                <th><?php echo esc_html__('Date', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Policy', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Description', 'wp-hr-manager' ) ?></th>
+                <th><?php echo esc_html__('Days', 'wp-hr-manager' ) ?></th>
 
             </tr>
         </thead>

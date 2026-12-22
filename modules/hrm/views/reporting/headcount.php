@@ -1,5 +1,5 @@
 <div class="wrap">
-    <h3><?php _e( 'Headcount', 'wphr' ); ?></h3>
+    <h3><?php echo esc_html__( 'Headcount', 'wp-hr-manager' ); ?></h3>
 
     <?php
 
@@ -63,7 +63,7 @@
             <?php
                 echo '<option value="-1">-Select Year-</option>';
                 for ( $i = $current_year; $i >= $start_year; $i-- ) {
-                    echo '<option value"' . $i . '"' . selected( $query_year, $i ) . '>' . $i . '</option>';
+                    echo '<option value"' . esc_attr($i) . '"' . esc_attr(selected( $query_year, $i )) . '>' . esc_attr($i ). '</option>';
                 }
             ?>
             </select>
@@ -71,12 +71,12 @@
             <select name="department">
             <?php
                 foreach ( $dept_raw as $key => $dept ) {
-                    echo '<option value="' . $key . '"' . selected( $query_dept, $key ) . '>' . $dept . '</option>';
+                    echo '<option value="' . esc_attr($key) . '"' . esc_attr(selected( $query_dept, $key )) . '>' . esc_attr($dept) . '</option>';
                 }
             ?>
             </select>
             <?php wp_nonce_field( 'epr-rep-headcount' ); ?>
-            <button type="submit" class="button-secondary" name="filter_headcount"><?php _e( 'Filter', 'wphr' ); ?></button>
+            <button type="submit" class="button-secondary" name="filter_headcount"><?php echo esc_html__( 'Filter', 'wp-hr-manager' ); ?></button>
         </form>
     </div>
 
@@ -94,7 +94,7 @@
                         <div class="handlediv" title="Click to toggle"><br></div>
                         <!-- Toggle -->
 
-                        <h2 class="hndle"><span><?php _e( 'Headcount by Month', 'wphr' ); ?></span>
+                        <h2 class="hndle"><span><?php echo esc_html__( 'Headcount by Month', 'wp-hr-manager' ); ?></span>
                         </h2>
 
                         <div class="inside">
@@ -123,12 +123,12 @@
                         <div class="handlediv" title="Click to toggle"><br></div>
                         <!-- Toggle -->
 
-                        <h2 class="hndle"><span><?php echo current_time( 'M j, Y' ); ?></span></h2>
+                        <h2 class="hndle"><span><?php echo esc_html__(current_time( 'M j, Y' )); ?></span></h2>
 
                         <div class="inside">
                             <span class="dashicons dashicons-groups"></span>
                             <span></span><br>
-                            <h4><?php _e( 'Total Employees', 'wphr' ); ?> : <?php echo esc_attr( $total_emp_count ); ?></h4>
+                            <h4><?php echo esc_html__( 'Total Employees', 'wp-hr-manager' ); ?> : <?php echo esc_attr( $total_emp_count ); ?></h4>
                         </div>
                         <!-- .inside -->
 
@@ -154,12 +154,12 @@
     <table class="widefat striped">
         <thead>
             <tr>
-                <th><?php _e( 'Name', 'wphr'); ?></th>
-                <th><?php _e( 'Hire Date', 'wphr'); ?></th>
-                <th><?php _e( 'Role', 'wphr'); ?></th>
-                <th><?php _e( 'Department', 'wphr'); ?></th>
-                <th><?php _e( 'Location', 'wphr'); ?></th>
-                <th><?php _e( 'Status', 'wphr'); ?></th>
+                <th><?php echo esc_html__( 'Name', 'wp-hr-manager' ); ?></th>
+                <th><?php echo esc_html__( 'Hire Date', 'wp-hr-manager' ); ?></th>
+                <th><?php echo esc_html__( 'Role', 'wp-hr-manager' ); ?></th>
+                <th><?php echo esc_html__( 'Department', 'wp-hr-manager' ); ?></th>
+                <th><?php echo esc_html__( 'Location', 'wp-hr-manager' ); ?></th>
+                <th><?php echo esc_html__( 'Status', 'wp-hr-manager' ); ?></th>
             </tr>
         </thead>
         <tbody>
@@ -167,12 +167,12 @@
                 foreach ( $user_filtered as $user_id ) {
 
                     $employee     = new \WPHR\HR_MANAGER\HRM\Employee( intval( $user_id ) );
-                    $employee_url = '<a href="' . admin_url( 'admin.php?page=wphr-hr-employee&action=view&id=' . $employee->id ) . '">' . $employee->display_name . '</a>';
+                    $employee_url = '<a href="' . esc_attr(admin_url( 'admin.php?page=wphr-hr-employee&action=view&id=' . $employee->id )) . '">' . esc_html($employee->display_name) . '</a>';
                     $date_format  = get_option( 'date_format' );
             ?>
                     <tr>
                         <td><?php echo wp_kses_post( $employee_url ); ?></td>
-                        <td><?php echo date( $date_format, strtotime( esc_attr( $employee->hiring_date ) ) ); ?></td>
+                        <td><?php echo esc_html__(date( $date_format, strtotime( esc_attr( $employee->hiring_date ) ) )); ?></td>
                         <td><?php echo esc_attr( $employee->designation_title ); ?></td>
                         <td><?php echo esc_attr( $employee->department_title ); ?></td>
                         <td><?php echo esc_attr( $employee->location_name ); ?></td>
@@ -195,8 +195,8 @@
               mode: 'time',
               tickLength: 0,
               tickSize: [1, 'month'],
-              min: <?php echo $js_year_before; ?>,
-              max: <?php echo $js_this_month; ?>,
+              min: <?php echo esc_attr($js_year_before); ?>,
+              max: <?php echo esc_attr($js_this_month); ?>,
               axisLabel: "Headcount by Month",
             axisLabelUseCanvas: true,
             axisLabelFontSizePixels: 14,

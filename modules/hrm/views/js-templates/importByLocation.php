@@ -8,7 +8,7 @@
             }
          ?>
         <?php  wphr_html_form_input( array(
-            'label'    => __( 'Select Location', 'wphr' ),
+            'label'    => __( 'Select Location', 'wp-hr-manager' ),
             'name'     => 'location_id',
             'value'    => '{{ data.location_id }}',
             'class'    => 'wphr-hr-leave-holiday-by-location-country',

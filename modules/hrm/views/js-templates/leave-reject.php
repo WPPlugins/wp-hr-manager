@@ -2,7 +2,7 @@
 
     <div class="row">
         <?php wphr_html_form_input( array(
-            'label'    => __( 'Reason', 'wphr' ),
+            'label'    => __( 'Reason', 'wp-hr-manager' ),
             'name'     => 'reason',
             'id'       => 'wphr-hr-leave-reject-reason',
             'value'    => '',

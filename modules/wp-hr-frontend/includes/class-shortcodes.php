@@ -59,9 +59,9 @@ class Shortcodes {
 
 		ob_start();
 
-		echo empty( $wrapper['before'] ) ? '<div class="' . esc_attr( $wrapper['class'] ) . '">' : $wrapper['before'];
+		echo empty( $wrapper['before'] ) ? '<div class="' . esc_attr( $wrapper['class'] ) . '">' : wp_kses_post($wrapper['before']);
 		call_user_func( $function, $atts );
-		echo empty( $wrapper['after'] ) ? '</div>' : $wrapper['after'];
+		echo empty( $wrapper['after'] ) ? '</div>' : wp_kses_post($wrapper['after']);
 
 		return ob_get_clean();
 	}
@@ -81,7 +81,7 @@ class Shortcodes {
             ?>
                 <div class="error">
                     <p>
-                        <?php _e( 'You do not have permission to see this page', 'wp-hr-frontend' ); ?>
+                        <?php echo esc_html__( 'You do not have permission to see this page', 'wp-hr-manager' ); ?>
                     </p>
                 </div>
             <?php
@@ -107,7 +107,7 @@ class Shortcodes {
             ?>
                 <div class="error">
                     <p>
-                        <?php _e( 'You do not have permission to see this page', 'wp-hr-frontend' ); ?>
+                        <?php echo esc_html__( 'You do not have permission to see this page', 'wp-hr-manager' ); ?>
                     </p>
                 </div>
             <?php
@@ -138,7 +138,7 @@ class Shortcodes {
             ?>
                 <div class="error">
                     <p>
-                        <?php _e( 'You do not have permission to see this page', 'wp-hr-frontend' ); ?>
+                        <?php echo esc_html__( 'You do not have permission to see this page', 'wp-hr-manager' ); ?>
                     </p>
                 </div>
             <?php
@@ -164,7 +164,7 @@ class Shortcodes {
             ?>
                 <div class="error">
                     <p>
-                        <?php _e( 'You do not have permission to see this page', 'wp-hr-frontend' ); ?>
+                        <?php echo esc_html__( 'You do not have permission to see this page', 'wp-hr-manager' ); ?>
                     </p>
                 </div>
             <?php

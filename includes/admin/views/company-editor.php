@@ -1,22 +1,22 @@
 <div class="wrap wphr wphr-company-single">
-    <h2><?php _e( 'Company', 'wphr' ); ?></h2>
+    <h2><?php echo esc_html__( 'Company', 'wp-hr-manager' ); ?></h2>
 
     <?php if ( isset( $_GET['msg'] ) && sanitize_text_field( $_GET['msg'] ) == 'updated' ) { ?>
         <div class="updated">
-            <p><?php _e( 'Company information has been updated!', 'wphr' ); ?></p>
+            <p><?php echo esc_html__( 'Company information has been updated!', 'wp-hr-manager' ); ?></p>
         </div>
     <?php } else if ( isset( $_GET['msg'] ) && sanitize_text_field($_GET['msg']) == 'error' ) { ?>
         <?php
             if ( ! empty( $_GET['error-company'] ) ) {
-                $errors[] = __( 'Company name is required', 'wphr' );
+                $errors[] = esc_html__( 'Company name is required', 'wp-hr-manager' );
             }
 
             if ( ! empty( $_GET['error-country'] ) ) {
-                $errors[] = __( 'Country is required', 'wphr' );
+                $errors[] = esc_html__( 'Country is required', 'wp-hr-manager' );
             }
 
             foreach ( $errors as $error ) {
-                printf( '<div class="error"><p>%s</p></div>', $error );
+                printf( '<div class="error"><p>%s</p></div>', esc_html( $error ));
             }
         ?>
     <?php } ?>
@@ -28,18 +28,18 @@
             <div class="wphr-area-left">
                 <div id="titlediv" style="margin-bottom: 20px;">
                     <div id="titlewrap">
-                        <label class="screen-reader-text" id="title-prompt-text" for="title"><?php _e( 'Enter company name here', 'wphr' ); ?></label>
+                        <label class="screen-reader-text" id="title-prompt-text" for="title"><?php echo esc_html__( 'Enter company name here', 'wp-hr-manager' ); ?></label>
                         <input type="text" name="name" size="30" value="<?php echo esc_attr( $company->name ); ?>" id="title" autocomplete="off">
                     </div>
                 </div>
 
                 <div class="postbox company-postbox">
-                    <h3 class="hndle"><span><?php _e( 'Company Information', 'wphr' ); ?></span></h3>
+                    <h3 class="hndle"><span><?php echo esc_html__( 'Company Information', 'wp-hr-manager' ); ?></span></h3>
                     <div class="inside">
 
                         <table class="form-table">
                             <tr>
-                                <td><label for="address_1"><?php _e( 'Address Line 1 ', 'wphr' ); ?></label></td>
+                                <td><label for="address_1"><?php echo esc_html__( 'Address Line 1 ', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'address[address_1]',
@@ -50,7 +50,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="address_2"><?php _e( 'Address Line 2 ', 'wphr' ); ?></label></td>
+                                <td><label for="address_2"><?php echo esc_html__( 'Address Line 2 ', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'address[address_2]',
@@ -61,7 +61,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="city"><?php _e( 'City', 'wphr' ); ?></label></td>
+                                <td><label for="city"><?php echo esc_html__( 'City', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'address[city]',
@@ -72,25 +72,25 @@
                             </tr>
 
                              <tr>
-                                <td><label for="wphr-country"><?php _e( 'Country', 'wphr' ); ?></label> <span class="required">*</span></td>
+                                <td><label for="wphr-country"><?php echo esc_html__( 'Country', 'wp-hr-manager' ); ?></label> <span class="required">*</span></td>
                                 <td>
                                     <select name="address[country]" id="wphr-country" data-parent="table" class="wphr-country-select select2" required="required">
-                                        <?php echo $country->country_dropdown( $company->address['country'] ); ?>
+                                        <?php echo wp_kses_post( $country->country_dropdown( $company->address['country'] ) ); ?>
                                     </select>
                                 </td>
                             </tr>
 
                             <tr>
-                                <td><label for="state"><?php _e( 'Province / State', 'wphr' ); ?></label></td>
+                                <td><label for="state"><?php echo esc_html__( 'Province / State', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <select name="address[state]" id="wphr-state" class="wphr-state-select">
                                         <?php
                                         if ( $company->address['country'] ) {
                                             $states = $country->get_states( $company->address['country'] );
-                                            echo wphr_html_generate_dropdown( $states, $company->address['state'] );
+                                            echo wp_kses_post( wphr_html_generate_dropdown( $states, $company->address['state'] ) );
                                         } else {
                                             ?>
-                                            <option value="-1"><?php _e( '- Select -', 'wphr' ); ?></option>
+                                            <option value="-1"><?php echo esc_html__( '- Select -', 'wp-hr-manager' ); ?></option>
                                         <?php } ?>
 
                                     </select>
@@ -98,7 +98,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="zip"><?php _e( 'Postal / Zip Code', 'wphr' ); ?></label></td>
+                                <td><label for="zip"><?php echo esc_html__( 'Postal / Zip Code', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'address[zip]',
@@ -109,7 +109,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="phone"><?php _e( 'Phone', 'wphr' ); ?></label></td>
+                                <td><label for="phone"><?php echo esc_html__( 'Phone', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'phone',
@@ -120,7 +120,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="fax"><?php _e( 'Fax', 'wphr' ); ?></label></td>
+                                <td><label for="fax"><?php echo esc_html__( 'Fax', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'fax',
@@ -131,7 +131,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="mobile"><?php _e( 'Mobile', 'wphr' ); ?></label></td>
+                                <td><label for="mobile"><?php echo esc_html__( 'Mobile', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'mobile',
@@ -142,7 +142,7 @@
                             </tr>
 
                             <tr>
-                                <td><label for="website"><?php _e( 'Website', 'wphr' ); ?></label></td>
+                                <td><label for="website"><?php echo esc_html__( 'Website', 'wp-hr-manager' ); ?></label></td>
                                 <td>
                                     <?php wphr_html_form_input(array(
                                         'name'  => 'website',
@@ -160,22 +160,22 @@
 
             <div class="wphr-area-right">
                 <div class="postbox company-logo" id="postimagediv">
-                    <h3 class="hndle"><span><?php _e( 'Company Logo', 'wphr' ); ?></span></h3>
+                    <h3 class="hndle"><span><?php echo esc_html__( 'Company Logo', 'wp-hr-manager' ); ?></span></h3>
                     <div class="inside">
 
-                        <?php echo $company->get_logo(); ?>
+                        <?php echo wp_kses_post( $company->get_logo() ); ?>
 
                         <?php if ( $company->has_logo() ) { ?>
 
                             <p class="hide-if-no-js">
-                                <input type="hidden" name="company_logo_id" value="<?php echo $company->logo; ?>">
-                                <a href="#" class="remove-logo"><?php _e( 'Remove company logo', 'wphr' ); ?></a>
+                                <input type="hidden" name="company_logo_id" value="<?php echo esc_attr($company->logo); ?>">
+                                <a href="#" class="remove-logo"><?php echo esc_html__( 'Remove company logo', 'wp-hr-manager' ); ?></a>
                             </p>
 
                         <?php } else { ?>
 
                             <p class="hide-if-no-js">
-                                <a href="<?php echo get_upload_iframe_src('image' ); ?>" id="set-company-thumbnail" class="thickbox"><?php _e( 'Upload company logo', 'wphr' ); ?></a>
+                                <a href="<?php echo esc_attr(get_upload_iframe_src('image' )); ?>" id="set-company-thumbnail" class="thickbox"><?php echo esc_html__( 'Upload company logo', 'wp-hr-manager' ); ?></a>
                             </p>
 
                         <?php } ?>
@@ -183,7 +183,7 @@
                 </div><!-- .postbox -->
 
                 <div class="postbox company-postbox">
-                    <h3 class="hndle"><span><?php _e( 'Actions', 'wphr' ); ?></span></h3>
+                    <h3 class="hndle"><span><?php echo esc_html__( 'Actions', 'wp-hr-manager' ); ?></span></h3>
                     <div class="inside">
                         <div class="submitbox" id="submitbox">
                             <div id="major-publishing-actions">
@@ -192,8 +192,8 @@
 
                                     <?php wp_nonce_field( 'wphr-new-company' ); ?>
                                     <input type="hidden" name="wphr-action" value="create_new_company">
-                                    <input type="hidden" name="company_id" value="<?php echo $company->id; ?>">
-                                    <input name="save" type="submit" class="button button-primary button-large" id="publish" accesskey="p" value="<?php echo __( 'Update Company', 'wphr' ); ?>">
+                                    <input type="hidden" name="company_id" value="<?php echo esc_attr($company->id); ?>">
+                                    <input name="save" type="submit" class="button button-primary button-large" id="publish" accesskey="p" value="<?php echo esc_html__( 'Update Company', 'wp-hr-manager' ); ?>">
                                 </div>
 
                                 <div class="clear"></div>

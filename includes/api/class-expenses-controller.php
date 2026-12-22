@@ -177,7 +177,7 @@ class Expenses_Controller extends REST_Controller {
 
                 $error_response = rest_ensure_response( [
                     'code'    => 'rest_expense_due_vendor_credits',
-                    'message' => __( 'You\'ve some due vendor credits.', 'wphr' ),
+                    'message' => __( 'You\'ve some due vendor credits.', 'wp-hr-manager' ),
                     'data'    => $due_items
                 ] );
                 $error_response->set_status( 404 );

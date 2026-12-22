@@ -2,12 +2,12 @@
 
     <h2>
         <?php
-        _e( 'HR Managers', 'wphr' );
+        echo esc_html__( 'HR Managers', 'wp-hr-manager' );
         ?>
     </h2>
 	<?php
 	if( isset( $_GET['status'] ) && sanitize_text_field($_GET['status']) ){
-		echo sprintf( '<div class="notice notice-success"><p>%s</p></div>', __('Updated user capabilities successfully.', 'wphr') );
+		echo sprintf( '<div class="notice notice-success"><p>%s</p></div>', esc_html__('Updated user capabilities successfully.', 'wp-hr-manager' ) );
 	}
 	?>
 	<div class="notice notice-info">
@@ -22,7 +22,7 @@
                 <?php
                 $employee_table = new \WPHR\HR_MANAGER\HRM\HR_Manager_List_Table();
                 $employee_table->prepare_items();
-                $employee_table->search_box( __( 'Search Employee', 'wphr' ), 'wphr-employee-search' );
+                $employee_table->search_box( __( 'Search Employee', 'wp-hr-manager' ), 'wphr-employee-search' );
 				?>
 			</form>
 			<form method="post">
@@ -33,7 +33,7 @@
 
                 $employee_table->display();
 				wp_nonce_field( 'wphr_nonce', 'wphr_hr_manager' ); ?>
-				<input class="button-primary" type="submit" name="wphr_manager_update"  value="<?php echo __('Save', 'wphr'); ?>">
+				<input class="button-primary" type="submit" name="wphr_manager_update"  value="<?php echo esc_html__('Save', 'wp-hr-manager' ); ?>">
 			</form>
 
         </div><!-- .list-table-inner -->

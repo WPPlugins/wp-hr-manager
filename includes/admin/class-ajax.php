@@ -65,6 +65,8 @@ class Ajax {
      */
     function file_uploader() {
         $this->verify_nonce( 'wphr-nonce' );
+        $this->verify_capability( array( 'upload_files', 'manage_options' ) );
+
         $upload = new \WPHR\HR_MANAGER\Uploader();
         $file   = $upload->upload_file();
         $this->send_success( $file );
@@ -77,6 +79,7 @@ class Ajax {
      */
     public function location_create() {
         $this->verify_nonce( 'wphr-company-location' );
+        $this->verify_capability( array( 'manage_options', 'wphr_manage_hr_settings' ) );
 
         $location_name = isset( $_POST['location_name'] ) ? sanitize_text_field( $_POST['location_name'] ) : '';
         $address_1     = isset( $_POST['address_1'] ) ? sanitize_text_field( $_POST['address_1'] ) : '';
@@ -128,11 +131,16 @@ class Ajax {
      */
     public function location_remove() {
         $this->verify_nonce( 'wp-wphr-hr-nonce' );
+        $this->verify_capability( array( 'manage_options', 'wphr_manage_hr_settings' ) );
 
         $location_id   = isset( $_POST['id'] ) ? intval(sanitize_text_field($_POST['id']) ) : 0;
 
         if ( $location_id ) {
-            Company_Locations::find( $location_id )->delete();
+            $location = Company_Locations::find( $location_id );
+
+            if ( $location ) {
+                $location->delete();
+            }
         }
 
         $this->send_success();
@@ -141,6 +149,7 @@ class Ajax {
     public function view_edit_log_changes() {
 
         $this->verify_nonce( 'wp-wphr-hr-nonce' );
+        $this->verify_capability( 'manage_options' );
 
         $log_id = intval( sanitize_text_field( $_POST['id'] ) );
 
@@ -149,35 +158,42 @@ class Ajax {
         }
 
         $log = \WPHR\HR_MANAGER\Admin\Models\Audit_Log::find( $log_id );
-        $old_value = maybe_unserialize( base64_decode( $log->old_value ) );
-        $new_value = maybe_unserialize( base64_decode( $log->new_value ) );
+
+        if ( ! $log ) {
+            $this->send_error();
+        }
+
+        $old_value = base64_decode( $log->old_value );
+        $new_value = base64_decode( $log->new_value );
+        $old_value = is_serialized( $old_value ) ? unserialize( trim( $old_value ), array( 'allowed_classes' => false ) ) : $old_value;
+        $new_value = is_serialized( $new_value ) ? unserialize( trim( $new_value ), array( 'allowed_classes' => false ) ) : $new_value;
         ob_start();
         ?>
         <div class="wrap">
             <table class="wp-list-table widefat fixed audit-log-change-table">
                 <thead>
                     <tr>
-                        <th class="col-date"><?php _e( 'Field/Items', 'wphr' ); ?></th>
-                        <th class="col"><?php _e( 'Old Value', 'wphr' ); ?></th>
-                        <th class="col"><?php _e( 'New Value', 'wphr' ); ?></th>
+                        <th class="col-date"><?php echo esc_html__( 'Field/Items', 'wp-hr-manager' ); ?></th>
+                        <th class="col"><?php echo esc_html__( 'Old Value', 'wp-hr-manager' ); ?></th>
+                        <th class="col"><?php echo esc_html__( 'New Value', 'wp-hr-manager' ); ?></th>
                     </tr>
                 </thead>
 
                 <tfoot>
                     <tr>
-                        <th class="col-items"><?php _e( 'Field/Items', 'wphr' ); ?></th>
-                        <th class="col"><?php _e( 'Old Value', 'wphr' ); ?></th>
-                        <th class="col"><?php _e( 'New Value', 'wphr' ); ?></th>
+                        <th class="col-items"><?php echo esc_html__( 'Field/Items', 'wp-hr-manager' ); ?></th>
+                        <th class="col"><?php echo esc_html__( 'Old Value', 'wp-hr-manager' ); ?></th>
+                        <th class="col"><?php echo esc_html__( 'New Value', 'wp-hr-manager' ); ?></th>
                     </tr>
                 </tfoot>
 
                 <tbody>
                     <?php $i=1; ?>
                     <?php foreach( $old_value as $key => $value ) { ?>
-                        <tr class="<?php echo $i % 2 == 0 ? 'alternate' : 'odd'; ?>">
-                            <td class="col-date"><?php echo ucfirst( str_replace('_', ' ', $key ) ); ?></td>
-                            <td><?php echo ( $value ) ? stripslashes( $value ) : '--'; ?></td>
-                            <td><?php echo ( $new_value[$key] ) ? stripslashes( $new_value[$key] ) : '--'; ?></td>
+                        <tr class="<?php echo esc_attr($i % 2 == 0 ? 'alternate' : 'odd'); ?>">
+                            <td class="col-date"><?php echo esc_html( ucfirst( str_replace('_', ' ', $key ) ) ); ?></td>
+                            <td><?php echo !empty( $value ) ? esc_html( stripslashes( $value ) ) : '--'; ?></td>
+                            <td><?php echo !empty( $new_value[$key] ) ? esc_html( stripslashes( $new_value[$key] ) ) : '--'; ?></td>
                         </tr>
                     <?php $i++; } ?>
                 </tbody>
@@ -187,7 +203,7 @@ class Ajax {
         $content = ob_get_clean();
 
         $data = [
-            'title' => __( 'Log changes', 'wphr' ),
+            'title' => __( 'Log changes', 'wp-hr-manager' ),
             'content' => $content
         ];
 
@@ -200,10 +216,16 @@ class Ajax {
      * @return void
      */
     public function check_people() {
+        // No nonce is checked here because this lookup is invoked from several
+        // create-employee/create-contact screens that localize different nonces;
+        // gating on capability is what actually matters, since the handler
+        // returns full WP_User / People records (including meta) for any email.
+        $this->verify_capability( array( 'wphr_hr_manager', 'wphr_crm_manager', 'wphr_crm_agent', 'manage_options' ) );
+
         $email = isset( $_REQUEST['email'] ) ? sanitize_email( $_REQUEST['email'] ) : false;
 
         if ( ! $email ) {
-            $this->send_error( __( 'No email address provided', 'wphr' ) );
+            $this->send_error( __( 'No email address provided', 'wp-hr-manager' ) );
         }
 
         $user = \get_user_by( 'email', $email );
@@ -214,8 +236,10 @@ class Ajax {
             $peep = \WPHR\HR_MANAGER\Framework\Models\People::with('types')->whereUserId( $user->ID )->first();
 
             if ( null === $peep ) {
-                $user->data->types = 'wp_user';
-                $people = $user;
+                $people = clone $user;
+                $people->data = clone $user->data;
+                unset( $people->data->user_pass, $people->data->user_activation_key );
+                $people->data->types = 'wp_user';
             } else {
                 $people        = (object) $peep->toArray();
                 $people->types = wp_list_pluck( $peep->types->toArray(), 'name' );
@@ -238,27 +262,28 @@ class Ajax {
      */
     public function smtp_test_connection() {
         $this->verify_nonce( 'wphr-smtp-test-connection-nonce' );
+        $this->verify_capability( 'manage_options' );
 
         if ( empty( $_REQUEST['mail_server'] ) ) {
-            $this->send_error( __( 'No host address provided', 'wphr' ) );
+            $this->send_error( __( 'No host address provided', 'wp-hr-manager' ) );
         }
 
         if ( empty( $_REQUEST['port'] ) ) {
-            $this->send_error( __( 'No port address provided', 'wphr' ) );
+            $this->send_error( __( 'No port address provided', 'wp-hr-manager' ) );
         }
 
         if ( sanitize_text_field( $_REQUEST['authentication'] ) !== '' ) {
             if ( empty( $_REQUEST['username'] ) ) {
-                $this->send_error( __( 'No email address provided', 'wphr' ) );
+                $this->send_error( __( 'No email address provided', 'wp-hr-manager' ) );
             }
 
             if ( empty( $_REQUEST['password'] ) ) {
-                $this->send_error( __( 'No email password provided', 'wphr' ) );
+                $this->send_error( __( 'No email password provided', 'wp-hr-manager' ) );
             }
         }
 
         if ( empty( $_REQUEST['to'] ) ) {
-            $this->send_error( __( 'No testing email address provided', 'wphr' ) );
+            $this->send_error( __( 'No testing email address provided', 'wp-hr-manager' ) );
         }
 
         $mail_server    = sanitize_text_field($_REQUEST['mail_server']);
@@ -276,8 +301,8 @@ class Ajax {
         }
 
         $to      = sanitize_email($_REQUEST['to']);
-        $subject = __( 'wphr SMTP Test Mail', 'wphr' );
-        $message = __( 'This is a test email by WPHR Manager.', 'wphr' );
+        $subject = __( 'wphr SMTP Test Mail', 'wp-hr-manager' );
+        $message = __( 'This is a test email by WPHR Manager.', 'wp-hr-manager' );
 
         $wphr_email_settings = get_option( 'wphr_settings_wphr-email_general', [] );
 
@@ -319,7 +344,7 @@ class Ajax {
         try {
             $result = $phpmailer->Send();
 
-            $this->send_success( __( 'Test email has been sent.', 'wphr' ) );
+            $this->send_success( __( 'Test email has been sent.', 'wp-hr-manager' ) );
         } catch( \Exception $e ) {
             $this->send_error( $e->getMessage() );
         }
@@ -332,21 +357,22 @@ class Ajax {
      */
     public function imap_test_connection() {
         $this->verify_nonce( 'wphr-imap-test-connection-nonce' );
+        $this->verify_capability( 'manage_options' );
 
         if ( empty( $_REQUEST['mail_server'] ) ) {
-            $this->send_error( __( 'No host address provided', 'wphr' ) );
+            $this->send_error( __( 'No host address provided', 'wp-hr-manager' ) );
         }
 
         if ( empty( $_REQUEST['username'] ) ) {
-            $this->send_error( __( 'No email address provided', 'wphr' ) );
+            $this->send_error( __( 'No email address provided', 'wp-hr-manager' ) );
         }
 
         if ( empty( $_REQUEST['password'] ) ) {
-            $this->send_error( __( 'No email password provided', 'wphr' ) );
+            $this->send_error( __( 'No email password provided', 'wp-hr-manager' ) );
         }
 
         if ( empty( $_REQUEST['port'] ) ) {
-            $this->send_error( __( 'No port address provided', 'wphr' ) );
+            $this->send_error( __( 'No port address provided', 'wp-hr-manager' ) );
         }
 
         $mail_server = sanitize_text_field($_REQUEST['mail_server']);
@@ -360,7 +386,7 @@ class Ajax {
             $imap = new \WPHR\HR_MANAGER\Imap( $mail_server, $port, $protocol, $username, $password, $authentication );
             $imap->is_connected();
 
-            $this->send_success( __( 'Your IMAP connection is established.', 'wphr' ) );
+            $this->send_success( __( 'Your IMAP connection is established.', 'wp-hr-manager' ) );
         } catch( \Exception $e ) {
             $this->send_error( $e->getMessage() );
         }
@@ -377,6 +403,7 @@ class Ajax {
      */
     public function import_users_as_contacts() {
         $this->verify_nonce( 'wphr-import-export-nonce' );
+        $this->verify_capability( 'manage_options' );
 
         define( 'WPHR_IS_IMPORTING' , true );
 
@@ -489,6 +516,7 @@ class Ajax {
      */
     public function new_api_key() {
         $this->verify_nonce( 'wphr-api-key' );
+        $this->verify_capability( 'manage_options' );
 
         $id = isset( $_POST['id'] ) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
@@ -523,6 +551,7 @@ class Ajax {
      */
     public function delete_api_key() {
         $this->verify_nonce( 'wphr-nonce' );
+        $this->verify_capability( 'manage_options' );
 
         $id = isset( $_POST['id'] ) ? intval( sanitize_text_field( $_POST['id'] ) ) : 0;
 
@@ -541,6 +570,8 @@ class Ajax {
      * @return void
      */
     public function dismiss_promotional_offer() {
+        $this->verify_capability( 'manage_options' );
+
         if ( ! empty( $_POST['dismissed'] ) ) {
             update_option( 'wphr_promotional_offer_notice', 'hide' );
         }

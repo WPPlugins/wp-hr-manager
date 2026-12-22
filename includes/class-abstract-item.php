@@ -7,7 +7,9 @@ namespace WPHR\HR_MANAGER;
  * Utilizes this class to get and set details about an *item*
  */
 abstract class Item {
-
+    private $id;
+    private $name;
+    private $data;
     /**
      * Initialize a item
      *

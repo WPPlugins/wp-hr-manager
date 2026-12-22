@@ -8,7 +8,7 @@
 global $states;
 
 $states['HK'] = array(
-	'HONG KONG'       => __( 'Hong Kong Island', 'wphr' ),
-	'KOWLOON'         => __( 'Kowloon', 'wphr' ),
-	'NEW TERRITORIES' => __( 'New Territories', 'wphr' )
+	'HONG KONG'       => __( 'Hong Kong Island', 'wp-hr-manager' ),
+	'KOWLOON'         => __( 'Kowloon', 'wp-hr-manager' ),
+	'NEW TERRITORIES' => __( 'New Territories', 'wp-hr-manager' )
 );

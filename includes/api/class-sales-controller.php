@@ -63,7 +63,9 @@ class Sales_Controller extends REST_Controller {
                 'methods'             => WP_REST_Server::DELETABLE,
                 'callback'            => [ $this, 'delete_sale' ],
                 'permission_callback' => function ( $request ) {
-                    return current_user_can( 'wphr_ac_view_sale' );
+                    // Deleting a sale must require a manage capability, not the
+                    // read-only view capability (matches delete_expense).
+                    return current_user_can( 'wphr_ac_manager' );
                 },
             ],
             'schema' => [ $this, 'get_public_item_schema' ],
@@ -177,7 +179,7 @@ class Sales_Controller extends REST_Controller {
 
                 $error_response = rest_ensure_response( [
                     'code'    => 'rest_sale_due_invoices',
-                    'message' => __( 'You\'ve some due invoices.', 'wphr' ),
+                    'message' => __( 'You\'ve some due invoices.', 'wp-hr-manager' ),
                     'data'    => $due_items
                 ] );
                 $error_response->set_status( 404 );

@@ -82,7 +82,7 @@ trait Controls
      */
     protected function isValidCsvControls($str)
     {
-        return 1 == mb_strlen($str);
+        return 1 == mb_strlen(  $str);
     }
 
     /**

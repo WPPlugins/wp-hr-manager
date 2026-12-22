@@ -23,17 +23,6 @@ class Updates {
 
     /** @var array DB updates that need to be run */
     private static $updates = [
-        '1.0'    => 'updates/update-1.0.php',
-        '1.1.0'  => 'updates/update-1.1.0.php',
-        '1.1.1'  => 'updates/update-1.1.1.php',
-        '1.1.2'  => 'updates/update-1.1.2.php',
-        '1.1.3'  => 'updates/update-1.1.3.php',
-        '1.1.5'  => 'updates/update-1.1.5.php',
-        '1.1.6'  => 'updates/update-1.1.6.php',
-        '1.1.7'  => 'updates/update-1.1.7.php',
-        '1.1.8'  => 'updates/update-1.1.8.php',
-        '1.1.9'  => 'updates/update-1.1.9.php',
-        '1.1.17' => 'updates/update-1.1.17.php',
         '1.2.1'  => 'updates/update-1.2.1.php',
         '1.2.2'  => 'updates/update-1.2.2.php',
     ];
@@ -99,13 +88,13 @@ class Updates {
         if ( ! is_null( $installed_version ) && version_compare( $installed_version, end( $updatable_versions ), '<' ) ) {
             ?>
                 <div id="message" class="updated">
-                    <p><?php _e( '<strong>WPHR Manager Data Update Required</strong> &#8211; We need to update your install to the latest version', 'wphr' ); ?></p>
-                    <p class="submit"><a href="<?php echo add_query_arg( [ 'wpwphr_do_update' => true ], $_SERVER['REQUEST_URI'] ); ?>" class="wpwphr-update-btn button-primary"><?php _e( 'Run the updater', 'wphr' ); ?></a></p>
+                    <p><?php echo esc_html__( '<strong>WPHR Manager Data Update Required</strong> &#8211; We need to update your install to the latest version', 'wp-hr-manager' ); ?></p>
+                    <p class="submit"><a href="<?php echo esc_url(add_query_arg( [ 'wpwphr_do_update' => true ], $_SERVER['REQUEST_URI'] )); ?>" class="wpwphr-update-btn button-primary"><?php echo esc_html__( 'Run the updater', 'wp-hr-manager' ); ?></a></p>
                 </div>
 
                 <script type="text/javascript">
                     jQuery('.wpwphr-update-btn').click('click', function(){
-                        return confirm( '<?php _e( 'It is strongly recommended that you backup your database before proceeding. Are you sure you wish to run the updater now?', 'wphr' ); ?>' );
+                        return confirm( '<?php echo esc_html__( 'It is strongly recommended that you backup your database before proceeding. Are you sure you wish to run the updater now?', 'wp-hr-manager' ); ?>' );
                     });
                 </script>
             <?php
@@ -122,7 +111,7 @@ class Updates {
      * @return void
      */
     public function do_updates() {
-        if ( isset( $_GET['wpwphr_do_update'] ) && sanitize_text_field($_GET['wpwphr_do_update']) ) {
+        if ( isset( $_GET['wpwphr_do_update'] ) && sanitize_text_field($_GET['wpwphr_do_update']) && current_user_can( 'update_plugins' ) ) {
             $this->perform_updates();
         }
     }

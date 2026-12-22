@@ -328,7 +328,7 @@ class Reader extends AbstractCsv
             return $row;
         }
 
-        $bom_length = mb_strlen($this->getInputBOM());
+        $bom_length = mb_strlen(  $this->getInputBOM());
         $row[0] = mb_substr($row[0], $bom_length);
         if ($this->enclosure == mb_substr($row[0], 0, 1) && $this->enclosure == mb_substr($row[0], -1, 1)) {
             $row[0] = mb_substr($row[0], 1, -1);

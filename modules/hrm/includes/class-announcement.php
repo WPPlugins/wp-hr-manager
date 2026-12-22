@@ -24,11 +24,11 @@ class Announcement {
      */
     function __construct() {
         $this->assign_type = array(
-            ''                  => __( '-- Select --', 'wphr' ),
-            'all_employee'      => __( 'All Employees', 'wphr' ),
-            'selected_employee' => __( 'Selected Employee', 'wphr' ),
-            'by_department'     => __( 'By Department', 'wphr' ),
-            'by_designation'     => __( 'By Designation', 'wphr' )
+            ''                  => __( '-- Select --', 'wp-hr-manager' ),
+            'all_employee'      => __( 'All Employees', 'wp-hr-manager' ),
+            'selected_employee' => __( 'Selected Employee', 'wp-hr-manager' ),
+            'by_department'     => __( 'By Department', 'wp-hr-manager' ),
+            'by_designation'     => __( 'By Designation', 'wp-hr-manager' )
         );
 
         $this->action( 'init', 'post_types' ) ;
@@ -58,7 +58,7 @@ class Announcement {
         global $menu, $submenu_file, $typenow;
 
         $hr_menu = array_filter( $menu, function ( $item ) {
-            return __( 'HR Announcement', 'wphr' ) === $item[0];
+            return __( 'HR Announcement', 'wp-hr-manager' ) === $item[0];
         } );
 
         $announcement_pages = [
@@ -126,7 +126,7 @@ class Announcement {
         $capability = 'wphr_hr_manager';
 
         register_post_type( $this->post_type, array(
-            'label'               => __( 'Announcement', 'wphr' ),
+            'label'               => __( 'Announcement', 'wp-hr-manager' ),
             'description'         => '',
             'public'              => true,
             'show_ui'             => true,
@@ -151,20 +151,20 @@ class Announcement {
                 'delete_post'        => $capability,
             ),
             'labels'          => array(
-                'name'               => __( 'Announcement', 'wphr' ),
-                'singular_name'      => __( 'Announcement', 'wphr' ),
-                'menu_name'          => __( 'HR Announcement', 'wphr' ),
-                'add_new'            => __( 'Add Announcement', 'wphr' ),
-                'add_new_item'       => __( 'Add New Announcement', 'wphr' ),
-                'edit'               => __( 'Edit', 'wphr' ),
-                'edit_item'          => __( 'Edit Announcement', 'wphr' ),
-                'new_item'           => __( 'New Announcement', 'wphr' ),
-                'view'               => __( 'View Announcement', 'wphr' ),
-                'view_item'          => __( 'View Announcement', 'wphr' ),
-                'search_items'       => __( 'Search Announcement', 'wphr' ),
-                'not_found'          => __( 'No Announcement Found', 'wphr' ),
-                'not_found_in_trash' => __( 'No Announcement found in trash', 'wphr' ),
-                'parent'             => __( 'Parent Announcement', 'wphr' )
+                'name'               => __( 'Announcement', 'wp-hr-manager' ),
+                'singular_name'      => __( 'Announcement', 'wp-hr-manager' ),
+                'menu_name'          => __( 'HR Announcement', 'wp-hr-manager' ),
+                'add_new'            => __( 'Add Announcement', 'wp-hr-manager' ),
+                'add_new_item'       => __( 'Add New Announcement', 'wp-hr-manager' ),
+                'edit'               => __( 'Edit', 'wp-hr-manager' ),
+                'edit_item'          => __( 'Edit Announcement', 'wp-hr-manager' ),
+                'new_item'           => __( 'New Announcement', 'wp-hr-manager' ),
+                'view'               => __( 'View Announcement', 'wp-hr-manager' ),
+                'view_item'          => __( 'View Announcement', 'wp-hr-manager' ),
+                'search_items'       => __( 'Search Announcement', 'wp-hr-manager' ),
+                'not_found'          => __( 'No Announcement Found', 'wp-hr-manager' ),
+                'not_found_in_trash' => __( 'No Announcement found in trash', 'wp-hr-manager' ),
+                'parent'             => __( 'Parent Announcement', 'wp-hr-manager' )
             ),
         ) );
     }
@@ -177,7 +177,7 @@ class Announcement {
      * @return void
      */
     function do_metaboxes() {
-        add_meta_box( 'wphr-hr-announcement-meta-box', __('Announcement Settings', 'wphr'), array( $this, 'meta_boxes_cb' ), $this->post_type, 'advanced', 'high' );
+        add_meta_box( 'wphr-hr-announcement-meta-box', __('Announcement Settings', 'wp-hr-manager' ), array( $this, 'meta_boxes_cb' ), $this->post_type, 'advanced', 'high' );
     }
 
     /**
@@ -206,20 +206,20 @@ class Announcement {
         ?>
             <table class="form-table wphr-hr-announcement-meta-wrap-table">
                 <tr>
-                    <th><?php _e( 'Send Announcement To', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Send Announcement To', 'wp-hr-manager' ); ?></th>
                     <td>
                         <select name="hr_announcement_assign_type" id="hr_announcement_assign_type" style="width:60%">
                             <?php foreach ( $this->assign_type as $key => $type ): ?>
-                                <option value="<?php echo $key; ?>" <?php selected( $announcement_type, $key ); ?>><?php echo $type; ?></option>
+                                <option value="<?php echo esc_attr($key); ?>" <?php selected( $announcement_type, $key ); ?>><?php echo esc_html($type); ?></option>
                             <?php endforeach ?>
                         </select>
                     </td>
                 </tr>
 
                 <tr class="selected_employee_field">
-                    <th><?php _e( 'Select Employees', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Select Employees', 'wp-hr-manager' ); ?></th>
                     <td>
-                        <select name="hr_announcement_assign_employee[]" data-placeholder= '<?php echo __( 'Select Employees...', 'wphr' ); ?>' id="hr_announcement_assign_employee" class="wphr-select2" multiple="multiple">
+                        <select name="hr_announcement_assign_employee[]" data-placeholder= '<?php echo esc_html__( 'Select Employees...', 'wp-hr-manager' ); ?>' id="hr_announcement_assign_employee" class="wphr-select2" multiple="multiple">
                             <?php
                             foreach ( $employees as $user ) {
                                 if ( $user->user_id == get_current_user_id() ) {
@@ -227,7 +227,7 @@ class Announcement {
                                 }
 
                                 ?>
-                                    <option <?php echo in_array( $user->user_id, $announcement_employee ) ? 'selected="selected"' : ''; ?> value='<?php echo $user->user_id  ?>'><?php echo $user->display_name; ?></option>
+                                    <option <?php echo in_array( $user->user_id, $announcement_employee ) ? 'selected="selected"' : ''; ?> value='<?php echo esc_attr($user->user_id)  ?>'><?php echo esc_html($user->display_name); ?></option>
                                 <?php
                             }
                             ?>
@@ -236,13 +236,13 @@ class Announcement {
                 </tr>
 
                 <tr class="by_department_field">
-                    <th><?php _e( 'Select Departments', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Select Departments', 'wp-hr-manager' ); ?></th>
                     <td>
-                        <select name="hr_announcement_assign_department[]" data-placeholder= '<?php echo __( 'Select Departments...', 'wphr' ); ?>' id="hr_announcement_assign_department" class="wphr-select2" multiple="multiple">
+                        <select name="hr_announcement_assign_department[]" data-placeholder= '<?php echo esc_html__( 'Select Departments...', 'wp-hr-manager' ); ?>' id="hr_announcement_assign_department" class="wphr-select2" multiple="multiple">
                             <?php
                             foreach ( $departments as $department ) {
                                 ?>
-                                <option <?php echo in_array( $department->id, $announcement_department ) ? 'selected="selected"' : ''; ?> value='<?php echo $department->id; ?>'><?php echo $department->title; ?></option>
+                                <option <?php echo in_array( $department->id, $announcement_department ) ? 'selected="selected"' : ''; ?> value='<?php echo esc_attr($department->id); ?>'><?php echo esc_html($department->title); ?></option>
                                 <?php
                             }
                             ?>
@@ -251,13 +251,13 @@ class Announcement {
                 </tr>
 
                 <tr class="by_designation_field">
-                    <th><?php _e( 'Select Designations', 'wphr' ); ?></th>
+                    <th><?php echo esc_html__( 'Select Designations', 'wp-hr-manager' ); ?></th>
                     <td>
-                        <select name="hr_announcement_assign_designation[]" data-placeholder= '<?php echo __( 'Select Designations...', 'wphr' ); ?>' id="hr_announcement_assign_designation" class="wphr-select2" multiple="multiple">
+                        <select name="hr_announcement_assign_designation[]" data-placeholder= '<?php echo esc_html__( 'Select Designations...', 'wp-hr-manager' ); ?>' id="hr_announcement_assign_designation" class="wphr-select2" multiple="multiple">
                             <?php
                             foreach ( $designations as $designation ) {
                                 ?>
-                                <option <?php echo in_array( $designation->id, $announcement_designation ) ? 'selected="selected"' : ''; ?> value='<?php echo $designation->id; ?>'><?php echo $designation->title; ?></option>
+                                <option <?php echo in_array( $designation->id, $announcement_designation ) ? 'selected="selected"' : ''; ?> value='<?php echo esc_attr($designation->id); ?>'><?php echo esc_html($designation->title); ?></option>
                                 <?php
                             }
                             ?>
@@ -354,9 +354,9 @@ class Announcement {
     function add_type_columns( $columns ) {
         unset( $columns['date'] );
 
-        $columns['assign_type'] = __( 'Sent To', 'wphr' );
-        $columns['send_type']   = __( 'Type', 'wphr' );
-        $columns['date']        = __( 'Date', 'wphr' );
+        $columns['assign_type'] = __( 'Sent To', 'wp-hr-manager' );
+        $columns['send_type']   = __( 'Type', 'wp-hr-manager' );
+        $columns['date']        = __( 'Date', 'wp-hr-manager' );
 
         return $columns;
     }
@@ -378,9 +378,9 @@ class Announcement {
             $assign_type = get_post_meta( $post_id, '_announcement_type', true );
 
             if ( $assign_type ) {
-                echo $this->assign_type[$assign_type];
+                echo esc_html($this->assign_type[$assign_type]);
             } else {
-                _e( 'No employee assigned!', 'wphr' );
+                echo esc_html__( 'No employee assigned!', 'wp-hr-manager' );
             }
         }
 

@@ -664,7 +664,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
     private function applyPadding($left = 0, $right = 0, $padStr = ' ')
     {
         $stringy = static::create($this->str, $this->encoding);
-        $length = mb_strlen($padStr, $stringy->encoding);
+        $length = mb_strlen(  $padStr, $stringy->encoding);
 
         $strLength = $stringy->length();
         $paddedLength = $strLength + $left + $right;
@@ -694,7 +694,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
      */
     public function startsWith($substring, $caseSensitive = true)
     {
-        $substringLength = mb_strlen($substring, $this->encoding);
+        $substringLength = mb_strlen(  $substring, $this->encoding);
         $startOfStr = mb_substr($this->str, 0, $substringLength,
             $this->encoding);
 
@@ -717,7 +717,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
      */
     public function endsWith($substring, $caseSensitive = true)
     {
-        $substringLength = mb_strlen($substring, $this->encoding);
+        $substringLength = mb_strlen(  $substring, $this->encoding);
         $strLength = $this->length();
 
         $endOfStr = mb_substr($this->str, $strLength - $substringLength,
@@ -974,7 +974,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
         }
 
         // Need to further trim the string so we can append the substring
-        $substringLength = mb_strlen($substring, $stringy->encoding);
+        $substringLength = mb_strlen(  $substring, $stringy->encoding);
         $length = $length - $substringLength;
 
         $truncated = mb_substr($stringy->str, 0, $length, $stringy->encoding);
@@ -1002,7 +1002,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
 
         // Need to further trim the string so we can append the substring
         $encoding = $stringy->encoding;
-        $substringLength = mb_strlen($substring, $encoding);
+        $substringLength = mb_strlen(  $substring, $encoding);
         $length = $length - $substringLength;
 
         $truncated = mb_substr($stringy->str, 0, $length, $encoding);
@@ -1110,7 +1110,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
     public function longestCommonPrefix($otherStr)
     {
         $encoding = $this->encoding;
-        $maxLength = min($this->length(), mb_strlen($otherStr, $encoding));
+        $maxLength = min($this->length(), mb_strlen(  $otherStr, $encoding));
 
         $longestCommonPrefix = '';
         for ($i = 0; $i < $maxLength; $i++) {
@@ -1135,7 +1135,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
     public function longestCommonSuffix($otherStr)
     {
         $encoding = $this->encoding;
-        $maxLength = min($this->length(), mb_strlen($otherStr, $encoding));
+        $maxLength = min($this->length(), mb_strlen(  $otherStr, $encoding));
 
         $longestCommonSuffix = '';
         for ($i = 1; $i <= $maxLength; $i++) {
@@ -1165,7 +1165,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
         $encoding = $this->encoding;
         $stringy = static::create($this->str, $encoding);
         $strLength = $stringy->length();
-        $otherLength = mb_strlen($otherStr, $encoding);
+        $otherLength = mb_strlen(  $otherStr, $encoding);
 
         // Return if either string is empty
         if ($strLength == 0 || $otherLength == 0) {
@@ -1207,7 +1207,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
      */
     public function length()
     {
-        return mb_strlen($this->str, $this->encoding);
+        return mb_strlen(  $this->str, $this->encoding);
     }
 
     /**
@@ -1323,7 +1323,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
         $stringy = static::create($this->str, $this->encoding);
 
         if ($stringy->startsWith($substring)) {
-            $substringLength = mb_strlen($substring, $stringy->encoding);
+            $substringLength = mb_strlen(  $substring, $stringy->encoding);
             return $stringy->substr($substringLength);
         }
 
@@ -1341,7 +1341,7 @@ class Stringy implements \Countable, \IteratorAggregate, \ArrayAccess
         $stringy = static::create($this->str, $this->encoding);
 
         if ($stringy->endsWith($substring)) {
-            $substringLength = mb_strlen($substring, $stringy->encoding);
+            $substringLength = mb_strlen(  $substring, $stringy->encoding);
             return $stringy->substr(0, $stringy->length() - $substringLength);
         }
 

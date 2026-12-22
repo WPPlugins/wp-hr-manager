@@ -8,8 +8,8 @@
         <strong><a href="{{ data.url }}">{{ data.name.full_name }}</a></strong>
 
         <div class="row-actions">
-            <span class="edit"><a href="#" data-id="{{ data.id }}" title="<?php echo esc_attr( 'Edit this item', 'wphr' ); ?>"><?php _e( 'Edit', 'wphr' ); ?></a> | </span>
-            <span class="delete"><a class="submitdelete" data-id="{{ data.id }}" title="<?php echo esc_attr( 'Delete this item', 'wphr' ); ?>" href="#"><?php _e( 'Delete', 'wphr' ); ?></a></span>
+            <span class="edit"><a href="#" data-id="{{ data.id }}" title="<?php echo esc_attr( 'Edit this item', 'wp-hr-manager' ); ?>"><?php echo esc_html__( 'Edit', 'wp-hr-manager' ); ?></a> | </span>
+            <span class="delete"><a class="submitdelete" data-id="{{ data.id }}" title="<?php echo esc_attr( 'Delete this item', 'wp-hr-manager' ); ?>" href="#"><?php echo esc_html__( 'Delete', 'wp-hr-manager' ); ?></a></span>
         </div>
     </td>
     <td class="col-">{{ data.work.designation_title }}</td>

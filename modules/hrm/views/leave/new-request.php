@@ -11,17 +11,17 @@ if( $employee_details->ID ){
 ?>
 <div class="wrap wphr wphr-hr-leave-request-new wphr-hr-leave-reqs-wrap">
     <div class="postbox">
-        <h3 class="hndle"><?php _e( 'New Leave Request', 'wphr' ); ?></h3>
+        <h3 class="hndle"><?php echo esc_html__( 'New Leave Request', 'wp-hr-manager' ); ?></h3>
         <div class="inside">
             <?php if ( isset( $_GET['msg'] ) ) {
 
                 if ( sanitize_text_field($_GET['msg']) == 'submitted' ) {
-                    wphr_html_show_notice( __( 'Leave request has been submitted successfully.', 'wphr' ) );
+                    wphr_html_show_notice( __( 'Leave request has been submitted successfully.', 'wp-hr-manager' ) );
                 } elseif ( sanitize_text_field($_GET['msg']) == 'error' ) {
-                    wphr_html_show_notice( __( 'Something went wrong.', 'wphr' ), 'error' );
+                    wphr_html_show_notice( __( 'Something went wrong.', 'wp-hr-manager' ), 'error' );
                 }
                 elseif ( sanitize_text_field($_GET['msg']) == 'leave_exist' ) {
-                    wphr_html_show_notice( __( 'Existing Leave Record found within selected range!', 'wphr' ), 'error' );
+                    wphr_html_show_notice( __( 'Existing Leave Record found within selected range!', 'wp-hr-manager' ), 'error' );
                 }
 
             } ?>
@@ -31,7 +31,7 @@ if( $employee_details->ID ){
                 <?php if ( current_user_can( 'wphr_leave_create_request' ) ) { ?>
                     <div class="row">
                         <?php wphr_html_form_input( array(
-                            'label'    => __( 'Employee', 'wphr' ),
+                            'label'    => __( 'Employee', 'wp-hr-manager' ),
                             'name'     => 'employee_id',
                             'id'       => 'wphr-hr-leave-req-employee-id',
                             'value'    => '',
@@ -47,7 +47,7 @@ if( $employee_details->ID ){
                 <div class="row two-col">
                     <div class="cols">
                         <?php wphr_html_form_input( array(
-                            'label'    => __( 'From', 'wphr' ),
+                            'label'    => __( 'From', 'wp-hr-manager' ),
                             'name'     => 'leave_from',
                             'id'       => 'wphr-hr-leave-req-from-date',
                             'value'    => '',
@@ -59,7 +59,7 @@ if( $employee_details->ID ){
 
                     <div class="cols last">
                         <?php wphr_html_form_input( array(
-                            'label'    => __( 'To', 'wphr' ),
+                            'label'    => __( 'To', 'wp-hr-manager' ),
                             'name'     => 'leave_to',
                             'id'       => 'wphr-hr-leave-req-to-date',
                             'value'    => '',
@@ -72,7 +72,7 @@ if( $employee_details->ID ){
 
                 <div class="row" style="display: none;">
                     <?php wphr_html_form_input( array(
-                        'label'    => __( 'Hourly Leave', 'wphr' ),
+                        'label'    => __( 'Hourly Leave', 'wp-hr-manager' ),
                         'name'     => 'hourly_req',
                         'id'       => 'wphr-hr-leave-houly-req',
                         'value'    => '',
@@ -82,25 +82,25 @@ if( $employee_details->ID ){
                 
                 <div class="row" style="display: none;">
                     <?php wphr_html_form_input( array(
-                        'label'    => __( 'From (Time)', 'wphr' ),
+                        'label'    => __( 'From (Time)', 'wp-hr-manager' ),
                         'name'     => 'from_time',
                         'id'       => 'wphr-hr-leave-req-from-time',
                         'value'    => '',
                         'class'    => 'wphr-leave-time-slot',
                         'type'     => 'select',
-                        'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                        'options'  => array( '' => __( '- Select -', 'wp-hr-manager' ) ) + $time_slot
                     ) ); ?>
                 </div>
 
                 <div class="row" style="display: none;">
                     <?php wphr_html_form_input( array(
-                        'label'    => __( 'To (Time)', 'wphr' ),
+                        'label'    => __( 'To (Time)', 'wp-hr-manager' ),
                         'name'     => 'to_time',
                         'id'       => 'wphr-hr-leave-req-to-time',
                         'value'    => '',
                         'class'    => 'wphr-leave-time-slot',
                         'type'     => 'select',
-                        'options'  => array( '' => __( '- Select -', 'wphr' ) ) + $time_slot
+                        'options'  => array( '' => __( '- Select -', 'wp-hr-manager' ) ) + $time_slot
                     ) ); ?>
                 </div>
 
@@ -108,7 +108,7 @@ if( $employee_details->ID ){
 
                 <div class="row">
                     <?php wphr_html_form_input( array(
-                        'label'       => __( 'Reason', 'wphr' ),
+                        'label'       => __( 'Reason', 'wp-hr-manager' ),
                         'name'        => 'leave_reason',
                         'type'        => 'textarea',
                         'custom_attr' => array( 'cols' => 30, 'rows' => 3, 'disabled' => 'disabled' )
@@ -116,7 +116,7 @@ if( $employee_details->ID ){
                 </div>
                 <input type="hidden" name="wphr-action" value="hr-leave-req-new">
                 <?php wp_nonce_field( 'wphr-leave-req-new' ); ?>
-                <?php submit_button( __( 'Submit Request', 'wphr' ), 'primary', 'submit', true, array( 'disabled' => 'disabled' )  ); ?>
+                <?php submit_button( __( 'Submit Request', 'wp-hr-manager' ), 'primary', 'submit', true, array( 'disabled' => 'disabled' )  ); ?>
 
             </form>
         </div><!-- .inside-->

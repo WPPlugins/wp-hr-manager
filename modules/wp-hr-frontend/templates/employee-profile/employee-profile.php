@@ -6,7 +6,7 @@ switch ($action) {
     case 'view':
         $employee = new WPHR\HR_MANAGER\HRM\Employee( $id );
         if ( ! $employee->id ) {
-            wp_die( __( 'Employee not found!', 'wp-hr-frontend' ) );
+            wp_die( esc_html__( 'Employee not found!', 'wp-hr-manager' ) );
         }
 		wphr_get_js_template( WPHR_HRM_JS_TMPL . '/new-leave-request.php', 'wphr-new-leave-req' );
 		wphr_get_js_template( WPHR_HRM_JS_TMPL . '/leave-days.php', 'wphr-leave-days' );

@@ -269,7 +269,7 @@ Company',
 	 * @return void
 	 */
 	public function welcome_screen_menu() {
-		add_dashboard_page(__('Welcome to WPHR Manager', 'wphr'), 'WPHR Manager', 'manage_options', 'wphr-welcome', array($this, 'welcome_screen_content'));
+		add_dashboard_page(__('Welcome to WPHR Manager', 'wp-hr-manager' ), 'WPHR Manager', 'manage_options', 'wphr-welcome', array($this, 'welcome_screen_content'));
 	}
 
 	/**
@@ -879,7 +879,7 @@ Company',
 		if (empty($subscription_settings)) {
 			// insert default wphr subscription form settings
 			$args = [
-				'post_title' => __('wphr Subscription', 'wphr'),
+				'post_title' => __('wphr Subscription', 'wp-hr-manager' ),
 				'post_content' => '',
 				'post_status' => 'publish',
 				'post_type' => 'page',
@@ -891,16 +891,16 @@ Company',
 
 			$settings = [
 				'is_enabled' => 'yes',
-				'email_subject' => sprintf(__('Confirm your subscription to %s', 'wphr'), get_bloginfo('name')),
+				'email_subject' => sprintf(__('Confirm your subscription to %s', 'wp-hr-manager' ), get_bloginfo('name')),
 				'email_content' => sprintf(
-					__("Hello!\n\nThanks so much for signing up for our newsletter.\nWe need you to activate your subscription to the list(s): [contact_groups_to_confirm] by clicking the link below: \n\n[activation_link]Click here to confirm your subscription.[/activation_link]\n\nThank you,\n\n%s", 'wphr'),
+					__("Hello!\n\nThanks so much for signing up for our newsletter.\nWe need you to activate your subscription to the list(s): [contact_groups_to_confirm] by clicking the link below: \n\n[activation_link]Click here to confirm your subscription.[/activation_link]\n\nThank you,\n\n%s", 'wp-hr-manager' ),
 					get_bloginfo('name')
 				),
 				'page_id' => $page_id,
-				'confirm_page_title' => __('You are now subscribed!', 'wphr'),
-				'confirm_page_content' => __("We've added you to our email list. You'll hear from us shortly.", 'wphr'),
-				'unsubs_page_title' => __('You are now unsubscribed', 'wphr'),
-				'unsubs_page_content' => __('You are successfully unsubscribed from list(s):', 'wphr'),
+				'confirm_page_title' => __('You are now subscribed!', 'wp-hr-manager' ),
+				'confirm_page_content' => __("We've added you to our email list. You'll hear from us shortly.", 'wp-hr-manager' ),
+				'unsubs_page_title' => __('You are now unsubscribed', 'wp-hr-manager' ),
+				'unsubs_page_content' => __('You are successfully unsubscribed from list(s):', 'wp-hr-manager' ),
 			];
 
 			update_option('wphr_settings_wphr-crm_subscription', $settings);
@@ -944,16 +944,16 @@ Company',
 
 		$default = [
 			'hrm' => [
-				'title' => __('HR Management', 'wphr'),
+				'title' => __('HR Management', 'wp-hr-manager' ),
 				'slug' => 'wphr-hrm',
-				'description' => __('Human Resource Mnanagement', 'wphr'),
+				'description' => __('Human Resource Mnanagement', 'wp-hr-manager' ),
 				'callback' => '\WPHR\HR_MANAGER\HRM\Human_Resource',
 				'modules' => apply_filters('wphr_hr_modules', [])
 			],
 			'wphr-hr-frontend' => [
-				'title' => __('HR Frontend', 'wphr'),
+				'title' => __('HR Frontend', 'wp-hr-manager' ),
 				'slug' => 'wphr-hr-frontend',
-				'description' => __('Human Resource Frontend', 'wphr'),
+				'description' => __('Human Resource Frontend', 'wp-hr-manager' ),
 				'callback' => '\WPHR\HR_MANAGER\WP_HR_FRONTEND\WPHR_HR_Frontend',
 				'modules' => apply_filters('wphr_hr_modules', [])
 			],
